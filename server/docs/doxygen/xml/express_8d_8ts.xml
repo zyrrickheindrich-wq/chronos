@@ -1,0 +1,36 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.1" xml:lang="fr">
+  <compounddef id="express_8d_8ts" kind="file" language="Javascript">
+    <compoundname>express.d.ts</compoundname>
+    <sectiondef kind="var">
+      <memberdef kind="variable" id="express_8d_8ts_1a0fc6c254ef91d3c8d5918bba369d35b6" prot="public" static="no" mutable="no">
+        <type><ref refid="app_8ts_1a59be084da8908b7d77ff34b25cd84488" kindref="member">import</ref></type>
+        <definition>import type</definition>
+        <argsstring></argsstring>
+        <name>type</name>
+        <initializer>{ <ref refid="middleware_2auth_8ts_1a31559aefd3b117493c3f6fbd8adc3c4b" kindref="member">AuthUser</ref> } from &apos;../middleware/<ref refid="main_8ts_1a60c89747addd910da451340d1d1a54c2" kindref="member">auth.js</ref>&apos;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/types/express.d.ts" line="1" column="8" bodyfile="src/types/express.d.ts" bodystart="1" bodyend="1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1" refid="express_8d_8ts_1a0fc6c254ef91d3c8d5918bba369d35b6" refkind="member"><highlight class="keyword">import</highlight><highlight class="normal"><sp/><ref refid="middleware_2auth_8ts_1a0fc6c254ef91d3c8d5918bba369d35b6" kindref="member">type</ref><sp/>{<sp/><ref refid="middleware_2auth_8ts_1a31559aefd3b117493c3f6fbd8adc3c4b" kindref="member">AuthUser</ref><sp/>}<sp/>from<sp/></highlight><highlight class="stringliteral">&apos;../middleware/auth.js&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal">declare<sp/>module<sp/></highlight><highlight class="stringliteral">&apos;express-serve-static-core&apos;</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="4"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">interface<sp/></highlight><highlight class="normal">Request<sp/>{</highlight></codeline>
+<codeline lineno="5"><highlight class="normal"><sp/><sp/><sp/><sp/>user?:<sp/><ref refid="middleware_2auth_8ts_1a31559aefd3b117493c3f6fbd8adc3c4b" kindref="member">AuthUser</ref>;</highlight></codeline>
+<codeline lineno="6"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="7"><highlight class="normal">}</highlight></codeline>
+    </programlisting>
+    <location file="src/types/express.d.ts"/>
+  </compounddef>
+</doxygen>

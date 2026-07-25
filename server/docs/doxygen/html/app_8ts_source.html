@@ -1,0 +1,256 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.16.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Gestion Horaires - Backend API:  Fichier source de src/app.ts</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Gestion Horaires - Backend API<span id="projectnumber">&#160;1.0.0</span>
+   </div>
+   <div id="projectbrief">API REST pour la gestion des horaires et planifications - La Cité</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.16.1 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Recherche',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('app_8ts_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">app.ts</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="app_8ts.html">Aller à la documentation de ce fichier.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span> </div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno"><a class="line" href="app_8ts.html#af0deccff0ccdd703412620ba83155b82">    2</a></span><span class="keyword">import</span> <a class="code hl_variable" href="app_8ts.html#af0deccff0ccdd703412620ba83155b82">express</a> from <span class="stringliteral">&#39;express&#39;</span>;</div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno"><a class="line" href="app_8ts.html#af4ac9e8184c264c92c77d4619cb808be">    3</a></span><span class="keyword">import</span> <a class="code hl_variable" href="app_8ts.html#af4ac9e8184c264c92c77d4619cb808be">cors</a> from <span class="stringliteral">&#39;cors&#39;</span>;</div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno"><a class="line" href="app_8ts.html#a59be084da8908b7d77ff34b25cd84488">    4</a></span><span class="keyword">import</span> { env } from <span class="stringliteral">&#39;./env.js&#39;</span>;</div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="keyword">import</span> { <a class="code hl_variable" href="health_8ts.html#a64235117565fdba5a22378b02b3accad">healthRouter</a> } from <span class="stringliteral">&#39;./routes/health.js&#39;</span>;</div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="keyword">import</span> { <a class="code hl_variable" href="routes_2auth_8ts.html#a026b9d1fccfbe47a5983158e82ef9b07">authRouter</a> } from <span class="stringliteral">&#39;./routes/auth.js&#39;</span>;</div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="keyword">import</span> { <a class="code hl_variable" href="users_8ts.html#a1b0835ec08c6359b82f3211d5d716ae8">usersRouter</a> } from <span class="stringliteral">&#39;./routes/users.js&#39;</span>;</div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="keyword">import</span> { <a class="code hl_variable" href="courses_8ts.html#a88f853b0a50badde3e6258f6150dab2b">coursesRouter</a> } from <span class="stringliteral">&#39;./routes/courses.js&#39;</span>;</div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="keyword">import</span> { <a class="code hl_variable" href="rooms_8ts.html#af6e1d7cfb2e4636a5b3d041cb2f288d0">roomsRouter</a> } from <span class="stringliteral">&#39;./routes/rooms.js&#39;</span>;</div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="keyword">import</span> { <a class="code hl_variable" href="professors_8ts.html#a066417a2e0cfdf05ab702af474b94d0b">professorsRouter</a> } from <span class="stringliteral">&#39;./routes/professors.js&#39;</span>;</div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="keyword">import</span> { <a class="code hl_variable" href="assignments_8ts.html#a6990d80e3bcfce4e3dafc77a6dafb1a8">assignmentsRouter</a> } from <span class="stringliteral">&#39;./routes/assignments.js&#39;</span>;</div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="keyword">import</span> { <a class="code hl_variable" href="plannings_8ts.html#a6eecde8ac79a5fa19d87304443514ef6">planningsRouter</a> } from <span class="stringliteral">&#39;./routes/plannings.js&#39;</span>;</div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="comment">// import { setupSwagger } from &#39;./swagger.js&#39;;</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="comment"></span> </div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="comment">/**</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="comment"> * Instance principale de l&#39;application Express</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="comment"> * @type {express.Application}</span></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="comment"> */</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno"><a class="line" href="app_8ts.html#a979397bcd61476f20722e963203a16ed">   19</a></span><span class="keyword">const</span> <a class="code hl_variable" href="app_8ts.html#a979397bcd61476f20722e963203a16ed">app</a> = <a class="code hl_variable" href="app_8ts.html#af0deccff0ccdd703412620ba83155b82">express</a>();</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="comment"></span> </div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="comment">/**</span></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="comment"> * Configuration CORS pour autoriser les requêtes cross-origin</span></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="comment"> * </span></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="comment"> * Origines autorisées :</span></div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="comment"> * - localhost:3000 : Frontend React en développement</span></div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span><span class="comment"> * - localhost:5173 : Frontend Vite en développement</span></div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span><span class="comment"> * - localhost:3001 : Frontend alternatif</span></div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="comment"> * - localhost:3003 : Frontend alternatif</span></div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span><span class="comment"> * </span></div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span><span class="comment"> * Options de sécurité :</span></div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span><span class="comment"> * - credentials: true - Autorise l&#39;envoi de cookies et headers d&#39;authentification</span></div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span><span class="comment"> * - methods: Liste des méthodes HTTP autorisées</span></div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span><span class="comment"> * - allowedHeaders: Headers autorisés dans les requêtes</span></div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span><span class="comment"> * </span></div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span><span class="comment"> * @type {cors.CorsOptions}</span></div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span><span class="comment"> */</span></div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno"><a class="line" href="app_8ts.html#a91be01a306ebc2a37302b3663eed3fbd">   37</a></span><span class="keyword">const</span> <a class="code hl_variable" href="app_8ts.html#a91be01a306ebc2a37302b3663eed3fbd">corsOptions</a>: <a class="code hl_variable" href="app_8ts.html#af4ac9e8184c264c92c77d4619cb808be">cors</a>.CorsOptions = {</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>  origin: [</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    <span class="stringliteral">&#39;http://localhost:3000&#39;</span>,</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>    <span class="stringliteral">&#39;http://127.0.0.1:3000&#39;</span>,</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>    <span class="stringliteral">&#39;http://localhost:5173&#39;</span>,</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    <span class="stringliteral">&#39;http://127.0.0.1:5173&#39;</span>,</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    <span class="stringliteral">&#39;http://localhost:3001&#39;</span>,</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    <span class="stringliteral">&#39;http://127.0.0.1:3001&#39;</span>,</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>    <span class="stringliteral">&#39;http://localhost:3002&#39;</span>,</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    <span class="stringliteral">&#39;http://127.0.0.1:3002&#39;</span>,</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    <span class="stringliteral">&#39;http://localhost:3003&#39;</span>,</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    <span class="stringliteral">&#39;http://127.0.0.1:3003&#39;</span>,</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>  ],</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno"><a class="line" href="app_8ts.html#a377c94a47bffec8b8aa50942d46a3124">   50</a></span>  <a class="code hl_variable" href="app_8ts.html#a377c94a47bffec8b8aa50942d46a3124">credentials</a>: <span class="keyword">true</span>,</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>  methods: [<span class="stringliteral">&#39;GET&#39;</span>, <span class="stringliteral">&#39;POST&#39;</span>, <span class="stringliteral">&#39;PUT&#39;</span>, <span class="stringliteral">&#39;PATCH&#39;</span>, <span class="stringliteral">&#39;DELETE&#39;</span>, <span class="stringliteral">&#39;OPTIONS&#39;</span>],</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno"><a class="line" href="app_8ts.html#af4b301660d56e700f3be215fb58154d4">   52</a></span>  allowedHeaders: [<span class="stringliteral">&#39;Content-Type&#39;</span>, <span class="stringliteral">&#39;Authorization&#39;</span>],</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>};</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span><span class="comment"></span> </div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span><span class="comment">/**</span></div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span><span class="comment"> * Application du middleware CORS avec les options configurées</span></div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span><span class="comment"> * Permet les requêtes cross-origin depuis les origines autorisées</span></div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span><span class="comment"> */</span></div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span><a class="code hl_variable" href="app_8ts.html#a979397bcd61476f20722e963203a16ed">app</a>.use(<a class="code hl_variable" href="app_8ts.html#af4ac9e8184c264c92c77d4619cb808be">cors</a>(<a class="code hl_variable" href="app_8ts.html#a91be01a306ebc2a37302b3663eed3fbd">corsOptions</a>));</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span><span class="comment"></span> </div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span><span class="comment">/**</span></div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span><span class="comment"> * Gestion des requêtes OPTIONS pour le preflight CORS</span></div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span><span class="comment"> * Nécessaire pour les requêtes avec headers personnalisés (Authorization)</span></div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span><span class="comment"> */</span></div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span><a class="code hl_variable" href="app_8ts.html#a979397bcd61476f20722e963203a16ed">app</a>.options(<span class="charliteral">&#39;*&#39;</span>, <a class="code hl_variable" href="app_8ts.html#af4ac9e8184c264c92c77d4619cb808be">cors</a>(<a class="code hl_variable" href="app_8ts.html#a91be01a306ebc2a37302b3663eed3fbd">corsOptions</a>));</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span><span class="comment"></span> </div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span><span class="comment">/**</span></div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span><span class="comment"> * Middleware pour parser les requêtes JSON</span></div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span><span class="comment"> * Limite la taille du payload à 1MB pour éviter les attaques par saturation</span></div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span><span class="comment"> */</span></div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span><a class="code hl_variable" href="app_8ts.html#a979397bcd61476f20722e963203a16ed">app</a>.use(<a class="code hl_variable" href="app_8ts.html#af0deccff0ccdd703412620ba83155b82">express</a>.json({ limit: <span class="stringliteral">&#39;1mb&#39;</span> }));</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span><span class="comment"></span> </div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span><span class="comment">/**</span></div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span><span class="comment"> * Route de vérification de santé de l&#39;application</span></div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span><span class="comment"> * GET /api/health - Retourne l&#39;état de l&#39;application et de la base de données</span></div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span><span class="comment"> */</span></div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span><a class="code hl_variable" href="app_8ts.html#a979397bcd61476f20722e963203a16ed">app</a>.use(<span class="stringliteral">&#39;/api&#39;</span>, <a class="code hl_variable" href="health_8ts.html#a64235117565fdba5a22378b02b3accad">healthRouter</a>);</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span><span class="comment"></span> </div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span><span class="comment">/**</span></div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span><span class="comment"> * Routes d&#39;authentification</span></div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span><span class="comment"> * POST /api/auth/login - Connexion utilisateur</span></div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span><span class="comment"> * GET /api/auth/me - Récupération du profil utilisateur connecté</span></div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span><span class="comment"> */</span></div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span><a class="code hl_variable" href="app_8ts.html#a979397bcd61476f20722e963203a16ed">app</a>.use(<span class="stringliteral">&#39;/api&#39;</span>, <a class="code hl_variable" href="routes_2auth_8ts.html#a026b9d1fccfbe47a5983158e82ef9b07">authRouter</a>);</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span><span class="comment"></span> </div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span><span class="comment">/**</span></div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span><span class="comment"> * Routes de gestion des utilisateurs</span></div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span><span class="comment"> * Nécessite authentification et rôle &#39;admin&#39;</span></div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span><span class="comment"> * GET /api/users - Liste des utilisateurs</span></div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span><span class="comment"> * POST /api/users - Création d&#39;un utilisateur</span></div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span><span class="comment"> * PUT /api/users/:id - Modification d&#39;un utilisateur</span></div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span><span class="comment"> * PATCH /api/users/:id/archive - Archivage d&#39;un utilisateur</span></div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span><span class="comment"> * PATCH /api/users/:id/unarchive - Désarchivage d&#39;un utilisateur</span></div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span><span class="comment"> */</span></div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span><a class="code hl_variable" href="app_8ts.html#a979397bcd61476f20722e963203a16ed">app</a>.use(<span class="stringliteral">&#39;/api/users&#39;</span>, <a class="code hl_variable" href="users_8ts.html#a1b0835ec08c6359b82f3211d5d716ae8">usersRouter</a>);</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span><span class="comment"></span> </div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span><span class="comment">/**</span></div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span><span class="comment"> * Routes de gestion des cours</span></div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span><span class="comment"> * Nécessite authentification et rôle &#39;ra&#39;</span></div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span><span class="comment"> * GET /api/courses - Liste des cours</span></div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span><span class="comment"> * POST /api/courses - Création d&#39;un cours</span></div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span><span class="comment"> * PUT /api/courses/:id - Modification d&#39;un cours</span></div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span><span class="comment"> * PATCH /api/courses/:id/archive - Archivage d&#39;un cours</span></div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span><span class="comment"> * PATCH /api/courses/:id/unarchive - Désarchivage d&#39;un cours</span></div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span><span class="comment"> */</span></div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span><a class="code hl_variable" href="app_8ts.html#a979397bcd61476f20722e963203a16ed">app</a>.use(<span class="stringliteral">&#39;/api/courses&#39;</span>, <a class="code hl_variable" href="courses_8ts.html#a88f853b0a50badde3e6258f6150dab2b">coursesRouter</a>);</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span><span class="comment"></span> </div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span><span class="comment">/**</span></div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span><span class="comment"> * Routes de gestion des salles</span></div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span><span class="comment"> * Nécessite authentification et rôle &#39;ra&#39;</span></div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span><span class="comment"> * GET /api/rooms - Liste des salles</span></div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span><span class="comment"> * POST /api/rooms - Création d&#39;une salle</span></div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span><span class="comment"> * PUT /api/rooms/:id - Modification d&#39;une salle</span></div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span><span class="comment"> * PATCH /api/rooms/:id/archive - Archivage d&#39;une salle</span></div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span><span class="comment"> * PATCH /api/rooms/:id/unarchive - Désarchivage d&#39;une salle</span></div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span><span class="comment"> */</span></div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span><a class="code hl_variable" href="app_8ts.html#a979397bcd61476f20722e963203a16ed">app</a>.use(<span class="stringliteral">&#39;/api/rooms&#39;</span>, <a class="code hl_variable" href="rooms_8ts.html#af6e1d7cfb2e4636a5b3d041cb2f288d0">roomsRouter</a>);</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span><span class="comment"></span> </div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span><span class="comment">/**</span></div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span><span class="comment"> * Routes de gestion des professeurs et disponibilités</span></div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span><span class="comment"> * Nécessite authentification et rôle &#39;ra&#39;</span></div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span><span class="comment"> * GET /api/professors - Liste des professeurs</span></div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span><span class="comment"> * POST /api/professors - Création d&#39;un professeur</span></div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span><span class="comment"> * PUT /api/professors/:id - Modification d&#39;un professeur</span></div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span><span class="comment"> * PATCH /api/professors/:id/archive - Archivage d&#39;un professeur</span></div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span><span class="comment"> * PATCH /api/professors/:id/unarchive - Désarchivage d&#39;un professeur</span></div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span><span class="comment"> * GET /api/professors/:id/availability - Disponibilités d&#39;un professeur</span></div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span><span class="comment"> * POST /api/professors/:id/availability - Ajout d&#39;une disponibilité</span></div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span><span class="comment"> * DELETE /api/professors/:id/availability/:availabilityId - Suppression d&#39;une disponibilité</span></div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span><span class="comment"> */</span></div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span><a class="code hl_variable" href="app_8ts.html#a979397bcd61476f20722e963203a16ed">app</a>.use(<span class="stringliteral">&#39;/api/professors&#39;</span>, <a class="code hl_variable" href="professors_8ts.html#a066417a2e0cfdf05ab702af474b94d0b">professorsRouter</a>);</div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span> </div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span><a class="code hl_variable" href="app_8ts.html#a979397bcd61476f20722e963203a16ed">app</a>.use(<span class="stringliteral">&#39;/api/assignments&#39;</span>, <a class="code hl_variable" href="assignments_8ts.html#a6990d80e3bcfce4e3dafc77a6dafb1a8">assignmentsRouter</a>);</div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span> </div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span><a class="code hl_variable" href="app_8ts.html#a979397bcd61476f20722e963203a16ed">app</a>.use(<span class="stringliteral">&#39;/api/plannings&#39;</span>, <a class="code hl_variable" href="plannings_8ts.html#a6eecde8ac79a5fa19d87304443514ef6">planningsRouter</a>);</div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span> </div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>export <span class="keywordflow">default</span> <a class="code hl_variable" href="app_8ts.html#a979397bcd61476f20722e963203a16ed">app</a>;</div>
+<div class="ttc" id="aapp_8ts_html_a377c94a47bffec8b8aa50942d46a3124"><div class="ttname"><a href="app_8ts.html#a377c94a47bffec8b8aa50942d46a3124">credentials</a></div><div class="ttdeci">const credentials</div><div class="ttdef"><b>Definition</b> <a href="#l00050">app.ts:50</a></div></div>
+<div class="ttc" id="aapp_8ts_html_a91be01a306ebc2a37302b3663eed3fbd"><div class="ttname"><a href="app_8ts.html#a91be01a306ebc2a37302b3663eed3fbd">corsOptions</a></div><div class="ttdeci">const corsOptions</div><div class="ttdoc">Configuration CORS pour autoriser les requêtes cross-origin.</div><div class="ttdef"><b>Definition</b> <a href="#l00037">app.ts:49</a></div></div>
+<div class="ttc" id="aapp_8ts_html_a979397bcd61476f20722e963203a16ed"><div class="ttname"><a href="app_8ts.html#a979397bcd61476f20722e963203a16ed">app</a></div><div class="ttdeci">const app</div><div class="ttdoc">Instance principale de l&#39;application Express @type {express.Application}.</div><div class="ttdef"><b>Definition</b> <a href="#l00019">app.ts:19</a></div></div>
+<div class="ttc" id="aapp_8ts_html_af0deccff0ccdd703412620ba83155b82"><div class="ttname"><a href="app_8ts.html#af0deccff0ccdd703412620ba83155b82">express</a></div><div class="ttdeci">import express from express</div><div class="ttdef"><b>Definition</b> <a href="#l00002">app.ts:2</a></div></div>
+<div class="ttc" id="aapp_8ts_html_af4ac9e8184c264c92c77d4619cb808be"><div class="ttname"><a href="app_8ts.html#af4ac9e8184c264c92c77d4619cb808be">cors</a></div><div class="ttdeci">import cors from cors</div><div class="ttdef"><b>Definition</b> <a href="#l00003">app.ts:3</a></div></div>
+<div class="ttc" id="aassignments_8ts_html_a6990d80e3bcfce4e3dafc77a6dafb1a8"><div class="ttname"><a href="assignments_8ts.html#a6990d80e3bcfce4e3dafc77a6dafb1a8">assignmentsRouter</a></div><div class="ttdeci">export const assignmentsRouter</div><div class="ttdoc">Router Express pour les endpoints d&#39;affectations @type {Router}.</div><div class="ttdef"><b>Definition</b> <a href="assignments_8ts_source.html#l00049">assignments.ts:49</a></div></div>
+<div class="ttc" id="acourses_8ts_html_a88f853b0a50badde3e6258f6150dab2b"><div class="ttname"><a href="courses_8ts.html#a88f853b0a50badde3e6258f6150dab2b">coursesRouter</a></div><div class="ttdeci">export const coursesRouter</div><div class="ttdoc">Router Express pour les routes cours Toutes les routes nécessitent authentification et rôle ra @type ...</div><div class="ttdef"><b>Definition</b> <a href="courses_8ts_source.html#l00057">courses.ts:57</a></div></div>
+<div class="ttc" id="ahealth_8ts_html_a64235117565fdba5a22378b02b3accad"><div class="ttname"><a href="health_8ts.html#a64235117565fdba5a22378b02b3accad">healthRouter</a></div><div class="ttdeci">export const healthRouter</div><div class="ttdoc">Router Express pour les routes de santé @type {express.Router}.</div><div class="ttdef"><b>Definition</b> <a href="health_8ts_source.html#l00032">health.ts:32</a></div></div>
+<div class="ttc" id="aplannings_8ts_html_a6eecde8ac79a5fa19d87304443514ef6"><div class="ttname"><a href="plannings_8ts.html#a6eecde8ac79a5fa19d87304443514ef6">planningsRouter</a></div><div class="ttdeci">export const planningsRouter</div><div class="ttdef"><b>Definition</b> <a href="plannings_8ts_source.html#l00042">plannings.ts:42</a></div></div>
+<div class="ttc" id="aprofessors_8ts_html_a066417a2e0cfdf05ab702af474b94d0b"><div class="ttname"><a href="professors_8ts.html#a066417a2e0cfdf05ab702af474b94d0b">professorsRouter</a></div><div class="ttdeci">export const professorsRouter</div><div class="ttdoc">Router Express pour les routes professeurs @type {express.Router}.</div><div class="ttdef"><b>Definition</b> <a href="professors_8ts_source.html#l00060">professors.ts:60</a></div></div>
+<div class="ttc" id="arooms_8ts_html_af6e1d7cfb2e4636a5b3d041cb2f288d0"><div class="ttname"><a href="rooms_8ts.html#af6e1d7cfb2e4636a5b3d041cb2f288d0">roomsRouter</a></div><div class="ttdeci">export const roomsRouter</div><div class="ttdoc">Router Express pour les routes salles Toutes les routes nécessitent authentification et rôle ra @type...</div><div class="ttdef"><b>Definition</b> <a href="rooms_8ts_source.html#l00061">rooms.ts:61</a></div></div>
+<div class="ttc" id="aroutes_2auth_8ts_html_a026b9d1fccfbe47a5983158e82ef9b07"><div class="ttname"><a href="routes_2auth_8ts.html#a026b9d1fccfbe47a5983158e82ef9b07">authRouter</a></div><div class="ttdeci">export const authRouter</div><div class="ttdoc">Router Express pour les endpoints d&#39;authentification @type {Router}.</div><div class="ttdef"><b>Definition</b> <a href="routes_2auth_8ts_source.html#l00038">auth.ts:38</a></div></div>
+<div class="ttc" id="ausers_8ts_html_a1b0835ec08c6359b82f3211d5d716ae8"><div class="ttname"><a href="users_8ts.html#a1b0835ec08c6359b82f3211d5d716ae8">usersRouter</a></div><div class="ttdeci">export const usersRouter</div><div class="ttdoc">Router Express pour les routes utilisateurs Toutes les routes nécessitent authentification et rôle ad...</div><div class="ttdef"><b>Definition</b> <a href="users_8ts_source.html#l00058">users.ts:58</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="app_8ts.html">app.ts</a></li>
+    <li class="footer">Généré le <span class="timestamp"></span> pour Gestion Horaires - Backend API par <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.1 </li>
+  </ul>
+</div>
+</body>
+</html>

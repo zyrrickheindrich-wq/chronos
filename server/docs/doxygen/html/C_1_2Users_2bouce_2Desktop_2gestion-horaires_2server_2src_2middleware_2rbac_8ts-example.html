@@ -1,0 +1,164 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.16.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Gestion Horaires - Backend API: C:/Users/bouce/Desktop/gestion-horaires/server/src/middleware/rbac.ts</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Gestion Horaires - Backend API<span id="projectnumber">&#160;1.0.0</span>
+   </div>
+   <div id="projectbrief">API REST pour la gestion des horaires et planifications - La Cité</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.16.1 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Recherche',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('C_1_2Users_2bouce_2Desktop_2gestion-horaires_2server_2src_2middleware_2rbac_8ts-example.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">C:/Users/bouce/Desktop/gestion-horaires/server/src/middleware/rbac.ts</div></div>
+</div><!--header-->
+<div class="contents">
+<p>Middleware de vérification de rôle.</p>
+<p>Middleware de vérification de rôleCrée un middleware qui vérifie si l'utilisateur authentifié possède l'un des rôles autorisés. Doit être utilisé après requireAuth.</p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">roles</td><td>Liste des rôles autorisés à accéder à la route </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Renvoie</dt><dd>Middleware Express qui vérifie le rôle</dd></dl>
+<p>// Autoriser uniquement les admins router.delete('/users/:id', requireAuth, requireRole(['admin']), deleteUser);</p>
+<div class="fragment"><div class="line"><span class="comment">/**</span></div>
+<div class="line"><span class="comment"> * @file rbac.ts</span></div>
+<div class="line"><span class="comment"> * @brief Middleware de contrôle d&#39;accès basé sur les rôles (RBAC)</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Ce module implémente le Role-Based Access Control pour restreindre</span></div>
+<div class="line"><span class="comment"> * l&#39;accès aux routes selon le rôle de l&#39;utilisateur.</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * @module middleware/rbac</span></div>
+<div class="line"><span class="comment"> */</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">import</span> <a id="_a0" name="_a0"></a><a class="code hl_variable" href="middleware_2auth_8ts.html#a0fc6c254ef91d3c8d5918bba369d35b6">type</a> { NextFunction, Request, Response } from <span class="stringliteral">&#39;express&#39;</span>;</div>
+<div class="line"><span class="keyword">import</span> <a class="code hl_variable" href="middleware_2auth_8ts.html#a0fc6c254ef91d3c8d5918bba369d35b6">type</a> { <a id="_a1" name="_a1"></a><a class="code hl_variable" href="middleware_2auth_8ts.html#ab79226d509f0c8f33655770351ff4946">AuthRole</a> } from <span class="stringliteral">&#39;./auth.js&#39;</span>;</div>
+<div class="line"><span class="comment"></span> </div>
+<div class="line"><span class="comment">/**</span></div>
+<div class="line"><span class="comment"> * @brief Middleware de vérification de rôle</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Crée un middleware qui vérifie si l&#39;utilisateur authentifié possède</span></div>
+<div class="line"><span class="comment"> * l&#39;un des rôles autorisés. Doit être utilisé après requireAuth.</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * @param roles Liste des rôles autorisés à accéder à la route</span></div>
+<div class="line"><span class="comment"> * @returns Middleware Express qui vérifie le rôle</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * @example</span></div>
+<div class="line"><span class="comment"> * // Autoriser uniquement les admins</span></div>
+<div class="line"><span class="comment"> * router.delete(&#39;/users/:id&#39;, requireAuth, requireRole([&#39;admin&#39;]), deleteUser);</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * @example</span></div>
+<div class="line"><span class="comment"> * // Autoriser admins et RA</span></div>
+<div class="line"><span class="comment"> * router.get(&#39;/plannings&#39;, requireAuth, requireRole([&#39;admin&#39;, &#39;ra&#39;]), getPlannings);</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * @see requireAuth</span></div>
+<div class="line"><span class="comment"> */</span></div>
+<div class="line">export <span class="keyword">function</span> <a id="a2" name="a2"></a><a class="code hl_function" href="rbac_8ts.html#af339746d649c69549c0799c24da36f2f">requireRole</a>(roles: <a class="code hl_variable" href="middleware_2auth_8ts.html#ab79226d509f0c8f33655770351ff4946">AuthRole</a>[]) {</div>
+<div class="line">  <span class="keywordflow">return</span> (req: Request, res: Response, next: NextFunction) =&gt; {</div>
+<div class="line">    <span class="keyword">const</span> role = req.user?.role;</div>
+<div class="line">    <span class="keywordflow">if</span> (!role) {</div>
+<div class="line">      <span class="keywordflow">return</span> res.status(401).json({ message: <span class="stringliteral">&#39;Unauthorized&#39;</span> });</div>
+<div class="line">    }</div>
+<div class="line">    <span class="keyword">const</span> userRole = String(role).toLowerCase();</div>
+<div class="line">    <span class="keyword">const</span> allowed = roles.map((r) =&gt; String(r).toLowerCase());</div>
+<div class="line">    <span class="keywordflow">if</span> (!allowed.includes(userRole)) {</div>
+<div class="line">      <span class="keywordflow">return</span> res.status(403).json({ message: <span class="stringliteral">&#39;Forbidden&#39;</span> });</div>
+<div class="line">    }</div>
+<div class="line">    <span class="keywordflow">return</span> next();</div>
+<div class="line">  };</div>
+<div class="line">}</div>
+<div class="ttc" id="amiddleware_2auth_8ts_html_a0fc6c254ef91d3c8d5918bba369d35b6"><div class="ttname"><a href="middleware_2auth_8ts.html#a0fc6c254ef91d3c8d5918bba369d35b6">type</a></div><div class="ttdeci">import type</div><div class="ttdef"><b>Definition</b> <a href="middleware_2auth_8ts_source.html#l00005">auth.ts:5</a></div></div>
+<div class="ttc" id="amiddleware_2auth_8ts_html_ab79226d509f0c8f33655770351ff4946"><div class="ttname"><a href="middleware_2auth_8ts.html#ab79226d509f0c8f33655770351ff4946">AuthRole</a></div><div class="ttdeci">export type AuthRole</div><div class="ttdef"><b>Definition</b> <a href="middleware_2auth_8ts_source.html#l00007">auth.ts:7</a></div></div>
+<div class="ttc" id="arbac_8ts_html_af339746d649c69549c0799c24da36f2f"><div class="ttname"><a href="rbac_8ts.html#af339746d649c69549c0799c24da36f2f">requireRole</a></div><div class="ttdeci">function export requireRole(roles:AuthRole[])</div><div class="ttdef"><b>Definition</b> <a href="rbac_8ts_source.html#l00033">rbac.ts:33</a></div></div>
+</div><!-- fragment --> </div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">Généré le <span class="timestamp"></span> pour Gestion Horaires - Backend API par <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.1 </li>
+  </ul>
+</div>
+</body>
+</html>

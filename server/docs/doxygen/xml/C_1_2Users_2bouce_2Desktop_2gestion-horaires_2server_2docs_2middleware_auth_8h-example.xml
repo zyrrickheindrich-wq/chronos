@@ -1,0 +1,166 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.1" xml:lang="fr">
+  <compounddef id="C_1_2Users_2bouce_2Desktop_2gestion-horaires_2server_2docs_2middleware_auth_8h-example" kind="example">
+    <compoundname>C:/Users/bouce/Desktop/gestion-horaires/server/docs/middleware_auth.h</compoundname>
+    <briefdescription>
+<para>normalizeRole(&apos;ADMIN&apos;); // retourne &apos;admin&apos; normalizeRole(&apos;ra&apos;); // retourne &apos;ra&apos; normalizeRole(undefined); // retourne &apos;ra&apos; </para>
+    </briefdescription>
+    <detaileddescription>
+<para>normalizeRole(&apos;ADMIN&apos;); // retourne &apos;admin&apos; normalizeRole(&apos;ra&apos;); // retourne &apos;ra&apos; normalizeRole(undefined); // retourne &apos;ra&apos; <programlisting filename="C:/Users/bouce/Desktop/gestion-horaires/server/docs/middleware_auth.h"><codeline><highlight class="comment">/**</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@file<sp/>middleware_auth.h</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@brief<sp/>Documentation<sp/>du<sp/>middleware<sp/>d&apos;authentification<sp/>JWT</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Ce<sp/>module<sp/>gère<sp/>l&apos;authentification<sp/>des<sp/>utilisateurs<sp/>via<sp/>JSON<sp/>Web<sp/>Tokens<sp/>(JWT).</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Il<sp/>fournit<sp/>des<sp/>fonctions<sp/>pour<sp/>générer<sp/>des<sp/>tokens,<sp/>vérifier<sp/>leur<sp/>validité,</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>et<sp/>protéger<sp/>les<sp/>routes<sp/>nécessitant<sp/>une<sp/>authentification.</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@section<sp/>overview<sp/>Vue<sp/>d&apos;ensemble</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Le<sp/>middleware<sp/>d&apos;authentification<sp/>est<sp/>responsable<sp/>de<sp/>:</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>Générer<sp/>des<sp/>tokens<sp/>JWT<sp/>pour<sp/>les<sp/>utilisateurs<sp/>authentifiés</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>Vérifier<sp/>la<sp/>validité<sp/>des<sp/>tokens<sp/>dans<sp/>les<sp/>requêtes<sp/>entrantes</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>Extraire<sp/>et<sp/>attacher<sp/>les<sp/>informations<sp/>utilisateur<sp/>aux<sp/>objets<sp/>Request</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>Normaliser<sp/>les<sp/>rôles<sp/>entre<sp/>différents<sp/>formats<sp/>(ADMIN/admin,<sp/>RA/ra)</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@section<sp/>security<sp/>Sécurité</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>Les<sp/>tokens<sp/>sont<sp/>signés<sp/>avec<sp/>une<sp/>clé<sp/>secrète<sp/>configurée<sp/>dans<sp/>JWT_SECRET</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>La<sp/>durée<sp/>d&apos;expiration<sp/>est<sp/>configurée<sp/>via<sp/>JWT_EXPIRES_IN</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>Les<sp/>tokens<sp/>invalides<sp/>ou<sp/>expirés<sp/>sont<sp/>rejetés<sp/>automatiquement</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>Les<sp/>informations<sp/>utilisateur<sp/>sont<sp/>extraites<sp/>de<sp/>la<sp/>base<sp/>de<sp/>données<sp/>à<sp/>chaque<sp/>requête</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@section<sp/>usage<sp/>Utilisation</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Pour<sp/>protéger<sp/>une<sp/>route<sp/>:</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@code</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>import<sp/>{<sp/>requireAuth<sp/>}<sp/>from<sp/>&apos;./middleware/auth.js&apos;;</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>app.get(&apos;/api/protected&apos;,<sp/>requireAuth,<sp/>(req,<sp/>res)<sp/>=&gt;<sp/>{</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/><sp/><sp/>//<sp/>req.user<sp/>contient<sp/>les<sp/>informations<sp/>de<sp/>l&apos;utilisateur<sp/>authentifié</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>});</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@endcode</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Pour<sp/>vérifier<sp/>un<sp/>rôle<sp/>spécifique<sp/>:</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@code</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>import<sp/>{<sp/>requireRole<sp/>}<sp/>from<sp/>&apos;./middleware/auth.js&apos;;</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>app.get(&apos;/api/admin&apos;,<sp/>requireAuth,<sp/>requireRole(&apos;admin&apos;),<sp/>(req,<sp/>res)<sp/>=&gt;<sp/>{</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/><sp/><sp/>//<sp/>Seuls<sp/>les<sp/>administrateurs<sp/>peuvent<sp/>accéder<sp/>à<sp/>cette<sp/>route</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>});</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@endcode</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline><highlight class="comment">/**</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@defgroup<sp/>auth_functions<sp/>Fonctions<sp/>d&apos;authentification</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@brief<sp/>Fonctions<sp/>principales<sp/>du<sp/>middleware<sp/>d&apos;authentification</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline><highlight class="comment">/**</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@fn<sp/>normalizeRole(role:<sp/>unknown):<sp/>AuthRole</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@memberof<sp/>auth_functions</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@brief<sp/>Normalise<sp/>un<sp/>rôle<sp/>en<sp/>format<sp/>standard</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Convertit<sp/>un<sp/>rôle<sp/>de<sp/>n&apos;importe<sp/>quel<sp/>format<sp/>(ADMIN,<sp/>admin,<sp/>Admin)</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>en<sp/>format<sp/>normalisé<sp/>(&apos;admin&apos;<sp/>ou<sp/>&apos;ra&apos;).</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@param<sp/>role<sp/>Rôle<sp/>à<sp/>normaliser<sp/>(peut<sp/>être<sp/>undefined,<sp/>string,<sp/>etc.)</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@returns<sp/>Rôle<sp/>normalisé<sp/>(&apos;admin&apos;<sp/>ou<sp/>&apos;ra&apos;)</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@example</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>normalizeRole(&apos;ADMIN&apos;);<sp/>//<sp/>retourne<sp/>&apos;admin&apos;</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>normalizeRole(&apos;ra&apos;);<sp/>//<sp/>retourne<sp/>&apos;ra&apos;</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>normalizeRole(undefined);<sp/>//<sp/>retourne<sp/>&apos;ra&apos;</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline><highlight class="comment">/**</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@fn<sp/>generateToken(user:<sp/>AuthUser):<sp/>string</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@memberof<sp/>auth_functions</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@brief<sp/>Génère<sp/>un<sp/>token<sp/>JWT<sp/>pour<sp/>un<sp/>utilisateur</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Crée<sp/>un<sp/>JSON<sp/>Web<sp/>Token<sp/>signé<sp/>contenant<sp/>les<sp/>informations<sp/>de<sp/>l&apos;utilisateur.</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Le<sp/>token<sp/>expire<sp/>après<sp/>la<sp/>durée<sp/>configurée<sp/>dans<sp/>JWT_EXPIRES_IN.</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@param<sp/>user<sp/>Utilisateur<sp/>pour<sp/>lequel<sp/>générer<sp/>le<sp/>token</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@returns<sp/>Token<sp/>JWT<sp/>signé<sp/>sous<sp/>forme<sp/>de<sp/>string</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@example</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>const<sp/>token<sp/>=<sp/>generateToken({<sp/>id:<sp/>1,<sp/>role:<sp/>&apos;admin&apos;<sp/>});</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>//<sp/>token<sp/>contient<sp/>un<sp/>JWT<sp/>valide<sp/>pour<sp/>24h<sp/>(configuration<sp/>par<sp/>défaut)</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline><highlight class="comment">/**</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@fn<sp/>verifyToken(token:<sp/>string):<sp/>Promise&lt;AuthUser<sp/>|<sp/>null&gt;</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@memberof<sp/>auth_functions</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@brief<sp/>Vérifie<sp/>la<sp/>validité<sp/>d&apos;un<sp/>token<sp/>JWT</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Décode<sp/>et<sp/>vérifie<sp/>la<sp/>signature<sp/>d&apos;un<sp/>token<sp/>JWT.</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Retourne<sp/>les<sp/>informations<sp/>utilisateur<sp/>si<sp/>le<sp/>token<sp/>est<sp/>valide.</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@param<sp/>token<sp/>Token<sp/>JWT<sp/>à<sp/>vérifier</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@returns<sp/>Promise<sp/>résolue<sp/>avec<sp/>les<sp/>infos<sp/>utilisateur<sp/>ou<sp/>null<sp/>si<sp/>invalide</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@example</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>const<sp/>user<sp/>=<sp/>await<sp/>verifyToken(&apos;eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...&apos;);</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>if<sp/>(user)<sp/>{</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/><sp/><sp/>console.log(&apos;Utilisateur<sp/>authentifié:&apos;,<sp/>user.id);</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>}</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline><highlight class="comment">/**</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@fn<sp/>requireAuth(req:<sp/>Request,<sp/>res:<sp/>Response,<sp/>next:<sp/>NextFunction):<sp/>void</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@memberof<sp/>auth_functions</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@brief<sp/>Middleware<sp/>d&apos;authentification<sp/>obligatoire</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Vérifie<sp/>la<sp/>présence<sp/>et<sp/>la<sp/>validité<sp/>d&apos;un<sp/>token<sp/>JWT<sp/>dans<sp/>l&apos;en-tête<sp/>Authorization.</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Attache<sp/>les<sp/>informations<sp/>utilisateur<sp/>à<sp/>req.user<sp/>si<sp/>l&apos;authentification<sp/>réussit.</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@param<sp/>req<sp/>Objet<sp/>Request<sp/>Express</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@param<sp/>res<sp/>Objet<sp/>Response<sp/>Express<sp/><sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@param<sp/>next<sp/>Fonction<sp/>next<sp/>Express</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@example</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>app.get(&apos;/api/profile&apos;,<sp/>requireAuth,<sp/>(req,<sp/>res)<sp/>=&gt;<sp/>{</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/><sp/><sp/>res.json(req.user);<sp/>//<sp/>req.user<sp/>est<sp/>garanti<sp/>d&apos;exister</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>});</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline><highlight class="comment">/**</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@fn<sp/>requireRole(requiredRole:<sp/>AuthRole):<sp/>(req:<sp/>Request,<sp/>res:<sp/>Response,<sp/>next:<sp/>NextFunction)<sp/>=&gt;<sp/>void</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@memberof<sp/>auth_functions</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@brief<sp/>Middleware<sp/>de<sp/>vérification<sp/>de<sp/>rôle</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Vérifie<sp/>que<sp/>l&apos;utilisateur<sp/>authentifié<sp/>possède<sp/>le<sp/>rôle<sp/>requis.</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Doit<sp/>être<sp/>utilisé<sp/>après<sp/>requireAuth.</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@param<sp/>requiredRole<sp/>Rôle<sp/>requis<sp/>pour<sp/>accéder<sp/>à<sp/>la<sp/>ressource</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@returns<sp/>Middleware<sp/>Express</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@example</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>app.get(&apos;/api/admin&apos;,<sp/>requireAuth,<sp/>requireRole(&apos;admin&apos;),<sp/>handler);</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>app.get(&apos;/api/ra&apos;,<sp/>requireAuth,<sp/>requireRole(&apos;ra&apos;),<sp/>handler);</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline><highlight class="comment">/**</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@section<sp/>errors<sp/>Gestion<sp/>des<sp/>erreurs</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Le<sp/>middleware<sp/>génère<sp/>les<sp/>erreurs<sp/>HTTP<sp/>suivantes<sp/>:</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>401<sp/>Unauthorized<sp/>:<sp/>Token<sp/>manquant,<sp/>invalide<sp/>ou<sp/>expiré</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>403<sp/>Forbidden<sp/>:<sp/>Utilisateur<sp/>authentifié<sp/>mais<sp/>rôle<sp/>insuffisant</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>500<sp/>Internal<sp/>Server<sp/>Error<sp/>:<sp/>Erreur<sp/>lors<sp/>de<sp/>la<sp/>vérification<sp/>en<sp/>base<sp/>de<sp/>données</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Les<sp/>erreurs<sp/>incluent<sp/>un<sp/>message<sp/>descriptif<sp/>dans<sp/>le<sp/>corps<sp/>de<sp/>la<sp/>réponse.</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline><highlight class="comment">/**</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@section<sp/>performance<sp/>Performance</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>Chaque<sp/>requête<sp/>authentifiée<sp/>effectue<sp/>une<sp/>requête<sp/>SQL<sp/>pour<sp/>récupérer<sp/>l&apos;utilisateur</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>Les<sp/>tokens<sp/>sont<sp/>vérifiés<sp/>de<sp/>manière<sp/>asynchrone<sp/>pour<sp/>ne<sp/>pas<sp/>bloquer</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>La<sp/>mise<sp/>en<sp/>cache<sp/>des<sp/>utilisateurs<sp/>pourrait<sp/>améliorer<sp/>les<sp/>performances</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>La<sp/>durée<sp/>de<sp/>vie<sp/>des<sp/>tokens<sp/>devrait<sp/>être<sp/>configurée<sp/>selon<sp/>les<sp/>besoins<sp/>de<sp/>sécurité</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+</programlisting> </para>
+    </detaileddescription>
+    <location file="docs/middleware_auth.h"/>
+  </compounddef>
+</doxygen>

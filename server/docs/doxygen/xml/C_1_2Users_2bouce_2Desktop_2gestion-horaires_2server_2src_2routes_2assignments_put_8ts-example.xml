@@ -1,0 +1,253 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.1" xml:lang="fr">
+  <compounddef id="C_1_2Users_2bouce_2Desktop_2gestion-horaires_2server_2src_2routes_2assignments_put_8ts-example" kind="example">
+    <compoundname>C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/assignments_put.ts</compoundname>
+    <briefdescription>
+<para>Fonction utilitaire pour convertir une valeur en entier Utilisée pour valider les paramètres d&apos;URL et les IDs. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>Fonction utilitaire pour convertir une valeur en entier Utilisée pour valider les paramètres d&apos;URL et les IDs<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>{unknown}</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>v - Valeur à convertir (string ou number) </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>{number|null} - Entier si valide, null sinon</para>
+</simplesect>
+toInt(&quot;123&quot;) // 123 toInt(&quot;abc&quot;) // null toInt(123.45) // null (pas un entier) <programlisting filename="C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/assignments_put.ts"><codeline><highlight class="comment">/**</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@file<sp/>assignments_put.ts</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@description<sp/>Extension<sp/>du<sp/>routeur<sp/>assignments<sp/>pour<sp/>la<sp/>modification<sp/>d&apos;affectations<sp/>existantes</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Fonctionnalité<sp/>principale<sp/>:</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>PUT<sp/>/api/assignments/:id<sp/>:<sp/>Modification<sp/>du<sp/>professeur<sp/>affecté<sp/>à<sp/>une<sp/>planification</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Règles<sp/>métier<sp/>implémentées<sp/>:</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>Validation<sp/>de<sp/>l&apos;existence<sp/>de<sp/>l&apos;affectation</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>Vérification<sp/>que<sp/>la<sp/>planification<sp/>est<sp/>active<sp/>(status<sp/>=<sp/>&apos;PLANNED&apos;)</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>Vérification<sp/>que<sp/>le<sp/>nouveau<sp/>professeur<sp/>n&apos;est<sp/>pas<sp/>archivé</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>Compatibilité<sp/>spécialité<sp/>professeur/cours<sp/>(bloquant)</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>Détection<sp/>de<sp/>conflits<sp/>horaires<sp/>pour<sp/>le<sp/>nouveau<sp/>professeur</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>Optimisation<sp/>:<sp/>Si<sp/>même<sp/>professeur,<sp/>pas<sp/>de<sp/>modification</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Sécurité<sp/>:</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>Middleware<sp/>d&apos;authentification<sp/>JWT<sp/>requis</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>Rôle<sp/>&apos;ra&apos;<sp/>obligatoire</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>Transaction<sp/>PostgreSQL<sp/>pour<sp/>garantir<sp/>l&apos;atomicité</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>Vérification<sp/>complète<sp/>avant<sp/>modification</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@module<sp/>assignments_put</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@requires<sp/>express</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@requires<sp/>../db.js</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@requires<sp/>../middleware/auth.js</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@requires<sp/>../middleware/rbac.js</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@requires<sp/>./assignments.js</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@requires<sp/>../services/assignmentCompatibilityService.js</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@requires<sp/>../services/conflictService.js</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>{<sp/>Router<sp/>}<sp/>from<sp/></highlight><highlight class="stringliteral">&apos;express&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>{<sp/><ref refid="db_8ts_1a7a91d53315374ba3e2598eec34225352" kindref="member">pool</ref><sp/>}<sp/>from<sp/></highlight><highlight class="stringliteral">&apos;../db.js&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>{<sp/><ref refid="middleware_2auth_8ts_1a11b90aff58d1271277cc8e979cafe62b" kindref="member">requireAuth</ref><sp/>}<sp/>from<sp/></highlight><highlight class="stringliteral">&apos;../middleware/auth.js&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>{<sp/><ref refid="rbac_8ts_1af339746d649c69549c0799c24da36f2f" kindref="member">requireRole</ref><sp/>}<sp/>from<sp/></highlight><highlight class="stringliteral">&apos;../middleware/rbac.js&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>{<sp/><ref refid="assignments_8ts_1a6990d80e3bcfce4e3dafc77a6dafb1a8" kindref="member">assignmentsRouter</ref><sp/>}<sp/>from<sp/></highlight><highlight class="stringliteral">&apos;./assignments.js&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>{<sp/>isProfessorCompatibleWithCourse<sp/>}<sp/>from<sp/></highlight><highlight class="stringliteral">&apos;../services/assignmentCompatibilityService.js&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>{<sp/>checkProfessorConflict<sp/>}<sp/>from<sp/></highlight><highlight class="stringliteral">&apos;../services/conflictService.js&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline><highlight class="comment">/**</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Fonction<sp/>utilitaire<sp/>pour<sp/>convertir<sp/>une<sp/>valeur<sp/>en<sp/>entier</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Utilisée<sp/>pour<sp/>valider<sp/>les<sp/>paramètres<sp/>d&apos;URL<sp/>et<sp/>les<sp/>IDs</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@param<sp/>{unknown}<sp/>v<sp/>-<sp/>Valeur<sp/>à<sp/>convertir<sp/>(string<sp/>ou<sp/>number)</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@returns<sp/>{number|null}<sp/>-<sp/>Entier<sp/>si<sp/>valide,<sp/>null<sp/>sinon</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@example</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>toInt(&quot;123&quot;)<sp/>//<sp/>123</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>toInt(&quot;abc&quot;)<sp/>//<sp/>null</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>toInt(123.45)<sp/>//<sp/>null<sp/>(pas<sp/>un<sp/>entier)</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="keyword">function</highlight><highlight class="normal"><sp/><ref refid="assignments_8ts_1ae73c0e8a9f8dc21e25ab1af25aedccbc" kindref="member">toInt</ref>(v:<sp/>unknown)<sp/>{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>Convertir<sp/>string<sp/>en<sp/>number<sp/>si<sp/>nécessaire</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>n<sp/>=<sp/>typeof<sp/>v<sp/>===<sp/></highlight><highlight class="stringliteral">&apos;string&apos;</highlight><highlight class="normal"><sp/>?<sp/>Number(v)<sp/>:<sp/>(v<sp/>as<sp/>number);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>Vérifier<sp/>que<sp/>c&apos;est<sp/>un<sp/>entier<sp/>valide</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>Number.isInteger(n)<sp/>?<sp/>n<sp/>:<sp/></highlight><highlight class="keyword">null</highlight><highlight class="normal">;</highlight></codeline>
+<codeline><highlight class="normal">}</highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline><highlight class="comment">/**</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Route<sp/>PUT<sp/>/api/assignments/:id<sp/>-<sp/>Modifie<sp/>le<sp/>professeur<sp/>affecté<sp/>à<sp/>une<sp/>planification</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Permet<sp/>de<sp/>changer<sp/>le<sp/>professeur<sp/>assigné<sp/>à<sp/>une<sp/>planification<sp/>existante.</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Toutes<sp/>les<sp/>règles<sp/>métier<sp/>sont<sp/>vérifiées<sp/>avant<sp/>la<sp/>modification.</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Règles<sp/>métier<sp/>:</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>Affectation<sp/>doit<sp/>exister</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>Planification<sp/>doit<sp/>être<sp/>active<sp/>(status<sp/>=<sp/>&apos;PLANNED&apos;)</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>Nouveau<sp/>professeur<sp/>ne<sp/>doit<sp/>pas<sp/>être<sp/>archivé</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>Compatibilité<sp/>spécialité<sp/>professeur/cours<sp/>(bloquant)</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>Pas<sp/>de<sp/>conflit<sp/>horaire<sp/>pour<sp/>le<sp/>nouveau<sp/>professeur</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@route<sp/>PUT<sp/>/api/assignments/:id</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@access<sp/>RA<sp/>uniquement</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@param<sp/>{number}<sp/>req.params.id<sp/>-<sp/>ID<sp/>de<sp/>l&apos;affectation<sp/>à<sp/>modifier</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@param<sp/>{number}<sp/>req.body.professorId<sp/>-<sp/>ID<sp/>du<sp/>nouveau<sp/>professeur</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@returns<sp/>{Object}<sp/>200<sp/>-<sp/>Affectation<sp/>modifiée</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@returns<sp/>{Object}<sp/>400<sp/>-<sp/>ID<sp/>invalide</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@returns<sp/>{Object}<sp/>404<sp/>-<sp/>Affectation,<sp/>planification<sp/>ou<sp/>professeur<sp/>introuvable</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@returns<sp/>{Object}<sp/>409<sp/>-<sp/>Planification<sp/>annulée,<sp/>professeur<sp/>archivé,<sp/>incompatible<sp/>ou<sp/>conflit<sp/>horaire</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@returns<sp/>{Object}<sp/>500<sp/>-<sp/>Erreur<sp/>serveur</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><ref refid="assignments_8ts_1a6990d80e3bcfce4e3dafc77a6dafb1a8" kindref="member">assignmentsRouter</ref>.put(</highlight><highlight class="stringliteral">&apos;/:id&apos;</highlight><highlight class="normal">,<sp/><ref refid="middleware_2auth_8ts_1a11b90aff58d1271277cc8e979cafe62b" kindref="member">requireAuth</ref>,<sp/><ref refid="rbac_8ts_1af339746d649c69549c0799c24da36f2f" kindref="member">requireRole</ref>([</highlight><highlight class="stringliteral">&apos;ra&apos;</highlight><highlight class="normal">]),<sp/>async<sp/>(req:<sp/>any,<sp/>res:<sp/>any)<sp/>=&gt;<sp/>{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>ÉTAPE<sp/>1<sp/>:<sp/>Validation<sp/>de<sp/>l&apos;ID<sp/>de<sp/>l&apos;affectation</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">id</highlight><highlight class="normal"><sp/>=<sp/><ref refid="assignments_8ts_1ae73c0e8a9f8dc21e25ab1af25aedccbc" kindref="member">toInt</ref>(req.params.id);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>Si<sp/>l&apos;ID<sp/>n&apos;est<sp/>pas<sp/>un<sp/>entier<sp/>valide,<sp/>retourner<sp/>une<sp/>erreur<sp/>400</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keywordtype">id</highlight><highlight class="normal"><sp/>===<sp/></highlight><highlight class="keyword">null</highlight><highlight class="normal">)<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.status(400).json({<sp/>message:<sp/></highlight><highlight class="stringliteral">&apos;Identifiant<sp/>invalide.&apos;</highlight><highlight class="normal"><sp/>});</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>ÉTAPE<sp/>2<sp/>:<sp/>Validation<sp/>de<sp/>l&apos;ID<sp/>du<sp/>nouveau<sp/>professeur</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>{<sp/>professorId<sp/>}<sp/>=<sp/>req.body;</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>parsedProfessorId<sp/>=<sp/><ref refid="assignments_8ts_1ae73c0e8a9f8dc21e25ab1af25aedccbc" kindref="member">toInt</ref>(professorId);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>Si<sp/>l&apos;ID<sp/>du<sp/>professeur<sp/>n&apos;est<sp/>pas<sp/>valide,<sp/>retourner<sp/>une<sp/>erreur<sp/>400</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(parsedProfessorId<sp/>===<sp/></highlight><highlight class="keyword">null</highlight><highlight class="normal">)<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.status(400).json({<sp/>message:<sp/></highlight><highlight class="stringliteral">&apos;Identifiant<sp/>professeur<sp/>invalide.&apos;</highlight><highlight class="normal"><sp/>});</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>Obtenir<sp/>une<sp/>connexion<sp/>dédiée<sp/>pour<sp/>la<sp/>transaction</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>client<sp/>=<sp/>await<sp/><ref refid="db_8ts_1a7a91d53315374ba3e2598eec34225352" kindref="member">pool</ref>.connect();</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">try</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>ÉTAPE<sp/>3<sp/>:<sp/>Démarrer<sp/>une<sp/>transaction<sp/>PostgreSQL</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Garantit<sp/>l&apos;atomicité<sp/>:<sp/>soit<sp/>tout<sp/>réussit,<sp/>soit<sp/>tout<sp/>est<sp/>annulé</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/>await<sp/>client.query(</highlight><highlight class="stringliteral">&apos;BEGIN&apos;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>ÉTAPE<sp/>4<sp/>:<sp/>Récupérer<sp/>l&apos;affectation<sp/>existante</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Vérifier<sp/>que<sp/>l&apos;affectation<sp/>existe<sp/>et<sp/>récupérer<sp/>ses<sp/>données<sp/>actuelles</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>existingAssignment<sp/>=<sp/>await<sp/>client.query(</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>`SELECT<sp/>a.id,<sp/>a.planning_id,<sp/>a.professor_id</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/>FROM<sp/>assignments<sp/>a</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/>WHERE<sp/>a.id<sp/>=<sp/>$1`,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>[</highlight><highlight class="keywordtype">id</highlight><highlight class="normal">]</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/>);</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Si<sp/>l&apos;affectation<sp/>n&apos;existe<sp/>pas,<sp/>annuler<sp/>et<sp/>retourner<sp/>404</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(existingAssignment.rowCount<sp/>===<sp/>0)<sp/>{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>await<sp/>client.query(</highlight><highlight class="stringliteral">&apos;ROLLBACK&apos;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.status(404).json({<sp/>message:<sp/></highlight><highlight class="stringliteral">&apos;Affectation<sp/>introuvable.&apos;</highlight><highlight class="normal"><sp/>});</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Extraction<sp/>des<sp/>données<sp/>de<sp/>l&apos;affectation<sp/>existante</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>{<sp/>planning_id:<sp/>planningId,<sp/>professor_id:<sp/>currentProfessorId<sp/>}<sp/>=<sp/>existingAssignment.rows[0];</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>OPTIMISATION<sp/>:<sp/>Si<sp/>le<sp/>nouveau<sp/>professeur<sp/>est<sp/>le<sp/>même<sp/>que<sp/>l&apos;actuel,<sp/>rien<sp/>à<sp/>faire</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Évite<sp/>les<sp/>vérifications<sp/>inutiles<sp/>et<sp/>retourne<sp/>directement<sp/>l&apos;affectation</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(currentProfessorId<sp/>===<sp/>parsedProfessorId)<sp/>{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>await<sp/>client.query(</highlight><highlight class="stringliteral">&apos;COMMIT&apos;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.json(existingAssignment.rows[0]);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>ÉTAPE<sp/>5<sp/>:<sp/>Validation<sp/>complète<sp/>avec<sp/>jointures<sp/>multiples</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Récupère<sp/>toutes<sp/>les<sp/>données<sp/>nécessaires<sp/>pour<sp/>les<sp/>vérifications<sp/>métier</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>CROSS<sp/>JOIN<sp/>utilisé<sp/>pour<sp/>combiner<sp/>planification<sp/>et<sp/>nouveau<sp/>professeur</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>validation<sp/>=<sp/>await<sp/>client.query(</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>`SELECT<sp/></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>p.id<sp/>as<sp/>planning_id,<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>--<sp/>ID<sp/>de<sp/>la<sp/>planification</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>p.day_date,<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>--<sp/>Date<sp/>de<sp/>la<sp/>séance</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>p.start_time,<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>--<sp/>Heure<sp/>de<sp/>début</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>p.end_time,<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>--<sp/>Heure<sp/>de<sp/>fin</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>p.status<sp/>as<sp/>planning_status,<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>--<sp/>Statut<sp/>de<sp/>la<sp/>planification</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>c.code<sp/>as<sp/>course_code,<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>--<sp/>Code<sp/>du<sp/>cours<sp/>(ex:<sp/>INF101)</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>c.name<sp/>as<sp/>course_name,<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>--<sp/>Nom<sp/>du<sp/>cours</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>c.program<sp/>as<sp/>course_program,<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>--<sp/>Programme<sp/>du<sp/>cours</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>pr.id<sp/>as<sp/>professor_id,<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>--<sp/>ID<sp/>du<sp/>nouveau<sp/>professeur</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>pr.is_archived<sp/>as<sp/>professor_archived,<sp/><sp/>--<sp/>Statut<sp/>d</highlight><highlight class="stringliteral">&apos;archivage<sp/>du<sp/>professeur</highlight></codeline>
+<codeline><highlight class="stringliteral"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>pr.specialty<sp/>as<sp/>professor_specialty<sp/><sp/><sp/><sp/>--<sp/>Spécialité<sp/>du<sp/>professeur</highlight></codeline>
+<codeline><highlight class="stringliteral"><sp/><sp/><sp/><sp/><sp/><sp/><sp/>FROM<sp/>plannings<sp/>p</highlight></codeline>
+<codeline><highlight class="stringliteral"><sp/><sp/><sp/><sp/><sp/><sp/><sp/>JOIN<sp/>courses<sp/>c<sp/>ON<sp/>c.id<sp/>=<sp/>p.course_id<sp/><sp/><sp/><sp/>--<sp/>Jointure<sp/>pour<sp/>récupérer<sp/>les<sp/>infos<sp/>du<sp/>cours</highlight></codeline>
+<codeline><highlight class="stringliteral"><sp/><sp/><sp/><sp/><sp/><sp/><sp/>CROSS<sp/>JOIN<sp/>professors<sp/>pr<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>--<sp/>Produit<sp/>cartésien<sp/>pour<sp/>combiner<sp/>avec<sp/>le<sp/>professeur</highlight></codeline>
+<codeline><highlight class="stringliteral"><sp/><sp/><sp/><sp/><sp/><sp/><sp/>WHERE<sp/>p.id<sp/>=<sp/>$1<sp/>AND<sp/>pr.id<sp/>=<sp/>$2`,<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>--<sp/>Filtrage<sp/>sur<sp/>les<sp/>IDs<sp/>spécifiques</highlight></codeline>
+<codeline><highlight class="stringliteral"><sp/><sp/><sp/><sp/><sp/><sp/>[planningId,<sp/>parsedProfessorId]</highlight></codeline>
+<codeline><highlight class="stringliteral"><sp/><sp/><sp/><sp/>);</highlight></codeline>
+<codeline><highlight class="stringliteral"></highlight></codeline>
+<codeline><highlight class="stringliteral"><sp/><sp/><sp/><sp/>//<sp/>Si<sp/>aucune<sp/>ligne<sp/>retournée,<sp/>soit<sp/>la<sp/>planification<sp/>soit<sp/>le<sp/>professeur<sp/>n&apos;</highlight><highlight class="normal">existe<sp/>pas</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/>if<sp/>(validation.rowCount<sp/>===<sp/>0)<sp/>{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>await<sp/>client.query(</highlight><highlight class="stringliteral">&apos;ROLLBACK&apos;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>return<sp/>res.status(404).json({<sp/>message:<sp/></highlight><highlight class="stringliteral">&apos;Planification<sp/>ou<sp/>professeur<sp/>introuvable.&apos;</highlight><highlight class="normal"><sp/>});</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Extraction<sp/>des<sp/>données<sp/>de<sp/>validation<sp/>avec<sp/>destructuration</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>{<sp/>planning_status,<sp/>professor_archived,<sp/>professor_specialty,<sp/>course_code,<sp/>course_name,<sp/>course_program<sp/>}<sp/>=<sp/>validation.rows[0];</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>RÈGLE<sp/>MÉTIER<sp/>1<sp/>:<sp/>Vérification<sp/>du<sp/>statut<sp/>de<sp/>la<sp/>planification</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Seules<sp/>les<sp/>planifications<sp/>actives<sp/>(PLANNED)<sp/>peuvent<sp/>être<sp/>modifiées</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(planning_status<sp/>===<sp/></highlight><highlight class="stringliteral">&apos;CANCELLED&apos;</highlight><highlight class="normal">)<sp/>{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>await<sp/>client.query(</highlight><highlight class="stringliteral">&apos;ROLLBACK&apos;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.status(409).json({<sp/>message:<sp/></highlight><highlight class="stringliteral">&apos;Impossible<sp/>d\&apos;affecter<sp/>:<sp/>planification<sp/>annulée.&apos;</highlight><highlight class="normal"><sp/>});</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>RÈGLE<sp/>MÉTIER<sp/>2<sp/>:<sp/>Les<sp/>professeurs<sp/>archivés<sp/>ne<sp/>peuvent<sp/>pas<sp/>recevoir<sp/>d&apos;affectation</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Protection<sp/>de<sp/>l&apos;intégrité<sp/>des<sp/>données<sp/>historiques</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(professor_archived)<sp/>{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>await<sp/>client.query(</highlight><highlight class="stringliteral">&apos;ROLLBACK&apos;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.status(409).json({<sp/>message:<sp/></highlight><highlight class="stringliteral">&apos;Professeur<sp/>archivé<sp/>:<sp/>affectation<sp/>impossible.&apos;</highlight><highlight class="normal"><sp/>});</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>RÈGLE<sp/>MÉTIER<sp/>3<sp/>:<sp/>Compatibilité<sp/>spécialité<sp/>professeur/cours<sp/>(BLOQUANT)</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Contrairement<sp/>à<sp/>POST,<sp/>PUT<sp/>bloque<sp/>si<sp/>la<sp/>spécialité<sp/>n&apos;est<sp/>pas<sp/>compatible</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Utilise<sp/>le<sp/>service<sp/>assignmentCompatibilityService<sp/>pour<sp/>vérifier<sp/>la<sp/>compatibilité</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!isProfessorCompatibleWithCourse(professor_specialty,<sp/>{<sp/>code:<sp/>course_code,<sp/>name:<sp/>course_name,<sp/>program:<sp/>course_program<sp/>}))<sp/>{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>await<sp/>client.query(</highlight><highlight class="stringliteral">&apos;ROLLBACK&apos;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.status(409).json({<sp/>message:<sp/></highlight><highlight class="stringliteral">&apos;Professeur<sp/>incompatible<sp/>avec<sp/>la<sp/>spécialité<sp/>du<sp/>cours.&apos;</highlight><highlight class="normal"><sp/>});</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>ÉTAPE<sp/>6<sp/>:<sp/>Détection<sp/>de<sp/>conflits<sp/>horaires<sp/>pour<sp/>le<sp/>nouveau<sp/>professeur</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Vérifier<sp/>que<sp/>le<sp/>nouveau<sp/>professeur<sp/>n&apos;est<sp/>pas<sp/>déjà<sp/>affecté<sp/>à<sp/>une<sp/>autre<sp/>séance<sp/>au<sp/>même<sp/>moment</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>assignmentId<sp/>passé<sp/>pour<sp/>exclure<sp/>l&apos;affectation<sp/>actuelle<sp/>de<sp/>la<sp/>recherche</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>hasConflict<sp/>=<sp/>await<sp/>checkProfessorConflict(client,<sp/>{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>professorId:<sp/>parsedProfessorId,<sp/><sp/></highlight><highlight class="comment">//<sp/>ID<sp/>du<sp/>nouveau<sp/>professeur<sp/>à<sp/>vérifier</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>planningId,<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>ID<sp/>de<sp/>la<sp/>planification</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>assignmentId:<sp/>id,<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>ID<sp/>de<sp/>l&apos;affectation<sp/>actuelle<sp/>(à<sp/>exclure)</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>timeSlot:<sp/>{<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Créneau<sp/>horaire<sp/>à<sp/>vérifier</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>date:<sp/>validation.rows[0].day_date,<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Date<sp/>de<sp/>la<sp/>séance</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>startTime:<sp/>validation.rows[0].start_time,<sp/><sp/></highlight><highlight class="comment">//<sp/>Heure<sp/>de<sp/>début</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>endTime:<sp/>validation.rows[0].end_time<sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Heure<sp/>de<sp/>fin</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/>});</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>RÈGLE<sp/>MÉTIER<sp/>4<sp/>:<sp/>Un<sp/>professeur<sp/>ne<sp/>peut<sp/>pas<sp/>être<sp/>affecté<sp/>à<sp/>2<sp/>séances<sp/>simultanées</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Protection<sp/>contre<sp/>les<sp/>doubles<sp/>affectations</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(hasConflict)<sp/>{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>await<sp/>client.query(</highlight><highlight class="stringliteral">&apos;ROLLBACK&apos;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.status(409).json({<sp/>message:<sp/></highlight><highlight class="stringliteral">&apos;Professeur<sp/>indisponible<sp/>(conflit<sp/>horaire).&apos;</highlight><highlight class="normal"><sp/>});</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>ÉTAPE<sp/>7<sp/>:<sp/>Mise<sp/>à<sp/>jour<sp/>de<sp/>l&apos;affectation</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Remplacer<sp/>l&apos;ancien<sp/>professeur<sp/>par<sp/>le<sp/>nouveau</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>updated<sp/>=<sp/>await<sp/>client.query(</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>`UPDATE<sp/>assignments<sp/></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/>SET<sp/>professor_id<sp/>=<sp/>$1<sp/><sp/><sp/><sp/>--<sp/>Nouveau<sp/>professeur</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/>WHERE<sp/></highlight><highlight class="keywordtype">id</highlight><highlight class="normal"><sp/>=<sp/>$2<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>--<sp/>ID<sp/>de<sp/>l</highlight><highlight class="stringliteral">&apos;affectation<sp/>à<sp/>modifier</highlight></codeline>
+<codeline><highlight class="stringliteral"><sp/><sp/><sp/><sp/><sp/><sp/><sp/>RETURNING<sp/>id,<sp/>planning_id,<sp/>professor_id,<sp/>created_at`,<sp/><sp/>//<sp/>Retourner<sp/>les<sp/>données<sp/>mises<sp/>à<sp/>jour</highlight></codeline>
+<codeline><highlight class="stringliteral"><sp/><sp/><sp/><sp/><sp/><sp/>[parsedProfessorId,<sp/>id]</highlight></codeline>
+<codeline><highlight class="stringliteral"><sp/><sp/><sp/><sp/>);</highlight></codeline>
+<codeline><highlight class="stringliteral"></highlight></codeline>
+<codeline><highlight class="stringliteral"><sp/><sp/><sp/><sp/>//<sp/>ÉTAPE<sp/>8<sp/>:<sp/>Validation<sp/>de<sp/>la<sp/>transaction</highlight></codeline>
+<codeline><highlight class="stringliteral"><sp/><sp/><sp/><sp/>//<sp/>Toutes<sp/>les<sp/>vérifications<sp/>ont<sp/>réussi,<sp/>on<sp/>valide<sp/>définitivement</highlight></codeline>
+<codeline><highlight class="stringliteral"><sp/><sp/><sp/><sp/>await<sp/>client.query(&apos;</highlight><highlight class="normal">COMMIT</highlight><highlight class="stringliteral">&apos;);</highlight></codeline>
+<codeline><highlight class="stringliteral"><sp/><sp/><sp/><sp/>//<sp/>Retourner<sp/>200<sp/>OK<sp/>avec<sp/>les<sp/>données<sp/>de<sp/>l&apos;</highlight><highlight class="normal">affectation<sp/>modifiée</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.json(updated.rows[0]);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">catch</highlight><highlight class="normal"><sp/>(err:<sp/>any)<sp/>{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>En<sp/>cas<sp/>d&apos;erreur,<sp/>annuler<sp/>toutes<sp/>les<sp/>modifications<sp/>de<sp/>la<sp/>transaction</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/>await<sp/>client.query(</highlight><highlight class="stringliteral">&apos;ROLLBACK&apos;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Log<sp/>de<sp/>l&apos;erreur<sp/>pour<sp/>le<sp/>débogage<sp/>et<sp/>le<sp/>monitoring</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>eslint-disable-next-line<sp/>no-console</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/>console.error(err);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Retourner<sp/>une<sp/>erreur<sp/>500<sp/>générique<sp/>au<sp/>client</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.status(500).json({<sp/>message:<sp/></highlight><highlight class="stringliteral">&apos;Erreur<sp/>serveur.&apos;</highlight><highlight class="normal"><sp/>});</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">finally</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Toujours<sp/>libérer<sp/>la<sp/>connexion<sp/>au<sp/>pool,<sp/>même<sp/>en<sp/>cas<sp/>d&apos;erreur</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Évite<sp/>les<sp/>fuites<sp/>de<sp/>connexions<sp/>qui<sp/>bloqueraient<sp/>le<sp/>serveur</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/>client.release();</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline><highlight class="normal">});</highlight></codeline>
+</programlisting> </para>
+    </detaileddescription>
+    <location file="src/routes/assignments_put.ts"/>
+  </compounddef>
+</doxygen>

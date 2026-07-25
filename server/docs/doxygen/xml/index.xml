@@ -1,0 +1,243 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygenindex xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="index.xsd" version="1.16.1" xml:lang="fr">
+  <compound refid="namespaceTypes" kind="namespace"><name>Types</name>
+  </compound>
+  <compound refid="app__main_8h" kind="file"><name>app_main.h</name>
+  </compound>
+  <compound refid="mainpage_8h" kind="file"><name>mainpage.h</name>
+  </compound>
+  <compound refid="middleware__auth_8h" kind="file"><name>middleware_auth.h</name>
+  </compound>
+  <compound refid="type__definitions_8h" kind="file"><name>type_definitions.h</name>
+  </compound>
+  <compound refid="app_8ts" kind="file"><name>app.ts</name>
+    <member refid="app_8ts_1af0deccff0ccdd703412620ba83155b82" kind="variable"><name>express</name></member>
+    <member refid="app_8ts_1af4ac9e8184c264c92c77d4619cb808be" kind="variable"><name>cors</name></member>
+    <member refid="app_8ts_1a59be084da8908b7d77ff34b25cd84488" kind="variable"><name>import</name></member>
+    <member refid="app_8ts_1a979397bcd61476f20722e963203a16ed" kind="variable"><name>app</name></member>
+    <member refid="app_8ts_1a91be01a306ebc2a37302b3663eed3fbd" kind="variable"><name>corsOptions</name></member>
+    <member refid="app_8ts_1a377c94a47bffec8b8aa50942d46a3124" kind="variable"><name>credentials</name></member>
+    <member refid="app_8ts_1af4b301660d56e700f3be215fb58154d4" kind="variable"><name>__pad0__</name></member>
+    <member refid="app_8ts_1a8c49c9829fd7cfd848bf96c9b7b57aea" kind="variable"><name>Authorization</name></member>
+  </compound>
+  <compound refid="checkAvail_8ts" kind="file"><name>checkAvail.ts</name>
+    <member refid="checkAvail_8ts_1a59be084da8908b7d77ff34b25cd84488" kind="variable"><name>import</name></member>
+    <member refid="checkAvail_8ts_1a9e65588cc3b6e38841e72277f464fb86" kind="function"><name>checkAvail</name></member>
+  </compound>
+  <compound refid="db_8ts" kind="file"><name>db.ts</name>
+    <member refid="db_8ts_1a2a397dd5e8ffe98ee929042280a4a0bc" kind="variable"><name>pg</name></member>
+    <member refid="db_8ts_1a59be084da8908b7d77ff34b25cd84488" kind="variable"><name>import</name></member>
+    <member refid="db_8ts_1a92b303b76a3f942ea819498907d5e83c" kind="variable"><name>const</name></member>
+    <member refid="db_8ts_1a7a91d53315374ba3e2598eec34225352" kind="variable"><name>pool</name></member>
+    <member refid="db_8ts_1a4c82994f1ffa8cea64c28582f3cc2e7c" kind="function"><name>redactDatabaseUrl</name></member>
+    <member refid="db_8ts_1ae54d36798adee6ef8b32406c77c4bd34" kind="function"><name>formatDbError</name></member>
+    <member refid="db_8ts_1a3594a1520571d6c91925c8dbd094bc93" kind="function"><name>testConnection</name></member>
+    <member refid="db_8ts_1a1109a7578208c36266fc6647e8974a08" kind="function"><name>dbPing</name></member>
+  </compound>
+  <compound refid="debugAssign_8ts" kind="file"><name>debugAssign.ts</name>
+    <member refid="debugAssign_8ts_1a59be084da8908b7d77ff34b25cd84488" kind="variable"><name>import</name></member>
+    <member refid="debugAssign_8ts_1a96fd903d2ed036b62fc97be1371e5018" kind="function"><name>debugAssign</name></member>
+  </compound>
+  <compound refid="debugSpecialty_8ts" kind="file"><name>debugSpecialty.ts</name>
+    <member refid="debugSpecialty_8ts_1a59be084da8908b7d77ff34b25cd84488" kind="variable"><name>import</name></member>
+    <member refid="debugSpecialty_8ts_1a3e056ff8ce2e5158366f96b4ddf1657b" kind="function"><name>debugSpecialty</name></member>
+  </compound>
+  <compound refid="env_8ts" kind="file"><name>env.ts</name>
+    <member refid="env_8ts_1a7915d01bec9411e95ebf62e18d424d06" kind="variable"><name>dotenv</name></member>
+    <member refid="env_8ts_1a59be084da8908b7d77ff34b25cd84488" kind="variable"><name>import</name></member>
+  </compound>
+  <compound refid="findMatch_8ts" kind="file"><name>findMatch.ts</name>
+    <member refid="findMatch_8ts_1a59be084da8908b7d77ff34b25cd84488" kind="variable"><name>import</name></member>
+    <member refid="findMatch_8ts_1a46b0050a6f7f7e450bc6e51e6f1e16a0" kind="function"><name>findMatch</name></member>
+  </compound>
+  <compound refid="fixSeedTimes_8ts" kind="file"><name>fixSeedTimes.ts</name>
+    <member refid="fixSeedTimes_8ts_1a59be084da8908b7d77ff34b25cd84488" kind="variable"><name>import</name></member>
+    <member refid="fixSeedTimes_8ts_1a55cfa0fe7d96a010527827f966c52c60" kind="function"><name>fixSeedTimes</name></member>
+  </compound>
+  <compound refid="index_8ts" kind="file"><name>index.ts</name>
+  </compound>
+  <compound refid="main_8ts" kind="file"><name>main.ts</name>
+    <member refid="main_8ts_1a59be084da8908b7d77ff34b25cd84488" kind="variable"><name>import</name></member>
+    <member refid="main_8ts_1a60c89747addd910da451340d1d1a54c2" kind="variable"><name>js</name></member>
+    <member refid="main_8ts_1a9801699b25ccd0d281a2b3ff9cc2b1e0" kind="function"><name>start</name></member>
+  </compound>
+  <compound refid="middleware_2auth_8ts" kind="file"><name>auth.ts</name>
+    <member refid="middleware_2auth_8ts_1a5a67a4a2f441f5ff86cf55389dc30179" kind="variable"><name>jsonwebtoken</name></member>
+    <member refid="middleware_2auth_8ts_1a59be084da8908b7d77ff34b25cd84488" kind="variable"><name>import</name></member>
+    <member refid="middleware_2auth_8ts_1a0fc6c254ef91d3c8d5918bba369d35b6" kind="variable"><name>type</name></member>
+    <member refid="middleware_2auth_8ts_1ab79226d509f0c8f33655770351ff4946" kind="variable"><name>AuthRole</name></member>
+    <member refid="middleware_2auth_8ts_1a90d2aa433f61b267be2558edd1bc5692" kind="variable"><name>DbRole</name></member>
+    <member refid="middleware_2auth_8ts_1a31559aefd3b117493c3f6fbd8adc3c4b" kind="variable"><name>AuthUser</name></member>
+    <member refid="middleware_2auth_8ts_1adb3018ed5842153664fe018cb16423c8" kind="function"><name>normalizeRole</name></member>
+    <member refid="middleware_2auth_8ts_1a7b945f277f9d55a2e186ae8a73a3e2fb" kind="function"><name>signToken</name></member>
+    <member refid="middleware_2auth_8ts_1a11b90aff58d1271277cc8e979cafe62b" kind="function"><name>requireAuth</name></member>
+  </compound>
+  <compound refid="routes_2auth_8ts" kind="file"><name>auth.ts</name>
+    <member refid="routes_2auth_8ts_1a59be084da8908b7d77ff34b25cd84488" kind="variable"><name>import</name></member>
+    <member refid="routes_2auth_8ts_1ab5631d3231d65c55fe92cda9f97da385" kind="variable"><name>bcryptjs</name></member>
+    <member refid="routes_2auth_8ts_1a026b9d1fccfbe47a5983158e82ef9b07" kind="variable"><name>authRouter</name></member>
+    <member refid="routes_2auth_8ts_1ae7d6984dcb8916a2c52909c789f7a648" kind="variable"><name>LoginSchema</name></member>
+  </compound>
+  <compound refid="rbac_8ts" kind="file"><name>rbac.ts</name>
+    <member refid="rbac_8ts_1a0fc6c254ef91d3c8d5918bba369d35b6" kind="variable"><name>type</name></member>
+    <member refid="rbac_8ts_1af339746d649c69549c0799c24da36f2f" kind="function"><name>requireRole</name></member>
+  </compound>
+  <compound refid="migrate_8ts" kind="file"><name>migrate.ts</name>
+    <member refid="migrate_8ts_1a59be084da8908b7d77ff34b25cd84488" kind="variable"><name>import</name></member>
+    <member refid="migrate_8ts_1ab5631d3231d65c55fe92cda9f97da385" kind="variable"><name>bcryptjs</name></member>
+    <member refid="migrate_8ts_1a294b73e8f446f5f1c4c017b92f6d23b6" kind="variable"><name>SAFE_MIGRATIONS</name></member>
+    <member refid="migrate_8ts_1ae2fff4f28f6b88627b3ab78ca0d90558" kind="function"><name>migrate</name></member>
+  </compound>
+  <compound refid="assignments_8ts" kind="file"><name>assignments.ts</name>
+    <member refid="assignments_8ts_1a59be084da8908b7d77ff34b25cd84488" kind="variable"><name>import</name></member>
+    <member refid="assignments_8ts_1a6990d80e3bcfce4e3dafc77a6dafb1a8" kind="variable"><name>assignmentsRouter</name></member>
+    <member refid="assignments_8ts_1a226d49bf981b0967e52f71f5275df377" kind="variable"><name>CreateAssignmentSchema</name></member>
+    <member refid="assignments_8ts_1ae73c0e8a9f8dc21e25ab1af25aedccbc" kind="function"><name>toInt</name></member>
+  </compound>
+  <compound refid="assignments__put_8ts" kind="file"><name>assignments_put.ts</name>
+    <member refid="assignments__put_8ts_1a59be084da8908b7d77ff34b25cd84488" kind="variable"><name>import</name></member>
+    <member refid="assignments__put_8ts_1ae73c0e8a9f8dc21e25ab1af25aedccbc" kind="function"><name>toInt</name></member>
+  </compound>
+  <compound refid="courses_8ts" kind="file"><name>courses.ts</name>
+    <member refid="courses_8ts_1a59be084da8908b7d77ff34b25cd84488" kind="variable"><name>import</name></member>
+    <member refid="courses_8ts_1a88f853b0a50badde3e6258f6150dab2b" kind="variable"><name>coursesRouter</name></member>
+    <member refid="courses_8ts_1ad4864e576aadab053762ae95a0b8cf68" kind="variable"><name>CreateCourseSchema</name></member>
+    <member refid="courses_8ts_1ad21c2afe15b214652108bf74a1488c22" kind="variable"><name>UpdateCourseSchema</name></member>
+    <member refid="courses_8ts_1ae73c0e8a9f8dc21e25ab1af25aedccbc" kind="function"><name>toInt</name></member>
+  </compound>
+  <compound refid="health_8ts" kind="file"><name>health.ts</name>
+    <member refid="health_8ts_1a59be084da8908b7d77ff34b25cd84488" kind="variable"><name>import</name></member>
+    <member refid="health_8ts_1a64235117565fdba5a22378b02b3accad" kind="variable"><name>healthRouter</name></member>
+  </compound>
+  <compound refid="plannings_8ts" kind="file"><name>plannings.ts</name>
+    <member refid="plannings_8ts_1a59be084da8908b7d77ff34b25cd84488" kind="variable"><name>import</name></member>
+    <member refid="plannings_8ts_1a6eecde8ac79a5fa19d87304443514ef6" kind="variable"><name>planningsRouter</name></member>
+    <member refid="plannings_8ts_1a26046be32845ae62d21108ff5a3cadf6" kind="variable"><name>DateFilterSchema</name></member>
+    <member refid="plannings_8ts_1add684e101e1f6afd9401f1be23b04e88" kind="variable"><name>CreatePlanningSchema</name></member>
+    <member refid="plannings_8ts_1ab3fa03c2101559ed9e876cddd76f1734" kind="variable"><name>UpdatePlanningSchema</name></member>
+    <member refid="plannings_8ts_1ae73c0e8a9f8dc21e25ab1af25aedccbc" kind="function"><name>toInt</name></member>
+    <member refid="plannings_8ts_1a1e5b0adb24c190260c7bae3cd5bcc515" kind="function"><name>updatePlanning</name></member>
+  </compound>
+  <compound refid="professors_8ts" kind="file"><name>professors.ts</name>
+    <member refid="professors_8ts_1a59be084da8908b7d77ff34b25cd84488" kind="variable"><name>import</name></member>
+    <member refid="professors_8ts_1a066417a2e0cfdf05ab702af474b94d0b" kind="variable"><name>professorsRouter</name></member>
+    <member refid="professors_8ts_1aa6a147bcc859ddc8ecf159d5fb162edf" kind="variable"><name>AvailabilityCreateSchema</name></member>
+    <member refid="professors_8ts_1aada96523f733493e12ef53b6eeb6dbb3" kind="variable"><name>OptionalEmailSchema</name></member>
+    <member refid="professors_8ts_1a7f766643291739b55236caf159efe106" kind="variable"><name>CreateProfessorSchema</name></member>
+    <member refid="professors_8ts_1a82129d8a7da98c390ea3ff1eb0019d75" kind="variable"><name>UpdateProfessorSchema</name></member>
+    <member refid="professors_8ts_1ae73c0e8a9f8dc21e25ab1af25aedccbc" kind="function"><name>toInt</name></member>
+  </compound>
+  <compound refid="rooms_8ts" kind="file"><name>rooms.ts</name>
+    <member refid="rooms_8ts_1a59be084da8908b7d77ff34b25cd84488" kind="variable"><name>import</name></member>
+    <member refid="rooms_8ts_1af6e1d7cfb2e4636a5b3d041cb2f288d0" kind="variable"><name>roomsRouter</name></member>
+    <member refid="rooms_8ts_1ab021066c9febf57a53de10146fb88525" kind="variable"><name>CreateRoomSchema</name></member>
+    <member refid="rooms_8ts_1a3644ababb18031b2470289fa98af3c09" kind="variable"><name>UpdateRoomSchema</name></member>
+    <member refid="rooms_8ts_1ae73c0e8a9f8dc21e25ab1af25aedccbc" kind="function"><name>toInt</name></member>
+  </compound>
+  <compound refid="users_8ts" kind="file"><name>users.ts</name>
+    <member refid="users_8ts_1a59be084da8908b7d77ff34b25cd84488" kind="variable"><name>import</name></member>
+    <member refid="users_8ts_1ab5631d3231d65c55fe92cda9f97da385" kind="variable"><name>bcryptjs</name></member>
+    <member refid="users_8ts_1a1b0835ec08c6359b82f3211d5d716ae8" kind="variable"><name>usersRouter</name></member>
+    <member refid="users_8ts_1a95eb974f08c01953f09da11d1f3a228a" kind="variable"><name>CreateUserSchema</name></member>
+    <member refid="users_8ts_1a3cf7d07e1698f23ca4b9ae0b0c5a64cf" kind="variable"><name>UpdateUserSchema</name></member>
+    <member refid="users_8ts_1a12056587f512cada56224343a1d0356d" kind="variable"><name>UpdatePasswordSchema</name></member>
+    <member refid="users_8ts_1ae73c0e8a9f8dc21e25ab1af25aedccbc" kind="function"><name>toInt</name></member>
+  </compound>
+  <compound refid="seedBig_8ts" kind="file"><name>seedBig.ts</name>
+    <member refid="seedBig_8ts_1a59be084da8908b7d77ff34b25cd84488" kind="variable"><name>import</name></member>
+    <member refid="seedBig_8ts_1a1a3353ab8d235e91a9acaa8d9138500f" kind="variable"><name>__filename</name></member>
+    <member refid="seedBig_8ts_1a6c34d64cf48ac6d5a4554b9349fed791" kind="variable"><name>__dirname</name></member>
+    <member refid="seedBig_8ts_1abbc253c1a7c038e82ee04d59696cb280" kind="function"><name>runBigSeed</name></member>
+  </compound>
+  <compound refid="assignmentCompatibilityService_8ts" kind="file"><name>assignmentCompatibilityService.ts</name>
+    <member refid="assignmentCompatibilityService_8ts_1a1c94d3f656bae7e92a225109edd6c810" kind="variable"><name>CourseContext</name></member>
+    <member refid="assignmentCompatibilityService_8ts_1a8643e5f833e7134d9ba55a85510da67a" kind="function"><name>tokenize</name></member>
+  </compound>
+  <compound refid="conflictService_8ts" kind="file"><name>conflictService.ts</name>
+    <member refid="conflictService_8ts_1a2e7227eb647b7eec4af142ead2f6f6e6" kind="variable"><name>TimeSlot</name></member>
+    <member refid="conflictService_8ts_1ae5ff697dcec43230b56b6cbdad9564f8" kind="variable"><name>__pad0__</name></member>
+    <member refid="conflictService_8ts_1aba0d2c830b7713b486d099c3cc5e799f" kind="variable"><name>__pad1__</name></member>
+    <member refid="conflictService_8ts_1a5da262c0e8897fae3421a8944de3ea80" kind="variable"><name>ConflictCheck</name></member>
+    <member refid="conflictService_8ts_1af0507d40c81739a2668598cc64c19e98" kind="variable"><name>__pad2__</name></member>
+    <member refid="conflictService_8ts_1afb4840a6d698fa3cb804226ed95f02aa" kind="variable"><name>__pad3__</name></member>
+    <member refid="conflictService_8ts_1a5d80b3a601cac1501d9bbc7ec34a8441" kind="variable"><name>__pad4__</name></member>
+  </compound>
+  <compound refid="swagger_8ts" kind="file"><name>swagger.ts</name>
+    <member refid="swagger_8ts_1a32a9c1a89d5f7ba26b31619470b72cb9" kind="variable"><name>jsdoc</name></member>
+    <member refid="swagger_8ts_1adc338aaac62d4f33c911c6c2e1a8a32e" kind="variable"><name>express</name></member>
+    <member refid="swagger_8ts_1a59be084da8908b7d77ff34b25cd84488" kind="variable"><name>import</name></member>
+    <member refid="swagger_8ts_1a6b1285222f4ef73d43bbdf47f521d189" kind="variable"><name>options</name></member>
+    <member refid="swagger_8ts_1abc524d59d08eac27d532440320ea0718" kind="variable"><name>info</name></member>
+    <member refid="swagger_8ts_1a265a39dcf2f0b7c6b96574362aa01ad9" kind="variable"><name>version</name></member>
+    <member refid="swagger_8ts_1aa3a1e2451ad8722ba3513353e016c7ac" kind="variable"><name>description</name></member>
+    <member refid="swagger_8ts_1ad40428bc4964c1566ac47841af8f5f6e" kind="variable"><name>contact</name></member>
+    <member refid="swagger_8ts_1ae7737c7c1ae8d6242f6cebcbb2919fae" kind="variable"><name>email</name></member>
+    <member refid="swagger_8ts_1a70c2055aa88889e93c6457e9e5aa7653" kind="variable"><name>license</name></member>
+    <member refid="swagger_8ts_1a71cb96065f9c51ea2c98a3168f4b9e7f" kind="variable"><name>url</name></member>
+    <member refid="swagger_8ts_1aabd22639cb8a29d64930f9901429f27c" kind="variable"><name>servers</name></member>
+  </compound>
+  <compound refid="testAssignments_8ts" kind="file"><name>testAssignments.ts</name>
+    <member refid="testAssignments_8ts_1a59be084da8908b7d77ff34b25cd84488" kind="variable"><name>import</name></member>
+    <member refid="testAssignments_8ts_1a8e1106c8dd5718de34a768c1ceda92b3" kind="function"><name>testAssignments</name></member>
+  </compound>
+  <compound refid="express_8d_8ts" kind="file"><name>express.d.ts</name>
+    <member refid="express_8d_8ts_1a0fc6c254ef91d3c8d5918bba369d35b6" kind="variable"><name>type</name></member>
+  </compound>
+  <compound refid="statusMapping_8ts" kind="file"><name>statusMapping.ts</name>
+    <member refid="statusMapping_8ts_1a39105b79350de48db11ed4a6fda8b350" kind="variable"><name>PlanningStatus</name></member>
+    <member refid="statusMapping_8ts_1a1b650b5573931a421fb9d98ba1d77d9b" kind="variable"><name>apiStatusToDbStatus</name></member>
+  </compound>
+  <compound refid="validate_8js" kind="file"><name>validate.js</name>
+    <member refid="validate_8js_1a42601bbdc4e329fd1e3534a7e04d46b5" kind="function"><name>isNonEmptyString</name></member>
+    <member refid="validate_8js_1a56c068eb7eda6349ac72c858da6dabae" kind="function"><name>isInt</name></member>
+    <member refid="validate_8js_1ae87fa53140b5ee2ed211cf35f28eb6b2" kind="function"><name>isPositiveInt</name></member>
+    <member refid="validate_8js_1a0e1d1f9978365e015d240dea16c75a6b" kind="function"><name>isISODate</name></member>
+    <member refid="validate_8js_1a22874b66142ca9fefa401f66f28149ad" kind="function"><name>isTimeHHMM</name></member>
+    <member refid="validate_8js_1a1f8b657de1f2ed9fab736626338fcafe" kind="function"><name>timeToMinutes</name></member>
+    <member refid="validate_8js_1a43c2facbf82d3b1d2ea5b2ec2c70ade7" kind="function"><name>assert</name></member>
+  </compound>
+  <compound refid="group__app__functions" kind="group"><name>app_functions</name>
+  </compound>
+  <compound refid="group__auth__functions" kind="group"><name>auth_functions</name>
+  </compound>
+  <compound refid="dir_49e56c817e5e54854c35e136979f97ca" kind="dir"><name>docs</name>
+  </compound>
+  <compound refid="dir_ccce3f3ba5dcde1c4229acd5d660ca44" kind="dir"><name>src/middleware</name>
+  </compound>
+  <compound refid="dir_29f5acfcb9774392b15237ff4f3488c0" kind="dir"><name>src/routes</name>
+  </compound>
+  <compound refid="dir_1826a32a9d780ddbaf96ec88be56c4cd" kind="dir"><name>src/services</name>
+  </compound>
+  <compound refid="dir_68267d1309a1af8e8297ef4c3efbcdba" kind="dir"><name>src</name>
+  </compound>
+  <compound refid="dir_0c0c9fa8a58db41e576adc3ce68c5ee9" kind="dir"><name>src/types</name>
+  </compound>
+  <compound refid="dir_313caf1132e152dd9b58bea13a4052ca" kind="dir"><name>src/utils</name>
+  </compound>
+  <compound refid="C_1_2Users_2bouce_2Desktop_2gestion-horaires_2server_2src_2db_8ts-example" kind="example"><name>C:/Users/bouce/Desktop/gestion-horaires/server/src/db.ts</name>
+  </compound>
+  <compound refid="C_1_2Users_2bouce_2Desktop_2gestion-horaires_2server_2src_2middleware_2rbac_8ts-example" kind="example"><name>C:/Users/bouce/Desktop/gestion-horaires/server/src/middleware/rbac.ts</name>
+  </compound>
+  <compound refid="C_1_2Users_2bouce_2Desktop_2gestion-horaires_2server_2src_2routes_2assignments_8ts-example" kind="example"><name>C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/assignments.ts</name>
+  </compound>
+  <compound refid="C_1_2Users_2bouce_2Desktop_2gestion-horaires_2server_2src_2routes_2assignments_put_8ts-example" kind="example"><name>C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/assignments_put.ts</name>
+  </compound>
+  <compound refid="C_1_2Users_2bouce_2Desktop_2gestion-horaires_2server_2src_2routes_2courses_8ts-example" kind="example"><name>C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/courses.ts</name>
+  </compound>
+  <compound refid="C_1_2Users_2bouce_2Desktop_2gestion-horaires_2server_2src_2routes_2rooms_8ts-example" kind="example"><name>C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/rooms.ts</name>
+  </compound>
+  <compound refid="C_1_2Users_2bouce_2Desktop_2gestion-horaires_2server_2src_2routes_2users_8ts-example" kind="example"><name>C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/users.ts</name>
+  </compound>
+  <compound refid="C_1_2Users_2bouce_2Desktop_2gestion-horaires_2server_2src_2services_2assignmentCompatibilityService_8ts-example" kind="example"><name>C:/Users/bouce/Desktop/gestion-horaires/server/src/services/assignmentCompatibilityService.ts</name>
+  </compound>
+  <compound refid="C_1_2Users_2bouce_2Desktop_2gestion-horaires_2server_2src_2services_2conflictService_8ts-example" kind="example"><name>C:/Users/bouce/Desktop/gestion-horaires/server/src/services/conflictService.ts</name>
+  </compound>
+  <compound refid="C_1_2Users_2bouce_2Desktop_2gestion-horaires_2server_2src_2utils_2statusMapping_8ts-example" kind="example"><name>C:/Users/bouce/Desktop/gestion-horaires/server/src/utils/statusMapping.ts</name>
+  </compound>
+  <compound refid="C_1_2Users_2bouce_2Desktop_2gestion-horaires_2server_2docs_2app_main_8h-example" kind="example"><name>C:/Users/bouce/Desktop/gestion-horaires/server/docs/app_main.h</name>
+  </compound>
+  <compound refid="C_1_2Users_2bouce_2Desktop_2gestion-horaires_2server_2docs_2middleware_auth_8h-example" kind="example"><name>C:/Users/bouce/Desktop/gestion-horaires/server/docs/middleware_auth.h</name>
+  </compound>
+  <compound refid="indexpage" kind="page"><name>index</name>
+  </compound>
+</doxygenindex>

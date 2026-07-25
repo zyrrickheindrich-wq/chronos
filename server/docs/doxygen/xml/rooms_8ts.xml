@@ -1,0 +1,504 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.1" xml:lang="fr">
+  <compounddef id="rooms_8ts" kind="file" language="Javascript">
+    <compoundname>rooms.ts</compoundname>
+    <sectiondef kind="var">
+      <memberdef kind="variable" id="rooms_8ts_1a59be084da8908b7d77ff34b25cd84488" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>import</definition>
+        <argsstring></argsstring>
+        <name>import</name>
+        <initializer>{ Router } from &apos;<ref refid="app_8ts_1af0deccff0ccdd703412620ba83155b82" kindref="member">express</ref>&apos;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/routes/rooms.ts" line="50" column="1" bodyfile="src/routes/rooms.ts" bodystart="50" bodyend="50"/>
+      </memberdef>
+      <memberdef kind="variable" id="rooms_8ts_1af6e1d7cfb2e4636a5b3d041cb2f288d0" prot="public" static="no" mutable="no">
+        <type>export <ref refid="db_8ts_1a92b303b76a3f942ea819498907d5e83c" kindref="member">const</ref></type>
+        <definition>export const roomsRouter</definition>
+        <argsstring></argsstring>
+        <name>roomsRouter</name>
+        <initializer>= Router()</initializer>
+        <briefdescription>
+<para>Router Express pour les routes salles Toutes les routes nécessitent authentification et rôle ra @type {express.Router}. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/routes/rooms.ts" line="61" column="14" bodyfile="src/routes/rooms.ts" bodystart="61" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="rooms_8ts_1ab021066c9febf57a53de10146fb88525" prot="public" static="no" mutable="no">
+        <type><ref refid="db_8ts_1a92b303b76a3f942ea819498907d5e83c" kindref="member">const</ref></type>
+        <definition>const CreateRoomSchema</definition>
+        <argsstring></argsstring>
+        <name>CreateRoomSchema</name>
+        <initializer>                       = z.object({
+  name: z.string().min(1).max(100),
+  type: z.enum([&apos;classe&apos;, &apos;labo&apos;]).transform(val =&gt; val.toLowerCase()),
+  capacity: z.coerce.number().int().positive(),
+})</initializer>
+        <briefdescription>
+<para>Schéma de validation Zod pour la création de salle @type {z.ZodObject}. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/routes/rooms.ts" line="115" column="7" bodyfile="src/routes/rooms.ts" bodystart="115" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="rooms_8ts_1a3644ababb18031b2470289fa98af3c09" prot="public" static="no" mutable="no">
+        <type><ref refid="db_8ts_1a92b303b76a3f942ea819498907d5e83c" kindref="member">const</ref></type>
+        <definition>const UpdateRoomSchema</definition>
+        <argsstring></argsstring>
+        <name>UpdateRoomSchema</name>
+        <initializer>                       = z.object({
+  name: z.string().min(1).max(100),
+  type: z.string().min(1).max(20),
+  capacity: z.coerce.number().int().positive(),
+})</initializer>
+        <briefdescription>
+<para>Schéma de validation Zod pour la modification de salle @type {z.ZodObject}. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/routes/rooms.ts" line="166" column="7" bodyfile="src/routes/rooms.ts" bodystart="166" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="rooms_8ts_1ae73c0e8a9f8dc21e25ab1af25aedccbc" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>function</type>
+        <definition>function toInt</definition>
+        <argsstring>(v:unknown)</argsstring>
+        <name>toInt</name>
+        <param>
+          <type>v:unknown</type>
+          <defname>v:unknown</defname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/routes/rooms.ts" line="76" column="10" bodyfile="src/routes/rooms.ts" bodystart="76" bodyend="79"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>@description Routes de gestion des salles - CRUD complet avec archivage et validation métier </para>
+    </briefdescription>
+    <detaileddescription>
+<para>Ce module gère toutes les opérations liées aux salles du système. Les salles sont utilisées dans les planifications et doivent respecter des contraintes métier strictes.</para>
+<para>Fonctionnalités :<itemizedlist>
+<listitem><para>Liste des salles (incluant archivées)</para>
+</listitem><listitem><para>Création de salle avec validation du nom unique</para>
+</listitem><listitem><para>Modification avec vérification de compatibilité des planifications</para>
+</listitem><listitem><para>Archivage avec vérification d&apos;utilisation</para>
+</listitem><listitem><para>Désarchivage</para>
+</listitem><listitem><para>Suppression dure désactivée (soft delete uniquement)</para>
+</listitem></itemizedlist>
+</para>
+<para>Sécurité :<itemizedlist>
+<listitem><para>Toutes les routes nécessitent authentification JWT (requireAuth)</para>
+</listitem><listitem><para>Toutes les routes nécessitent le rôle &apos;ra&apos; (requireRole)</para>
+</listitem><listitem><para>Validation stricte avec Zod</para>
+</listitem></itemizedlist>
+</para>
+<para>Règles métier :<itemizedlist>
+<listitem><para>Nom de salle unique (contrainte DB)</para>
+</listitem><listitem><para>Type de salle : &apos;classe&apos; ou &apos;labo&apos;</para>
+</listitem><listitem><para>Capacité &gt; 0 (contrainte DB)</para>
+</listitem><listitem><para>Impossible d&apos;archiver une salle utilisée dans une planification active</para>
+</listitem><listitem><para>Impossible de changer le type si des planifications actives exigent l&apos;ancien type</para>
+</listitem><listitem><para>Suppression dure interdite (405 Method Not Allowed)</para>
+</listitem></itemizedlist>
+</para>
+<para>Archivage :<itemizedlist>
+<listitem><para>Soft delete : is_archived = true</para>
+</listitem><listitem><para>Traçabilité : archived_at (timestamp), archived_by (user_id)</para>
+</listitem><listitem><para>Vérification d&apos;utilisation avant archivage</para>
+</listitem></itemizedlist>
+</para>
+<para>Endpoints :<itemizedlist>
+<listitem><para>GET /api/rooms : Liste toutes les salles</para>
+</listitem><listitem><para>POST /api/rooms : Crée une nouvelle salle</para>
+</listitem><listitem><para>PUT /api/rooms/:id : Modifie une salle</para>
+</listitem><listitem><para>PATCH /api/rooms/:id/archive : Archive une salle</para>
+</listitem><listitem><para>PATCH /api/rooms/:id/unarchive : Désarchive une salle</para>
+</listitem><listitem><para>DELETE /api/rooms/:id : Interdite (405) </para>
+</listitem></itemizedlist>
+</para>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="comment">/**</highlight></codeline>
+<codeline lineno="2"><highlight class="comment"><sp/>*<sp/>@file<sp/>rooms.ts</highlight></codeline>
+<codeline lineno="3"><highlight class="comment"><sp/>*<sp/>@description<sp/>Routes<sp/>de<sp/>gestion<sp/>des<sp/>salles<sp/>-<sp/>CRUD<sp/>complet<sp/>avec<sp/>archivage<sp/>et<sp/>validation<sp/>métier</highlight></codeline>
+<codeline lineno="4"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="5"><highlight class="comment"><sp/>*<sp/>Ce<sp/>module<sp/>gère<sp/>toutes<sp/>les<sp/>opérations<sp/>liées<sp/>aux<sp/>salles<sp/>du<sp/>système.</highlight></codeline>
+<codeline lineno="6"><highlight class="comment"><sp/>*<sp/>Les<sp/>salles<sp/>sont<sp/>utilisées<sp/>dans<sp/>les<sp/>planifications<sp/>et<sp/>doivent<sp/>respecter<sp/>des<sp/>contraintes<sp/>métier<sp/>strictes.</highlight></codeline>
+<codeline lineno="7"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="8"><highlight class="comment"><sp/>*<sp/>Fonctionnalités<sp/>:</highlight></codeline>
+<codeline lineno="9"><highlight class="comment"><sp/>*<sp/>-<sp/>Liste<sp/>des<sp/>salles<sp/>(incluant<sp/>archivées)</highlight></codeline>
+<codeline lineno="10"><highlight class="comment"><sp/>*<sp/>-<sp/>Création<sp/>de<sp/>salle<sp/>avec<sp/>validation<sp/>du<sp/>nom<sp/>unique</highlight></codeline>
+<codeline lineno="11"><highlight class="comment"><sp/>*<sp/>-<sp/>Modification<sp/>avec<sp/>vérification<sp/>de<sp/>compatibilité<sp/>des<sp/>planifications</highlight></codeline>
+<codeline lineno="12"><highlight class="comment"><sp/>*<sp/>-<sp/>Archivage<sp/>avec<sp/>vérification<sp/>d&apos;utilisation</highlight></codeline>
+<codeline lineno="13"><highlight class="comment"><sp/>*<sp/>-<sp/>Désarchivage</highlight></codeline>
+<codeline lineno="14"><highlight class="comment"><sp/>*<sp/>-<sp/>Suppression<sp/>dure<sp/>désactivée<sp/>(soft<sp/>delete<sp/>uniquement)</highlight></codeline>
+<codeline lineno="15"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="16"><highlight class="comment"><sp/>*<sp/>Sécurité<sp/>:</highlight></codeline>
+<codeline lineno="17"><highlight class="comment"><sp/>*<sp/>-<sp/>Toutes<sp/>les<sp/>routes<sp/>nécessitent<sp/>authentification<sp/>JWT<sp/>(requireAuth)</highlight></codeline>
+<codeline lineno="18"><highlight class="comment"><sp/>*<sp/>-<sp/>Toutes<sp/>les<sp/>routes<sp/>nécessitent<sp/>le<sp/>rôle<sp/>&apos;ra&apos;<sp/>(requireRole)</highlight></codeline>
+<codeline lineno="19"><highlight class="comment"><sp/>*<sp/>-<sp/>Validation<sp/>stricte<sp/>avec<sp/>Zod</highlight></codeline>
+<codeline lineno="20"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="21"><highlight class="comment"><sp/>*<sp/>Règles<sp/>métier<sp/>:</highlight></codeline>
+<codeline lineno="22"><highlight class="comment"><sp/>*<sp/>-<sp/>Nom<sp/>de<sp/>salle<sp/>unique<sp/>(contrainte<sp/>DB)</highlight></codeline>
+<codeline lineno="23"><highlight class="comment"><sp/>*<sp/>-<sp/>Type<sp/>de<sp/>salle<sp/>:<sp/>&apos;classe&apos;<sp/>ou<sp/>&apos;labo&apos;</highlight></codeline>
+<codeline lineno="24"><highlight class="comment"><sp/>*<sp/>-<sp/>Capacité<sp/>&gt;<sp/>0<sp/>(contrainte<sp/>DB)</highlight></codeline>
+<codeline lineno="25"><highlight class="comment"><sp/>*<sp/>-<sp/>Impossible<sp/>d&apos;archiver<sp/>une<sp/>salle<sp/>utilisée<sp/>dans<sp/>une<sp/>planification<sp/>active</highlight></codeline>
+<codeline lineno="26"><highlight class="comment"><sp/>*<sp/>-<sp/>Impossible<sp/>de<sp/>changer<sp/>le<sp/>type<sp/>si<sp/>des<sp/>planifications<sp/>actives<sp/>exigent<sp/>l&apos;ancien<sp/>type</highlight></codeline>
+<codeline lineno="27"><highlight class="comment"><sp/>*<sp/>-<sp/>Suppression<sp/>dure<sp/>interdite<sp/>(405<sp/>Method<sp/>Not<sp/>Allowed)</highlight></codeline>
+<codeline lineno="28"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="29"><highlight class="comment"><sp/>*<sp/>Archivage<sp/>:</highlight></codeline>
+<codeline lineno="30"><highlight class="comment"><sp/>*<sp/>-<sp/>Soft<sp/>delete<sp/>:<sp/>is_archived<sp/>=<sp/>true</highlight></codeline>
+<codeline lineno="31"><highlight class="comment"><sp/>*<sp/>-<sp/>Traçabilité<sp/>:<sp/>archived_at<sp/>(timestamp),<sp/>archived_by<sp/>(user_id)</highlight></codeline>
+<codeline lineno="32"><highlight class="comment"><sp/>*<sp/>-<sp/>Vérification<sp/>d&apos;utilisation<sp/>avant<sp/>archivage</highlight></codeline>
+<codeline lineno="33"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="34"><highlight class="comment"><sp/>*<sp/>Endpoints<sp/>:</highlight></codeline>
+<codeline lineno="35"><highlight class="comment"><sp/>*<sp/>-<sp/>GET<sp/>/api/rooms<sp/>:<sp/>Liste<sp/>toutes<sp/>les<sp/>salles</highlight></codeline>
+<codeline lineno="36"><highlight class="comment"><sp/>*<sp/>-<sp/>POST<sp/>/api/rooms<sp/>:<sp/>Crée<sp/>une<sp/>nouvelle<sp/>salle</highlight></codeline>
+<codeline lineno="37"><highlight class="comment"><sp/>*<sp/>-<sp/>PUT<sp/>/api/rooms/:id<sp/>:<sp/>Modifie<sp/>une<sp/>salle</highlight></codeline>
+<codeline lineno="38"><highlight class="comment"><sp/>*<sp/>-<sp/>PATCH<sp/>/api/rooms/:id/archive<sp/>:<sp/>Archive<sp/>une<sp/>salle</highlight></codeline>
+<codeline lineno="39"><highlight class="comment"><sp/>*<sp/>-<sp/>PATCH<sp/>/api/rooms/:id/unarchive<sp/>:<sp/>Désarchive<sp/>une<sp/>salle</highlight></codeline>
+<codeline lineno="40"><highlight class="comment"><sp/>*<sp/>-<sp/>DELETE<sp/>/api/rooms/:id<sp/>:<sp/>Interdite<sp/>(405)</highlight></codeline>
+<codeline lineno="41"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="42"><highlight class="comment"><sp/>*<sp/>@module<sp/>routes/rooms</highlight></codeline>
+<codeline lineno="43"><highlight class="comment"><sp/>*<sp/>@requires<sp/>express</highlight></codeline>
+<codeline lineno="44"><highlight class="comment"><sp/>*<sp/>@requires<sp/>zod</highlight></codeline>
+<codeline lineno="45"><highlight class="comment"><sp/>*<sp/>@requires<sp/>../db</highlight></codeline>
+<codeline lineno="46"><highlight class="comment"><sp/>*<sp/>@requires<sp/>../middleware/auth</highlight></codeline>
+<codeline lineno="47"><highlight class="comment"><sp/>*<sp/>@requires<sp/>../middleware/rbac</highlight></codeline>
+<codeline lineno="48"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="49"><highlight class="normal"></highlight></codeline>
+<codeline lineno="50" refid="rooms_8ts_1a59be084da8908b7d77ff34b25cd84488" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>{<sp/>Router<sp/>}<sp/>from<sp/></highlight><highlight class="stringliteral">&apos;express&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="51"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>{<sp/>z<sp/>}<sp/>from<sp/></highlight><highlight class="stringliteral">&apos;zod&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="52"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>{<sp/><ref refid="db_8ts_1a7a91d53315374ba3e2598eec34225352" kindref="member">pool</ref><sp/>}<sp/>from<sp/></highlight><highlight class="stringliteral">&apos;../db.js&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="53"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>{<sp/><ref refid="middleware_2auth_8ts_1a11b90aff58d1271277cc8e979cafe62b" kindref="member">requireAuth</ref><sp/>}<sp/>from<sp/></highlight><highlight class="stringliteral">&apos;../middleware/auth.js&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="54"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>{<sp/><ref refid="rbac_8ts_1af339746d649c69549c0799c24da36f2f" kindref="member">requireRole</ref><sp/>}<sp/>from<sp/></highlight><highlight class="stringliteral">&apos;../middleware/rbac.js&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="55"><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline lineno="56"><highlight class="comment">/**</highlight></codeline>
+<codeline lineno="57"><highlight class="comment"><sp/>*<sp/>Router<sp/>Express<sp/>pour<sp/>les<sp/>routes<sp/>salles</highlight></codeline>
+<codeline lineno="58"><highlight class="comment"><sp/>*<sp/>Toutes<sp/>les<sp/>routes<sp/>nécessitent<sp/>authentification<sp/>et<sp/>rôle<sp/>ra</highlight></codeline>
+<codeline lineno="59"><highlight class="comment"><sp/>*<sp/>@type<sp/>{express.Router}</highlight></codeline>
+<codeline lineno="60"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="61" refid="rooms_8ts_1af6e1d7cfb2e4636a5b3d041cb2f288d0" refkind="member"><highlight class="normal">export<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="rooms_8ts_1af6e1d7cfb2e4636a5b3d041cb2f288d0" kindref="member">roomsRouter</ref><sp/>=<sp/>Router();</highlight></codeline>
+<codeline lineno="62"><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline lineno="63"><highlight class="comment">/**</highlight></codeline>
+<codeline lineno="64"><highlight class="comment"><sp/>*<sp/>Convertit<sp/>une<sp/>valeur<sp/>inconnue<sp/>en<sp/>entier</highlight></codeline>
+<codeline lineno="65"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="66"><highlight class="comment"><sp/>*<sp/>Utilisée<sp/>pour<sp/>valider<sp/>les<sp/>paramètres<sp/>d&apos;URL<sp/>(ex:<sp/>/rooms/:id)</highlight></codeline>
+<codeline lineno="67"><highlight class="comment"><sp/>*<sp/>Retourne<sp/>null<sp/>si<sp/>la<sp/>conversion<sp/>échoue<sp/>pour<sp/>faciliter<sp/>la<sp/>validation</highlight></codeline>
+<codeline lineno="68"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="69"><highlight class="comment"><sp/>*<sp/>@param<sp/>{unknown}<sp/>v<sp/>-<sp/>Valeur<sp/>à<sp/>convertir<sp/>(généralement<sp/>req.params.id)</highlight></codeline>
+<codeline lineno="70"><highlight class="comment"><sp/>*<sp/>@returns<sp/>{number|null}<sp/>Entier<sp/>valide<sp/>ou<sp/>null<sp/>si<sp/>conversion<sp/>impossible</highlight></codeline>
+<codeline lineno="71"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="72"><highlight class="comment"><sp/>*<sp/>@example</highlight></codeline>
+<codeline lineno="73"><highlight class="comment"><sp/>*<sp/>toInt(&quot;123&quot;)<sp/>//<sp/>retourne<sp/>123</highlight></codeline>
+<codeline lineno="74"><highlight class="comment"><sp/>*<sp/>toInt(&quot;abc&quot;)<sp/>//<sp/>retourne<sp/>null</highlight></codeline>
+<codeline lineno="75"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="76" refid="rooms_8ts_1ae73c0e8a9f8dc21e25ab1af25aedccbc" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">function</highlight><highlight class="normal"><sp/><ref refid="rooms_8ts_1ae73c0e8a9f8dc21e25ab1af25aedccbc" kindref="member">toInt</ref>(v:<sp/>unknown)<sp/>{</highlight></codeline>
+<codeline lineno="77"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>n<sp/>=<sp/>typeof<sp/>v<sp/>===<sp/></highlight><highlight class="stringliteral">&apos;string&apos;</highlight><highlight class="normal"><sp/>?<sp/>Number(v)<sp/>:<sp/>(v<sp/>as<sp/>number);</highlight></codeline>
+<codeline lineno="78"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>Number.isInteger(n)<sp/>?<sp/>n<sp/>:<sp/></highlight><highlight class="keyword">null</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="79"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="80"><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline lineno="81"><highlight class="comment">/**</highlight></codeline>
+<codeline lineno="82"><highlight class="comment"><sp/>*<sp/>Route<sp/>GET<sp/>/api/rooms<sp/>-<sp/>Récupère<sp/>la<sp/>liste<sp/>de<sp/>toutes<sp/>les<sp/>salles</highlight></codeline>
+<codeline lineno="83"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="84"><highlight class="comment"><sp/>*<sp/>@route<sp/>GET<sp/>/api/rooms</highlight></codeline>
+<codeline lineno="85"><highlight class="comment"><sp/>*<sp/>@access<sp/>RA<sp/>uniquement</highlight></codeline>
+<codeline lineno="86"><highlight class="comment"><sp/>*<sp/>@returns<sp/>{Array&lt;Object&gt;}<sp/>200<sp/>-<sp/>Liste<sp/>des<sp/>salles<sp/>triées<sp/>par<sp/>nom</highlight></codeline>
+<codeline lineno="87"><highlight class="comment"><sp/>*<sp/>@returns<sp/>{Object}<sp/>500<sp/>-<sp/>Erreur<sp/>serveur</highlight></codeline>
+<codeline lineno="88"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="89"><highlight class="normal"><ref refid="rooms_8ts_1af6e1d7cfb2e4636a5b3d041cb2f288d0" kindref="member">roomsRouter</ref>.get(</highlight><highlight class="charliteral">&apos;/&apos;</highlight><highlight class="normal">,<sp/><ref refid="middleware_2auth_8ts_1a11b90aff58d1271277cc8e979cafe62b" kindref="member">requireAuth</ref>,<sp/><ref refid="rbac_8ts_1af339746d649c69549c0799c24da36f2f" kindref="member">requireRole</ref>([</highlight><highlight class="stringliteral">&apos;ra&apos;</highlight><highlight class="normal">]),<sp/>async<sp/>(_req,<sp/>res)<sp/>=&gt;<sp/>{</highlight></codeline>
+<codeline lineno="90"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">try</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="91"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>r<sp/>=<sp/>await<sp/><ref refid="db_8ts_1a7a91d53315374ba3e2598eec34225352" kindref="member">pool</ref>.query(</highlight></codeline>
+<codeline lineno="92"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>`select<sp/></highlight><highlight class="keywordtype">id</highlight><highlight class="normal">,</highlight></codeline>
+<codeline lineno="93"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>name,</highlight></codeline>
+<codeline lineno="94"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="middleware_2auth_8ts_1a0fc6c254ef91d3c8d5918bba369d35b6" kindref="member">type</ref>,</highlight></codeline>
+<codeline lineno="95"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>capacity,</highlight></codeline>
+<codeline lineno="96"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>is_archived,</highlight></codeline>
+<codeline lineno="97"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>archived_at,</highlight></codeline>
+<codeline lineno="98"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>archived_by</highlight></codeline>
+<codeline lineno="99"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/>from<sp/>rooms</highlight></codeline>
+<codeline lineno="100"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/>order<sp/>by<sp/>name<sp/>asc`</highlight></codeline>
+<codeline lineno="101"><highlight class="normal"><sp/><sp/><sp/><sp/>);</highlight></codeline>
+<codeline lineno="102"><highlight class="normal"></highlight></codeline>
+<codeline lineno="103"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.json(r.rows);</highlight></codeline>
+<codeline lineno="104"><highlight class="normal"><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">catch</highlight><highlight class="normal"><sp/>(err:<sp/>any)<sp/>{</highlight></codeline>
+<codeline lineno="105"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>eslint-disable-next-line<sp/>no-console</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="106"><highlight class="normal"><sp/><sp/><sp/><sp/>console.error(err);</highlight></codeline>
+<codeline lineno="107"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.status(500).json({<sp/>message:<sp/></highlight><highlight class="stringliteral">&apos;Erreur<sp/>serveur.&apos;</highlight><highlight class="normal"><sp/>});</highlight></codeline>
+<codeline lineno="108"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="109"><highlight class="normal">});</highlight></codeline>
+<codeline lineno="110"><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline lineno="111"><highlight class="comment">/**</highlight></codeline>
+<codeline lineno="112"><highlight class="comment"><sp/>*<sp/>Schéma<sp/>de<sp/>validation<sp/>Zod<sp/>pour<sp/>la<sp/>création<sp/>de<sp/>salle</highlight></codeline>
+<codeline lineno="113"><highlight class="comment"><sp/>*<sp/>@type<sp/>{z.ZodObject}</highlight></codeline>
+<codeline lineno="114"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="115" refid="rooms_8ts_1ab021066c9febf57a53de10146fb88525" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="rooms_8ts_1ab021066c9febf57a53de10146fb88525" kindref="member">CreateRoomSchema</ref><sp/>=<sp/>z.object({</highlight></codeline>
+<codeline lineno="116"><highlight class="normal"><sp/><sp/>name:<sp/>z.string().min(1).max(100),</highlight></codeline>
+<codeline lineno="117"><highlight class="normal"><sp/><sp/><ref refid="middleware_2auth_8ts_1a0fc6c254ef91d3c8d5918bba369d35b6" kindref="member">type</ref>:<sp/>z.enum([</highlight><highlight class="stringliteral">&apos;classe&apos;</highlight><highlight class="normal">,<sp/></highlight><highlight class="stringliteral">&apos;labo&apos;</highlight><highlight class="normal">]).transform(val<sp/>=&gt;<sp/>val.toLowerCase()),</highlight></codeline>
+<codeline lineno="118"><highlight class="normal"><sp/><sp/>capacity:<sp/>z.coerce.number().int().positive(),</highlight></codeline>
+<codeline lineno="119"><highlight class="normal">});</highlight></codeline>
+<codeline lineno="120"><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline lineno="121"><highlight class="comment">/**</highlight></codeline>
+<codeline lineno="122"><highlight class="comment"><sp/>*<sp/>Route<sp/>POST<sp/>/api/rooms<sp/>-<sp/>Crée<sp/>une<sp/>nouvelle<sp/>salle</highlight></codeline>
+<codeline lineno="123"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="124"><highlight class="comment"><sp/>*<sp/>@route<sp/>POST<sp/>/api/rooms</highlight></codeline>
+<codeline lineno="125"><highlight class="comment"><sp/>*<sp/>@access<sp/>RA<sp/>uniquement</highlight></codeline>
+<codeline lineno="126"><highlight class="comment"><sp/>*<sp/>@param<sp/>{Object}<sp/>req.body<sp/>-<sp/>Données<sp/>de<sp/>la<sp/>salle</highlight></codeline>
+<codeline lineno="127"><highlight class="comment"><sp/>*<sp/>@returns<sp/>{Object}<sp/>201<sp/>-<sp/>Salle<sp/>créée</highlight></codeline>
+<codeline lineno="128"><highlight class="comment"><sp/>*<sp/>@returns<sp/>{Object}<sp/>400<sp/>-<sp/>Payload<sp/>ou<sp/>capacité<sp/>invalide</highlight></codeline>
+<codeline lineno="129"><highlight class="comment"><sp/>*<sp/>@returns<sp/>{Object}<sp/>409<sp/>-<sp/>Nom<sp/>déjà<sp/>utilisé</highlight></codeline>
+<codeline lineno="130"><highlight class="comment"><sp/>*<sp/>@returns<sp/>{Object}<sp/>500<sp/>-<sp/>Erreur<sp/>serveur</highlight></codeline>
+<codeline lineno="131"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="132"><highlight class="normal"><ref refid="rooms_8ts_1af6e1d7cfb2e4636a5b3d041cb2f288d0" kindref="member">roomsRouter</ref>.post(</highlight><highlight class="charliteral">&apos;/&apos;</highlight><highlight class="normal">,<sp/><ref refid="middleware_2auth_8ts_1a11b90aff58d1271277cc8e979cafe62b" kindref="member">requireAuth</ref>,<sp/><ref refid="rbac_8ts_1af339746d649c69549c0799c24da36f2f" kindref="member">requireRole</ref>([</highlight><highlight class="stringliteral">&apos;ra&apos;</highlight><highlight class="normal">]),<sp/>async<sp/>(req,<sp/>res)<sp/>=&gt;<sp/>{</highlight></codeline>
+<codeline lineno="133"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>parsed<sp/>=<sp/><ref refid="rooms_8ts_1ab021066c9febf57a53de10146fb88525" kindref="member">CreateRoomSchema</ref>.safeParse(req.body);</highlight></codeline>
+<codeline lineno="134"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!parsed.success)<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.status(400).json({<sp/>message:<sp/></highlight><highlight class="stringliteral">&apos;Payload<sp/>invalide.&apos;</highlight><highlight class="normal"><sp/>});</highlight></codeline>
+<codeline lineno="135"><highlight class="normal"></highlight></codeline>
+<codeline lineno="136"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>{<sp/>name,<sp/><ref refid="middleware_2auth_8ts_1a0fc6c254ef91d3c8d5918bba369d35b6" kindref="member">type</ref>,<sp/>capacity<sp/>}<sp/>=<sp/>parsed.data;</highlight></codeline>
+<codeline lineno="137"><highlight class="normal"></highlight></codeline>
+<codeline lineno="138"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">try</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="139"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>insert<sp/>=<sp/>await<sp/><ref refid="db_8ts_1a7a91d53315374ba3e2598eec34225352" kindref="member">pool</ref>.query(</highlight></codeline>
+<codeline lineno="140"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>`insert<sp/>into<sp/>rooms<sp/>(name,<sp/><ref refid="middleware_2auth_8ts_1a0fc6c254ef91d3c8d5918bba369d35b6" kindref="member">type</ref>,<sp/>capacity)</highlight></codeline>
+<codeline lineno="141"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/>values<sp/>($1,<sp/>$2,<sp/>$3)</highlight></codeline>
+<codeline lineno="142"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/>returning<sp/></highlight><highlight class="keywordtype">id</highlight><highlight class="normal">,</highlight></codeline>
+<codeline lineno="143"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>name,</highlight></codeline>
+<codeline lineno="144"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="middleware_2auth_8ts_1a0fc6c254ef91d3c8d5918bba369d35b6" kindref="member">type</ref>,</highlight></codeline>
+<codeline lineno="145"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>capacity,</highlight></codeline>
+<codeline lineno="146"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>is_archived,</highlight></codeline>
+<codeline lineno="147"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>archived_at,</highlight></codeline>
+<codeline lineno="148"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>archived_by`,</highlight></codeline>
+<codeline lineno="149"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>[name.trim(),<sp/><ref refid="middleware_2auth_8ts_1a0fc6c254ef91d3c8d5918bba369d35b6" kindref="member">type</ref>.trim(),<sp/>capacity]</highlight></codeline>
+<codeline lineno="150"><highlight class="normal"><sp/><sp/><sp/><sp/>);</highlight></codeline>
+<codeline lineno="151"><highlight class="normal"></highlight></codeline>
+<codeline lineno="152"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.status(201).json(insert.rows[0]);</highlight></codeline>
+<codeline lineno="153"><highlight class="normal"><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">catch</highlight><highlight class="normal"><sp/>(err:<sp/>any)<sp/>{</highlight></codeline>
+<codeline lineno="154"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(err?.code<sp/>===<sp/></highlight><highlight class="stringliteral">&apos;23505&apos;</highlight><highlight class="normal">)<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.status(409).json({<sp/>message:<sp/></highlight><highlight class="stringliteral">&apos;Nom<sp/>déjà<sp/>utilisé.&apos;</highlight><highlight class="normal"><sp/>});</highlight></codeline>
+<codeline lineno="155"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(err?.code<sp/>===<sp/></highlight><highlight class="stringliteral">&apos;23514&apos;</highlight><highlight class="normal">)<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.status(400).json({<sp/>message:<sp/></highlight><highlight class="stringliteral">&apos;Capacité<sp/>invalide.&apos;</highlight><highlight class="normal"><sp/>});</highlight></codeline>
+<codeline lineno="156"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>eslint-disable-next-line<sp/>no-console</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="157"><highlight class="normal"><sp/><sp/><sp/><sp/>console.error(err);</highlight></codeline>
+<codeline lineno="158"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.status(500).json({<sp/>message:<sp/></highlight><highlight class="stringliteral">&apos;Erreur<sp/>serveur.&apos;</highlight><highlight class="normal"><sp/>});</highlight></codeline>
+<codeline lineno="159"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="160"><highlight class="normal">});</highlight></codeline>
+<codeline lineno="161"><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline lineno="162"><highlight class="comment">/**</highlight></codeline>
+<codeline lineno="163"><highlight class="comment"><sp/>*<sp/>Schéma<sp/>de<sp/>validation<sp/>Zod<sp/>pour<sp/>la<sp/>modification<sp/>de<sp/>salle</highlight></codeline>
+<codeline lineno="164"><highlight class="comment"><sp/>*<sp/>@type<sp/>{z.ZodObject}</highlight></codeline>
+<codeline lineno="165"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="166" refid="rooms_8ts_1a3644ababb18031b2470289fa98af3c09" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="rooms_8ts_1a3644ababb18031b2470289fa98af3c09" kindref="member">UpdateRoomSchema</ref><sp/>=<sp/>z.object({</highlight></codeline>
+<codeline lineno="167"><highlight class="normal"><sp/><sp/>name:<sp/>z.string().min(1).max(100),</highlight></codeline>
+<codeline lineno="168"><highlight class="normal"><sp/><sp/><ref refid="middleware_2auth_8ts_1a0fc6c254ef91d3c8d5918bba369d35b6" kindref="member">type</ref>:<sp/>z.string().min(1).max(20),</highlight></codeline>
+<codeline lineno="169"><highlight class="normal"><sp/><sp/>capacity:<sp/>z.coerce.number().int().positive(),</highlight></codeline>
+<codeline lineno="170"><highlight class="normal">});</highlight></codeline>
+<codeline lineno="171"><highlight class="normal"></highlight></codeline>
+<codeline lineno="172"><highlight class="normal"><ref refid="rooms_8ts_1af6e1d7cfb2e4636a5b3d041cb2f288d0" kindref="member">roomsRouter</ref>.put(</highlight><highlight class="stringliteral">&apos;/:id&apos;</highlight><highlight class="normal">,<sp/><ref refid="middleware_2auth_8ts_1a11b90aff58d1271277cc8e979cafe62b" kindref="member">requireAuth</ref>,<sp/><ref refid="rbac_8ts_1af339746d649c69549c0799c24da36f2f" kindref="member">requireRole</ref>([</highlight><highlight class="stringliteral">&apos;ra&apos;</highlight><highlight class="normal">]),<sp/>async<sp/>(req,<sp/>res)<sp/>=&gt;<sp/>{</highlight></codeline>
+<codeline lineno="173"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">id</highlight><highlight class="normal"><sp/>=<sp/><ref refid="rooms_8ts_1ae73c0e8a9f8dc21e25ab1af25aedccbc" kindref="member">toInt</ref>(req.params.id);</highlight></codeline>
+<codeline lineno="174"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keywordtype">id</highlight><highlight class="normal"><sp/>===<sp/></highlight><highlight class="keyword">null</highlight><highlight class="normal">)<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.status(400).json({<sp/>message:<sp/></highlight><highlight class="stringliteral">&apos;Identifiant<sp/>invalide.&apos;</highlight><highlight class="normal"><sp/>});</highlight></codeline>
+<codeline lineno="175"><highlight class="normal"></highlight></codeline>
+<codeline lineno="176"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>parsed<sp/>=<sp/><ref refid="rooms_8ts_1a3644ababb18031b2470289fa98af3c09" kindref="member">UpdateRoomSchema</ref>.safeParse(req.body);</highlight></codeline>
+<codeline lineno="177"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!parsed.success)<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.status(400).json({<sp/>message:<sp/></highlight><highlight class="stringliteral">&apos;Payload<sp/>invalide.&apos;</highlight><highlight class="normal"><sp/>});</highlight></codeline>
+<codeline lineno="178"><highlight class="normal"></highlight></codeline>
+<codeline lineno="179"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>{<sp/>name,<sp/><ref refid="middleware_2auth_8ts_1a0fc6c254ef91d3c8d5918bba369d35b6" kindref="member">type</ref>,<sp/>capacity<sp/>}<sp/>=<sp/>parsed.data;</highlight></codeline>
+<codeline lineno="180"><highlight class="normal"></highlight></codeline>
+<codeline lineno="181"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">try</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="182"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>archivedCheck<sp/>=<sp/>await<sp/><ref refid="db_8ts_1a7a91d53315374ba3e2598eec34225352" kindref="member">pool</ref>.query(</highlight></codeline>
+<codeline lineno="183"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>`select<sp/>is_archived,<sp/><ref refid="middleware_2auth_8ts_1a0fc6c254ef91d3c8d5918bba369d35b6" kindref="member">type</ref></highlight></codeline>
+<codeline lineno="184"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/>from<sp/>rooms</highlight></codeline>
+<codeline lineno="185"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/>where<sp/></highlight><highlight class="keywordtype">id</highlight><highlight class="normal"><sp/>=<sp/>$1`,</highlight></codeline>
+<codeline lineno="186"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>[</highlight><highlight class="keywordtype">id</highlight><highlight class="normal">]</highlight></codeline>
+<codeline lineno="187"><highlight class="normal"><sp/><sp/><sp/><sp/>);</highlight></codeline>
+<codeline lineno="188"><highlight class="normal"></highlight></codeline>
+<codeline lineno="189"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(archivedCheck.rowCount<sp/>===<sp/>0)<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.status(404).json({<sp/>message:<sp/></highlight><highlight class="stringliteral">&apos;Salle<sp/>introuvable.&apos;</highlight><highlight class="normal"><sp/>});</highlight></codeline>
+<codeline lineno="190"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(archivedCheck.rows[0]?.is_archived)<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.status(409).json({<sp/>message:<sp/></highlight><highlight class="stringliteral">&apos;Salle<sp/>archivée<sp/>:<sp/>modification<sp/>impossible.&apos;</highlight><highlight class="normal"><sp/>});</highlight></codeline>
+<codeline lineno="191"><highlight class="normal"></highlight></codeline>
+<codeline lineno="192"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>currentType<sp/>=<sp/>archivedCheck.rows[0]?.type;</highlight></codeline>
+<codeline lineno="193"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(currentType<sp/>&amp;&amp;<sp/><ref refid="middleware_2auth_8ts_1a0fc6c254ef91d3c8d5918bba369d35b6" kindref="member">type</ref>.trim().toLowerCase()<sp/>!==<sp/>currentType.trim().toLowerCase())<sp/>{</highlight></codeline>
+<codeline lineno="194"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Le<sp/>type<sp/>change<sp/>—<sp/>vérifier<sp/>qu&apos;aucune<sp/>planification<sp/>active<sp/>n&apos;utilise<sp/>cette<sp/>salle</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="195"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>avec<sp/>un<sp/>cours<sp/>qui<sp/>exige<sp/>l&apos;ancien<sp/>type</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="196"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>typeConflict<sp/>=<sp/>await<sp/><ref refid="db_8ts_1a7a91d53315374ba3e2598eec34225352" kindref="member">pool</ref>.query(</highlight></codeline>
+<codeline lineno="197"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>`SELECT<sp/>1</highlight></codeline>
+<codeline lineno="198"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>FROM<sp/>plannings<sp/>p</highlight></codeline>
+<codeline lineno="199"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>JOIN<sp/>courses<sp/>c<sp/>ON<sp/>c.id<sp/>=<sp/>p.course_id</highlight></codeline>
+<codeline lineno="200"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>WHERE<sp/>p.room_id<sp/>=<sp/>$1</highlight></codeline>
+<codeline lineno="201"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>AND<sp/>p.status<sp/>&lt;&gt;<sp/></highlight><highlight class="stringliteral">&apos;CANCELLED&apos;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="202"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>AND<sp/>LOWER(c.required_room_type)<sp/>=<sp/>LOWER($2)</highlight></codeline>
+<codeline lineno="203"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>LIMIT<sp/>1`,</highlight></codeline>
+<codeline lineno="204"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>[</highlight><highlight class="keywordtype">id</highlight><highlight class="normal">,<sp/>currentType]</highlight></codeline>
+<codeline lineno="205"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>);</highlight></codeline>
+<codeline lineno="206"><highlight class="normal"></highlight></codeline>
+<codeline lineno="207"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>((typeConflict.rowCount<sp/>??<sp/>0)<sp/>&gt;<sp/>0)<sp/>{</highlight></codeline>
+<codeline lineno="208"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.status(409).json({</highlight></codeline>
+<codeline lineno="209"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>message:<sp/>`Impossible<sp/>de<sp/>changer<sp/>le<sp/><ref refid="middleware_2auth_8ts_1a0fc6c254ef91d3c8d5918bba369d35b6" kindref="member">type</ref><sp/>:<sp/>des<sp/>planifications<sp/>actives<sp/>exigent<sp/>une<sp/>salle<sp/>de<sp/><ref refid="middleware_2auth_8ts_1a0fc6c254ef91d3c8d5918bba369d35b6" kindref="member">type</ref><sp/></highlight><highlight class="stringliteral">&quot;${currentType}&quot;</highlight><highlight class="normal">.`</highlight></codeline>
+<codeline lineno="210"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>});</highlight></codeline>
+<codeline lineno="211"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="212"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="213"><highlight class="normal"></highlight></codeline>
+<codeline lineno="214"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>r<sp/>=<sp/>await<sp/><ref refid="db_8ts_1a7a91d53315374ba3e2598eec34225352" kindref="member">pool</ref>.query(</highlight></codeline>
+<codeline lineno="215"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>`update<sp/>rooms</highlight></codeline>
+<codeline lineno="216"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">set</highlight><highlight class="normal"><sp/>name<sp/>=<sp/>$2,</highlight></codeline>
+<codeline lineno="217"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="middleware_2auth_8ts_1a0fc6c254ef91d3c8d5918bba369d35b6" kindref="member">type</ref><sp/>=<sp/>$3,</highlight></codeline>
+<codeline lineno="218"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>capacity<sp/>=<sp/>$4</highlight></codeline>
+<codeline lineno="219"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/>where<sp/></highlight><highlight class="keywordtype">id</highlight><highlight class="normal"><sp/>=<sp/>$1</highlight></codeline>
+<codeline lineno="220"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/>returning<sp/></highlight><highlight class="keywordtype">id</highlight><highlight class="normal">,</highlight></codeline>
+<codeline lineno="221"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>name,</highlight></codeline>
+<codeline lineno="222"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="middleware_2auth_8ts_1a0fc6c254ef91d3c8d5918bba369d35b6" kindref="member">type</ref>,</highlight></codeline>
+<codeline lineno="223"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>capacity,</highlight></codeline>
+<codeline lineno="224"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>is_archived,</highlight></codeline>
+<codeline lineno="225"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>archived_at,</highlight></codeline>
+<codeline lineno="226"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>archived_by`,</highlight></codeline>
+<codeline lineno="227"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>[</highlight><highlight class="keywordtype">id</highlight><highlight class="normal">,<sp/>name.trim(),<sp/><ref refid="middleware_2auth_8ts_1a0fc6c254ef91d3c8d5918bba369d35b6" kindref="member">type</ref>.trim(),<sp/>capacity]</highlight></codeline>
+<codeline lineno="228"><highlight class="normal"><sp/><sp/><sp/><sp/>);</highlight></codeline>
+<codeline lineno="229"><highlight class="normal"></highlight></codeline>
+<codeline lineno="230"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(r.rowCount<sp/>===<sp/>0)<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.status(404).json({<sp/>message:<sp/></highlight><highlight class="stringliteral">&apos;Salle<sp/>introuvable.&apos;</highlight><highlight class="normal"><sp/>});</highlight></codeline>
+<codeline lineno="231"><highlight class="normal"></highlight></codeline>
+<codeline lineno="232"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.json(r.rows[0]);</highlight></codeline>
+<codeline lineno="233"><highlight class="normal"><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">catch</highlight><highlight class="normal"><sp/>(err:<sp/>any)<sp/>{</highlight></codeline>
+<codeline lineno="234"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(err?.code<sp/>===<sp/></highlight><highlight class="stringliteral">&apos;23505&apos;</highlight><highlight class="normal">)<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.status(409).json({<sp/>message:<sp/></highlight><highlight class="stringliteral">&apos;Nom<sp/>déjà<sp/>utilisé.&apos;</highlight><highlight class="normal"><sp/>});</highlight></codeline>
+<codeline lineno="235"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(err?.code<sp/>===<sp/></highlight><highlight class="stringliteral">&apos;23514&apos;</highlight><highlight class="normal">)<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.status(400).json({<sp/>message:<sp/></highlight><highlight class="stringliteral">&apos;Capacité<sp/>invalide.&apos;</highlight><highlight class="normal"><sp/>});</highlight></codeline>
+<codeline lineno="236"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>eslint-disable-next-line<sp/>no-console</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="237"><highlight class="normal"><sp/><sp/><sp/><sp/>console.error(err);</highlight></codeline>
+<codeline lineno="238"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.status(500).json({<sp/>message:<sp/></highlight><highlight class="stringliteral">&apos;Erreur<sp/>serveur.&apos;</highlight><highlight class="normal"><sp/>});</highlight></codeline>
+<codeline lineno="239"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="240"><highlight class="normal">});</highlight></codeline>
+<codeline lineno="241"><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline lineno="242"><highlight class="comment">/**</highlight></codeline>
+<codeline lineno="243"><highlight class="comment"><sp/>*<sp/>Route<sp/>PATCH<sp/>/api/rooms/:id/archive<sp/>-<sp/>Archive<sp/>une<sp/>salle<sp/>(soft<sp/>delete)</highlight></codeline>
+<codeline lineno="244"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="245"><highlight class="comment"><sp/>*<sp/>Règle<sp/>métier<sp/>:<sp/>Une<sp/>salle<sp/>ne<sp/>peut<sp/>être<sp/>archivée<sp/>que<sp/>si<sp/>elle<sp/>n&apos;est<sp/>utilisée</highlight></codeline>
+<codeline lineno="246"><highlight class="comment"><sp/>*<sp/>dans<sp/>aucune<sp/>planification<sp/>active<sp/>(status<sp/>≠<sp/>&apos;CANCELLED&apos;)</highlight></codeline>
+<codeline lineno="247"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="248"><highlight class="comment"><sp/>*<sp/>@route<sp/>PATCH<sp/>/api/rooms/:id/archive</highlight></codeline>
+<codeline lineno="249"><highlight class="comment"><sp/>*<sp/>@access<sp/>RA<sp/>uniquement</highlight></codeline>
+<codeline lineno="250"><highlight class="comment"><sp/>*<sp/>@param<sp/>{number}<sp/>req.params.id<sp/>-<sp/>ID<sp/>de<sp/>la<sp/>salle</highlight></codeline>
+<codeline lineno="251"><highlight class="comment"><sp/>*<sp/>@returns<sp/>{Object}<sp/>200<sp/>-<sp/>Salle<sp/>archivée</highlight></codeline>
+<codeline lineno="252"><highlight class="comment"><sp/>*<sp/>@returns<sp/>{Object}<sp/>400<sp/>-<sp/>ID<sp/>invalide</highlight></codeline>
+<codeline lineno="253"><highlight class="comment"><sp/>*<sp/>@returns<sp/>{Object}<sp/>404<sp/>-<sp/>Salle<sp/>introuvable</highlight></codeline>
+<codeline lineno="254"><highlight class="comment"><sp/>*<sp/>@returns<sp/>{Object}<sp/>409<sp/>-<sp/>Salle<sp/>utilisée<sp/>dans<sp/>planification<sp/>active</highlight></codeline>
+<codeline lineno="255"><highlight class="comment"><sp/>*<sp/>@returns<sp/>{Object}<sp/>500<sp/>-<sp/>Erreur<sp/>serveur</highlight></codeline>
+<codeline lineno="256"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="257"><highlight class="normal"><ref refid="rooms_8ts_1af6e1d7cfb2e4636a5b3d041cb2f288d0" kindref="member">roomsRouter</ref>.patch(</highlight><highlight class="stringliteral">&apos;/:id/archive&apos;</highlight><highlight class="normal">,<sp/><ref refid="middleware_2auth_8ts_1a11b90aff58d1271277cc8e979cafe62b" kindref="member">requireAuth</ref>,<sp/><ref refid="rbac_8ts_1af339746d649c69549c0799c24da36f2f" kindref="member">requireRole</ref>([</highlight><highlight class="stringliteral">&apos;ra&apos;</highlight><highlight class="normal">]),<sp/>async<sp/>(req,<sp/>res)<sp/>=&gt;<sp/>{</highlight></codeline>
+<codeline lineno="258"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">id</highlight><highlight class="normal"><sp/>=<sp/><ref refid="rooms_8ts_1ae73c0e8a9f8dc21e25ab1af25aedccbc" kindref="member">toInt</ref>(req.params.id);</highlight></codeline>
+<codeline lineno="259"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keywordtype">id</highlight><highlight class="normal"><sp/>===<sp/></highlight><highlight class="keyword">null</highlight><highlight class="normal">)<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.status(400).json({<sp/>message:<sp/></highlight><highlight class="stringliteral">&apos;Identifiant<sp/>invalide.&apos;</highlight><highlight class="normal"><sp/>});</highlight></codeline>
+<codeline lineno="260"><highlight class="normal"></highlight></codeline>
+<codeline lineno="261"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>archivedBy<sp/>=<sp/>req.user?.id<sp/>??<sp/></highlight><highlight class="keyword">null</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="262"><highlight class="normal"></highlight></codeline>
+<codeline lineno="263"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">try</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="264"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Vérifier<sp/>si<sp/>la<sp/>salle<sp/>est<sp/>utilisée<sp/>dans<sp/>une<sp/>planification<sp/>non<sp/>annulée</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="265"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>usageCheck<sp/>=<sp/>await<sp/><ref refid="db_8ts_1a7a91d53315374ba3e2598eec34225352" kindref="member">pool</ref>.query(</highlight></codeline>
+<codeline lineno="266"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>`SELECT<sp/>1<sp/></highlight></codeline>
+<codeline lineno="267"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/>FROM<sp/>plannings<sp/></highlight></codeline>
+<codeline lineno="268"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/>WHERE<sp/>room_id<sp/>=<sp/>$1<sp/></highlight></codeline>
+<codeline lineno="269"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>AND<sp/>status<sp/>&lt;&gt;<sp/></highlight><highlight class="stringliteral">&apos;CANCELLED&apos;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="270"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/>LIMIT<sp/>1`,</highlight></codeline>
+<codeline lineno="271"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>[</highlight><highlight class="keywordtype">id</highlight><highlight class="normal">]</highlight></codeline>
+<codeline lineno="272"><highlight class="normal"><sp/><sp/><sp/><sp/>);</highlight></codeline>
+<codeline lineno="273"><highlight class="normal"></highlight></codeline>
+<codeline lineno="274"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>((usageCheck.rowCount<sp/>??<sp/>0)<sp/>&gt;<sp/>0)<sp/>{</highlight></codeline>
+<codeline lineno="275"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.status(409).json({<sp/></highlight></codeline>
+<codeline lineno="276"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>message:<sp/></highlight><highlight class="stringliteral">&apos;Impossible<sp/>:<sp/>cette<sp/>salle<sp/>est<sp/>utilisée<sp/>dans<sp/>une<sp/>planification<sp/>active.&apos;</highlight><highlight class="normal"><sp/></highlight></codeline>
+<codeline lineno="277"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>});</highlight></codeline>
+<codeline lineno="278"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="279"><highlight class="normal"></highlight></codeline>
+<codeline lineno="280"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>r<sp/>=<sp/>await<sp/><ref refid="db_8ts_1a7a91d53315374ba3e2598eec34225352" kindref="member">pool</ref>.query(</highlight></codeline>
+<codeline lineno="281"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>`update<sp/>rooms</highlight></codeline>
+<codeline lineno="282"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">set</highlight><highlight class="normal"><sp/>is_archived<sp/>=<sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">,</highlight></codeline>
+<codeline lineno="283"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>archived_at<sp/>=<sp/>now(),</highlight></codeline>
+<codeline lineno="284"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>archived_by<sp/>=<sp/>$2</highlight></codeline>
+<codeline lineno="285"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/>where<sp/></highlight><highlight class="keywordtype">id</highlight><highlight class="normal"><sp/>=<sp/>$1</highlight></codeline>
+<codeline lineno="286"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>and<sp/>is_archived<sp/>=<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="287"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/>returning<sp/></highlight><highlight class="keywordtype">id</highlight><highlight class="normal">,</highlight></codeline>
+<codeline lineno="288"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>name,</highlight></codeline>
+<codeline lineno="289"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="middleware_2auth_8ts_1a0fc6c254ef91d3c8d5918bba369d35b6" kindref="member">type</ref>,</highlight></codeline>
+<codeline lineno="290"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>capacity,</highlight></codeline>
+<codeline lineno="291"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>is_archived,</highlight></codeline>
+<codeline lineno="292"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>archived_at,</highlight></codeline>
+<codeline lineno="293"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>archived_by`,</highlight></codeline>
+<codeline lineno="294"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>[</highlight><highlight class="keywordtype">id</highlight><highlight class="normal">,<sp/>archivedBy]</highlight></codeline>
+<codeline lineno="295"><highlight class="normal"><sp/><sp/><sp/><sp/>);</highlight></codeline>
+<codeline lineno="296"><highlight class="normal"></highlight></codeline>
+<codeline lineno="297"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(r.rowCount<sp/>===<sp/>0)<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.status(404).json({<sp/>message:<sp/></highlight><highlight class="stringliteral">&apos;Salle<sp/>introuvable.&apos;</highlight><highlight class="normal"><sp/>});</highlight></codeline>
+<codeline lineno="298"><highlight class="normal"></highlight></codeline>
+<codeline lineno="299"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.json(r.rows[0]);</highlight></codeline>
+<codeline lineno="300"><highlight class="normal"><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">catch</highlight><highlight class="normal"><sp/>(err:<sp/>any)<sp/>{</highlight></codeline>
+<codeline lineno="301"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>eslint-disable-next-line<sp/>no-console</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="302"><highlight class="normal"><sp/><sp/><sp/><sp/>console.error(err);</highlight></codeline>
+<codeline lineno="303"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.status(500).json({<sp/>message:<sp/></highlight><highlight class="stringliteral">&apos;Erreur<sp/>serveur.&apos;</highlight><highlight class="normal"><sp/>});</highlight></codeline>
+<codeline lineno="304"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="305"><highlight class="normal">});</highlight></codeline>
+<codeline lineno="306"><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline lineno="307"><highlight class="comment">/**</highlight></codeline>
+<codeline lineno="308"><highlight class="comment"><sp/>*<sp/>Route<sp/>PATCH<sp/>/api/rooms/:id/unarchive<sp/>-<sp/>Désarchive<sp/>une<sp/>salle</highlight></codeline>
+<codeline lineno="309"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="310"><highlight class="comment"><sp/>*<sp/>@route<sp/>PATCH<sp/>/api/rooms/:id/unarchive</highlight></codeline>
+<codeline lineno="311"><highlight class="comment"><sp/>*<sp/>@access<sp/>RA<sp/>uniquement</highlight></codeline>
+<codeline lineno="312"><highlight class="comment"><sp/>*<sp/>@param<sp/>{number}<sp/>req.params.id<sp/>-<sp/>ID<sp/>de<sp/>la<sp/>salle</highlight></codeline>
+<codeline lineno="313"><highlight class="comment"><sp/>*<sp/>@returns<sp/>{Object}<sp/>200<sp/>-<sp/>Salle<sp/>désarchivée</highlight></codeline>
+<codeline lineno="314"><highlight class="comment"><sp/>*<sp/>@returns<sp/>{Object}<sp/>400<sp/>-<sp/>ID<sp/>invalide</highlight></codeline>
+<codeline lineno="315"><highlight class="comment"><sp/>*<sp/>@returns<sp/>{Object}<sp/>404<sp/>-<sp/>Salle<sp/>introuvable<sp/>ou<sp/>non<sp/>archivée</highlight></codeline>
+<codeline lineno="316"><highlight class="comment"><sp/>*<sp/>@returns<sp/>{Object}<sp/>500<sp/>-<sp/>Erreur<sp/>serveur</highlight></codeline>
+<codeline lineno="317"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="318"><highlight class="normal"><ref refid="rooms_8ts_1af6e1d7cfb2e4636a5b3d041cb2f288d0" kindref="member">roomsRouter</ref>.patch(</highlight><highlight class="stringliteral">&apos;/:id/unarchive&apos;</highlight><highlight class="normal">,<sp/><ref refid="middleware_2auth_8ts_1a11b90aff58d1271277cc8e979cafe62b" kindref="member">requireAuth</ref>,<sp/><ref refid="rbac_8ts_1af339746d649c69549c0799c24da36f2f" kindref="member">requireRole</ref>([</highlight><highlight class="stringliteral">&apos;ra&apos;</highlight><highlight class="normal">]),<sp/>async<sp/>(req,<sp/>res)<sp/>=&gt;<sp/>{</highlight></codeline>
+<codeline lineno="319"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">id</highlight><highlight class="normal"><sp/>=<sp/><ref refid="rooms_8ts_1ae73c0e8a9f8dc21e25ab1af25aedccbc" kindref="member">toInt</ref>(req.params.id);</highlight></codeline>
+<codeline lineno="320"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keywordtype">id</highlight><highlight class="normal"><sp/>===<sp/></highlight><highlight class="keyword">null</highlight><highlight class="normal">)<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.status(400).json({<sp/>message:<sp/></highlight><highlight class="stringliteral">&apos;Identifiant<sp/>invalide.&apos;</highlight><highlight class="normal"><sp/>});</highlight></codeline>
+<codeline lineno="321"><highlight class="normal"></highlight></codeline>
+<codeline lineno="322"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">try</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="323"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>r<sp/>=<sp/>await<sp/><ref refid="db_8ts_1a7a91d53315374ba3e2598eec34225352" kindref="member">pool</ref>.query(</highlight></codeline>
+<codeline lineno="324"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>`update<sp/>rooms</highlight></codeline>
+<codeline lineno="325"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">set</highlight><highlight class="normal"><sp/>is_archived<sp/>=<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">,</highlight></codeline>
+<codeline lineno="326"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>archived_at<sp/>=<sp/></highlight><highlight class="keyword">null</highlight><highlight class="normal">,</highlight></codeline>
+<codeline lineno="327"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>archived_by<sp/>=<sp/></highlight><highlight class="keyword">null</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="328"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/>where<sp/></highlight><highlight class="keywordtype">id</highlight><highlight class="normal"><sp/>=<sp/>$1</highlight></codeline>
+<codeline lineno="329"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>and<sp/>is_archived<sp/>=<sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="330"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/>returning<sp/></highlight><highlight class="keywordtype">id</highlight><highlight class="normal">,</highlight></codeline>
+<codeline lineno="331"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>name,</highlight></codeline>
+<codeline lineno="332"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="middleware_2auth_8ts_1a0fc6c254ef91d3c8d5918bba369d35b6" kindref="member">type</ref>,</highlight></codeline>
+<codeline lineno="333"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>capacity,</highlight></codeline>
+<codeline lineno="334"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>is_archived,</highlight></codeline>
+<codeline lineno="335"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>archived_at,</highlight></codeline>
+<codeline lineno="336"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>archived_by`,</highlight></codeline>
+<codeline lineno="337"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>[</highlight><highlight class="keywordtype">id</highlight><highlight class="normal">]</highlight></codeline>
+<codeline lineno="338"><highlight class="normal"><sp/><sp/><sp/><sp/>);</highlight></codeline>
+<codeline lineno="339"><highlight class="normal"></highlight></codeline>
+<codeline lineno="340"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(r.rowCount<sp/>===<sp/>0)<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.status(404).json({<sp/>message:<sp/></highlight><highlight class="stringliteral">&apos;Salle<sp/>introuvable<sp/>ou<sp/>non<sp/>archivée.&apos;</highlight><highlight class="normal"><sp/>});</highlight></codeline>
+<codeline lineno="341"><highlight class="normal"></highlight></codeline>
+<codeline lineno="342"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.json(r.rows[0]);</highlight></codeline>
+<codeline lineno="343"><highlight class="normal"><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">catch</highlight><highlight class="normal"><sp/>(err:<sp/>any)<sp/>{</highlight></codeline>
+<codeline lineno="344"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>eslint-disable-next-line<sp/>no-console</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="345"><highlight class="normal"><sp/><sp/><sp/><sp/>console.error(</highlight><highlight class="stringliteral">&apos;[PATCH<sp/>/rooms/:id/unarchive]<sp/>error:&apos;</highlight><highlight class="normal">,<sp/>err);</highlight></codeline>
+<codeline lineno="346"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.status(500).json({<sp/>message:<sp/></highlight><highlight class="stringliteral">&apos;Erreur<sp/>serveur<sp/>lors<sp/>de<sp/>la<sp/>désarchivage.&apos;</highlight><highlight class="normal"><sp/>});</highlight></codeline>
+<codeline lineno="347"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="348"><highlight class="normal">});</highlight></codeline>
+<codeline lineno="349"><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline lineno="350"><highlight class="comment">/**</highlight></codeline>
+<codeline lineno="351"><highlight class="comment"><sp/>*<sp/>Route<sp/>DELETE<sp/>/api/rooms/:id<sp/>-<sp/>Suppression<sp/>dure<sp/>interdite</highlight></codeline>
+<codeline lineno="352"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="353"><highlight class="comment"><sp/>*<sp/>La<sp/>suppression<sp/>dure<sp/>est<sp/>désactivée<sp/>pour<sp/>préserver<sp/>l&apos;intégrité<sp/>des<sp/>données.</highlight></codeline>
+<codeline lineno="354"><highlight class="comment"><sp/>*<sp/>Utilisez<sp/>PATCH<sp/>/api/rooms/:id/archive<sp/>pour<sp/>archiver<sp/>une<sp/>salle<sp/>(soft<sp/>delete).</highlight></codeline>
+<codeline lineno="355"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="356"><highlight class="comment"><sp/>*<sp/>@route<sp/>DELETE<sp/>/api/rooms/:id</highlight></codeline>
+<codeline lineno="357"><highlight class="comment"><sp/>*<sp/>@access<sp/>RA<sp/>uniquement</highlight></codeline>
+<codeline lineno="358"><highlight class="comment"><sp/>*<sp/>@returns<sp/>{Object}<sp/>405<sp/>-<sp/>Méthode<sp/>non<sp/>autorisée</highlight></codeline>
+<codeline lineno="359"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="360"><highlight class="normal"><ref refid="rooms_8ts_1af6e1d7cfb2e4636a5b3d041cb2f288d0" kindref="member">roomsRouter</ref>.delete(</highlight><highlight class="stringliteral">&apos;/:id&apos;</highlight><highlight class="normal">,<sp/><ref refid="middleware_2auth_8ts_1a11b90aff58d1271277cc8e979cafe62b" kindref="member">requireAuth</ref>,<sp/><ref refid="rbac_8ts_1af339746d649c69549c0799c24da36f2f" kindref="member">requireRole</ref>([</highlight><highlight class="stringliteral">&apos;ra&apos;</highlight><highlight class="normal">]),<sp/>async<sp/>(req,<sp/>res)<sp/>=&gt;<sp/>{</highlight></codeline>
+<codeline lineno="361"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.status(405).json({<sp/>message:<sp/></highlight><highlight class="stringliteral">&quot;Méthode<sp/>non<sp/>autorisée.<sp/>Utilisez<sp/>l&apos;archivage.&quot;</highlight><highlight class="normal"><sp/>});</highlight></codeline>
+<codeline lineno="362"><highlight class="normal">});</highlight></codeline>
+    </programlisting>
+    <location file="src/routes/rooms.ts"/>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,138 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.1" xml:lang="fr">
+  <compounddef id="index_8ts" kind="file" language="Javascript">
+    <compoundname>index.ts</compoundname>
+    <briefdescription>
+<para>@description Point d&apos;entrée principal de l&apos;application avec gestion globale des erreurs </para>
+    </briefdescription>
+    <detaileddescription>
+<para>Ce fichier est le premier à être exécuté au démarrage de l&apos;application. Il configure les gestionnaires d&apos;erreurs globaux avant de charger le serveur principal.</para>
+<para>Fonctionnalités :<itemizedlist>
+<listitem><para>Capture des exceptions non gérées (uncaughtException)</para>
+</listitem><listitem><para>Capture des promesses rejetées non gérées (unhandledRejection)</para>
+</listitem><listitem><para>Chargement sécurisé du serveur principal avec gestion d&apos;erreurs</para>
+</listitem><listitem><para>Affichage détaillé des erreurs pour faciliter le débogage</para>
+</listitem></itemizedlist>
+</para>
+<para>Flux de démarrage :<orderedlist>
+<listitem><para>Configuration des gestionnaires d&apos;erreurs globaux</para>
+</listitem><listitem><para>Chargement dynamique de main.js (serveur HTTP)</para>
+</listitem><listitem><para>En cas d&apos;erreur : affichage détaillé et arrêt propre du processus</para>
+</listitem></orderedlist>
+</para>
+<para>Sécurité :<itemizedlist>
+<listitem><para>Arrêt immédiat du processus en cas d&apos;erreur critique (exit code 1)</para>
+</listitem><listitem><para>Logging complet des erreurs avec stack trace</para>
+</listitem><listitem><para>Gestion spéciale des erreurs de validation Zod/env </para>
+</listitem></itemizedlist>
+</para>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="comment">/**</highlight></codeline>
+<codeline lineno="2"><highlight class="comment"><sp/>*<sp/>@file<sp/>index.ts</highlight></codeline>
+<codeline lineno="3"><highlight class="comment"><sp/>*<sp/>@description<sp/>Point<sp/>d&apos;entrée<sp/>principal<sp/>de<sp/>l&apos;application<sp/>avec<sp/>gestion<sp/>globale<sp/>des<sp/>erreurs</highlight></codeline>
+<codeline lineno="4"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="5"><highlight class="comment"><sp/>*<sp/>Ce<sp/>fichier<sp/>est<sp/>le<sp/>premier<sp/>à<sp/>être<sp/>exécuté<sp/>au<sp/>démarrage<sp/>de<sp/>l&apos;application.</highlight></codeline>
+<codeline lineno="6"><highlight class="comment"><sp/>*<sp/>Il<sp/>configure<sp/>les<sp/>gestionnaires<sp/>d&apos;erreurs<sp/>globaux<sp/>avant<sp/>de<sp/>charger<sp/>le<sp/>serveur<sp/>principal.</highlight></codeline>
+<codeline lineno="7"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="8"><highlight class="comment"><sp/>*<sp/>Fonctionnalités<sp/>:</highlight></codeline>
+<codeline lineno="9"><highlight class="comment"><sp/>*<sp/>-<sp/>Capture<sp/>des<sp/>exceptions<sp/>non<sp/>gérées<sp/>(uncaughtException)</highlight></codeline>
+<codeline lineno="10"><highlight class="comment"><sp/>*<sp/>-<sp/>Capture<sp/>des<sp/>promesses<sp/>rejetées<sp/>non<sp/>gérées<sp/>(unhandledRejection)</highlight></codeline>
+<codeline lineno="11"><highlight class="comment"><sp/>*<sp/>-<sp/>Chargement<sp/>sécurisé<sp/>du<sp/>serveur<sp/>principal<sp/>avec<sp/>gestion<sp/>d&apos;erreurs</highlight></codeline>
+<codeline lineno="12"><highlight class="comment"><sp/>*<sp/>-<sp/>Affichage<sp/>détaillé<sp/>des<sp/>erreurs<sp/>pour<sp/>faciliter<sp/>le<sp/>débogage</highlight></codeline>
+<codeline lineno="13"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="14"><highlight class="comment"><sp/>*<sp/>Flux<sp/>de<sp/>démarrage<sp/>:</highlight></codeline>
+<codeline lineno="15"><highlight class="comment"><sp/>*<sp/>1.<sp/>Configuration<sp/>des<sp/>gestionnaires<sp/>d&apos;erreurs<sp/>globaux</highlight></codeline>
+<codeline lineno="16"><highlight class="comment"><sp/>*<sp/>2.<sp/>Chargement<sp/>dynamique<sp/>de<sp/>main.js<sp/>(serveur<sp/>HTTP)</highlight></codeline>
+<codeline lineno="17"><highlight class="comment"><sp/>*<sp/>3.<sp/>En<sp/>cas<sp/>d&apos;erreur<sp/>:<sp/>affichage<sp/>détaillé<sp/>et<sp/>arrêt<sp/>propre<sp/>du<sp/>processus</highlight></codeline>
+<codeline lineno="18"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="19"><highlight class="comment"><sp/>*<sp/>Sécurité<sp/>:</highlight></codeline>
+<codeline lineno="20"><highlight class="comment"><sp/>*<sp/>-<sp/>Arrêt<sp/>immédiat<sp/>du<sp/>processus<sp/>en<sp/>cas<sp/>d&apos;erreur<sp/>critique<sp/>(exit<sp/>code<sp/>1)</highlight></codeline>
+<codeline lineno="21"><highlight class="comment"><sp/>*<sp/>-<sp/>Logging<sp/>complet<sp/>des<sp/>erreurs<sp/>avec<sp/>stack<sp/>trace</highlight></codeline>
+<codeline lineno="22"><highlight class="comment"><sp/>*<sp/>-<sp/>Gestion<sp/>spéciale<sp/>des<sp/>erreurs<sp/>de<sp/>validation<sp/>Zod/env</highlight></codeline>
+<codeline lineno="23"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="24"><highlight class="comment"><sp/>*<sp/>@module<sp/>index</highlight></codeline>
+<codeline lineno="25"><highlight class="comment"><sp/>*<sp/>@requires<sp/>./main</highlight></codeline>
+<codeline lineno="26"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="27"><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline lineno="28"><highlight class="comment">/**</highlight></codeline>
+<codeline lineno="29"><highlight class="comment"><sp/>*<sp/>Gestionnaire<sp/>d&apos;exceptions<sp/>non<sp/>capturées</highlight></codeline>
+<codeline lineno="30"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="31"><highlight class="comment"><sp/>*<sp/>Capture<sp/>toutes<sp/>les<sp/>exceptions<sp/>JavaScript<sp/>qui<sp/>ne<sp/>sont<sp/>pas<sp/>gérées<sp/>par<sp/>un<sp/>try/catch.</highlight></codeline>
+<codeline lineno="32"><highlight class="comment"><sp/>*<sp/>En<sp/>cas<sp/>d&apos;exception<sp/>non<sp/>gérée,<sp/>l&apos;application<sp/>affiche<sp/>l&apos;erreur<sp/>complète<sp/>et<sp/>s&apos;arrête</highlight></codeline>
+<codeline lineno="33"><highlight class="comment"><sp/>*<sp/>pour<sp/>éviter<sp/>un<sp/>état<sp/>instable.</highlight></codeline>
+<codeline lineno="34"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="35"><highlight class="comment"><sp/>*<sp/>Exemples<sp/>d&apos;exceptions<sp/>capturées<sp/>:</highlight></codeline>
+<codeline lineno="36"><highlight class="comment"><sp/>*<sp/>-<sp/>Erreurs<sp/>de<sp/>syntaxe<sp/>dans<sp/>le<sp/>code</highlight></codeline>
+<codeline lineno="37"><highlight class="comment"><sp/>*<sp/>-<sp/>Erreurs<sp/>de<sp/>référence<sp/>(variable<sp/>non<sp/>définie)</highlight></codeline>
+<codeline lineno="38"><highlight class="comment"><sp/>*<sp/>-<sp/>Erreurs<sp/>de<sp/>type<sp/>(appel<sp/>de<sp/>méthode<sp/>sur<sp/>undefined)</highlight></codeline>
+<codeline lineno="39"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="40"><highlight class="comment"><sp/>*<sp/>@param<sp/>{Error}<sp/>err<sp/>-<sp/>L&apos;exception<sp/>non<sp/>capturée</highlight></codeline>
+<codeline lineno="41"><highlight class="comment"><sp/>*<sp/>@returns<sp/>{void}</highlight></codeline>
+<codeline lineno="42"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="43"><highlight class="normal">process.on(</highlight><highlight class="stringliteral">&quot;uncaughtException&quot;</highlight><highlight class="normal">,<sp/>(err:<sp/>any)<sp/>=&gt;<sp/>{</highlight></codeline>
+<codeline lineno="44"><highlight class="normal"><sp/><sp/>console.error(</highlight><highlight class="stringliteral">&quot;[uncaughtException]&quot;</highlight><highlight class="normal">,<sp/>err);</highlight></codeline>
+<codeline lineno="45"><highlight class="normal"><sp/><sp/>console.error(</highlight><highlight class="stringliteral">&quot;[uncaughtException<sp/>stack]&quot;</highlight><highlight class="normal">,<sp/>err?.stack);</highlight></codeline>
+<codeline lineno="46"><highlight class="normal"><sp/><sp/>process.exit(1);</highlight></codeline>
+<codeline lineno="47"><highlight class="normal">});</highlight></codeline>
+<codeline lineno="48"><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline lineno="49"><highlight class="comment">/**</highlight></codeline>
+<codeline lineno="50"><highlight class="comment"><sp/>*<sp/>Gestionnaire<sp/>de<sp/>promesses<sp/>rejetées<sp/>non<sp/>gérées</highlight></codeline>
+<codeline lineno="51"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="52"><highlight class="comment"><sp/>*<sp/>Capture<sp/>toutes<sp/>les<sp/>promesses<sp/>qui<sp/>sont<sp/>rejetées<sp/>sans<sp/>.catch()<sp/>ou<sp/>try/catch.</highlight></codeline>
+<codeline lineno="53"><highlight class="comment"><sp/>*<sp/>En<sp/>cas<sp/>de<sp/>promesse<sp/>rejetée<sp/>non<sp/>gérée,<sp/>l&apos;application<sp/>affiche<sp/>l&apos;erreur<sp/>et<sp/>s&apos;arrête</highlight></codeline>
+<codeline lineno="54"><highlight class="comment"><sp/>*<sp/>pour<sp/>éviter<sp/>un<sp/>état<sp/>instable.</highlight></codeline>
+<codeline lineno="55"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="56"><highlight class="comment"><sp/>*<sp/>Exemples<sp/>de<sp/>rejets<sp/>capturés<sp/>:</highlight></codeline>
+<codeline lineno="57"><highlight class="comment"><sp/>*<sp/>-<sp/>Requêtes<sp/>HTTP<sp/>échouées<sp/>sans<sp/>gestion<sp/>d&apos;erreur</highlight></codeline>
+<codeline lineno="58"><highlight class="comment"><sp/>*<sp/>-<sp/>Requêtes<sp/>de<sp/>base<sp/>de<sp/>données<sp/>échouées<sp/>sans<sp/>.catch()</highlight></codeline>
+<codeline lineno="59"><highlight class="comment"><sp/>*<sp/>-<sp/>Erreurs<sp/>dans<sp/>les<sp/>fonctions<sp/>async<sp/>sans<sp/>try/catch</highlight></codeline>
+<codeline lineno="60"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="61"><highlight class="comment"><sp/>*<sp/>@param<sp/>{any}<sp/>reason<sp/>-<sp/>La<sp/>raison<sp/>du<sp/>rejet<sp/>de<sp/>la<sp/>promesse</highlight></codeline>
+<codeline lineno="62"><highlight class="comment"><sp/>*<sp/>@returns<sp/>{void}</highlight></codeline>
+<codeline lineno="63"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="64"><highlight class="normal">process.on(</highlight><highlight class="stringliteral">&quot;unhandledRejection&quot;</highlight><highlight class="normal">,<sp/>(reason:<sp/>any)<sp/>=&gt;<sp/>{</highlight></codeline>
+<codeline lineno="65"><highlight class="normal"><sp/><sp/>console.error(</highlight><highlight class="stringliteral">&quot;[unhandledRejection]&quot;</highlight><highlight class="normal">,<sp/>reason);</highlight></codeline>
+<codeline lineno="66"><highlight class="normal"><sp/><sp/>console.error(</highlight><highlight class="stringliteral">&quot;[unhandledRejection<sp/>stack]&quot;</highlight><highlight class="normal">,<sp/>(reason<sp/>as<sp/>any)?.stack);</highlight></codeline>
+<codeline lineno="67"><highlight class="normal"><sp/><sp/>process.exit(1);</highlight></codeline>
+<codeline lineno="68"><highlight class="normal">});</highlight></codeline>
+<codeline lineno="69"><highlight class="normal"></highlight></codeline>
+<codeline lineno="70"><highlight class="normal">console.log(</highlight><highlight class="stringliteral">&quot;[boot]<sp/>starting<sp/>bootstrap...&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="71"><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline lineno="72"><highlight class="comment">/**</highlight></codeline>
+<codeline lineno="73"><highlight class="comment"><sp/>*<sp/>Fonction<sp/>de<sp/>démarrage<sp/>asynchrone<sp/>de<sp/>l&apos;application</highlight></codeline>
+<codeline lineno="74"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="75"><highlight class="comment"><sp/>*<sp/>Cette<sp/>IIFE<sp/>(Immediately<sp/>Invoked<sp/>Function<sp/>Expression)<sp/>charge<sp/>le<sp/>serveur<sp/>principal</highlight></codeline>
+<codeline lineno="76"><highlight class="comment"><sp/>*<sp/>de<sp/>manière<sp/>asynchrone<sp/>avec<sp/>une<sp/>gestion<sp/>d&apos;erreurs<sp/>complète.</highlight></codeline>
+<codeline lineno="77"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="78"><highlight class="comment"><sp/>*<sp/>Flux<sp/>de<sp/>démarrage<sp/>:</highlight></codeline>
+<codeline lineno="79"><highlight class="comment"><sp/>*<sp/>1.<sp/>Import<sp/>dynamique<sp/>de<sp/>main.js<sp/>(permet<sp/>de<sp/>capturer<sp/>les<sp/>erreurs<sp/>d&apos;import)</highlight></codeline>
+<codeline lineno="80"><highlight class="comment"><sp/>*<sp/>2.<sp/>Si<sp/>succès<sp/>:<sp/>le<sp/>serveur<sp/>HTTP<sp/>démarre<sp/>et<sp/>écoute<sp/>sur<sp/>le<sp/>port<sp/>configuré</highlight></codeline>
+<codeline lineno="81"><highlight class="comment"><sp/>*<sp/>3.<sp/>Si<sp/>échec<sp/>:<sp/>affichage<sp/>détaillé<sp/>de<sp/>l&apos;erreur<sp/>et<sp/>arrêt<sp/>du<sp/>processus</highlight></codeline>
+<codeline lineno="82"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="83"><highlight class="comment"><sp/>*<sp/>Gestion<sp/>d&apos;erreurs<sp/>spéciale<sp/>:</highlight></codeline>
+<codeline lineno="84"><highlight class="comment"><sp/>*<sp/>-<sp/>Affichage<sp/>de<sp/>la<sp/>stack<sp/>trace<sp/>complète</highlight></codeline>
+<codeline lineno="85"><highlight class="comment"><sp/>*<sp/>-<sp/>Affichage<sp/>des<sp/>propriétés<sp/>de<sp/>l&apos;objet<sp/>d&apos;erreur<sp/>(utile<sp/>pour<sp/>Zod)</highlight></codeline>
+<codeline lineno="86"><highlight class="comment"><sp/>*<sp/>-<sp/>Tentative<sp/>de<sp/>sérialisation<sp/>JSON<sp/>de<sp/>l&apos;erreur</highlight></codeline>
+<codeline lineno="87"><highlight class="comment"><sp/>*<sp/>-<sp/>Exit<sp/>code<sp/>1<sp/>pour<sp/>indiquer<sp/>une<sp/>erreur<sp/>au<sp/>système<sp/>d&apos;exploitation</highlight></codeline>
+<codeline lineno="88"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="89"><highlight class="comment"><sp/>*<sp/>@async</highlight></codeline>
+<codeline lineno="90"><highlight class="comment"><sp/>*<sp/>@returns<sp/>{Promise&lt;void&gt;}</highlight></codeline>
+<codeline lineno="91"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="92"><highlight class="normal">(async<sp/>()<sp/>=&gt;<sp/>{</highlight></codeline>
+<codeline lineno="93"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">try</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="94"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Charge<sp/>le<sp/>vrai<sp/>serveur<sp/>seulement<sp/>ici<sp/>(pour<sp/>catcher<sp/>les<sp/>erreurs<sp/>d&apos;import/env)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="95"><highlight class="normal"><sp/><sp/><sp/><sp/>await<sp/></highlight><highlight class="keyword">import</highlight><highlight class="normal">(</highlight><highlight class="stringliteral">&quot;./main.js&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="96"><highlight class="normal"><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">catch</highlight><highlight class="normal"><sp/>(e:<sp/>any)<sp/>{</highlight></codeline>
+<codeline lineno="97"><highlight class="normal"><sp/><sp/><sp/><sp/>console.error(</highlight><highlight class="stringliteral">&quot;[boot]<sp/>failed<sp/>to<sp/>start:&quot;</highlight><highlight class="normal">,<sp/>e);</highlight></codeline>
+<codeline lineno="98"><highlight class="normal"><sp/><sp/><sp/><sp/>console.error(</highlight><highlight class="stringliteral">&quot;[boot]<sp/>stack:&quot;</highlight><highlight class="normal">,<sp/>e?.stack);</highlight></codeline>
+<codeline lineno="99"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Si<sp/>c&apos;est<sp/>un<sp/>objet<sp/>(erreur<sp/>Zod/env),<sp/>on<sp/>force<sp/>l&apos;affichage<sp/>des<sp/>détails</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="100"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">try</highlight><highlight class="normal"><sp/>{<sp/>console.error(</highlight><highlight class="stringliteral">&quot;[boot]<sp/>keys:&quot;</highlight><highlight class="normal">,<sp/>Object.getOwnPropertyNames(e<sp/>??<sp/>{}));<sp/>}<sp/></highlight><highlight class="keywordflow">catch</highlight><highlight class="normal"><sp/>{}</highlight></codeline>
+<codeline lineno="101"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">try</highlight><highlight class="normal"><sp/>{<sp/>console.error(</highlight><highlight class="stringliteral">&quot;[boot]<sp/>json:&quot;</highlight><highlight class="normal">,<sp/>JSON.stringify(e));<sp/>}<sp/></highlight><highlight class="keywordflow">catch</highlight><highlight class="normal"><sp/>{}</highlight></codeline>
+<codeline lineno="102"><highlight class="normal"><sp/><sp/><sp/><sp/>process.exit(1);</highlight></codeline>
+<codeline lineno="103"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="104"><highlight class="normal">})();</highlight></codeline>
+    </programlisting>
+    <location file="src/index.ts"/>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,795 @@
+\documentclass[12pt,a4paper,twoside]{report}
+
+%═══════════════════════════════════════════════════════════════════════════
+% PACKAGES ET CONFIGURATION
+%═══════════════════════════════════════════════════════════════════════════
+
+% Encodage et langue
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+
+% Mise en page
+\usepackage[top=2.5cm, bottom=2.5cm, left=3cm, right=2.5cm]{geometry}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tocloft}
+
+% Graphiques et couleurs
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{float}
+
+% Tableaux
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{booktabs}
+
+% Listes
+\usepackage{enumitem}
+
+% Liens hypertextes
+\usepackage[hidelinks]{hyperref}
+\usepackage{bookmark}
+
+% Code source
+\usepackage{listings}
+\usepackage{courier}
+
+% Mathématiques
+\usepackage{amsmath}
+\usepackage{amssymb}
+
+% Encadrés et boîtes
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+
+% Bibliographie
+\usepackage{csquotes}
+
+%═══════════════════════════════════════════════════════════════════════════
+% DÉFINITION DES COULEURS
+%═══════════════════════════════════════════════════════════════════════════
+
+\definecolor{primaryBlue}{RGB}{37, 99, 235}
+\definecolor{secondaryGray}{RGB}{107, 114, 128}
+\definecolor{successGreen}{RGB}{34, 197, 94}
+\definecolor{warningOrange}{RGB}{249, 115, 22}
+\definecolor{dangerRed}{RGB}{239, 68, 68}
+\definecolor{lightGray}{RGB}{243, 244, 246}
+\definecolor{darkGray}{RGB}{31, 41, 55}
+
+%═══════════════════════════════════════════════════════════════════════════
+% CONFIGURATION DES BOÎTES COLORÉES
+%═══════════════════════════════════════════════════════════════════════════
+
+% Boîte d'information
+\newtcolorbox{infobox}[1][]{
+  colback=blue!5!white,
+  colframe=primaryBlue,
+  fonttitle=\bfseries,
+  title=ℹ️ Information,
+  breakable,
+  #1
+}
+
+% Boîte d'avertissement
+\newtcolorbox{warningbox}[1][]{
+  colback=orange!5!white,
+  colframe=warningOrange,
+  fonttitle=\bfseries,
+  title=⚠️ Avertissement,
+  breakable,
+  #1
+}
+
+% Boîte de danger
+\newtcolorbox{dangerbox}[1][]{
+  colback=red!5!white,
+  colframe=dangerRed,
+  fonttitle=\bfseries,
+  title=Attention,
+  breakable,
+  #1
+}
+
+% Boîte de succès
+\newtcolorbox{successbox}[1][]{
+  colback=green!5!white,
+  colframe=successGreen,
+  fonttitle=\bfseries,
+  title=✅ Succès,
+  breakable,
+  #1
+}
+
+% Boîte de conseil
+\newtcolorbox{tipbox}[1][]{
+  colback=yellow!5!white,
+  colframe=yellow!75!black,
+  fonttitle=\bfseries,
+  title=Conseil,
+  breakable,
+  #1
+}
+
+%═══════════════════════════════════════════════════════════════════════════
+% CONFIGURATION DES EN-TÊTES ET PIEDS DE PAGE
+%═══════════════════════════════════════════════════════════════════════════
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\thepage}
+\fancyhead[LO]{\nouppercase{\rightmark}}
+\fancyhead[RE]{\nouppercase{\leftmark}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+%═══════════════════════════════════════════════════════════════════════════
+% CONFIGURATION DES TITRES
+%═══════════════════════════════════════════════════════════════════════════
+
+\titleformat{\chapter}[display]
+  {\normalfont\huge\bfseries\color{primaryBlue}}
+  {\chaptertitlename\ \thechapter}{20pt}{\Huge}
+\titlespacing*{\chapter}{0pt}{0pt}{40pt}
+
+\titleformat{\section}
+  {\normalfont\Large\bfseries\color{primaryBlue}}
+  {\thesection}{1em}{}
+  
+\titleformat{\subsection}
+  {\normalfont\large\bfseries\color{secondaryGray}}
+  {\thesubsection}{1em}{}
+
+%═══════════════════════════════════════════════════════════════════════════
+% CONFIGURATION DU CODE SOURCE
+%═══════════════════════════════════════════════════════════════════════════
+
+\lstset{
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  frame=single,
+  backgroundcolor=\color{lightGray},
+  commentstyle=\color{secondaryGray},
+  keywordstyle=\color{primaryBlue}\bfseries,
+  stringstyle=\color{successGreen},
+  numbers=left,
+  numberstyle=\tiny\color{secondaryGray},
+  stepnumber=1,
+  numbersep=10pt,
+  showspaces=false,
+  showstringspaces=false,
+  showtabs=false,
+  tabsize=2,
+  captionpos=b
+}
+
+%═══════════════════════════════════════════════════════════════════════════
+% MÉTADONNÉES DU DOCUMENT
+%═══════════════════════════════════════════════════════════════════════════
+
+\title{
+  \vspace{-2cm}
+  \Huge\textbf{Manuel Utilisateur}\\
+  \vspace{0.5cm}
+  \LARGE Système de Gestion des Horaires\\
+  \vspace{0.3cm}
+  \Large La Cité - Collège d'Arts Appliqués et de Technologie
+}
+
+\author{
+  \large Équipe de Développement\\
+  \normalsize Version 1.0.0
+}
+
+\date{\today}
+
+%═══════════════════════════════════════════════════════════════════════════
+% DÉBUT DU DOCUMENT
+%═══════════════════════════════════════════════════════════════════════════
+
+\begin{document}
+
+%───────────────────────────────────────────────────────────────────────────
+% PAGE DE TITRE
+%───────────────────────────────────────────────────────────────────────────
+
+\maketitle
+\thispagestyle{empty}
+
+\vfill
+
+\begin{center}
+\begin{tcolorbox}[width=0.8\textwidth,colback=lightGray,colframe=primaryBlue,arc=5mm]
+\centering
+\textbf{Document Confidentiel}\\
+\vspace{0.3cm}
+Ce manuel est destiné exclusivement aux utilisateurs autorisés\\
+du système de gestion des horaires de La Cité.\\
+\vspace{0.3cm}
+\textit{Toute reproduction ou distribution non autorisée est interdite.}
+\end{tcolorbox}
+\end{center}
+
+\newpage
+
+%───────────────────────────────────────────────────────────────────────────
+% TABLE DES MATIÈRES
+%───────────────────────────────────────────────────────────────────────────
+
+\tableofcontents
+\newpage
+
+%───────────────────────────────────────────────────────────────────────────
+% LISTE DES FIGURES
+%───────────────────────────────────────────────────────────────────────────
+
+\listoffigures
+\newpage
+
+%───────────────────────────────────────────────────────────────────────────
+% LISTE DES TABLEAUX
+%───────────────────────────────────────────────────────────────────────────
+
+\listoftables
+\newpage
+
+%═══════════════════════════════════════════════════════════════════════════
+% CHAPITRE 1 : INTRODUCTION
+%═══════════════════════════════════════════════════════════════════════════
+
+\chapter{Introduction}
+
+\section{À propos de ce manuel}
+
+Ce manuel utilisateur a été conçu pour vous guider dans l'utilisation du \textbf{Système de Gestion des Horaires} de La Cité. Il s'adresse à deux types d'utilisateurs principaux :
+
+\begin{itemize}[leftmargin=2cm]
+  \item \textbf{Responsables Académiques (RA)} : Gestion quotidienne des planifications, affectations et ressources
+  \item \textbf{Administrateurs Système} : Configuration avancée, gestion des utilisateurs et maintenance
+\end{itemize}
+
+\begin{infobox}
+Ce manuel est organisé de manière progressive, des fonctionnalités de base aux fonctionnalités avancées. Nous vous recommandons de le lire dans l'ordre si vous êtes un nouvel utilisateur.
+\end{infobox}
+
+\section{Objectifs du système}
+
+Le Système de Gestion des Horaires a été développé pour répondre aux besoins suivants :
+
+\begin{enumerate}[leftmargin=2cm]
+  \item \textbf{Planification efficace} : Créer et gérer les horaires de cours de manière intuitive
+  \item \textbf{Affectation intelligente} : Assigner les professeurs aux cours en fonction de leurs spécialités
+  \item \textbf{Détection de conflits} : Identifier automatiquement les conflits d'horaires et de salles
+  \item \textbf{Gestion des ressources} : Optimiser l'utilisation des salles et des professeurs
+  \item \textbf{Visualisation claire} : Afficher les plannings sous forme de calendrier interactif
+  \item \textbf{Exportation flexible} : Exporter les données en formats CSV et JSON
+\end{enumerate}
+
+\section{Fonctionnalités principales}
+
+\subsection{Pour les Responsables Académiques (RA)}
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|l|X|}
+\hline
+\rowcolor{lightGray}
+\textbf{Module} & \textbf{Fonctionnalités} \\
+\hline
+\textbf{Cours} & Création, modification, archivage des cours \\
+\hline
+\textbf{Salles} & Gestion des salles et de leurs types (Classe, Labo) \\
+\hline
+\textbf{Professeurs} & Gestion des professeurs, spécialités et disponibilités \\
+\hline
+\textbf{Planifications} & Création de séances, annulation, réactivation \\
+\hline
+\textbf{Affectations} & Assignation des professeurs aux cours avec détection de conflits \\
+\hline
+\textbf{Calendrier} & Visualisation interactive des plannings \\
+\hline
+\textbf{Exportation} & Export CSV et JSON des données \\
+\hline
+\end{tabularx}
+\caption{Fonctionnalités disponibles pour les RA}
+\label{tab:fonctionnalites-ra}
+\end{table}
+
+\subsection{Pour les Administrateurs}
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|l|X|}
+\hline
+\rowcolor{lightGray}
+\textbf{Module} & \textbf{Fonctionnalités} \\
+\hline
+\textbf{Utilisateurs} & Création, modification, archivage des comptes utilisateurs \\
+\hline
+\textbf{Rôles} & Gestion des permissions (Admin, RA) \\
+\hline
+\textbf{Sécurité} & Gestion des tokens JWT, sessions, mots de passe \\
+\hline
+\textbf{Monitoring} & Surveillance de l'état du système (health check) \\
+\hline
+\textbf{Toutes les fonctionnalités RA} & Accès complet à toutes les fonctionnalités \\
+\hline
+\end{tabularx}
+\caption{Fonctionnalités disponibles pour les Administrateurs}
+\label{tab:fonctionnalites-admin}
+\end{table}
+
+\section{Conventions utilisées dans ce manuel}
+
+\subsection{Icônes et symboles}
+
+\begin{itemize}[leftmargin=2cm]
+  \item ℹ️ \textbf{Information} : Informations utiles et contextuelles
+  \item ⚠️ \textbf{Avertissement} : Points d'attention importants
+  \item \textbf{Attention} : Actions critiques nécessitant une vigilance particulière
+  \item ✅ \textbf{Succès} : Confirmation d'une action réussie
+  \item \textbf{Conseil} : Astuces et bonnes pratiques
+\end{itemize}
+
+\subsection{Formatage du texte}
+
+\begin{itemize}[leftmargin=2cm]
+  \item \texttt{Code ou commande} : Texte en police monospace
+  \item \textbf{Terme important} : Texte en gras
+  \item \textit{Emphase} : Texte en italique
+  \item \textcolor{primaryBlue}{Lien cliquable} : Texte en bleu (dans la version PDF)
+\end{itemize}
+
+\section{Prérequis techniques}
+
+\subsection{Navigateurs supportés}
+
+Le système est compatible avec les navigateurs modernes suivants :
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|}
+\hline
+\rowcolor{lightGray}
+\textbf{Navigateur} & \textbf{Version minimale} \\
+\hline
+Google Chrome & 90+ \\
+\hline
+Mozilla Firefox & 88+ \\
+\hline
+Microsoft Edge & 90+ \\
+\hline
+Safari & 14+ \\
+\hline
+\end{tabular}
+\caption{Navigateurs supportés}
+\label{tab:navigateurs}
+\end{table}
+
+\begin{warningbox}
+L'utilisation d'Internet Explorer n'est \textbf{pas supportée}. Veuillez utiliser un navigateur moderne pour une expérience optimale.
+\end{warningbox}
+
+\subsection{Résolution d'écran recommandée}
+
+\begin{itemize}[leftmargin=2cm]
+  \item \textbf{Minimale} : 1280 × 720 pixels
+  \item \textbf{Recommandée} : 1920 × 1080 pixels ou supérieure
+  \item \textbf{Support mobile} : Responsive design adapté aux tablettes et smartphones
+\end{itemize}
+
+\subsection{Connexion Internet}
+
+\begin{itemize}[leftmargin=2cm]
+  \item \textbf{Débit minimal} : 1 Mbps
+  \item \textbf{Débit recommandé} : 5 Mbps ou supérieur
+  \item \textbf{Latence} : < 100 ms pour une expérience optimale
+\end{itemize}
+
+\section{Support et assistance}
+
+\subsection{Contacts}
+
+En cas de problème ou de question, vous pouvez contacter :
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|l|X|}
+\hline
+\rowcolor{lightGray}
+\textbf{Type de support} & \textbf{Contact} \\
+\hline
+Support technique & \texttt{support-horaires@lacite.ca} \\
+\hline
+Questions fonctionnelles & Votre responsable académique \\
+\hline
+Problèmes de connexion & Service informatique : \texttt{it@lacite.ca} \\
+\hline
+Suggestions d'amélioration & \texttt{feedback-horaires@lacite.ca} \\
+\hline
+\end{tabularx}
+\caption{Contacts de support}
+\label{tab:contacts}
+\end{table}
+
+\subsection{Heures de disponibilité}
+
+\begin{itemize}[leftmargin=2cm]
+  \item \textbf{Lundi - Vendredi} : 8h00 - 17h00 (heure de l'Est)
+  \item \textbf{Week-end} : Support d'urgence uniquement
+  \item \textbf{Temps de réponse} : Maximum 24 heures ouvrables
+\end{itemize}
+
+\begin{tipbox}
+Pour un traitement plus rapide de votre demande, incluez toujours :
+\begin{itemize}
+  \item Votre nom d'utilisateur
+  \item La date et l'heure du problème
+  \item Une description détaillée du problème
+  \item Des captures d'écran si possible
+\end{itemize}
+\end{tipbox}
+
+%═══════════════════════════════════════════════════════════════════════════
+% CHAPITRE 2 : PREMIERS PAS
+%═══════════════════════════════════════════════════════════════════════════
+
+\chapter{Premiers pas}
+
+\section{Connexion au système}
+
+\subsection{Accès à la page de connexion}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{images/connexion.png}
+\caption{Page de connexion}
+\end{figure}
+\begin{enumerate}[leftmargin=2cm]
+  \item Ouvrez votre navigateur web
+  \item Accédez à l'URL : \texttt{https://horaires.lacite.ca}
+  \item La page de connexion s'affiche automatiquement
+\end{enumerate}
+
+\subsection{Saisie des identifiants}
+
+\begin{figure}[H]
+\centering
+\begin{tcolorbox}[width=0.8\textwidth,colback=white,colframe=primaryBlue,arc=3mm]
+\textbf{Formulaire de connexion}\\
+\vspace{0.3cm}
+\begin{tabular}{ll}
+Email : & \underline{\hspace{8cm}} \\
+& \\
+Mot de passe : & \underline{\hspace{8cm}} \\
+\end{tabular}
+\vspace{0.3cm}
+\end{tcolorbox}
+\caption{Exemple de formulaire de connexion}
+\label{fig:login-form}
+\end{figure}
+
+\begin{enumerate}[leftmargin=2cm]
+  \item Saisissez votre \textbf{adresse email} professionnelle
+  \item Saisissez votre \textbf{mot de passe}
+  \item Cliquez sur le bouton \textcolor{primaryBlue}{\textbf{Se connecter}}
+\end{enumerate}
+
+\begin{infobox}
+Vos identifiants vous ont été fournis par l'administrateur système lors de la création de votre compte. Si vous ne les avez pas reçus, contactez le support technique.
+\end{infobox}
+
+\subsection{Gestion des erreurs de connexion}
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|l|X|X|}
+\hline
+\rowcolor{lightGray}
+\textbf{Erreur} & \textbf{Cause} & \textbf{Solution} \\
+\hline
+Email ou mot de passe incorrect & Identifiants invalides & Vérifiez vos identifiants et réessayez \\
+\hline
+Compte archivé & Compte désactivé & Contactez l'administrateur \\
+\hline
+Erreur serveur & Problème technique & Attendez quelques minutes et réessayez \\
+\hline
+\end{tabularx}
+\caption{Erreurs de connexion courantes}
+\label{tab:erreurs-connexion}
+\end{table}
+
+\section{Interface principale}
+
+\subsection{Structure de l'interface}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{images/interface.png}
+\caption{Interface principale du système}
+\end{figure}
+L'interface du système est organisée en plusieurs zones principales :
+
+\begin{enumerate}[leftmargin=2cm]
+  \item \textbf{En-tête (Header)} : Logo, nom de l'utilisateur, bouton de déconnexion
+  \item \textbf{Barre latérale (Sidebar)} : Menu de navigation principal
+  \item \textbf{Zone de contenu} : Affichage des données et formulaires
+  \item \textbf{Pied de page (Footer)} : Informations de version et liens utiles
+\end{enumerate}
+
+\subsection{Menu de navigation}
+
+Le menu de navigation varie selon votre rôle :
+
+\subsubsection{Menu Responsable Académique (RA)}
+
+\begin{itemize}[leftmargin=2cm]
+  \item \textbf{Tableau de bord} : Vue d'ensemble des statistiques
+  \item \textbf{Cours} : Gestion des cours
+  \item \textbf{Salles} : Gestion des salles
+  \item \textbf{Professeurs} : Gestion des professeurs
+  \item \textbf{Planifications} : Gestion des séances
+  \item \textbf{Calendrier} : Visualisation des plannings
+\end{itemize}
+
+\subsubsection{Menu Administrateur}
+
+En plus des fonctionnalités RA, les administrateurs ont accès à :
+
+\begin{itemize}[leftmargin=2cm]
+  \item \textbf{Utilisateurs} : Gestion des comptes utilisateurs
+\end{itemize}
+
+\subsection{Déconnexion}
+
+Pour vous déconnecter en toute sécurité :
+
+\begin{enumerate}[leftmargin=2cm]
+  \item Cliquez sur votre \textbf{nom d'utilisateur} dans l'en-tête
+  \item Sélectionnez \textbf{Se déconnecter} dans le menu déroulant
+  \item Vous êtes redirigé vers la page de connexion
+\end{enumerate}
+
+\begin{warningbox}
+Pensez toujours à vous déconnecter lorsque vous quittez votre poste de travail, surtout si vous utilisez un ordinateur partagé.
+\end{warningbox}
+
+%═══════════════════════════════════════════════════════════════════════════
+% CHAPITRE 3 : GESTION DES COURS
+%═══════════════════════════════════════════════════════════════════════════
+
+\chapter{Gestion des cours}
+
+\section{Vue d'ensemble}
+
+Le module de gestion des cours permet de créer, modifier et archiver les cours offerts par l'établissement. Chaque cours est caractérisé par :
+
+\begin{itemize}[leftmargin=2cm]
+  \item \textbf{Code du cours} : Identifiant unique (ex: INF101)
+  \item \textbf{Nom du cours} : Titre complet (ex: Introduction à la programmation)
+  \item \textbf{Durée} : Durée du cours en minutes
+  \item \textbf{Programme} : Programme académique associé
+  \item \textbf{Session} : Session du cours (Hiver, Été, Automne, Printemps)
+  \item \textbf{Type de salle requis} : Type de salle nécessaire pour le cours
+\end{itemize}
+
+\section{Lister les cours}
+
+\subsection{Accès à la liste}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{images/liste-cours.png}
+\caption{Liste des cours}
+\end{figure}
+\begin{enumerate}[leftmargin=2cm]
+  \item Cliquez sur \textbf{Cours} dans le menu de navigation
+  \item La liste complète des cours s'affiche
+\end{enumerate}
+
+\subsection{Informations affichées}
+
+Pour chaque cours, vous pouvez voir :
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|l|X|}
+\hline
+\rowcolor{lightGray}
+\textbf{Colonne} & \textbf{Description} \\
+\hline
+Code & Code unique du cours \\
+\hline
+Nom & Nom complet du cours \\
+\hline
+Programme & Programme académique \\
+\hline
+Type de salle & Type de salle requis (Classe ou Labo) \\
+\hline
+Actions & Boutons Modifier, Archiver/Désarchiver \\
+\hline
+\end{tabularx}
+\caption{Colonnes de la liste des cours}
+\label{tab:colonnes-cours}
+\end{table}
+
+\subsection{Filtrage et recherche}
+
+\begin{itemize}[leftmargin=2cm]
+  \item \textbf{Filtre par statut} : Affichez uniquement les cours actifs ou archivés
+\end{itemize}
+
+\begin{tipbox}[title=Conseil - Recherche de cours]
+Pour retrouver rapidement un cours spécifique, utilisez la fonction de recherche de votre navigateur (Ctrl+F ou Cmd+F) dans la liste affichée. Il n'y a pas de barre de recherche intégrée dans cette page.
+\end{tipbox}
+
+\section{Créer un nouveau cours}
+
+\subsection{Procédure de création}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{images/form-cours.png}
+\caption{Formulaire de création d'un cours}
+\end{figure}
+\begin{enumerate}[leftmargin=2cm]
+  \item Cliquez sur le bouton \textcolor{primaryBlue}{\textbf{+ Nouveau cours}}
+  \item Remplissez le formulaire de création
+  \item Cliquez sur \textcolor{primaryBlue}{\textbf{Créer}}
+\end{enumerate}
+
+\subsection{Champs du formulaire}
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|l|c|X|}
+\hline
+\rowcolor{lightGray}
+\textbf{Champ} & \textbf{Obligatoire} & \textbf{Description} \\
+\hline
+Code du cours & ✅ & Code unique (ex: INF101). Maximum 20 caractères. \\
+\hline
+Nom du cours & ✅ & Nom complet du cours. Maximum 200 caractères. \\
+\hline
+Durée & ✅ & Durée du cours en minutes (ex: 180 pour 3h). \\
+\hline
+Programme & ✅ & Programme académique associé. Maximum 100 caractères. \\
+\hline
+Session & ✅ & Session du cours (Hiver, Été, Automne, Printemps). \\
+\hline
+Type de salle & ✅ & Type de salle requis (Classe ou Labo). \\
+\hline
+\end{tabularx}
+\caption{Champs du formulaire de création de cours}
+\label{tab:form-cours}
+\end{table}
+
+\subsection{Types de salles disponibles}
+
+\begin{itemize}[leftmargin=2cm]
+  \item \textbf{Classe} : Salle de classe standard pour les cours théoriques
+  \item \textbf{Labo} : Salle équipée pour les travaux pratiques (informatique, sciences)
+\end{itemize}
+
+\begin{infobox}
+Le type de salle est important car il détermine quelles salles peuvent être utilisées lors de la planification des séances.
+\end{infobox}
+
+\subsection{Validation et erreurs}
+
+Le système effectue les validations suivantes :
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|X|X|}
+\hline
+\rowcolor{lightGray}
+\textbf{Validation} & \textbf{Message d'erreur} \\
+\hline
+Code du cours unique & "Ce code de cours existe déjà" \\
+\hline
+Tous les champs obligatoires remplis & "Ce champ est obligatoire" \\
+\hline
+Longueur maximale respectée & "Maximum X caractères" \\
+\hline
+\end{tabularx}
+\caption{Validations du formulaire de cours}
+\label{tab:validations-cours}
+\end{table}
+
+\section{Modifier un cours}
+
+\subsection{Procédure de modification}
+
+\begin{enumerate}[leftmargin=2cm]
+  \item Dans la liste des cours, cliquez sur \textbf{Modifier} pour le cours souhaité
+  \item Modifiez les champs nécessaires
+  \item Cliquez sur \textcolor{primaryBlue}{\textbf{Enregistrer}}
+\end{enumerate}
+
+\begin{warningbox}[title=⚠️ Attention - Modification du type de salle]
+Si vous modifiez le type de salle requis pour un cours qui a des planifications actives, le système vérifiera la compatibilité des salles déjà assignées. Si une incompatibilité est détectée, la modification sera refusée.
+\end{warningbox}
+
+\subsection{Champs modifiables}
+
+Tous les champs peuvent être modifiés, sauf :
+
+\begin{itemize}[leftmargin=2cm]
+  \item \textbf{Code du cours} : Le code ne peut pas être modifié après création
+\end{itemize}
+
+\begin{tipbox}
+Si vous devez changer le code d'un cours, vous devrez créer un nouveau cours et archiver l'ancien.
+\end{tipbox}
+
+\section{Archiver un cours}
+
+\subsection{Qu'est-ce que l'archivage ?}
+
+L'archivage permet de \textbf{désactiver} un cours sans le supprimer définitivement. Un cours archivé :
+
+\begin{itemize}[leftmargin=2cm]
+  \item N'apparaît plus dans les listes actives par défaut
+  \item Ne peut plus être utilisé pour créer de nouvelles planifications
+  \item Conserve son historique de planifications
+  \item Peut être désarchivé si nécessaire
+\end{itemize}
+
+\subsection{Procédure d'archivage}
+
+\begin{enumerate}[leftmargin=2cm]
+  \item Dans la liste des cours, cliquez sur \textbf{Archiver} pour le cours souhaité
+  \item Confirmez l'archivage dans la boîte de dialogue
+  \item Le cours passe au statut "Archivé"
+\end{enumerate}
+
+\begin{dangerbox}[title=Restriction importante]
+Vous ne pouvez pas archiver un cours qui a des \textbf{planifications actives} (statut PLANNED). Vous devez d'abord annuler ou supprimer toutes les planifications actives associées.
+\end{dangerbox}
+
+\subsection{Désarchiver un cours}
+
+Pour réactiver un cours archivé :
+
+\begin{enumerate}[leftmargin=2cm]
+  \item Affichez les cours archivés (filtre "Archivés")
+  \item Cliquez sur \textbf{Désarchiver} pour le cours souhaité
+  \item Le cours redevient actif
+\end{enumerate}
+
+\section{Bonnes pratiques}
+
+\subsection{Nommage des cours}
+
+\begin{itemize}[leftmargin=2cm]
+  \item Utilisez des codes de cours \textbf{cohérents} et \textbf{standardisés}
+  \item Incluez le niveau dans le code (ex: INF101, INF201)
+  \item Utilisez des noms de cours \textbf{descriptifs} et \textbf{clairs}
+\end{itemize}
+
+\subsection{Gestion du cycle de vie}
+
+\begin{enumerate}[leftmargin=2cm]
+  \item \textbf{Création} : Créez les cours au début de chaque année académique
+  \item \textbf{Utilisation} : Utilisez les cours actifs pour les planifications
+  \item \textbf{Archivage} : Archivez les cours obsolètes en fin d'année
+  \item \textbf{Nettoyage} : Révisez régulièrement la liste des cours archivés
+\end{enumerate}
+
+\subsection{Vérifications avant archivage}
+
+Avant d'archiver un cours, vérifiez :
+
+\begin{itemize}[leftmargin=2cm]
+  \item Aucune planification active (statut PLANNED)
+  \item Aucune affectation de professeur en cours
+  \item Exportation des données historiques si nécessaire
+\end{itemize}
+
+%═══════════════════════════════════════════════════════════════════════════
+% FIN DE LA PARTIE 1
+%═══════════════════════════════════════════════════════════════════════════
+
+\end{document}

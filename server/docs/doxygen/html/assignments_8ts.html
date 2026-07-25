@@ -1,0 +1,245 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.16.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Gestion Horaires - Backend API: Référence du fichier src/routes/assignments.ts</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Gestion Horaires - Backend API<span id="projectnumber">&#160;1.0.0</span>
+   </div>
+   <div id="projectbrief">API REST pour la gestion des horaires et planifications - La Cité</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.16.1 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Recherche',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('assignments_8ts.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Référence du fichier assignments.ts</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>@description Route de gestion des affectations professeur-planification  
+<a href="#details">Plus de détails...</a></p>
+
+<p><a href="assignments_8ts_source.html">Aller au code source de ce fichier.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Fonctions</h2></td></tr>
+<tr class="memitem:ae73c0e8a9f8dc21e25ab1af25aedccbc" id="r_ae73c0e8a9f8dc21e25ab1af25aedccbc"><td class="memItemLeft">function&#160;</td><td class="memItemRight"><a class="el" href="#ae73c0e8a9f8dc21e25ab1af25aedccbc">toInt</a> (v:unknown)</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
+Variables</h2></td></tr>
+<tr class="memitem:a59be084da8908b7d77ff34b25cd84488" id="r_a59be084da8908b7d77ff34b25cd84488"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a59be084da8908b7d77ff34b25cd84488">import</a> { Router } from '<a class="el" href="app_8ts.html#af0deccff0ccdd703412620ba83155b82">express</a>'</td></tr>
+<tr class="memitem:a6990d80e3bcfce4e3dafc77a6dafb1a8" id="r_a6990d80e3bcfce4e3dafc77a6dafb1a8"><td class="memItemLeft">export <a class="el" href="db_8ts.html#a92b303b76a3f942ea819498907d5e83c">const</a>&#160;</td><td class="memItemRight"><a class="el" href="#a6990d80e3bcfce4e3dafc77a6dafb1a8">assignmentsRouter</a> = Router()</td></tr>
+<tr class="memdesc:a6990d80e3bcfce4e3dafc77a6dafb1a8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Router Express pour les endpoints d'affectations @type {Router}.  <br /></td></tr>
+<tr class="memitem:a226d49bf981b0967e52f71f5275df377" id="r_a226d49bf981b0967e52f71f5275df377"><td class="memItemLeft"><a class="el" href="db_8ts.html#a92b303b76a3f942ea819498907d5e83c">const</a>&#160;</td><td class="memItemRight"><a class="el" href="#a226d49bf981b0967e52f71f5275df377">CreateAssignmentSchema</a></td></tr>
+<tr class="memdesc:a226d49bf981b0967e52f71f5275df377"><td class="mdescLeft">&#160;</td><td class="mdescRight">Schéma de validation Zod pour création d'affectation Valide les données envoyées par le client pour créer une nouvelle affectation.  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Description détaillée</h2>
+<div class="textblock"><p>@description Route de gestion des affectations professeur-planification </p>
+<p>Fonctionnalités principales :</p><ul>
+<li>GET /api/assignments : Liste des affectations avec détails</li>
+<li>DELETE /api/assignments/:id : Suppression d'une affectation (désaffectation)</li>
+<li>POST /api/assignments : Création d'une nouvelle affectation professeur</li>
+</ul>
+<p>Règles métier critiques implémentées :</p><ul>
+<li>Anti-conflit professeur : Un professeur ne peut être affecté à 2 séances simultanées</li>
+<li>Compatibilité spécialité : La spécialité du professeur doit être compatible avec le cours</li>
+<li>Disponibilités professeur : Vérifie les créneaux de disponibilité définis</li>
+<li>Statut planification : Seules les planifications actives peuvent recevoir une affectation</li>
+<li>Unicité : Une planification ne peut avoir qu'un seul professeur affecté</li>
+</ul>
+<p>Sécurité :</p><ul>
+<li>Middleware d'authentification et RBAC requis</li>
+<li>Rôle 'ra' ou 'admin' obligatoire</li>
+<li>Validation complète avec transactions PostgreSQL</li>
+<li>Vérification atomique pour éviter les race conditions</li>
+</ul>
+<p>Services utilisés :</p><ul>
+<li>assignmentCompatibilityService : Vérifie compatibilité spécialité/cours</li>
+<li>conflictService : Gère les détections de conflits horaires </li>
+</ul>
+
+<p class="definition">Définition dans le fichier <a class="el" href="assignments_8ts_source.html">assignments.ts</a>.</p>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Documentation des fonctions</h2>
+<a id="ae73c0e8a9f8dc21e25ab1af25aedccbc" name="ae73c0e8a9f8dc21e25ab1af25aedccbc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae73c0e8a9f8dc21e25ab1af25aedccbc">&#9670;&#160;</a></span>toInt()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">function toInt </td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>v:unknown</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<dl class="section examples"><dt>Exemples</dt><dd><a class="el" href="C_1_2Users_2bouce_2Desktop_2gestion-horaires_2server_2src_2routes_2assignments_8ts-example.html#a4">C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/assignments.ts</a>, <a class="el" href="C_1_2Users_2bouce_2Desktop_2gestion-horaires_2server_2src_2routes_2assignments_put_8ts-example.html#a4">C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/assignments_put.ts</a>, <a class="el" href="C_1_2Users_2bouce_2Desktop_2gestion-horaires_2server_2src_2routes_2courses_8ts-example.html#a4">C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/courses.ts</a>, <a class="el" href="C_1_2Users_2bouce_2Desktop_2gestion-horaires_2server_2src_2routes_2rooms_8ts-example.html#a4">C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/rooms.ts</a>, et <a class="el" href="C_1_2Users_2bouce_2Desktop_2gestion-horaires_2server_2src_2routes_2users_8ts-example.html#a4">C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/users.ts</a>.</dd>
+</dl>
+
+<p class="definition">Définition à la ligne <a class="el" href="assignments_8ts_source.html#l00063">63</a> du fichier <a class="el" href="assignments_8ts_source.html">assignments.ts</a>.</p>
+
+</div>
+</div>
+<a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Documentation des variables</h2>
+<a id="a6990d80e3bcfce4e3dafc77a6dafb1a8" name="a6990d80e3bcfce4e3dafc77a6dafb1a8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6990d80e3bcfce4e3dafc77a6dafb1a8">&#9670;&#160;</a></span>assignmentsRouter</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">export <a class="el" href="db_8ts.html#a92b303b76a3f942ea819498907d5e83c">const</a> assignmentsRouter = Router()</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Router Express pour les endpoints d'affectations @type {Router}. </p>
+<dl class="section examples"><dt>Exemples</dt><dd><a class="el" href="C_1_2Users_2bouce_2Desktop_2gestion-horaires_2server_2src_2routes_2assignments_8ts-example.html#_a3">C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/assignments.ts</a>, et <a class="el" href="C_1_2Users_2bouce_2Desktop_2gestion-horaires_2server_2src_2routes_2assignments_put_8ts-example.html#_a3">C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/assignments_put.ts</a>.</dd>
+</dl>
+
+<p class="definition">Définition à la ligne <a class="el" href="assignments_8ts_source.html#l00049">49</a> du fichier <a class="el" href="assignments_8ts_source.html">assignments.ts</a>.</p>
+
+</div>
+</div>
+<a id="a226d49bf981b0967e52f71f5275df377" name="a226d49bf981b0967e52f71f5275df377"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a226d49bf981b0967e52f71f5275df377">&#9670;&#160;</a></span>CreateAssignmentSchema</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="db_8ts.html#a92b303b76a3f942ea819498907d5e83c">const</a> CreateAssignmentSchema</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Valeur initiale :</b><div class="fragment"><div class="line">                             = z.object({</div>
+<div class="line">  planningId: z.coerce.number().int().positive(),    </div>
+<div class="line">  professorId: z.coerce.number().int().positive(),   </div>
+<div class="line">})</div>
+</div><!-- fragment -->
+<p>Schéma de validation Zod pour création d'affectation Valide les données envoyées par le client pour créer une nouvelle affectation. </p>
+<p>@type {z.ZodObject}</p>
+<p>Contraintes :</p><ul>
+<li>planningId : Nombre entier positif (converti automatiquement si string)</li>
+<li>professorId : Nombre entier positif (converti automatiquement si string) </li>
+</ul>
+<dl class="section examples"><dt>Exemples</dt><dd><a class="el" href="C_1_2Users_2bouce_2Desktop_2gestion-horaires_2server_2src_2routes_2assignments_8ts-example.html#_a5">C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/assignments.ts</a>.</dd>
+</dl>
+
+<p class="definition">Définition à la ligne <a class="el" href="assignments_8ts_source.html#l00708">708</a> du fichier <a class="el" href="assignments_8ts_source.html">assignments.ts</a>.</p>
+
+</div>
+</div>
+<a id="a59be084da8908b7d77ff34b25cd84488" name="a59be084da8908b7d77ff34b25cd84488"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a59be084da8908b7d77ff34b25cd84488">&#9670;&#160;</a></span>import</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">import { Router } from '<a class="el" href="app_8ts.html#af0deccff0ccdd703412620ba83155b82">express</a>'</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Définition à la ligne <a class="el" href="assignments_8ts_source.html#l00037">37</a> du fichier <a class="el" href="assignments_8ts_source.html">assignments.ts</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="dir_29f5acfcb9774392b15237ff4f3488c0.html">routes</a></li><li class="navelem"><a href="assignments_8ts.html">assignments.ts</a></li>
+    <li class="footer">Généré le <span class="timestamp"></span> pour Gestion Horaires - Backend API par <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.1 </li>
+  </ul>
+</div>
+</body>
+</html>

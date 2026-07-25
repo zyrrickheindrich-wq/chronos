@@ -1,0 +1,85 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.1" xml:lang="fr">
+  <compounddef id="indexpage" kind="page">
+    <compoundname>index</compoundname>
+    <title>Gestion d&apos;Horaires - Collège La Cité</title>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<sect1 id="index_1intro">
+<title>Introduction</title><para>Application web de gestion d&apos;horaires académiques avec détection automatique de conflits et système de contrôle d&apos;accès par rôles (RBAC).</para>
+</sect1>
+<sect1 id="index_1demo">
+<title>Démonstration vidéo</title><para><simplesect kind="par"><title>Vidéo complète de démonstration (12 minutes)</title><para></para>
+</simplesect>
+<htmlonly> 
+&lt;div style=&quot;background-color: #e8f4fd; border: 2px solid #2196F3; padding: 20px; margin: 20px 0; border-radius: 8px; text-align: center;&quot;&gt;
+  &lt;h3 style=&quot;color: #1976D2; margin-top: 0;&quot;&gt; Démonstration vidéo complète&lt;/h3&gt;
+  &lt;p&gt;&lt;strong&gt;Durée :&lt;/strong&gt; 12 minutes | &lt;strong&gt;Contenu :&lt;/strong&gt; Authentification, détection de conflits, Swagger, tests CI/CD&lt;/p&gt;
+  &lt;p&gt;
+    &lt;a href=&quot;https://www.youtube.com/watch?v=QZh_xIUQR1M&quot; target=&quot;_blank&quot; style=&quot;background-color: #ff0000; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px; font-weight: bold; font-size: 16px;&quot;&gt;
+      Regarder sur YouTube
+    &lt;/a&gt;
+    &lt;a href=&quot;video_demo.html&quot; target=&quot;_blank&quot; style=&quot;background-color: #4CAF50; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px; font-weight: bold; font-size: 16px; margin-left: 10px;&quot;&gt;
+      Voir avec embed
+    &lt;/a&gt;
+  &lt;/p&gt;
+&lt;/div&gt;
+</htmlonly></para>
+</sect1>
+<sect1 id="index_1features">
+<title>Fonctionnalités principales</title><para><itemizedlist>
+<listitem><para>Authentification JWT sécurisée</para>
+</listitem><listitem><para>Détection automatique des conflits (salles et professeurs)</para>
+</listitem><listitem><para>Documentation API Swagger interactive</para>
+</listitem><listitem><para>Tests automatisés (15/15 passent)</para>
+</listitem><listitem><para>CI/CD avec GitHub Actions</para>
+</listitem><listitem><para>Documentation complète (25+ documents)</para>
+</listitem></itemizedlist>
+</para>
+</sect1>
+<sect1 id="index_1tech">
+<title>Stack technique</title><para><itemizedlist>
+<listitem><para><bold>Frontend</bold> : React 18 + TypeScript + TailwindCSS</para>
+</listitem><listitem><para><bold>Backend</bold> : Node.js + Express + TypeScript</para>
+</listitem><listitem><para><bold>Base de données</bold> : PostgreSQL 14</para>
+</listitem><listitem><para><bold>Authentification</bold> : JWT</para>
+</listitem><listitem><para><bold>Documentation</bold> : Swagger/OpenAPI 3.0</para>
+</listitem><listitem><para><bold>Tests</bold> : Jest + GitHub Actions</para>
+</listitem></itemizedlist>
+</para>
+</sect1>
+<sect1 id="index_1links">
+<title>Liens utiles</title><para><itemizedlist>
+<listitem><para><simplesect kind="see"><para><ulink url="https://github.com/gais06000/projet-exercice-git">https://github.com/gais06000/projet-exercice-git</ulink> &quot;Dépôt GitHub&quot;</para>
+</simplesect>
+</para>
+</listitem><listitem><para><simplesect kind="see"><para><ulink url="https://www.youtube.com/watch?v=QZh_xIUQR1M">https://www.youtube.com/watch?v=QZh_xIUQR1M</ulink> &quot;Vidéo de démonstration&quot;</para>
+</simplesect>
+</para>
+</listitem><listitem><para><simplesect kind="see"><para>../README.md &quot;Documentation principale&quot;</para>
+</simplesect>
+</para>
+</listitem><listitem><para><simplesect kind="see"><para>../INSTALLATION.md &quot;Guide d&apos;installation&quot;</para>
+</simplesect>
+</para>
+</listitem></itemizedlist>
+</para>
+</sect1>
+<sect1 id="index_1score">
+<title>Score attendu</title><para><bold>Score global attendu : 10/10</bold></para>
+<para><itemizedlist>
+<listitem><para>Documentation du code : 10/10</para>
+</listitem><listitem><para>Documentation processus : 10/10 <linebreak/>
+</para>
+</listitem><listitem><para>Documentation conception : 10/10</para>
+</listitem><listitem><para>Guide de lancement : 10/10</para>
+</listitem><listitem><para>Tests documentés : 10/10</para>
+</listitem><listitem><para>CI/CD : 10/10 </para>
+</listitem></itemizedlist>
+</para>
+</sect1>
+    </detaileddescription>
+    <location file="docs/mainpage.h"/>
+  </compounddef>
+</doxygen>

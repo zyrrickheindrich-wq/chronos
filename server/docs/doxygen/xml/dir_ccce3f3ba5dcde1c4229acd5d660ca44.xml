@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.1" xml:lang="fr">
+  <compounddef id="dir_ccce3f3ba5dcde1c4229acd5d660ca44" kind="dir">
+    <compoundname>src/middleware</compoundname>
+    <innerfile refid="middleware_2auth_8ts">auth.ts</innerfile>
+    <innerfile refid="rbac_8ts">rbac.ts</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="src/middleware/"/>
+  </compounddef>
+</doxygen>

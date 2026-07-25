@@ -1,0 +1,248 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.16.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Gestion Horaires - Backend API: C:/Users/bouce/Desktop/gestion-horaires/server/src/services/assignmentCompatibilityService.ts</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Gestion Horaires - Backend API<span id="projectnumber">&#160;1.0.0</span>
+   </div>
+   <div id="projectbrief">API REST pour la gestion des horaires et planifications - La Cité</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.16.1 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Recherche',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('C_1_2Users_2bouce_2Desktop_2gestion-horaires_2server_2src_2services_2assignmentCompatibilityService_8ts-example.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">C:/Users/bouce/Desktop/gestion-horaires/server/src/services/assignmentCompatibilityService.ts</div></div>
+</div><!--header-->
+<div class="contents">
+<p>Tokenise une chaîne de caractères en mots-clés.</p>
+<p>Tokenise une chaîne de caractères en mots-clésCette fonction découpe une chaîne en tokens (mots) en utilisant une expression régulière qui sépare sur les caractères non-alphanumériques. Supporte les caractères français avec accents.</p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">input</td><td>Chaîne de caractères à tokeniser </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Renvoie</dt><dd>Tableau de tokens (mots &gt;= 3 caractères, en minuscules)</dd></dl>
+<p>tokenize("Informatique &amp; Réseaux"); // Retourne: ["informatique", "réseaux"]</p>
+<div class="fragment"><div class="line"><span class="comment">/**</span></div>
+<div class="line"><span class="comment"> * @file assignmentCompatibilityService.ts</span></div>
+<div class="line"><span class="comment"> * @description Service de compatibilité professeur-cours - Logique métier d&#39;affectation</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Ce service implémente l&#39;algorithme de compatibilité entre la spécialité d&#39;un professeur</span></div>
+<div class="line"><span class="comment"> * et le contexte d&#39;un cours pour garantir des affectations pertinentes.</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Fonctionnalités principales :</span></div>
+<div class="line"><span class="comment"> * - Tokenisation de la spécialité professeur en mots-clés</span></div>
+<div class="line"><span class="comment"> * - Extraction du contexte cours (code, nom, programme)</span></div>
+<div class="line"><span class="comment"> * - Algorithme de matching basé sur la présence de tokens communs</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Algorithme de compatibilité :</span></div>
+<div class="line"><span class="comment"> * 1. Extraire les tokens (mots &gt;= 3 caractères) de la spécialité professeur</span></div>
+<div class="line"><span class="comment"> * 2. Construire le contexte cours : code + nom + programme</span></div>
+<div class="line"><span class="comment"> * 3. Vérifier si au moins un token spécialité apparaît dans le contexte cours</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Règles métier :</span></div>
+<div class="line"><span class="comment"> * - Si professeur sans spécialité → compatible avec tous les cours</span></div>
+<div class="line"><span class="comment"> * - Si cours sans contexte → compatible avec tous les professeurs</span></div>
+<div class="line"><span class="comment"> * - Matching insensible à la casse et aux accents</span></div>
+<div class="line"><span class="comment"> * - Support des mots français (à, â, ä, é, è, ê, ë, î, ï, ô, ö, ù, û, ü, ç)</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Cas d&#39;usage :</span></div>
+<div class="line"><span class="comment"> * - Validation avant affectation professeur à une planification</span></div>
+<div class="line"><span class="comment"> * - Suggestion de professeurs compatibles pour un cours</span></div>
+<div class="line"><span class="comment"> * - Filtrage des professeurs dans l&#39;interface d&#39;affectation</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * @module assignmentCompatibilityService</span></div>
+<div class="line"><span class="comment"> * @exports CourseContext</span></div>
+<div class="line"><span class="comment"> * @exports isProfessorCompatibleWithCourse</span></div>
+<div class="line"><span class="comment"> */</span></div>
+<div class="line"> </div>
+<div class="line">export <a id="_a0" name="_a0"></a><a class="code hl_variable" href="middleware_2auth_8ts.html#a0fc6c254ef91d3c8d5918bba369d35b6">type</a> <a id="_a1" name="_a1"></a><a class="code hl_variable" href="assignmentCompatibilityService_8ts.html#a1c94d3f656bae7e92a225109edd6c810">CourseContext</a> = {</div>
+<div class="line">  code?: <span class="keywordtype">string</span> | <span class="keyword">null</span>;</div>
+<div class="line">  name?: <span class="keywordtype">string</span> | <span class="keyword">null</span>;</div>
+<div class="line">  program?: <span class="keywordtype">string</span> | <span class="keyword">null</span>;</div>
+<div class="line">};</div>
+<div class="line"><span class="comment"></span> </div>
+<div class="line"><span class="comment">/**</span></div>
+<div class="line"><span class="comment"> * @brief Tokenise une chaîne de caractères en mots-clés</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Cette fonction découpe une chaîne en tokens (mots) en utilisant une expression</span></div>
+<div class="line"><span class="comment"> * régulière qui sépare sur les caractères non-alphanumériques.</span></div>
+<div class="line"><span class="comment"> * Supporte les caractères français avec accents.</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * @param input Chaîne de caractères à tokeniser</span></div>
+<div class="line"><span class="comment"> * @returns Tableau de tokens (mots &gt;= 3 caractères, en minuscules)</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * @example</span></div>
+<div class="line"><span class="comment"> * tokenize(&quot;Informatique &amp; Réseaux&quot;);</span></div>
+<div class="line"><span class="comment"> * // Retourne: [&quot;informatique&quot;, &quot;réseaux&quot;]</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * @private</span></div>
+<div class="line"><span class="comment"> */</span></div>
+<div class="line"><span class="keyword">function</span> <a id="a2" name="a2"></a><a class="code hl_function" href="assignmentCompatibilityService_8ts.html#a8643e5f833e7134d9ba55a85510da67a">tokenize</a>(input: <span class="keywordtype">string</span>): string[] {</div>
+<div class="line">  <span class="keywordflow">return</span> String(input)</div>
+<div class="line">    .trim()</div>
+<div class="line">    .toLowerCase()</div>
+<div class="line">    .split(/[^a-z0-9àâäéèêëîïôöùûüç]+/i)</div>
+<div class="line">    .map((t) =&gt; t.trim())</div>
+<div class="line">    .filter((t) =&gt; t.length &gt;= 3);</div>
+<div class="line">}</div>
+<div class="line"><span class="comment"></span> </div>
+<div class="line"><span class="comment">/**</span></div>
+<div class="line"><span class="comment"> * @brief Vérifie la compatibilité entre la spécialité d&#39;un professeur et un cours</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Cette fonction implémente l&#39;algorithme de matching entre la spécialité d&#39;un professeur</span></div>
+<div class="line"><span class="comment"> * et le contexte d&#39;un cours (code, nom, programme). Le matching est basé sur la présence</span></div>
+<div class="line"><span class="comment"> * de tokens communs entre la spécialité et le contexte cours.</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Règles de compatibilité :</span></div>
+<div class="line"><span class="comment"> * - Si professeur sans spécialité → compatible avec tous les cours</span></div>
+<div class="line"><span class="comment"> * - Si cours sans contexte → compatible avec tous les professeurs</span></div>
+<div class="line"><span class="comment"> * - Sinon : au moins un token de la spécialité doit apparaître dans le contexte cours</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Le matching est insensible à la casse et aux accents.</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * @param professorSpecialty Spécialité du professeur (peut être null/undefined)</span></div>
+<div class="line"><span class="comment"> * @param course Contexte du cours (code, nom, programme)</span></div>
+<div class="line"><span class="comment"> * @returns true si le professeur est compatible avec le cours, false sinon</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * @example</span></div>
+<div class="line"><span class="comment"> * // Cas compatible</span></div>
+<div class="line"><span class="comment"> * isProfessorCompatibleWithCourse(&quot;Informatique&quot;, {</span></div>
+<div class="line"><span class="comment"> *   code: &quot;INFO101&quot;,</span></div>
+<div class="line"><span class="comment"> *   name: &quot;Programmation Web&quot;,</span></div>
+<div class="line"><span class="comment"> *   program: &quot;Informatique&quot;</span></div>
+<div class="line"><span class="comment"> * });</span></div>
+<div class="line"><span class="comment"> * // Retourne: true</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * @example</span></div>
+<div class="line"><span class="comment"> * // Cas incompatible</span></div>
+<div class="line"><span class="comment"> * isProfessorCompatibleWithCourse(&quot;Mathématiques&quot;, {</span></div>
+<div class="line"><span class="comment"> *   code: &quot;INFO101&quot;,</span></div>
+<div class="line"><span class="comment"> *   name: &quot;Programmation Web&quot;,</span></div>
+<div class="line"><span class="comment"> *   program: &quot;Informatique&quot;</span></div>
+<div class="line"><span class="comment"> * });</span></div>
+<div class="line"><span class="comment"> * // Retourne: false</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * @example</span></div>
+<div class="line"><span class="comment"> * // Professeur sans spécialité = compatible avec tout</span></div>
+<div class="line"><span class="comment"> * isProfessorCompatibleWithCourse(&quot;&quot;, {</span></div>
+<div class="line"><span class="comment"> *   code: &quot;MATH101&quot;,</span></div>
+<div class="line"><span class="comment"> *   name: &quot;Algèbre&quot;,</span></div>
+<div class="line"><span class="comment"> *   program: &quot;Mathématiques&quot;</span></div>
+<div class="line"><span class="comment"> * });</span></div>
+<div class="line"><span class="comment"> * // Retourne: true</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * @see CourseContext</span></div>
+<div class="line"><span class="comment"> * @see tokenize</span></div>
+<div class="line"><span class="comment"> */</span></div>
+<div class="line">export <span class="keyword">function</span> isProfessorCompatibleWithCourse(</div>
+<div class="line">  professorSpecialty: unknown,</div>
+<div class="line">  course: <a class="code hl_variable" href="assignmentCompatibilityService_8ts.html#a1c94d3f656bae7e92a225109edd6c810">CourseContext</a></div>
+<div class="line">): boolean {</div>
+<div class="line">  <a id="_a3" name="_a3"></a><a class="code hl_variable" href="db_8ts.html#a92b303b76a3f942ea819498907d5e83c">const</a> specialty = String(professorSpecialty || <span class="stringliteral">&#39;&#39;</span>).trim().toLowerCase();</div>
+<div class="line">  <span class="keywordflow">if</span> (!specialty) <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"> </div>
+<div class="line">  <span class="keyword">const</span> courseContext = `${String(course?.code || <span class="stringliteral">&#39;&#39;</span>)} ${String(course?.name || <span class="stringliteral">&#39;&#39;</span>)} ${String(course?.program || <span class="stringliteral">&#39;&#39;</span>)}`</div>
+<div class="line">    .trim()</div>
+<div class="line">    .toLowerCase();</div>
+<div class="line">  <span class="keywordflow">if</span> (!courseContext) <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"> </div>
+<div class="line">  <span class="keyword">const</span> specialtyTokens = <a class="code hl_function" href="assignmentCompatibilityService_8ts.html#a8643e5f833e7134d9ba55a85510da67a">tokenize</a>(specialty);</div>
+<div class="line">  <span class="keywordflow">if</span> (specialtyTokens.length === 0) <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"> </div>
+<div class="line">  <span class="keywordflow">return</span> specialtyTokens.some((token) =&gt; courseContext.includes(token));</div>
+<div class="line">}</div>
+<div class="ttc" id="aassignmentCompatibilityService_8ts_html_a1c94d3f656bae7e92a225109edd6c810"><div class="ttname"><a href="assignmentCompatibilityService_8ts.html#a1c94d3f656bae7e92a225109edd6c810">CourseContext</a></div><div class="ttdeci">export type CourseContext</div><div class="ttdef"><b>Definition</b> <a href="assignmentCompatibilityService_8ts_source.html#l00034">assignmentCompatibilityService.ts:34</a></div></div>
+<div class="ttc" id="aassignmentCompatibilityService_8ts_html_a8643e5f833e7134d9ba55a85510da67a"><div class="ttname"><a href="assignmentCompatibilityService_8ts.html#a8643e5f833e7134d9ba55a85510da67a">tokenize</a></div><div class="ttdeci">function tokenize(input:string)</div><div class="ttdef"><b>Definition</b> <a href="assignmentCompatibilityService_8ts_source.html#l00056">assignmentCompatibilityService.ts:56</a></div></div>
+<div class="ttc" id="adb_8ts_html_a92b303b76a3f942ea819498907d5e83c"><div class="ttname"><a href="db_8ts.html#a92b303b76a3f942ea819498907d5e83c">const</a></div><div class="ttdeci">const</div><div class="ttdef"><b>Definition</b> <a href="db_8ts_source.html#l00014">db.ts:14</a></div></div>
+<div class="ttc" id="amiddleware_2auth_8ts_html_a0fc6c254ef91d3c8d5918bba369d35b6"><div class="ttname"><a href="middleware_2auth_8ts.html#a0fc6c254ef91d3c8d5918bba369d35b6">type</a></div><div class="ttdeci">import type</div><div class="ttdef"><b>Definition</b> <a href="middleware_2auth_8ts_source.html#l00005">auth.ts:5</a></div></div>
+</div><!-- fragment --> </div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">Généré le <span class="timestamp"></span> pour Gestion Horaires - Backend API par <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.1 </li>
+  </ul>
+</div>
+</body>
+</html>

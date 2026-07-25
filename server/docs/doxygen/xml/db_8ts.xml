@@ -1,0 +1,291 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.1" xml:lang="fr">
+  <compounddef id="db_8ts" kind="file" language="Javascript">
+    <compoundname>db.ts</compoundname>
+    <sectiondef kind="var">
+      <memberdef kind="variable" id="db_8ts_1a2a397dd5e8ffe98ee929042280a4a0bc" prot="public" static="no" mutable="no">
+        <type><ref refid="db_8ts_1a59be084da8908b7d77ff34b25cd84488" kindref="member">import</ref> pg from</type>
+        <definition>import pg from pg</definition>
+        <argsstring></argsstring>
+        <name>pg</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/db.ts" line="11" column="16" bodyfile="src/db.ts" bodystart="11" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="db_8ts_1a59be084da8908b7d77ff34b25cd84488" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>import</definition>
+        <argsstring></argsstring>
+        <name>import</name>
+        <initializer>{ env } from &apos;./<ref refid="main_8ts_1a60c89747addd910da451340d1d1a54c2" kindref="member">env.js</ref>&apos;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/db.ts" line="12" column="1" bodyfile="src/db.ts" bodystart="12" bodyend="12"/>
+      </memberdef>
+      <memberdef kind="variable" id="db_8ts_1a92b303b76a3f942ea819498907d5e83c" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>const</definition>
+        <argsstring></argsstring>
+        <name>const</name>
+        <initializer>{ Pool } = <ref refid="db_8ts_1a2a397dd5e8ffe98ee929042280a4a0bc" kindref="member">pg</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/db.ts" line="14" column="1" bodyfile="src/db.ts" bodystart="14" bodyend="14"/>
+        <referencedby refid="middleware_2auth_8ts_1adb3018ed5842153664fe018cb16423c8" compoundref="middleware_2auth_8ts" startline="16" endline="31">normalizeRole</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="db_8ts_1a7a91d53315374ba3e2598eec34225352" prot="public" static="no" mutable="no">
+        <type>export <ref refid="db_8ts_1a92b303b76a3f942ea819498907d5e83c" kindref="member">const</ref></type>
+        <definition>export const pool</definition>
+        <argsstring></argsstring>
+        <name>pool</name>
+        <initializer>                  = new pg.Pool({
+  connectionString: env.DATABASE_URL,
+})</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/db.ts" line="86" column="14" bodyfile="src/db.ts" bodystart="86" bodyend="-1"/>
+        <referencedby refid="checkAvail_8ts_1a9e65588cc3b6e38841e72277f464fb86" compoundref="checkAvail_8ts" startline="3" endline="15">checkAvail</referencedby>
+        <referencedby refid="db_8ts_1a1109a7578208c36266fc6647e8974a08" compoundref="db_8ts" startline="121" endline="124">dbPing</referencedby>
+        <referencedby refid="debugAssign_8ts_1a96fd903d2ed036b62fc97be1371e5018" compoundref="debugAssign_8ts" startline="3" endline="62">debugAssign</referencedby>
+        <referencedby refid="debugSpecialty_8ts_1a3e056ff8ce2e5158366f96b4ddf1657b" compoundref="debugSpecialty_8ts" startline="3" endline="31">debugSpecialty</referencedby>
+        <referencedby refid="findMatch_8ts_1a46b0050a6f7f7e450bc6e51e6f1e16a0" compoundref="findMatch_8ts" startline="3" endline="57">findMatch</referencedby>
+        <referencedby refid="fixSeedTimes_8ts_1a55cfa0fe7d96a010527827f966c52c60" compoundref="fixSeedTimes_8ts" startline="3" endline="75">fixSeedTimes</referencedby>
+        <referencedby refid="migrate_8ts_1ae2fff4f28f6b88627b3ab78ca0d90558" compoundref="migrate_8ts" startline="12" endline="60">migrate</referencedby>
+        <referencedby refid="seedBig_8ts_1abbc253c1a7c038e82ee04d59696cb280" compoundref="seedBig_8ts" startline="10" endline="23">runBigSeed</referencedby>
+        <referencedby refid="testAssignments_8ts_1a8e1106c8dd5718de34a768c1ceda92b3" compoundref="testAssignments_8ts" startline="3" endline="96">testAssignments</referencedby>
+        <referencedby refid="plannings_8ts_1a1e5b0adb24c190260c7bae3cd5bcc515" compoundref="plannings_8ts" startline="767" endline="863">updatePlanning</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="db_8ts_1a4c82994f1ffa8cea64c28582f3cc2e7c" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>function</type>
+        <definition>function redactDatabaseUrl</definition>
+        <argsstring>(url:string)</argsstring>
+        <name>redactDatabaseUrl</name>
+        <param>
+          <type>url:string</type>
+          <defname>url:string</defname>
+        </param>
+        <briefdescription>
+<para>Masque les informations sensibles de l&apos;URL de base de données. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Retire le mot de passe de l&apos;URL de connexion pour un affichage sécurisé dans les logs.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="swagger_8ts_1a71cb96065f9c51ea2c98a3168f4b9e7f" kindref="member">url</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>URL de connexion complète </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>URL masquée sans mot de passe </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/db.ts" line="26" column="10" bodyfile="src/db.ts" bodystart="26" bodyend="37"/>
+        <references refid="swagger_8ts_1a71cb96065f9c51ea2c98a3168f4b9e7f" compoundref="swagger_8ts" startline="46">url</references>
+        <referencedby refid="db_8ts_1a3594a1520571d6c91925c8dbd094bc93" compoundref="db_8ts" startline="103" endline="106">testConnection</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="db_8ts_1ae54d36798adee6ef8b32406c77c4bd34" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>function export</type>
+        <definition>function export formatDbError</definition>
+        <argsstring>(err:any)</argsstring>
+        <name>formatDbError</name>
+        <param>
+          <type>err:any</type>
+          <defname>err:any</defname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/db.ts" line="55" column="17" bodyfile="src/db.ts" bodystart="55" bodyend="72"/>
+        <referencedby refid="main_8ts_1a9801699b25ccd0d281a2b3ff9cc2b1e0" compoundref="main_8ts" startline="101" endline="118">start</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="db_8ts_1a3594a1520571d6c91925c8dbd094bc93" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>function async</type>
+        <definition>function async testConnection</definition>
+        <argsstring>()</argsstring>
+        <name>testConnection</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/db.ts" line="103" column="23" bodyfile="src/db.ts" bodystart="103" bodyend="106"/>
+        <references refid="db_8ts_1a4c82994f1ffa8cea64c28582f3cc2e7c" compoundref="db_8ts" startline="26" endline="37">redactDatabaseUrl</references>
+      </memberdef>
+      <memberdef kind="function" id="db_8ts_1a1109a7578208c36266fc6647e8974a08" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>function async</type>
+        <definition>function async dbPing</definition>
+        <argsstring>()</argsstring>
+        <name>dbPing</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/db.ts" line="121" column="23" bodyfile="src/db.ts" bodystart="121" bodyend="124"/>
+        <references refid="db_8ts_1a7a91d53315374ba3e2598eec34225352" compoundref="db_8ts" startline="86">pool</references>
+        <referencedby refid="main_8ts_1a9801699b25ccd0d281a2b3ff9cc2b1e0" compoundref="main_8ts" startline="101" endline="118">start</referencedby>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Module de connexion à la base de données PostgreSQL. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>Ce module configure et exporte le pool de connexions PostgreSQL utilisé par toute l&apos;application pour interagir avec la base de données. </para>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="comment">/**</highlight></codeline>
+<codeline lineno="2"><highlight class="comment"><sp/>*<sp/>@file<sp/>db.ts</highlight></codeline>
+<codeline lineno="3"><highlight class="comment"><sp/>*<sp/>@brief<sp/>Module<sp/>de<sp/>connexion<sp/>à<sp/>la<sp/>base<sp/>de<sp/>données<sp/>PostgreSQL</highlight></codeline>
+<codeline lineno="4"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="5"><highlight class="comment"><sp/>*<sp/>Ce<sp/>module<sp/>configure<sp/>et<sp/>exporte<sp/>le<sp/>pool<sp/>de<sp/>connexions<sp/>PostgreSQL</highlight></codeline>
+<codeline lineno="6"><highlight class="comment"><sp/>*<sp/>utilisé<sp/>par<sp/>toute<sp/>l&apos;application<sp/>pour<sp/>interagir<sp/>avec<sp/>la<sp/>base<sp/>de<sp/>données.</highlight></codeline>
+<codeline lineno="7"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="8"><highlight class="comment"><sp/>*<sp/>@module<sp/>db</highlight></codeline>
+<codeline lineno="9"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight></codeline>
+<codeline lineno="11" refid="db_8ts_1a2a397dd5e8ffe98ee929042280a4a0bc" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/><ref refid="db_8ts_1a2a397dd5e8ffe98ee929042280a4a0bc" kindref="member">pg</ref><sp/>from<sp/></highlight><highlight class="stringliteral">&apos;pg&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="12" refid="db_8ts_1a59be084da8908b7d77ff34b25cd84488" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>{<sp/>env<sp/>}<sp/>from<sp/></highlight><highlight class="stringliteral">&apos;./env.js&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="13"><highlight class="normal"></highlight></codeline>
+<codeline lineno="14" refid="db_8ts_1a92b303b76a3f942ea819498907d5e83c" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>{<sp/>Pool<sp/>}<sp/>=<sp/><ref refid="db_8ts_1a2a397dd5e8ffe98ee929042280a4a0bc" kindref="member">pg</ref>;</highlight></codeline>
+<codeline lineno="15"><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline lineno="16"><highlight class="comment">/**</highlight></codeline>
+<codeline lineno="17"><highlight class="comment"><sp/>*<sp/>@brief<sp/>Masque<sp/>les<sp/>informations<sp/>sensibles<sp/>de<sp/>l&apos;URL<sp/>de<sp/>base<sp/>de<sp/>données</highlight></codeline>
+<codeline lineno="18"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="19"><highlight class="comment"><sp/>*<sp/>Retire<sp/>le<sp/>mot<sp/>de<sp/>passe<sp/>de<sp/>l&apos;URL<sp/>de<sp/>connexion<sp/>pour<sp/>un<sp/>affichage<sp/>sécurisé</highlight></codeline>
+<codeline lineno="20"><highlight class="comment"><sp/>*<sp/>dans<sp/>les<sp/>logs.</highlight></codeline>
+<codeline lineno="21"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="22"><highlight class="comment"><sp/>*<sp/>@param<sp/>url<sp/>URL<sp/>de<sp/>connexion<sp/>complète</highlight></codeline>
+<codeline lineno="23"><highlight class="comment"><sp/>*<sp/>@returns<sp/>URL<sp/>masquée<sp/>sans<sp/>mot<sp/>de<sp/>passe</highlight></codeline>
+<codeline lineno="24"><highlight class="comment"><sp/>*<sp/>@private</highlight></codeline>
+<codeline lineno="25"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="26" refid="db_8ts_1a4c82994f1ffa8cea64c28582f3cc2e7c" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">function</highlight><highlight class="normal"><sp/><ref refid="db_8ts_1a4c82994f1ffa8cea64c28582f3cc2e7c" kindref="member">redactDatabaseUrl</ref>(<ref refid="swagger_8ts_1a71cb96065f9c51ea2c98a3168f4b9e7f" kindref="member">url</ref>:<sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal">)<sp/>{</highlight></codeline>
+<codeline lineno="27"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">try</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="28"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>u<sp/>=<sp/></highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>URL(<ref refid="swagger_8ts_1a71cb96065f9c51ea2c98a3168f4b9e7f" kindref="member">url</ref>);</highlight></codeline>
+<codeline lineno="29"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>user<sp/>=<sp/>u.username<sp/>||<sp/></highlight><highlight class="stringliteral">&apos;unknown&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="30"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>host<sp/>=<sp/>u.hostname<sp/>||<sp/></highlight><highlight class="stringliteral">&apos;localhost&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="31"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>port<sp/>=<sp/>u.port<sp/>||<sp/></highlight><highlight class="stringliteral">&apos;5432&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="32"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>db<sp/>=<sp/>u.pathname?.replace(/^\</highlight><highlight class="comment">//,<sp/>&apos;&apos;)<sp/>||<sp/>&apos;&apos;;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="33"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>`${u.protocol}</highlight><highlight class="comment">//${user}@${host}:${port}/${db}`;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="34"><highlight class="normal"><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">catch</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="35"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="stringliteral">&apos;invalid<sp/>DATABASE_URL&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="36"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="37"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="38"><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline lineno="39"><highlight class="comment">/**</highlight></codeline>
+<codeline lineno="40"><highlight class="comment"><sp/>*<sp/>@brief<sp/>Formate<sp/>les<sp/>erreurs<sp/>de<sp/>connexion<sp/>PostgreSQL<sp/>en<sp/>messages<sp/>lisibles</highlight></codeline>
+<codeline lineno="41"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="42"><highlight class="comment"><sp/>*<sp/>Analyse<sp/>les<sp/>codes<sp/>d&apos;erreur<sp/>PostgreSQL<sp/>et<sp/>système<sp/>pour<sp/>retourner</highlight></codeline>
+<codeline lineno="43"><highlight class="comment"><sp/>*<sp/>des<sp/>messages<sp/>d&apos;erreur<sp/>compréhensibles<sp/>en<sp/>français.</highlight></codeline>
+<codeline lineno="44"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="45"><highlight class="comment"><sp/>*<sp/>@param<sp/>err<sp/>Objet<sp/>d&apos;erreur<sp/>PostgreSQL</highlight></codeline>
+<codeline lineno="46"><highlight class="comment"><sp/>*<sp/>@returns<sp/>Message<sp/>d&apos;erreur<sp/>formaté<sp/>en<sp/>français</highlight></codeline>
+<codeline lineno="47"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="48"><highlight class="comment"><sp/>*<sp/>@example</highlight></codeline>
+<codeline lineno="49"><highlight class="comment"><sp/>*<sp/>try<sp/>{</highlight></codeline>
+<codeline lineno="50"><highlight class="comment"><sp/>*<sp/><sp/><sp/>await<sp/>pool.query(&apos;...&apos;);</highlight></codeline>
+<codeline lineno="51"><highlight class="comment"><sp/>*<sp/>}<sp/>catch<sp/>(err)<sp/>{</highlight></codeline>
+<codeline lineno="52"><highlight class="comment"><sp/>*<sp/><sp/><sp/>console.error(formatDbError(err));</highlight></codeline>
+<codeline lineno="53"><highlight class="comment"><sp/>*<sp/>}</highlight></codeline>
+<codeline lineno="54"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="55" refid="db_8ts_1ae54d36798adee6ef8b32406c77c4bd34" refkind="member"><highlight class="normal">export<sp/></highlight><highlight class="keyword">function</highlight><highlight class="normal"><sp/><ref refid="db_8ts_1ae54d36798adee6ef8b32406c77c4bd34" kindref="member">formatDbError</ref>(err:<sp/>any)<sp/>{</highlight></codeline>
+<codeline lineno="56"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>code<sp/>=<sp/>err?.code;</highlight></codeline>
+<codeline lineno="57"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>sys<sp/>=<sp/>err?.errno<sp/>||<sp/>err?.cause?.code;</highlight></codeline>
+<codeline lineno="58"><highlight class="normal"></highlight></codeline>
+<codeline lineno="59"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(code<sp/>===<sp/></highlight><highlight class="stringliteral">&apos;28P01&apos;</highlight><highlight class="normal">)<sp/>{</highlight></codeline>
+<codeline lineno="60"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="stringliteral">&quot;PostgreSQL:<sp/>mot<sp/>de<sp/>passe<sp/>incorrect<sp/>(SQLSTATE<sp/>28P01).&quot;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="61"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="62"><highlight class="normal"></highlight></codeline>
+<codeline lineno="63"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(sys<sp/>===<sp/></highlight><highlight class="stringliteral">&apos;ECONNREFUSED&apos;</highlight><highlight class="normal">)<sp/>{</highlight></codeline>
+<codeline lineno="64"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="stringliteral">&apos;PostgreSQL:<sp/>connexion<sp/>refusée<sp/>(ECONNREFUSED).<sp/>Vérifie<sp/>que<sp/>PostgreSQL<sp/>est<sp/>démarré<sp/>et<sp/>que<sp/>le<sp/>port<sp/>est<sp/>bon.&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="65"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="66"><highlight class="normal"></highlight></codeline>
+<codeline lineno="67"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(sys<sp/>===<sp/></highlight><highlight class="stringliteral">&apos;ENOTFOUND&apos;</highlight><highlight class="normal">)<sp/>{</highlight></codeline>
+<codeline lineno="68"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="stringliteral">&apos;PostgreSQL:<sp/>hôte<sp/>introuvable<sp/>(ENOTFOUND).<sp/>Vérifie<sp/>le<sp/>host<sp/>dans<sp/>DATABASE_URL.&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="69"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="70"><highlight class="normal"></highlight></codeline>
+<codeline lineno="71"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>`PostgreSQL:<sp/>erreur<sp/>de<sp/>connexion<sp/>(${code<sp/>||<sp/>sys<sp/>||<sp/></highlight><highlight class="stringliteral">&apos;unknown&apos;</highlight><highlight class="normal">}).`;</highlight></codeline>
+<codeline lineno="72"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="73"><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline lineno="74"><highlight class="comment">/**</highlight></codeline>
+<codeline lineno="75"><highlight class="comment"><sp/>*<sp/>@brief<sp/>Pool<sp/>de<sp/>connexions<sp/>PostgreSQL</highlight></codeline>
+<codeline lineno="76"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="77"><highlight class="comment"><sp/>*<sp/>Instance<sp/>globale<sp/>du<sp/>pool<sp/>de<sp/>connexions<sp/>utilisée<sp/>par<sp/>toute<sp/>l&apos;application.</highlight></codeline>
+<codeline lineno="78"><highlight class="comment"><sp/>*<sp/>Configurée<sp/>avec<sp/>la<sp/>chaîne<sp/>de<sp/>connexion<sp/>DATABASE_URL<sp/>depuis<sp/>les<sp/>variables<sp/>d&apos;environnement.</highlight></codeline>
+<codeline lineno="79"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="80"><highlight class="comment"><sp/>*<sp/>@example</highlight></codeline>
+<codeline lineno="81"><highlight class="comment"><sp/>*<sp/>import<sp/>{<sp/>pool<sp/>}<sp/>from<sp/>&apos;./db.js&apos;;</highlight></codeline>
+<codeline lineno="82"><highlight class="comment"><sp/>*<sp/>const<sp/>result<sp/>=<sp/>await<sp/>pool.query(&apos;SELECT<sp/>*<sp/>FROM<sp/>users&apos;);</highlight></codeline>
+<codeline lineno="83"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="84"><highlight class="comment"><sp/>*<sp/>@see<sp/>testConnection</highlight></codeline>
+<codeline lineno="85"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="86" refid="db_8ts_1a7a91d53315374ba3e2598eec34225352" refkind="member"><highlight class="normal">export<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="db_8ts_1a7a91d53315374ba3e2598eec34225352" kindref="member">pool</ref><sp/>=<sp/></highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/><ref refid="db_8ts_1a2a397dd5e8ffe98ee929042280a4a0bc" kindref="member">pg</ref>.Pool({</highlight></codeline>
+<codeline lineno="87"><highlight class="normal"><sp/><sp/>connectionString:<sp/>env.DATABASE_URL,</highlight></codeline>
+<codeline lineno="88"><highlight class="normal">});</highlight></codeline>
+<codeline lineno="89"><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline lineno="90"><highlight class="comment">/**</highlight></codeline>
+<codeline lineno="91"><highlight class="comment"><sp/>*<sp/>@brief<sp/>Teste<sp/>la<sp/>connexion<sp/>à<sp/>la<sp/>base<sp/>de<sp/>données</highlight></codeline>
+<codeline lineno="92"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="93"><highlight class="comment"><sp/>*<sp/>Effectue<sp/>une<sp/>requête<sp/>simple<sp/>pour<sp/>vérifier<sp/>que<sp/>la<sp/>connexion</highlight></codeline>
+<codeline lineno="94"><highlight class="comment"><sp/>*<sp/>à<sp/>PostgreSQL<sp/>fonctionne<sp/>correctement.</highlight></codeline>
+<codeline lineno="95"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="96"><highlight class="comment"><sp/>*<sp/>@returns<sp/>Promise<sp/>qui<sp/>se<sp/>résout<sp/>si<sp/>la<sp/>connexion<sp/>réussit</highlight></codeline>
+<codeline lineno="97"><highlight class="comment"><sp/>*<sp/>@throws<sp/>Error<sp/>si<sp/>la<sp/>connexion<sp/>échoue</highlight></codeline>
+<codeline lineno="98"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="99"><highlight class="comment"><sp/>*<sp/>@example</highlight></codeline>
+<codeline lineno="100"><highlight class="comment"><sp/>*<sp/>await<sp/>testConnection();</highlight></codeline>
+<codeline lineno="101"><highlight class="comment"><sp/>*<sp/>console.log(&apos;Connexion<sp/>DB<sp/>OK&apos;);</highlight></codeline>
+<codeline lineno="102"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="103" refid="db_8ts_1a3594a1520571d6c91925c8dbd094bc93" refkind="member"><highlight class="normal">export<sp/>async<sp/></highlight><highlight class="keyword">function</highlight><highlight class="normal"><sp/><ref refid="db_8ts_1a3594a1520571d6c91925c8dbd094bc93" kindref="member">testConnection</ref>()<sp/>{</highlight></codeline>
+<codeline lineno="104"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>eslint-disable-next-line<sp/>no-console</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="105"><highlight class="normal"><sp/><sp/>console.log(</highlight><highlight class="stringliteral">&apos;[db]<sp/>using&apos;</highlight><highlight class="normal">,<sp/><ref refid="db_8ts_1a4c82994f1ffa8cea64c28582f3cc2e7c" kindref="member">redactDatabaseUrl</ref>(env.DATABASE_URL));</highlight></codeline>
+<codeline lineno="106"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="107"><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline lineno="108"><highlight class="comment">/**</highlight></codeline>
+<codeline lineno="109"><highlight class="comment"><sp/>*<sp/>@brief<sp/>Vérifie<sp/>la<sp/>connexion<sp/>à<sp/>la<sp/>base<sp/>de<sp/>données</highlight></codeline>
+<codeline lineno="110"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="111"><highlight class="comment"><sp/>*<sp/>Effectue<sp/>une<sp/>requête<sp/>simple<sp/>pour<sp/>vérifier<sp/>que<sp/>la<sp/>connexion</highlight></codeline>
+<codeline lineno="112"><highlight class="comment"><sp/>*<sp/>à<sp/>PostgreSQL<sp/>fonctionne<sp/>correctement.</highlight></codeline>
+<codeline lineno="113"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="114"><highlight class="comment"><sp/>*<sp/>@returns<sp/>Promise<sp/>qui<sp/>se<sp/>résout<sp/>si<sp/>la<sp/>connexion<sp/>réussit</highlight></codeline>
+<codeline lineno="115"><highlight class="comment"><sp/>*<sp/>@throws<sp/>Error<sp/>si<sp/>la<sp/>connexion<sp/>échoue</highlight></codeline>
+<codeline lineno="116"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="117"><highlight class="comment"><sp/>*<sp/>@example</highlight></codeline>
+<codeline lineno="118"><highlight class="comment"><sp/>*<sp/>await<sp/>dbPing();</highlight></codeline>
+<codeline lineno="119"><highlight class="comment"><sp/>*<sp/>console.log(&apos;Connexion<sp/>DB<sp/>OK&apos;);</highlight></codeline>
+<codeline lineno="120"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="121" refid="db_8ts_1a1109a7578208c36266fc6647e8974a08" refkind="member"><highlight class="normal">export<sp/>async<sp/></highlight><highlight class="keyword">function</highlight><highlight class="normal"><sp/><ref refid="db_8ts_1a1109a7578208c36266fc6647e8974a08" kindref="member">dbPing</ref>()<sp/>{</highlight></codeline>
+<codeline lineno="122"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>r<sp/>=<sp/>await<sp/><ref refid="db_8ts_1a7a91d53315374ba3e2598eec34225352" kindref="member">pool</ref>.query(</highlight><highlight class="stringliteral">&apos;select<sp/>1<sp/>as<sp/>ok&apos;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="123"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>r.rows?.[0]?.ok<sp/>===<sp/>1;</highlight></codeline>
+<codeline lineno="124"><highlight class="normal">}</highlight></codeline>
+    </programlisting>
+    <location file="src/db.ts"/>
+  </compounddef>
+</doxygen>

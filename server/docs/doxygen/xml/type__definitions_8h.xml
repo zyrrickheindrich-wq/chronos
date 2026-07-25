@@ -1,0 +1,134 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.1" xml:lang="fr">
+  <compounddef id="type__definitions_8h" kind="file" language="C++">
+    <compoundname>type_definitions.h</compoundname>
+    <innernamespace refid="namespaceTypes">Types</innernamespace>
+    <briefdescription>
+<para>Définitions des types et structures pour le projet Gestion Horaires. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>Ce fichier contient toutes les définitions de types et structures documentées pour Doxygen, séparées du code d&apos;implémentation. </para>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="comment">/**</highlight></codeline>
+<codeline lineno="2"><highlight class="comment"><sp/>*<sp/>@file<sp/>type_definitions.h</highlight></codeline>
+<codeline lineno="3"><highlight class="comment"><sp/>*<sp/>@brief<sp/>Définitions<sp/>des<sp/>types<sp/>et<sp/>structures<sp/>pour<sp/>le<sp/>projet<sp/>Gestion<sp/>Horaires</highlight></codeline>
+<codeline lineno="4"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="5"><highlight class="comment"><sp/>*<sp/>Ce<sp/>fichier<sp/>contient<sp/>toutes<sp/>les<sp/>définitions<sp/>de<sp/>types<sp/>et<sp/>structures</highlight></codeline>
+<codeline lineno="6"><highlight class="comment"><sp/>*<sp/>documentées<sp/>pour<sp/>Doxygen,<sp/>séparées<sp/>du<sp/>code<sp/>d&apos;implémentation.</highlight></codeline>
+<codeline lineno="7"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline lineno="9"><highlight class="comment">/**</highlight></codeline>
+<codeline lineno="10" refid="namespaceTypes" refkind="compound"><highlight class="comment"><sp/>*<sp/>@namespace<sp/>Types</highlight></codeline>
+<codeline lineno="11"><highlight class="comment"><sp/>*<sp/>@brief<sp/>Espace<sp/>de<sp/>noms<sp/>pour<sp/>tous<sp/>les<sp/>types<sp/>de<sp/>données<sp/>du<sp/>projet</highlight></codeline>
+<codeline lineno="12"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="13"><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline lineno="14"><highlight class="comment">/**</highlight></codeline>
+<codeline lineno="15"><highlight class="comment"><sp/>*<sp/>@typedef<sp/>{(&apos;admin&apos;|&apos;ra&apos;)}<sp/>AuthRole</highlight></codeline>
+<codeline lineno="16"><highlight class="comment"><sp/>*<sp/>@memberof<sp/>Types</highlight></codeline>
+<codeline lineno="17"><highlight class="comment"><sp/>*<sp/>@brief<sp/>Rôles<sp/>d&apos;authentification<sp/>supportés</highlight></codeline>
+<codeline lineno="18"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="19"><highlight class="comment"><sp/>*<sp/>Définit<sp/>les<sp/>rôles<sp/>possibles<sp/>pour<sp/>l&apos;authentification<sp/>dans<sp/>le<sp/>système<sp/>:</highlight></codeline>
+<codeline lineno="20"><highlight class="comment"><sp/>*<sp/>-<sp/>&apos;admin&apos;<sp/>:<sp/>Administrateur<sp/>avec<sp/>tous<sp/>les<sp/>droits</highlight></codeline>
+<codeline lineno="21"><highlight class="comment"><sp/>*<sp/>-<sp/>&apos;ra&apos;<sp/>:<sp/>Responsable<sp/>académique<sp/>avec<sp/>droits<sp/>limités</highlight></codeline>
+<codeline lineno="22"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="23"><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline lineno="24"><highlight class="comment">/**</highlight></codeline>
+<codeline lineno="25"><highlight class="comment"><sp/>*<sp/>@typedef<sp/>{(&apos;ADMIN&apos;|&apos;RA&apos;)}<sp/>DbRole</highlight></codeline>
+<codeline lineno="26"><highlight class="comment"><sp/>*<sp/>@memberof<sp/>Types</highlight></codeline>
+<codeline lineno="27"><highlight class="comment"><sp/>*<sp/>@brief<sp/>Rôles<sp/>stockés<sp/>en<sp/>base<sp/>de<sp/>données</highlight></codeline>
+<codeline lineno="28"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="29"><highlight class="comment"><sp/>*<sp/>Format<sp/>des<sp/>rôles<sp/>tels<sp/>qu&apos;ils<sp/>sont<sp/>stockés<sp/>dans<sp/>la<sp/>base<sp/>de<sp/>données<sp/>PostgreSQL.</highlight></codeline>
+<codeline lineno="30"><highlight class="comment"><sp/>*<sp/>Ces<sp/>valeurs<sp/>sont<sp/>en<sp/>majuscules<sp/>pour<sp/>respecter<sp/>les<sp/>contraintes<sp/>ENUM.</highlight></codeline>
+<codeline lineno="31"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="32"><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline lineno="33"><highlight class="comment">/**</highlight></codeline>
+<codeline lineno="34"><highlight class="comment"><sp/>*<sp/>@typedef<sp/>{Object}<sp/>AuthUser</highlight></codeline>
+<codeline lineno="35"><highlight class="comment"><sp/>*<sp/>@memberof<sp/>Types</highlight></codeline>
+<codeline lineno="36"><highlight class="comment"><sp/>*<sp/>@brief<sp/>Structure<sp/>d&apos;un<sp/>utilisateur<sp/>authentifié</highlight></codeline>
+<codeline lineno="37"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="38"><highlight class="comment"><sp/>*<sp/>Représente<sp/>un<sp/>utilisateur<sp/>après<sp/>authentification<sp/>réussie.</highlight></codeline>
+<codeline lineno="39"><highlight class="comment"><sp/>*<sp/>Cette<sp/>structure<sp/>est<sp/>attachée<sp/>à<sp/>l&apos;objet<sp/>Request<sp/>Express.</highlight></codeline>
+<codeline lineno="40"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="41"><highlight class="comment"><sp/>*<sp/>@property<sp/>{number}<sp/>id<sp/>-<sp/>Identifiant<sp/>unique<sp/>de<sp/>l&apos;utilisateur</highlight></codeline>
+<codeline lineno="42"><highlight class="comment"><sp/>*<sp/>@property<sp/>{AuthRole|DbRole}<sp/>role<sp/>-<sp/>Rôle<sp/>de<sp/>l&apos;utilisateur</highlight></codeline>
+<codeline lineno="43"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="44"><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline lineno="45"><highlight class="comment">/**</highlight></codeline>
+<codeline lineno="46"><highlight class="comment"><sp/>*<sp/>@typedef<sp/>{Object}<sp/>Planning</highlight></codeline>
+<codeline lineno="47"><highlight class="comment"><sp/>*<sp/>@memberof<sp/>Types</highlight></codeline>
+<codeline lineno="48"><highlight class="comment"><sp/>*<sp/>@brief<sp/>Structure<sp/>d&apos;une<sp/>planification<sp/>de<sp/>cours</highlight></codeline>
+<codeline lineno="49"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="50"><highlight class="comment"><sp/>*<sp/>Représente<sp/>une<sp/>planification<sp/>complète<sp/>avec<sp/>toutes<sp/>les<sp/>informations</highlight></codeline>
+<codeline lineno="51"><highlight class="comment"><sp/>*<sp/>nécessaires<sp/>pour<sp/>la<sp/>détection<sp/>de<sp/>conflits.</highlight></codeline>
+<codeline lineno="52"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="53"><highlight class="comment"><sp/>*<sp/>@property<sp/>{number}<sp/>id<sp/>-<sp/>Identifiant<sp/>unique<sp/>de<sp/>la<sp/>planification</highlight></codeline>
+<codeline lineno="54"><highlight class="comment"><sp/>*<sp/>@property<sp/>{string}<sp/>title<sp/>-<sp/>Titre<sp/>du<sp/>cours</highlight></codeline>
+<codeline lineno="55"><highlight class="comment"><sp/>*<sp/>@property<sp/>{number}<sp/>professor_id<sp/>-<sp/>ID<sp/>du<sp/>professeur<sp/>assigné</highlight></codeline>
+<codeline lineno="56"><highlight class="comment"><sp/>*<sp/>@property<sp/>{number}<sp/>room_id<sp/>-<sp/>ID<sp/>de<sp/>la<sp/>salle<sp/>assignée</highlight></codeline>
+<codeline lineno="57"><highlight class="comment"><sp/>*<sp/>@property<sp/>{string}<sp/>start_time<sp/>-<sp/>Heure<sp/>de<sp/>début<sp/>(ISO<sp/>8601)</highlight></codeline>
+<codeline lineno="58"><highlight class="comment"><sp/>*<sp/>@property<sp/>{string}<sp/>end_time<sp/>-<sp/>Heure<sp/>de<sp/>fin<sp/>(ISO<sp/>8601)</highlight></codeline>
+<codeline lineno="59"><highlight class="comment"><sp/>*<sp/>@property<sp/>{string}<sp/>day_of_week<sp/>-<sp/>Jour<sp/>de<sp/>la<sp/>semaine<sp/>(lundi...dimanche)</highlight></codeline>
+<codeline lineno="60"><highlight class="comment"><sp/>*<sp/>@property<sp/>{boolean}<sp/>is_active<sp/>-<sp/>Statut<sp/>actif/archivé</highlight></codeline>
+<codeline lineno="61"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="62"><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline lineno="63"><highlight class="comment">/**</highlight></codeline>
+<codeline lineno="64"><highlight class="comment"><sp/>*<sp/>@typedef<sp/>{Object}<sp/>Professor</highlight></codeline>
+<codeline lineno="65"><highlight class="comment"><sp/>*<sp/>@memberof<sp/>Types</highlight></codeline>
+<codeline lineno="66"><highlight class="comment"><sp/>*<sp/>@brief<sp/>Structure<sp/>d&apos;un<sp/>professeur</highlight></codeline>
+<codeline lineno="67"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="68"><highlight class="comment"><sp/>*<sp/>Représente<sp/>un<sp/>professeur<sp/>avec<sp/>ses<sp/>disponibilités<sp/>et<sp/>spécialités.</highlight></codeline>
+<codeline lineno="69"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="70"><highlight class="comment"><sp/>*<sp/>@property<sp/>{number}<sp/>id<sp/>-<sp/>Identifiant<sp/>unique<sp/>du<sp/>professeur</highlight></codeline>
+<codeline lineno="71"><highlight class="comment"><sp/>*<sp/>@property<sp/>{string}<sp/>name<sp/>-<sp/>Nom<sp/>complet<sp/>du<sp/>professeur</highlight></codeline>
+<codeline lineno="72"><highlight class="comment"><sp/>*<sp/>@property<sp/>{string}<sp/>email<sp/>-<sp/>Email<sp/>professionnel</highlight></codeline>
+<codeline lineno="73"><highlight class="comment"><sp/>*<sp/>@property<sp/>{string}<sp/>specialty<sp/>-<sp/>Spécialité<sp/>d&apos;enseignement</highlight></codeline>
+<codeline lineno="74"><highlight class="comment"><sp/>*<sp/>@property<sp/>{Array&lt;string&gt;}<sp/>availability<sp/>-<sp/>Jours<sp/>disponibles</highlight></codeline>
+<codeline lineno="75"><highlight class="comment"><sp/>*<sp/>@property<sp/>{boolean}<sp/>is_active<sp/>-<sp/>Statut<sp/>actif/archivé</highlight></codeline>
+<codeline lineno="76"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="77"><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline lineno="78"><highlight class="comment">/**</highlight></codeline>
+<codeline lineno="79"><highlight class="comment"><sp/>*<sp/>@typedef<sp/>{Object}<sp/>Room</highlight></codeline>
+<codeline lineno="80"><highlight class="comment"><sp/>*<sp/>@memberof<sp/>Types</highlight></codeline>
+<codeline lineno="81"><highlight class="comment"><sp/>*<sp/>@brief<sp/>Structure<sp/>d&apos;une<sp/>salle</highlight></codeline>
+<codeline lineno="82"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="83"><highlight class="comment"><sp/>*<sp/>Représente<sp/>une<sp/>salle<sp/>avec<sp/>ses<sp/>caractéristiques<sp/>techniques.</highlight></codeline>
+<codeline lineno="84"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="85"><highlight class="comment"><sp/>*<sp/>@property<sp/>{number}<sp/>id<sp/>-<sp/>Identifiant<sp/>unique<sp/>de<sp/>la<sp/>salle</highlight></codeline>
+<codeline lineno="86"><highlight class="comment"><sp/>*<sp/>@property<sp/>{string}<sp/>name<sp/>-<sp/>Nom<sp/>de<sp/>la<sp/>salle<sp/>(ex:<sp/>&quot;A101&quot;)</highlight></codeline>
+<codeline lineno="87"><highlight class="comment"><sp/>*<sp/>@property<sp/>{number}<sp/>capacity<sp/>-<sp/>Capacité<sp/>d&apos;accueil</highlight></codeline>
+<codeline lineno="88"><highlight class="comment"><sp/>*<sp/>@property<sp/>{string}<sp/>type<sp/>-<sp/>Type<sp/>de<sp/>salle<sp/>(salle<sp/>normale,<sp/>labo,<sp/>amphithéâtre)</highlight></codeline>
+<codeline lineno="89"><highlight class="comment"><sp/>*<sp/>@property<sp/>{Array&lt;string&gt;}<sp/>equipment<sp/>-<sp/>Équipements<sp/>disponibles</highlight></codeline>
+<codeline lineno="90"><highlight class="comment"><sp/>*<sp/>@property<sp/>{boolean}<sp/>is_active<sp/>-<sp/>Statut<sp/>actif/archivé</highlight></codeline>
+<codeline lineno="91"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="92"><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline lineno="93"><highlight class="comment">/**</highlight></codeline>
+<codeline lineno="94"><highlight class="comment"><sp/>*<sp/>@typedef<sp/>{Object}<sp/>Conflict</highlight></codeline>
+<codeline lineno="95"><highlight class="comment"><sp/>*<sp/>@memberof<sp/>Types</highlight></codeline>
+<codeline lineno="96"><highlight class="comment"><sp/>*<sp/>@brief<sp/>Structure<sp/>d&apos;un<sp/>conflit<sp/>détecté</highlight></codeline>
+<codeline lineno="97"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="98"><highlight class="comment"><sp/>*<sp/>Représente<sp/>un<sp/>conflit<sp/>entre<sp/>planifications<sp/>(salle<sp/>ou<sp/>professeur).</highlight></codeline>
+<codeline lineno="99"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="100"><highlight class="comment"><sp/>*<sp/>@property<sp/>{string}<sp/>type<sp/>-<sp/>Type<sp/>de<sp/>conflit<sp/>(&apos;room&apos;<sp/>ou<sp/>&apos;professor&apos;)</highlight></codeline>
+<codeline lineno="101"><highlight class="comment"><sp/>*<sp/>@property<sp/>{number}<sp/>planning1_id<sp/>-<sp/>ID<sp/>de<sp/>la<sp/>première<sp/>planification</highlight></codeline>
+<codeline lineno="102"><highlight class="comment"><sp/>*<sp/>@property<sp/>{number}<sp/>planning2_id<sp/>-<sp/>ID<sp/>de<sp/>la<sp/>deuxième<sp/>planification</highlight></codeline>
+<codeline lineno="103"><highlight class="comment"><sp/>*<sp/>@property<sp/>{string}<sp/>description<sp/>-<sp/>Description<sp/>du<sp/>conflit</highlight></codeline>
+<codeline lineno="104"><highlight class="comment"><sp/>*<sp/>@property<sp/>{string}<sp/>severity<sp/>-<sp/>Niveau<sp/>de<sp/>sévérité<sp/>(&apos;high&apos;,<sp/>&apos;medium&apos;,<sp/>&apos;low&apos;)</highlight></codeline>
+<codeline lineno="105"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="106"><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline lineno="107"><highlight class="comment">/**</highlight></codeline>
+<codeline lineno="108"><highlight class="comment"><sp/>*<sp/>@typedef<sp/>{Object}<sp/>ApiResponse</highlight></codeline>
+<codeline lineno="109"><highlight class="comment"><sp/>*<sp/>@memberof<sp/>Types</highlight></codeline>
+<codeline lineno="110"><highlight class="comment"><sp/>*<sp/>@brief<sp/>Structure<sp/>standard<sp/>des<sp/>réponses<sp/>API</highlight></codeline>
+<codeline lineno="111"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="112"><highlight class="comment"><sp/>*<sp/>Format<sp/>uniforme<sp/>pour<sp/>toutes<sp/>les<sp/>réponses<sp/>de<sp/>l&apos;API<sp/>REST.</highlight></codeline>
+<codeline lineno="113"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="114"><highlight class="comment"><sp/>*<sp/>@property<sp/>{boolean}<sp/>success<sp/>-<sp/>Indique<sp/>si<sp/>la<sp/>requête<sp/>a<sp/>réussi</highlight></codeline>
+<codeline lineno="115"><highlight class="comment"><sp/>*<sp/>@property<sp/>{string}<sp/>message<sp/>-<sp/>Message<sp/>descriptif<sp/>du<sp/>résultat</highlight></codeline>
+<codeline lineno="116"><highlight class="comment"><sp/>*<sp/>@property<sp/>{*}<sp/>data<sp/>-<sp/>Données<sp/>retournées<sp/>(peut<sp/>être<sp/>null)</highlight></codeline>
+<codeline lineno="117"><highlight class="comment"><sp/>*<sp/>@property<sp/>{Array&lt;string&gt;}<sp/>errors<sp/>-<sp/>Liste<sp/>des<sp/>erreurs<sp/>si<sp/>applicable</highlight></codeline>
+<codeline lineno="118"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+    </programlisting>
+    <location file="docs/type_definitions.h"/>
+  </compounddef>
+</doxygen>

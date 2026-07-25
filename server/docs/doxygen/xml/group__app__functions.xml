@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.1" xml:lang="fr">
+  <compounddef id="group__app__functions" kind="group">
+    <compoundname>app_functions</compoundname>
+    <title>Fonctions principales de l&apos;application</title>
+    <briefdescription>
+<para>Fonctions de configuration et démarrage de l&apos;application. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+  </compounddef>
+</doxygen>

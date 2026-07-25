@@ -1,0 +1,332 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.16.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Gestion Horaires - Backend API: Référence du fichier src/routes/professors.ts</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Gestion Horaires - Backend API<span id="projectnumber">&#160;1.0.0</span>
+   </div>
+   <div id="projectbrief">API REST pour la gestion des horaires et planifications - La Cité</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.16.1 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Recherche',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('professors_8ts.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Référence du fichier professors.ts</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>@description Routes de gestion des professeurs et disponibilités - CRUD complet avec archivage  
+<a href="#details">Plus de détails...</a></p>
+
+<p><a href="professors_8ts_source.html">Aller au code source de ce fichier.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Fonctions</h2></td></tr>
+<tr class="memitem:ae73c0e8a9f8dc21e25ab1af25aedccbc" id="r_ae73c0e8a9f8dc21e25ab1af25aedccbc"><td class="memItemLeft">function&#160;</td><td class="memItemRight"><a class="el" href="#ae73c0e8a9f8dc21e25ab1af25aedccbc">toInt</a> (v:unknown)</td></tr>
+<tr class="memdesc:ae73c0e8a9f8dc21e25ab1af25aedccbc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convertit une valeur inconnue en entier.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
+Variables</h2></td></tr>
+<tr class="memitem:a59be084da8908b7d77ff34b25cd84488" id="r_a59be084da8908b7d77ff34b25cd84488"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a59be084da8908b7d77ff34b25cd84488">import</a> { Router } from '<a class="el" href="app_8ts.html#af0deccff0ccdd703412620ba83155b82">express</a>'</td></tr>
+<tr class="memitem:a066417a2e0cfdf05ab702af474b94d0b" id="r_a066417a2e0cfdf05ab702af474b94d0b"><td class="memItemLeft">export <a class="el" href="db_8ts.html#a92b303b76a3f942ea819498907d5e83c">const</a>&#160;</td><td class="memItemRight"><a class="el" href="#a066417a2e0cfdf05ab702af474b94d0b">professorsRouter</a> = Router()</td></tr>
+<tr class="memdesc:a066417a2e0cfdf05ab702af474b94d0b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Router Express pour les routes professeurs @type {express.Router}.  <br /></td></tr>
+<tr class="memitem:aa6a147bcc859ddc8ecf159d5fb162edf" id="r_aa6a147bcc859ddc8ecf159d5fb162edf"><td class="memItemLeft"><a class="el" href="db_8ts.html#a92b303b76a3f942ea819498907d5e83c">const</a>&#160;</td><td class="memItemRight"><a class="el" href="#aa6a147bcc859ddc8ecf159d5fb162edf">AvailabilityCreateSchema</a></td></tr>
+<tr class="memdesc:aa6a147bcc859ddc8ecf159d5fb162edf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Schéma de validation Zod pour création de disponibilité @type {z.ZodObject}.  <br /></td></tr>
+<tr class="memitem:aada96523f733493e12ef53b6eeb6dbb3" id="r_aada96523f733493e12ef53b6eeb6dbb3"><td class="memItemLeft"><a class="el" href="db_8ts.html#a92b303b76a3f942ea819498907d5e83c">const</a>&#160;</td><td class="memItemRight"><a class="el" href="#aada96523f733493e12ef53b6eeb6dbb3">OptionalEmailSchema</a> = z.union([z.string().trim().<a class="el" href="swagger_8ts.html#ae7737c7c1ae8d6242f6cebcbb2919fae">email</a>().max(255), z.literal('')]).optional()</td></tr>
+<tr class="memdesc:aada96523f733493e12ef53b6eeb6dbb3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Schéma de validation Zod pour email optionnel @type {z.ZodUnion}.  <br /></td></tr>
+<tr class="memitem:a7f766643291739b55236caf159efe106" id="r_a7f766643291739b55236caf159efe106"><td class="memItemLeft"><a class="el" href="db_8ts.html#a92b303b76a3f942ea819498907d5e83c">const</a>&#160;</td><td class="memItemRight"><a class="el" href="#a7f766643291739b55236caf159efe106">CreateProfessorSchema</a></td></tr>
+<tr class="memdesc:a7f766643291739b55236caf159efe106"><td class="mdescLeft">&#160;</td><td class="mdescRight">Schéma de validation Zod pour création de professeur @type {z.ZodObject}.  <br /></td></tr>
+<tr class="memitem:a82129d8a7da98c390ea3ff1eb0019d75" id="r_a82129d8a7da98c390ea3ff1eb0019d75"><td class="memItemLeft"><a class="el" href="db_8ts.html#a92b303b76a3f942ea819498907d5e83c">const</a>&#160;</td><td class="memItemRight"><a class="el" href="#a82129d8a7da98c390ea3ff1eb0019d75">UpdateProfessorSchema</a></td></tr>
+<tr class="memdesc:a82129d8a7da98c390ea3ff1eb0019d75"><td class="mdescLeft">&#160;</td><td class="mdescRight">Schéma de validation Zod pour modification de professeur @type {z.ZodObject}.  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Description détaillée</h2>
+<div class="textblock"><p>@description Routes de gestion des professeurs et disponibilités - CRUD complet avec archivage </p>
+<p>Ce module gère toutes les opérations liées aux professeurs et leurs disponibilités. Les professeurs sont affectés aux planifications via le système d'assignments.</p>
+<p>Fonctionnalités :</p><ul>
+<li>Liste des professeurs (incluant archivés)</li>
+<li>Création de professeur avec spécialité</li>
+<li>Modification des informations professeur</li>
+<li>Gestion des disponibilités (créneaux horaires)</li>
+<li>Archivage avec vérification d'affectation</li>
+<li>Désarchivage</li>
+</ul>
+<p>Sécurité :</p><ul>
+<li>Toutes les routes nécessitent authentification JWT (requireAuth)</li>
+<li>Toutes les routes nécessitent le rôle 'ra' (requireRole)</li>
+<li>Validation stricte avec Zod</li>
+</ul>
+<p>Règles métier :</p><ul>
+<li>Spécialité utilisée pour matching avec cours</li>
+<li>Disponibilités définies par créneaux (date, heure début, heure fin)</li>
+<li>Impossible d'archiver un professeur affecté à une planification active</li>
+<li>Email optionnel mais doit être valide si fourni</li>
+</ul>
+<p>Archivage :</p><ul>
+<li>Soft delete : is_archived = true</li>
+<li>Traçabilité : archived_at (timestamp), archived_by (user_id)</li>
+<li>Vérification d'affectation avant archivage</li>
+</ul>
+<p>Endpoints :</p><ul>
+<li>GET /api/professors : Liste tous les professeurs</li>
+<li>GET /api/professors/:id/availability : Disponibilités d'un professeur</li>
+<li>POST /api/professors/:id/availability : Ajoute une disponibilité</li>
+<li>DELETE /api/professors/:id/availability/:availabilityId : Supprime une disponibilité</li>
+<li>POST /api/professors : Crée un nouveau professeur</li>
+<li>PUT /api/professors/:id : Modifie un professeur</li>
+<li>PATCH /api/professors/:id/archive : Archive un professeur</li>
+<li>PATCH /api/professors/:id/unarchive : Désarchive un professeur </li>
+</ul>
+
+<p class="definition">Définition dans le fichier <a class="el" href="professors_8ts_source.html">professors.ts</a>.</p>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Documentation des fonctions</h2>
+<a id="ae73c0e8a9f8dc21e25ab1af25aedccbc" name="ae73c0e8a9f8dc21e25ab1af25aedccbc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae73c0e8a9f8dc21e25ab1af25aedccbc">&#9670;&#160;</a></span>toInt()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">function toInt </td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>v:unknown</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Convertit une valeur inconnue en entier. </p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">{unknown}</td><td>v - Valeur à convertir </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Renvoie</dt><dd>{number|null} Entier valide ou null </dd></dl>
+
+<p class="definition">Définition à la ligne <a class="el" href="professors_8ts_source.html#l00067">67</a> du fichier <a class="el" href="professors_8ts_source.html">professors.ts</a>.</p>
+
+</div>
+</div>
+<a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Documentation des variables</h2>
+<a id="aa6a147bcc859ddc8ecf159d5fb162edf" name="aa6a147bcc859ddc8ecf159d5fb162edf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa6a147bcc859ddc8ecf159d5fb162edf">&#9670;&#160;</a></span>AvailabilityCreateSchema</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="db_8ts.html#a92b303b76a3f942ea819498907d5e83c">const</a> AvailabilityCreateSchema</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Valeur initiale :</b><div class="fragment"><div class="line">                               = z.object({</div>
+<div class="line">  dayDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),</div>
+<div class="line">  startTime: z.string().regex(/^([01]?[0-9]|2[0-3]):[0-5][0-9]$/),</div>
+<div class="line">  endTime: z.string().regex(/^([01]?[0-9]|2[0-3]):[0-5][0-9]$/),</div>
+<div class="line">})</div>
+</div><!-- fragment -->
+<p>Schéma de validation Zod pour création de disponibilité @type {z.ZodObject}. </p>
+
+<p class="definition">Définition à la ligne <a class="el" href="professors_8ts_source.html#l00076">76</a> du fichier <a class="el" href="professors_8ts_source.html">professors.ts</a>.</p>
+
+</div>
+</div>
+<a id="a7f766643291739b55236caf159efe106" name="a7f766643291739b55236caf159efe106"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7f766643291739b55236caf159efe106">&#9670;&#160;</a></span>CreateProfessorSchema</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="db_8ts.html#a92b303b76a3f942ea819498907d5e83c">const</a> CreateProfessorSchema</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Valeur initiale :</b><div class="fragment"><div class="line">                            = z.object({</div>
+<div class="line">  firstName: z.string().min(1).max(50),</div>
+<div class="line">  lastName: z.string().min(1).max(50),</div>
+<div class="line">  <a class="code hl_variable" href="swagger_8ts.html#ae7737c7c1ae8d6242f6cebcbb2919fae">email</a>: <a class="code hl_variable" href="#aada96523f733493e12ef53b6eeb6dbb3">OptionalEmailSchema</a>,</div>
+<div class="line">  specialty: z.string().min(1).max(100),</div>
+<div class="line">})</div>
+<div class="ttc" id="aprofessors_8ts_html_aada96523f733493e12ef53b6eeb6dbb3"><div class="ttname"><a href="#aada96523f733493e12ef53b6eeb6dbb3">OptionalEmailSchema</a></div><div class="ttdeci">const OptionalEmailSchema</div><div class="ttdoc">Schéma de validation Zod pour email optionnel @type {z.ZodUnion}.</div><div class="ttdef"><b>Definition</b> <a href="professors_8ts_source.html#l00086">professors.ts:86</a></div></div>
+<div class="ttc" id="aswagger_8ts_html_ae7737c7c1ae8d6242f6cebcbb2919fae"><div class="ttname"><a href="swagger_8ts.html#ae7737c7c1ae8d6242f6cebcbb2919fae">email</a></div><div class="ttdeci">const RA **Détection de conflits email</div><div class="ttdef"><b>Definition</b> <a href="swagger_8ts_source.html#l00040">swagger.ts:41</a></div></div>
+</div><!-- fragment -->
+<p>Schéma de validation Zod pour création de professeur @type {z.ZodObject}. </p>
+
+<p class="definition">Définition à la ligne <a class="el" href="professors_8ts_source.html#l00269">269</a> du fichier <a class="el" href="professors_8ts_source.html">professors.ts</a>.</p>
+
+</div>
+</div>
+<a id="a59be084da8908b7d77ff34b25cd84488" name="a59be084da8908b7d77ff34b25cd84488"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a59be084da8908b7d77ff34b25cd84488">&#9670;&#160;</a></span>import</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">import { Router } from '<a class="el" href="app_8ts.html#af0deccff0ccdd703412620ba83155b82">express</a>'</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Définition à la ligne <a class="el" href="professors_8ts_source.html#l00050">50</a> du fichier <a class="el" href="professors_8ts_source.html">professors.ts</a>.</p>
+
+</div>
+</div>
+<a id="aada96523f733493e12ef53b6eeb6dbb3" name="aada96523f733493e12ef53b6eeb6dbb3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aada96523f733493e12ef53b6eeb6dbb3">&#9670;&#160;</a></span>OptionalEmailSchema</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="db_8ts.html#a92b303b76a3f942ea819498907d5e83c">const</a> OptionalEmailSchema = z.union([z.string().trim().<a class="el" href="swagger_8ts.html#ae7737c7c1ae8d6242f6cebcbb2919fae">email</a>().max(255), z.literal('')]).optional()</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Schéma de validation Zod pour email optionnel @type {z.ZodUnion}. </p>
+
+<p class="definition">Définition à la ligne <a class="el" href="professors_8ts_source.html#l00086">86</a> du fichier <a class="el" href="professors_8ts_source.html">professors.ts</a>.</p>
+
+</div>
+</div>
+<a id="a066417a2e0cfdf05ab702af474b94d0b" name="a066417a2e0cfdf05ab702af474b94d0b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a066417a2e0cfdf05ab702af474b94d0b">&#9670;&#160;</a></span>professorsRouter</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">export <a class="el" href="db_8ts.html#a92b303b76a3f942ea819498907d5e83c">const</a> professorsRouter = Router()</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Router Express pour les routes professeurs @type {express.Router}. </p>
+
+<p class="definition">Définition à la ligne <a class="el" href="professors_8ts_source.html#l00060">60</a> du fichier <a class="el" href="professors_8ts_source.html">professors.ts</a>.</p>
+
+</div>
+</div>
+<a id="a82129d8a7da98c390ea3ff1eb0019d75" name="a82129d8a7da98c390ea3ff1eb0019d75"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a82129d8a7da98c390ea3ff1eb0019d75">&#9670;&#160;</a></span>UpdateProfessorSchema</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="db_8ts.html#a92b303b76a3f942ea819498907d5e83c">const</a> UpdateProfessorSchema</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Valeur initiale :</b><div class="fragment"><div class="line">                            = z.object({</div>
+<div class="line">  firstName: z.string().min(1).max(50),</div>
+<div class="line">  lastName: z.string().min(1).max(50),</div>
+<div class="line">  <a class="code hl_variable" href="swagger_8ts.html#ae7737c7c1ae8d6242f6cebcbb2919fae">email</a>: <a class="code hl_variable" href="#aada96523f733493e12ef53b6eeb6dbb3">OptionalEmailSchema</a>,</div>
+<div class="line">  specialty: z.string().min(1).max(100),</div>
+<div class="line">})</div>
+</div><!-- fragment -->
+<p>Schéma de validation Zod pour modification de professeur @type {z.ZodObject}. </p>
+
+<p class="definition">Définition à la ligne <a class="el" href="professors_8ts_source.html#l00361">361</a> du fichier <a class="el" href="professors_8ts_source.html">professors.ts</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="dir_29f5acfcb9774392b15237ff4f3488c0.html">routes</a></li><li class="navelem"><a href="professors_8ts.html">professors.ts</a></li>
+    <li class="footer">Généré le <span class="timestamp"></span> pour Gestion Horaires - Backend API par <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.1 </li>
+  </ul>
+</div>
+</body>
+</html>

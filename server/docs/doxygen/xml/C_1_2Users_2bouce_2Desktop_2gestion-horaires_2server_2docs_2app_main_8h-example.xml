@@ -1,0 +1,131 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.1" xml:lang="fr">
+  <compounddef id="C_1_2Users_2bouce_2Desktop_2gestion-horaires_2server_2docs_2app_main_8h-example" kind="example">
+    <compoundname>C:/Users/bouce/Desktop/gestion-horaires/server/docs/app_main.h</compoundname>
+    <briefdescription>
+<para>setupSwagger(app); // L&apos;API est maintenant documentée sur /api-docs </para>
+    </briefdescription>
+    <detaileddescription>
+<para>setupSwagger(app); // L&apos;API est maintenant documentée sur /api-docs <programlisting filename="C:/Users/bouce/Desktop/gestion-horaires/server/docs/app_main.h"><codeline><highlight class="comment">/**</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@file<sp/>app_main.h</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@brief<sp/>Documentation<sp/>de<sp/>l&apos;application<sp/>principale<sp/>Express</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Ce<sp/>fichier<sp/>configure<sp/>l&apos;application<sp/>Express<sp/>avec<sp/>tous<sp/>les<sp/>middlewares<sp/>nécessaires</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>et<sp/>enregistre<sp/>toutes<sp/>les<sp/>routes<sp/>de<sp/>l&apos;API.<sp/>Il<sp/>gère<sp/>la<sp/>configuration<sp/>CORS<sp/>pour</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>permettre<sp/>les<sp/>requêtes<sp/>cross-origin<sp/>depuis<sp/>le<sp/>frontend<sp/>React.</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@section<sp/>architecture<sp/>Architecture<sp/>de<sp/>l&apos;API</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>L&apos;API<sp/>REST<sp/>est<sp/>organisée<sp/>en<sp/>modules<sp/>fonctionnels<sp/>:</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>/api/health<sp/>:<sp/>Vérification<sp/>de<sp/>l&apos;état<sp/>de<sp/>santé<sp/>de<sp/>l&apos;application<sp/>et<sp/>de<sp/>la<sp/>base<sp/>de<sp/>données</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>/api/auth<sp/>:<sp/>Authentification<sp/>(login,<sp/>récupération<sp/>profil<sp/>utilisateur)</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>/api/users<sp/>:<sp/>Gestion<sp/>des<sp/>utilisateurs<sp/>(CRUD,<sp/>archivage)</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>/api/courses<sp/>:<sp/>Gestion<sp/>des<sp/>cours<sp/>(CRUD,<sp/>archivage)</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>/api/rooms<sp/>:<sp/>Gestion<sp/>des<sp/>salles<sp/>(CRUD,<sp/>archivage)</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>/api/professors<sp/>:<sp/>Gestion<sp/>des<sp/>professeurs<sp/>et<sp/>disponibilités<sp/>(CRUD,<sp/>archivage)</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>/api/assignments<sp/>:<sp/>Gestion<sp/>des<sp/>affectations<sp/>professeur-planification</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>/api/plannings<sp/>:<sp/>Gestion<sp/>des<sp/>planifications<sp/>(CRUD,<sp/>annulation,<sp/>réactivation)</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@section<sp/>middlewares<sp/>Middlewares<sp/>configurés</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>CORS<sp/>:<sp/>Autorise<sp/>les<sp/>requêtes<sp/>depuis<sp/>localhost:3000,<sp/>5173,<sp/>3001,<sp/>3003</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>express.json<sp/>:<sp/>Parse<sp/>les<sp/>requêtes<sp/>JSON<sp/>(limite<sp/>1MB)</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>Routes<sp/>:<sp/>Enregistrement<sp/>de<sp/>tous<sp/>les<sp/>routers<sp/>de<sp/>l&apos;application</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@section<sp/>security<sp/>Sécurité</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>CORS<sp/>configuré<sp/>avec<sp/>credentials<sp/>et<sp/>méthodes<sp/>HTTP<sp/>spécifiques</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>Limite<sp/>de<sp/>taille<sp/>de<sp/>payload<sp/>à<sp/>1MB<sp/>pour<sp/>éviter<sp/>les<sp/>attaques<sp/>DoS</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>Authentification<sp/>JWT<sp/>gérée<sp/>par<sp/>les<sp/>middlewares<sp/>requireAuth<sp/>et<sp/>requireRole</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@section<sp/>demo<sp/>Démonstration<sp/>vidéo</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@par<sp/>Vidéo<sp/>complète<sp/>de<sp/>démonstration<sp/>(12<sp/>minutes)</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@htmlonly</highlight></codeline>
+<codeline><highlight class="comment">&lt;div<sp/>style=&quot;background-color:<sp/>#e8f4fd;<sp/>border:<sp/>2px<sp/>solid<sp/>#2196F3;<sp/>padding:<sp/>15px;<sp/>margin:<sp/>10px<sp/>0;<sp/>border-radius:<sp/>8px;&quot;&gt;</highlight></codeline>
+<codeline><highlight class="comment"><sp/><sp/>&lt;h3<sp/>style=&quot;color:<sp/>#1976D2;<sp/>margin-top:<sp/>0;&quot;&gt;<sp/>Démonstration<sp/>vidéo<sp/>complète&lt;/h3&gt;</highlight></codeline>
+<codeline><highlight class="comment"><sp/><sp/>&lt;p&gt;&lt;strong&gt;Durée<sp/>:&lt;/strong&gt;<sp/>12<sp/>minutes&lt;/p&gt;</highlight></codeline>
+<codeline><highlight class="comment"><sp/><sp/>&lt;p&gt;&lt;strong&gt;Contenu<sp/>:&lt;/strong&gt;<sp/>Authentification,<sp/>détection<sp/>de<sp/>conflits,<sp/>Swagger,<sp/>tests<sp/>CI/CD&lt;/p&gt;</highlight></codeline>
+<codeline><highlight class="comment"><sp/><sp/>&lt;p&gt;</highlight></codeline>
+<codeline><highlight class="comment"><sp/><sp/><sp/><sp/>&lt;a<sp/>href=&quot;https://www.youtube.com/watch?v=QZh_xIUQR1M&quot;<sp/>target=&quot;_blank&quot;<sp/>style=&quot;background-color:<sp/>#ff0000;<sp/>color:<sp/>white;<sp/>padding:<sp/>8px<sp/>16px;<sp/>text-decoration:<sp/>none;<sp/>border-radius:<sp/>4px;<sp/>font-weight:<sp/>bold;&quot;&gt;</highlight></codeline>
+<codeline><highlight class="comment"><sp/><sp/><sp/><sp/><sp/><sp/>Regarder<sp/>la<sp/>vidéo<sp/>sur<sp/>YouTube</highlight></codeline>
+<codeline><highlight class="comment"><sp/><sp/><sp/><sp/>&lt;/a&gt;</highlight></codeline>
+<codeline><highlight class="comment"><sp/><sp/>&lt;/p&gt;</highlight></codeline>
+<codeline><highlight class="comment">&lt;/div&gt;</highlight></codeline>
+<codeline><highlight class="comment">@endhtmlonly</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@see<sp/>https://www.youtube.com/watch?v=QZh_xIUQR1M<sp/>&quot;Démonstration<sp/>complète<sp/>du<sp/>projet&quot;</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@see<sp/>https://github.com/gais06000/projet-exercice-git<sp/>&quot;Dépôt<sp/>GitHub&quot;</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline><highlight class="comment">/**</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@defgroup<sp/>app_functions<sp/>Fonctions<sp/>principales<sp/>de<sp/>l&apos;application</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@brief<sp/>Fonctions<sp/>de<sp/>configuration<sp/>et<sp/>démarrage<sp/>de<sp/>l&apos;application</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline><highlight class="comment">/**</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@fn<sp/>setupSwagger(app:<sp/>Express):<sp/>void</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@memberof<sp/>app_functions</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@brief<sp/>Configure<sp/>la<sp/>documentation<sp/>Swagger</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Met<sp/>en<sp/>place<sp/>la<sp/>documentation<sp/>interactive<sp/>de<sp/>l&apos;API<sp/>via<sp/>Swagger<sp/>UI.</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Définit<sp/>les<sp/>informations<sp/>de<sp/>base<sp/>de<sp/>l&apos;API<sp/>et<sp/>les<sp/>schémas<sp/>de<sp/>sécurité.</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@param<sp/>app<sp/>Instance<sp/>Express<sp/>à<sp/>configurer</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@example</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>setupSwagger(app);</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>//<sp/>L&apos;API<sp/>est<sp/>maintenant<sp/>documentée<sp/>sur<sp/>/api-docs</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline><highlight class="comment">/**</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@fn<sp/>createApp():<sp/>Express</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@memberof<sp/>app_functions</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@brief<sp/>Crée<sp/>et<sp/>configure<sp/>l&apos;application<sp/>Express</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Initialise<sp/>une<sp/>nouvelle<sp/>application<sp/>Express<sp/>avec<sp/>tous<sp/>les<sp/>middlewares</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>nécessaires<sp/>et<sp/>enregistre<sp/>toutes<sp/>les<sp/>routes<sp/>de<sp/>l&apos;API.</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@returns<sp/>Instance<sp/>Express<sp/>configurée<sp/>prête<sp/>à<sp/>être<sp/>démarrée</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@example</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>const<sp/>app<sp/>=<sp/>createApp();</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>app.listen(3000,<sp/>()<sp/>=&gt;<sp/>console.log(&apos;Server<sp/>running&apos;));</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline><highlight class="comment">/**</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@section<sp/>configuration<sp/>Configuration</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Variables<sp/>d&apos;environnement<sp/>requises<sp/>:</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>PORT<sp/>:<sp/>Port<sp/>d&apos;écoute<sp/>du<sp/>serveur<sp/>(défaut:<sp/>3000)</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>NODE_ENV<sp/>:<sp/>Environnement<sp/>(development/production)</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>DB_HOST,<sp/>DB_PORT,<sp/>DB_NAME,<sp/>DB_USER,<sp/>DB_PASSWORD<sp/>:<sp/>Configuration<sp/>base<sp/>de<sp/>données</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>JWT_SECRET<sp/>:<sp/>Clé<sp/>secrète<sp/>pour<sp/>les<sp/>tokens<sp/>JWT</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>JWT_EXPIRES_IN<sp/>:<sp/>Durée<sp/>d&apos;expiration<sp/>des<sp/>tokens<sp/>(défaut:<sp/>24h)</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@section<sp/>cors<sp/>CORS<sp/>Configuration</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Origines<sp/>autorisées<sp/>:</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>http://localhost:3000<sp/>(React<sp/>development)</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>http://localhost:5173<sp/>(Vite<sp/>development)</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>http://localhost:3001<sp/>(Alternative<sp/>development)</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>http://localhost:3003<sp/>(Testing)</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Méthodes<sp/>HTTP<sp/>autorisées<sp/>:<sp/>GET,<sp/>POST,<sp/>PUT,<sp/>DELETE,<sp/>OPTIONS</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Headers<sp/>autorisés<sp/>:<sp/>Content-Type,<sp/>Authorization</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Credentials<sp/>:<sp/>supportés<sp/>pour<sp/>les<sp/>cookies<sp/>et<sp/>authentification</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@section<sp/>error_handling<sp/>Gestion<sp/>des<sp/>erreurs</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>L&apos;application<sp/>utilise<sp/>un<sp/>middleware<sp/>de<sp/>gestion<sp/>d&apos;erreurs<sp/>global<sp/>qui<sp/>:</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>Log<sp/>les<sp/>erreurs<sp/>en<sp/>développement</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>Retourne<sp/>des<sp/>réponses<sp/>HTTP<sp/>appropriées</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>Masque<sp/>les<sp/>détails<sp/>sensibles<sp/>en<sp/>production</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>Gère<sp/>les<sp/>erreurs<sp/>de<sp/>validation<sp/>et<sp/>de<sp/>base<sp/>de<sp/>données</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+</programlisting> </para>
+    </detaileddescription>
+    <location file="docs/app_main.h"/>
+  </compounddef>
+</doxygen>

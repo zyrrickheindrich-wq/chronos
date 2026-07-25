@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.1" xml:lang="fr">
+  <compounddef id="dir_68267d1309a1af8e8297ef4c3efbcdba" kind="dir">
+    <compoundname>src</compoundname>
+    <innerdir refid="dir_ccce3f3ba5dcde1c4229acd5d660ca44">src/middleware</innerdir>
+    <innerdir refid="dir_29f5acfcb9774392b15237ff4f3488c0">src/routes</innerdir>
+    <innerdir refid="dir_1826a32a9d780ddbaf96ec88be56c4cd">src/services</innerdir>
+    <innerdir refid="dir_0c0c9fa8a58db41e576adc3ce68c5ee9">src/types</innerdir>
+    <innerdir refid="dir_313caf1132e152dd9b58bea13a4052ca">src/utils</innerdir>
+    <innerfile refid="app_8ts">app.ts</innerfile>
+    <innerfile refid="checkAvail_8ts">checkAvail.ts</innerfile>
+    <innerfile refid="db_8ts">db.ts</innerfile>
+    <innerfile refid="debugAssign_8ts">debugAssign.ts</innerfile>
+    <innerfile refid="debugSpecialty_8ts">debugSpecialty.ts</innerfile>
+    <innerfile refid="env_8ts">env.ts</innerfile>
+    <innerfile refid="findMatch_8ts">findMatch.ts</innerfile>
+    <innerfile refid="fixSeedTimes_8ts">fixSeedTimes.ts</innerfile>
+    <innerfile refid="index_8ts">index.ts</innerfile>
+    <innerfile refid="main_8ts">main.ts</innerfile>
+    <innerfile refid="migrate_8ts">migrate.ts</innerfile>
+    <innerfile refid="seedBig_8ts">seedBig.ts</innerfile>
+    <innerfile refid="swagger_8ts">swagger.ts</innerfile>
+    <innerfile refid="testAssignments_8ts">testAssignments.ts</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="src/"/>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,336 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{geometry}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{enumitem}
+
+\geometry{margin=2.5cm}
+
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstdefinestyle{mystyle}{
+    backgroundcolor=\color{backcolour},   
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{magenta},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,         
+    breaklines=true,                 
+    captionpos=b,                    
+    keepspaces=true,                 
+    numbers=left,                    
+    numbersep=5pt,                  
+    showspaces=false,                
+    showstringspaces=false,
+    showtabs=false,                  
+    tabsize=2
+}
+
+\lstset{style=mystyle}
+
+\title{\textbf{Stratégie de Tests} \\ Système de Gestion des Horaires}
+\author{Youba Kachbi}
+\date{31 mars 2026}
+
+\begin{document}
+
+\maketitle
+
+\tableofcontents
+\newpage
+
+\section{Introduction}
+
+Ce document présente la stratégie de tests mise en place pour le projet de gestion des horaires. L'objectif est de garantir la qualité, la fiabilité et la sécurité du système à travers des tests automatisés.
+
+\subsection{Vue d'ensemble}
+
+Le projet comprend \textbf{15 tests automatisés} répartis en deux catégories :
+\begin{itemize}
+    \item \textbf{10 tests unitaires} : Validation des fonctionnalités isolées
+    \item \textbf{5 tests d'intégration} : Validation de l'interaction entre composants
+\end{itemize}
+
+\textbf{Taux de réussite : 100\%} \\
+\textbf{Temps d'exécution : $\sim$8 secondes}
+
+\section{Tests Unitaires}
+
+Les tests unitaires valident des fonctionnalités isolées sans dépendances externes. Ils sont rapides et ciblés.
+
+\subsection{Service de Compatibilité Professeur/Cours (5 tests)}
+
+\subsubsection{UC-S1 : Professeur sans spécialité}
+\textbf{Objectif :} Vérifier qu'un professeur sans spécialité peut enseigner n'importe quel cours.
+
+\textbf{Exemple :}
+\begin{itemize}
+    \item Professeur : Jean Dupont (spécialité = null)
+    \item Cours : Mathématiques avancées
+    \item Résultat attendu : Compatible ✓
+\end{itemize}
+
+\textbf{Importance :} Permet la flexibilité dans les affectations et évite de bloquer le système.
+
+\subsubsection{UC-S3 : Matching exact}
+\textbf{Objectif :} Vérifier que la spécialité du professeur correspond au nom du cours.
+
+\textbf{Exemple :}
+\begin{itemize}
+    \item Professeur : Marie Martin (spécialité = "Mathématiques")
+    \item Cours : "Cours de Mathématiques"
+    \item Résultat attendu : Compatible ✓
+\end{itemize}
+
+\textbf{Importance :} Garantit que les professeurs enseignent dans leur domaine d'expertise.
+
+\subsubsection{UC-S5 : Détection d'incompatibilité}
+\textbf{Objectif :} Détecter quand un professeur n'est pas qualifié pour un cours.
+
+\textbf{Exemple :}
+\begin{itemize}
+    \item Professeur : Pierre Durand (spécialité = "Physique")
+    \item Cours : "Mathématiques avancées"
+    \item Résultat attendu : Incompatible ✗
+\end{itemize}
+
+\textbf{Importance :} Évite les erreurs d'affectation et protège la qualité pédagogique.
+
+\subsubsection{UC-S6 : Insensibilité à la casse}
+\textbf{Objectif :} Vérifier que le système traite "MATH", "math" et "Math" comme identiques.
+
+\textbf{Importance :} Améliore l'expérience utilisateur et évite les erreurs de saisie.
+
+\subsubsection{UC-S7 : Gestion des accents français}
+\textbf{Objectif :} Vérifier que "Français" et "Francais" sont traités comme identiques.
+
+\textbf{Importance :} Adapté au contexte français, robustesse face aux variations de saisie.
+
+\subsection{Service de Détection de Conflits (5 tests)}
+
+\subsubsection{UC-C1 : Conflit professeur - Chevauchement}
+\textbf{Objectif :} Détecter quand un professeur a deux cours qui se chevauchent.
+
+\textbf{Exemple :}
+\begin{itemize}
+    \item Planning existant : Prof. Dupont, Lundi 08h00-10h00
+    \item Nouveau planning : Prof. Dupont, Lundi 09h00-11h00
+    \item Résultat attendu : Conflit détecté ⚠
+\end{itemize}
+
+\textbf{Importance :} Évite les doubles réservations et garantit la cohérence des plannings.
+
+\subsubsection{UC-C4 : Créneaux consécutifs}
+\textbf{Objectif :} Vérifier que deux cours consécutifs ne créent pas de conflit.
+
+\textbf{Exemple :}
+\begin{itemize}
+    \item Planning 1 : Prof. Martin, Lundi 08h00-10h00
+    \item Planning 2 : Prof. Martin, Lundi 10h00-12h00
+    \item Résultat attendu : Pas de conflit ✓
+\end{itemize}
+
+\textbf{Importance :} Permet d'optimiser l'emploi du temps sans faux positifs.
+
+\subsubsection{UC-C7 : Conflit salle}
+\textbf{Objectif :} Détecter quand une salle est réservée deux fois en même temps.
+
+\textbf{Exemple :}
+\begin{itemize}
+    \item Planning 1 : Salle A101, Lundi 08h00-10h00
+    \item Planning 2 : Salle A101, Lundi 09h00-11h00
+    \item Résultat attendu : Conflit détecté ⚠
+\end{itemize}
+
+\textbf{Importance :} Optimise l'utilisation des ressources matérielles.
+
+\subsubsection{UC-C8 : Vérification des disponibilités}
+\textbf{Objectif :} Vérifier si un professeur a défini ses disponibilités.
+
+\textbf{Importance :} Respecte les contraintes des professeurs et améliore la planification.
+
+\subsubsection{UC-C10 : Professeur disponible}
+\textbf{Objectif :} Vérifier qu'un professeur est disponible pour un créneau spécifique.
+
+\textbf{Exemple :}
+\begin{itemize}
+    \item Disponibilité : Lundi 08h00-12h00
+    \item Cours demandé : Lundi 09h00-11h00
+    \item Résultat attendu : Disponible ✓
+\end{itemize}
+
+\textbf{Importance :} Respecte les contraintes personnelles des professeurs.
+
+\section{Tests d'Intégration}
+
+Les tests d'intégration valident l'interaction entre plusieurs composants du système (routes, services, base de données).
+
+\subsection{Authentification (3 tests)}
+
+\subsubsection{IT-A1 : Login réussi}
+\textbf{Objectif :} Tester la connexion avec des identifiants valides.
+
+\textbf{Processus :}
+\begin{enumerate}
+    \item Envoi d'une requête POST avec email et mot de passe
+    \item Vérification de la génération d'un token JWT
+    \item Vérification des informations utilisateur retournées
+\end{enumerate}
+
+\textbf{Importance :} Valide le processus complet d'authentification.
+
+\subsubsection{IT-A2 : Login échoué}
+\textbf{Objectif :} Vérifier que le système refuse la connexion avec un mauvais mot de passe.
+
+\textbf{Importance :} Garantit la sécurité du système.
+
+\subsubsection{IT-A3 : Récupération du profil}
+\textbf{Objectif :} Vérifier qu'un utilisateur authentifié peut récupérer son profil.
+
+\textbf{Processus :}
+\begin{enumerate}
+    \item Connexion de l'utilisateur
+    \item Récupération du token JWT
+    \item Requête GET avec le token pour obtenir le profil
+\end{enumerate}
+
+\textbf{Importance :} Valide l'utilisation des tokens JWT pour l'accès aux ressources.
+
+\subsection{Contrôle d'Accès RBAC (2 tests)}
+
+\subsubsection{IT-R1 : Accès refusé sans authentification}
+\textbf{Objectif :} Vérifier que l'accès aux ressources est refusé sans token.
+
+\textbf{Importance :} Garantit que toutes les routes sont protégées.
+
+\subsubsection{IT-R2 : Admin authentifié}
+\textbf{Objectif :} Vérifier qu'un administrateur peut s'authentifier et accéder à son profil.
+
+\textbf{Importance :} Valide le système de rôles et permissions.
+
+\section{Exécution des Tests}
+
+\subsection{Prérequis}
+
+\begin{itemize}
+    \item Node.js version 18 ou supérieure
+    \item PostgreSQL installé et configuré
+    \item Base de données \texttt{gestion\_horaires} créée
+    \item Dépendances installées : \texttt{npm install}
+\end{itemize}
+
+\subsection{Commande d'exécution}
+
+Pour exécuter tous les tests simplifiés :
+
+\begin{lstlisting}[language=bash]
+cd server
+npm test -- assignmentCompatibilityService.simplified.test.ts conflictService.simplified.test.ts auth.simplified.test.ts rbac.simplified.test.ts
+\end{lstlisting}
+
+\subsection{Résultat attendu}
+
+\begin{lstlisting}
+Test Suites: 4 passed, 4 total
+Tests:       15 passed, 15 total
+Snapshots:   0 total
+Time:        ~8 seconds
+\end{lstlisting}
+
+\subsection{Exécution par catégorie}
+
+\subsubsection{Tests unitaires uniquement}
+
+\begin{lstlisting}[language=bash]
+npm test -- assignmentCompatibilityService.simplified.test.ts conflictService.simplified.test.ts
+\end{lstlisting}
+
+Résultat : 10 tests passent en $\sim$6 secondes
+
+\subsubsection{Tests d'intégration uniquement}
+
+\begin{lstlisting}[language=bash]
+npm test -- auth.simplified.test.ts rbac.simplified.test.ts
+\end{lstlisting}
+
+Résultat : 5 tests passent en $\sim$7 secondes
+
+\section{Architecture des Tests}
+
+\subsection{Structure des fichiers}
+
+\begin{lstlisting}
+server/
+├── src/
+│   ├── services/
+│   │   └── __tests__/
+│   │       ├── assignmentCompatibilityService.simplified.test.ts
+│   │       └── conflictService.simplified.test.ts
+│   └── __tests__/
+│       └── integration/
+│           ├── auth.simplified.test.ts
+│           └── rbac.simplified.test.ts
+└── jest.config.cjs
+\end{lstlisting}
+
+\subsection{Technologies utilisées}
+
+\begin{itemize}
+    \item \textbf{Jest} : Framework de tests JavaScript
+    \item \textbf{Supertest} : Tests HTTP pour les tests d'intégration
+    \item \textbf{ts-jest} : Support TypeScript pour Jest
+    \item \textbf{bcryptjs} : Hachage des mots de passe pour les tests
+\end{itemize}
+
+\section{Couverture des Tests}
+
+\subsection{Fonctionnalités testées}
+
+\begin{itemize}
+    \item[$\checkmark$] Matching professeur/cours
+    \item[$\checkmark$] Détection de conflits horaires
+    \item[$\checkmark$] Gestion des disponibilités
+    \item[$\checkmark$] Validation des salles
+    \item[$\checkmark$] Authentification utilisateur
+    \item[$\checkmark$] Contrôle d'accès basé sur les rôles
+\end{itemize}
+
+\subsection{Types de tests}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{|l|c|c|}
+\hline
+\textbf{Type} & \textbf{Nombre} & \textbf{Pourcentage} \\
+\hline
+Tests Unitaires & 10 & 67\% \\
+Tests d'Intégration & 5 & 33\% \\
+\hline
+\textbf{Total} & \textbf{15} & \textbf{100\%} \\
+\hline
+\end{tabular}
+\caption{Répartition des tests}
+\end{table}
+
+\section{Conclusion}
+
+La stratégie de tests mise en place pour le système de gestion des horaires garantit :
+
+\begin{enumerate}
+    \item \textbf{Fiabilité} : Tous les tests passent avec succès (100\%)
+    \item \textbf{Couverture} : Les fonctionnalités critiques sont testées
+    \item \textbf{Sécurité} : L'authentification et le contrôle d'accès sont validés
+    \item \textbf{Maintenabilité} : Les tests sont clairs et bien documentés
+    \item \textbf{Automatisation} : Exécution rapide et reproductible
+\end{enumerate}
+
+Cette approche permet de détecter rapidement les erreurs, facilite la maintenance du code, et garantit la qualité du système pour les utilisateurs finaux.
+
+\end{document}

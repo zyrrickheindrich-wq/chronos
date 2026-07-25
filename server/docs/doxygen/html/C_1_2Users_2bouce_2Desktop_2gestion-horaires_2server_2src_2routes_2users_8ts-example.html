@@ -1,0 +1,777 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.16.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Gestion Horaires - Backend API: C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/users.ts</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Gestion Horaires - Backend API<span id="projectnumber">&#160;1.0.0</span>
+   </div>
+   <div id="projectbrief">API REST pour la gestion des horaires et planifications - La Cité</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.16.1 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Recherche',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('C_1_2Users_2bouce_2Desktop_2gestion-horaires_2server_2src_2routes_2users_8ts-example.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/users.ts</div></div>
+</div><!--header-->
+<div class="contents">
+<p>Convertit une valeur inconnue en entier.</p>
+<p>Convertit une valeur inconnue en entierUtilisée pour valider les paramètres d'URL (ex: /users/:id) Retourne null si la conversion échoue pour faciliter la validation</p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">{unknown}</td><td>v - Valeur à convertir (généralement req.params.id) </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Renvoie</dt><dd>{number|null} Entier valide ou null si conversion impossible</dd></dl>
+<p>toInt("123") // retourne 123 toInt("abc") // retourne null toInt(123) // retourne 123</p>
+<div class="fragment"><div class="line"><span class="comment">/**</span></div>
+<div class="line"><span class="comment"> * @file users.ts</span></div>
+<div class="line"><span class="comment"> * @description Routes de gestion des utilisateurs - CRUD complet avec archivage (soft delete)</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Ce module gère toutes les opérations liées aux utilisateurs du système.</span></div>
+<div class="line"><span class="comment"> * Seuls les administrateurs peuvent accéder à ces routes.</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Fonctionnalités :</span></div>
+<div class="line"><span class="comment"> * - Liste des utilisateurs (incluant archivés)</span></div>
+<div class="line"><span class="comment"> * - Création d&#39;utilisateur avec hashage bcrypt</span></div>
+<div class="line"><span class="comment"> * - Modification des informations utilisateur</span></div>
+<div class="line"><span class="comment"> * - Changement de mot de passe</span></div>
+<div class="line"><span class="comment"> * - Archivage (soft delete) avec traçabilité</span></div>
+<div class="line"><span class="comment"> * - Désarchivage</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Sécurité :</span></div>
+<div class="line"><span class="comment"> * - Toutes les routes nécessitent authentification JWT (requireAuth)</span></div>
+<div class="line"><span class="comment"> * - Toutes les routes nécessitent le rôle &#39;admin&#39; (requireRole)</span></div>
+<div class="line"><span class="comment"> * - Hashage bcrypt avec salt de 10 rounds</span></div>
+<div class="line"><span class="comment"> * - Protection contre l&#39;auto-archivage</span></div>
+<div class="line"><span class="comment"> * - Validation stricte avec Zod</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Archivage :</span></div>
+<div class="line"><span class="comment"> * - Soft delete : is_archived = true</span></div>
+<div class="line"><span class="comment"> * - Traçabilité : archived_at (timestamp), archived_by (user_id)</span></div>
+<div class="line"><span class="comment"> * - Les utilisateurs archivés ne peuvent pas se connecter</span></div>
+<div class="line"><span class="comment"> * - Un utilisateur ne peut pas s&#39;archiver lui-même</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Endpoints :</span></div>
+<div class="line"><span class="comment"> * - GET /api/users : Liste tous les utilisateurs</span></div>
+<div class="line"><span class="comment"> * - POST /api/users : Crée un nouvel utilisateur</span></div>
+<div class="line"><span class="comment"> * - PUT /api/users/:id : Modifie un utilisateur</span></div>
+<div class="line"><span class="comment"> * - PATCH /api/users/:id/password : Change le mot de passe</span></div>
+<div class="line"><span class="comment"> * - PATCH /api/users/:id/archive : Archive un utilisateur</span></div>
+<div class="line"><span class="comment"> * - PATCH /api/users/:id/unarchive : Désarchive un utilisateur</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * @module routes/users</span></div>
+<div class="line"><span class="comment"> * @requires express</span></div>
+<div class="line"><span class="comment"> * @requires bcryptjs</span></div>
+<div class="line"><span class="comment"> * @requires zod</span></div>
+<div class="line"><span class="comment"> * @requires ../db</span></div>
+<div class="line"><span class="comment"> * @requires ../middleware/auth</span></div>
+<div class="line"><span class="comment"> * @requires ../middleware/rbac</span></div>
+<div class="line"><span class="comment"> */</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">import</span> { Router } from <span class="stringliteral">&#39;express&#39;</span>;</div>
+<div class="line"><span class="keyword">import</span> bcrypt from <span class="stringliteral">&#39;bcryptjs&#39;</span>;</div>
+<div class="line"><span class="keyword">import</span> { z } from <span class="stringliteral">&#39;zod&#39;</span>;</div>
+<div class="line"><span class="keyword">import</span> { <a id="_a0" name="_a0"></a><a class="code hl_variable" href="db_8ts.html#a7a91d53315374ba3e2598eec34225352">pool</a> } from <span class="stringliteral">&#39;../db.js&#39;</span>;</div>
+<div class="line"><span class="keyword">import</span> { <a id="_a1" name="_a1"></a><a class="code hl_function" href="middleware_2auth_8ts.html#a11b90aff58d1271277cc8e979cafe62b">requireAuth</a> } from <span class="stringliteral">&#39;../middleware/auth.js&#39;</span>;</div>
+<div class="line"><span class="keyword">import</span> { <a id="_a2" name="_a2"></a><a class="code hl_function" href="rbac_8ts.html#af339746d649c69549c0799c24da36f2f">requireRole</a> } from <span class="stringliteral">&#39;../middleware/rbac.js&#39;</span>;</div>
+<div class="line"><span class="comment"></span> </div>
+<div class="line"><span class="comment">/**</span></div>
+<div class="line"><span class="comment"> * Router Express pour les routes utilisateurs</span></div>
+<div class="line"><span class="comment"> * Toutes les routes nécessitent authentification et rôle admin</span></div>
+<div class="line"><span class="comment"> * @type {express.Router}</span></div>
+<div class="line"><span class="comment"> */</span></div>
+<div class="line">export <span class="keyword">const</span> <a id="_a3" name="_a3"></a><a class="code hl_variable" href="users_8ts.html#a1b0835ec08c6359b82f3211d5d716ae8">usersRouter</a> = Router();</div>
+<div class="line"><span class="comment"></span> </div>
+<div class="line"><span class="comment">/**</span></div>
+<div class="line"><span class="comment"> * Convertit une valeur inconnue en entier</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Utilisée pour valider les paramètres d&#39;URL (ex: /users/:id)</span></div>
+<div class="line"><span class="comment"> * Retourne null si la conversion échoue pour faciliter la validation</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * @param {unknown} v - Valeur à convertir (généralement req.params.id)</span></div>
+<div class="line"><span class="comment"> * @returns {number|null} Entier valide ou null si conversion impossible</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * @example</span></div>
+<div class="line"><span class="comment"> * toInt(&quot;123&quot;) // retourne 123</span></div>
+<div class="line"><span class="comment"> * toInt(&quot;abc&quot;) // retourne null</span></div>
+<div class="line"><span class="comment"> * toInt(123) // retourne 123</span></div>
+<div class="line"><span class="comment"> */</span></div>
+<div class="line"><span class="keyword">function</span> <a id="a4" name="a4"></a><a class="code hl_function" href="assignments_8ts.html#ae73c0e8a9f8dc21e25ab1af25aedccbc">toInt</a>(v: unknown) {</div>
+<div class="line">  <span class="keyword">const</span> n = typeof v === <span class="stringliteral">&#39;string&#39;</span> ? Number(v) : (v as number);</div>
+<div class="line">  <span class="keywordflow">return</span> Number.isInteger(n) ? n : <span class="keyword">null</span>;</div>
+<div class="line">}</div>
+<div class="line"><span class="comment"></span> </div>
+<div class="line"><span class="comment">/**</span></div>
+<div class="line"><span class="comment"> * Route GET /api/users - Récupère la liste de tous les utilisateurs</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Retourne tous les utilisateurs du système, incluant les utilisateurs archivés.</span></div>
+<div class="line"><span class="comment"> * Les utilisateurs sont triés par date de création décroissante (plus récents en premier).</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Sécurité :</span></div>
+<div class="line"><span class="comment"> * - Nécessite authentification JWT (requireAuth)</span></div>
+<div class="line"><span class="comment"> * - Nécessite rôle &#39;admin&#39; (requireRole)</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Champs retournés :</span></div>
+<div class="line"><span class="comment"> * - id : Identifiant unique</span></div>
+<div class="line"><span class="comment"> * - email : Adresse email</span></div>
+<div class="line"><span class="comment"> * - role : Rôle (admin ou ra)</span></div>
+<div class="line"><span class="comment"> * - first_name : Prénom</span></div>
+<div class="line"><span class="comment"> * - last_name : Nom</span></div>
+<div class="line"><span class="comment"> * - created_at : Date de création</span></div>
+<div class="line"><span class="comment"> * - is_archived : Statut d&#39;archivage (boolean)</span></div>
+<div class="line"><span class="comment"> * - archived_at : Date d&#39;archivage (null si non archivé)</span></div>
+<div class="line"><span class="comment"> * - archived_by : ID de l&#39;utilisateur qui a archivé (null si non archivé)</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * @route GET /api/users</span></div>
+<div class="line"><span class="comment"> * @access Admin uniquement</span></div>
+<div class="line"><span class="comment"> * @returns {Array&lt;Object&gt;} 200 - Liste des utilisateurs</span></div>
+<div class="line"><span class="comment"> * @returns {Object} 500 - Erreur serveur</span></div>
+<div class="line"><span class="comment"> */</span></div>
+<div class="line"><a class="code hl_variable" href="users_8ts.html#a1b0835ec08c6359b82f3211d5d716ae8">usersRouter</a>.get(<span class="charliteral">&#39;/&#39;</span>, <a class="code hl_function" href="middleware_2auth_8ts.html#a11b90aff58d1271277cc8e979cafe62b">requireAuth</a>, <a class="code hl_function" href="rbac_8ts.html#af339746d649c69549c0799c24da36f2f">requireRole</a>([<span class="stringliteral">&#39;admin&#39;</span>]), async (_req, res) =&gt; {</div>
+<div class="line">  <span class="keywordflow">try</span> {</div>
+<div class="line">    <span class="keyword">const</span> r = await <a class="code hl_variable" href="db_8ts.html#a7a91d53315374ba3e2598eec34225352">pool</a>.query(</div>
+<div class="line">      `select <span class="keywordtype">id</span>,</div>
+<div class="line">              <a id="_a5" name="_a5"></a><a class="code hl_variable" href="swagger_8ts.html#ae7737c7c1ae8d6242f6cebcbb2919fae">email</a>,</div>
+<div class="line">              role,</div>
+<div class="line">              first_name,</div>
+<div class="line">              last_name,</div>
+<div class="line">              created_at,</div>
+<div class="line">              is_archived,</div>
+<div class="line">              archived_at,</div>
+<div class="line">              archived_by</div>
+<div class="line">       from users</div>
+<div class="line">       order by created_at desc`</div>
+<div class="line">    );</div>
+<div class="line">    <span class="keywordflow">return</span> res.json(r.rows);</div>
+<div class="line">  } <span class="keywordflow">catch</span> (err: any) {</div>
+<div class="line">    console.error(err);</div>
+<div class="line">    <span class="keywordflow">return</span> res.status(500).json({ message: <span class="stringliteral">&#39;Erreur serveur.&#39;</span> });</div>
+<div class="line">  }</div>
+<div class="line">});</div>
+<div class="line"><span class="comment"></span> </div>
+<div class="line"><span class="comment">/**</span></div>
+<div class="line"><span class="comment"> * Schéma de validation Zod pour la création d&#39;utilisateur</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Contraintes :</span></div>
+<div class="line"><span class="comment"> * - email : Format email valide (validation Zod)</span></div>
+<div class="line"><span class="comment"> * - password : Minimum 6 caractères</span></div>
+<div class="line"><span class="comment"> * - firstName : 1 à 50 caractères</span></div>
+<div class="line"><span class="comment"> * - lastName : 1 à 50 caractères</span></div>
+<div class="line"><span class="comment"> * - role : Doit être &#39;admin&#39; ou &#39;ra&#39;</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * @type {z.ZodObject}</span></div>
+<div class="line"><span class="comment"> */</span></div>
+<div class="line"><span class="keyword">const</span> <a id="_a6" name="_a6"></a><a class="code hl_variable" href="users_8ts.html#a95eb974f08c01953f09da11d1f3a228a">CreateUserSchema</a> = z.object({</div>
+<div class="line">  <a class="code hl_variable" href="swagger_8ts.html#ae7737c7c1ae8d6242f6cebcbb2919fae">email</a>: z.string().email(),</div>
+<div class="line">  password: z.string().min(6),</div>
+<div class="line">  firstName: z.string().min(1).max(50),</div>
+<div class="line">  lastName: z.string().min(1).max(50),</div>
+<div class="line">  role: z.enum([<span class="stringliteral">&#39;admin&#39;</span>, <span class="stringliteral">&#39;ra&#39;</span>]),</div>
+<div class="line">});</div>
+<div class="line"><span class="comment"></span> </div>
+<div class="line"><span class="comment">/**</span></div>
+<div class="line"><span class="comment"> * Route POST /api/users - Crée un nouvel utilisateur</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Crée un utilisateur avec hashage sécurisé du mot de passe (bcrypt, 10 rounds).</span></div>
+<div class="line"><span class="comment"> * L&#39;email doit être unique dans le système.</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Sécurité :</span></div>
+<div class="line"><span class="comment"> * - Nécessite authentification JWT (requireAuth)</span></div>
+<div class="line"><span class="comment"> * - Nécessite rôle &#39;admin&#39; (requireRole)</span></div>
+<div class="line"><span class="comment"> * - Hashage bcrypt avec salt de 10 rounds</span></div>
+<div class="line"><span class="comment"> * - Validation stricte du payload avec Zod</span></div>
+<div class="line"><span class="comment"> * - Trimming des champs texte pour éviter les espaces parasites</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Flux :</span></div>
+<div class="line"><span class="comment"> * 1. Validation du payload avec CreateUserSchema</span></div>
+<div class="line"><span class="comment"> * 2. Hashage du mot de passe avec bcrypt</span></div>
+<div class="line"><span class="comment"> * 3. Insertion en base de données</span></div>
+<div class="line"><span class="comment"> * 4. Retour de l&#39;utilisateur créé (sans le hash du mot de passe)</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Body attendu :</span></div>
+<div class="line"><span class="comment"> * ```json</span></div>
+<div class="line"><span class="comment"> * {</span></div>
+<div class="line"><span class="comment"> *   &quot;email&quot;: &quot;user@example.com&quot;,</span></div>
+<div class="line"><span class="comment"> *   &quot;password&quot;: &quot;motdepasse123&quot;,</span></div>
+<div class="line"><span class="comment"> *   &quot;firstName&quot;: &quot;Jean&quot;,</span></div>
+<div class="line"><span class="comment"> *   &quot;lastName&quot;: &quot;Dupont&quot;,</span></div>
+<div class="line"><span class="comment"> *   &quot;role&quot;: &quot;admin&quot; | &quot;ra&quot;</span></div>
+<div class="line"><span class="comment"> * }</span></div>
+<div class="line"><span class="comment"> * ```</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * @route POST /api/users</span></div>
+<div class="line"><span class="comment"> * @access Admin uniquement</span></div>
+<div class="line"><span class="comment"> * @param {Object} req.body - Données de l&#39;utilisateur à créer</span></div>
+<div class="line"><span class="comment"> * @returns {Object} 201 - Utilisateur créé</span></div>
+<div class="line"><span class="comment"> * @returns {Object} 400 - Payload invalide</span></div>
+<div class="line"><span class="comment"> * @returns {Object} 409 - Email déjà utilisé (contrainte unique)</span></div>
+<div class="line"><span class="comment"> * @returns {Object} 500 - Erreur serveur</span></div>
+<div class="line"><span class="comment"> */</span></div>
+<div class="line"><a class="code hl_variable" href="users_8ts.html#a1b0835ec08c6359b82f3211d5d716ae8">usersRouter</a>.post(<span class="charliteral">&#39;/&#39;</span>, <a class="code hl_function" href="middleware_2auth_8ts.html#a11b90aff58d1271277cc8e979cafe62b">requireAuth</a>, <a class="code hl_function" href="rbac_8ts.html#af339746d649c69549c0799c24da36f2f">requireRole</a>([<span class="stringliteral">&#39;admin&#39;</span>]), async (req, res) =&gt; {</div>
+<div class="line">  <span class="comment">// ═══════════════════════════════════════════════════════════════════════════</span></div>
+<div class="line">  <span class="comment">// ÉTAPE 1 : VALIDATION DU PAYLOAD AVEC ZOD</span></div>
+<div class="line">  <span class="comment">// ═══════════════════════════════════════════════════════════════════════════</span></div>
+<div class="line">  <span class="comment">// </span></div>
+<div class="line">  <span class="comment">// safeParse() valide le corps de la requête (req.body) contre le schéma CreateUserSchema</span></div>
+<div class="line">  <span class="comment">// Contrairement à parse(), safeParse() ne lève pas d&#39;exception en cas d&#39;erreur</span></div>
+<div class="line">  <span class="comment">// </span></div>
+<div class="line">  <span class="comment">// Retour de safeParse() :</span></div>
+<div class="line">  <span class="comment">// - success: true  → parsed.data contient les données validées et typées</span></div>
+<div class="line">  <span class="comment">// - success: false → parsed.error contient les détails des erreurs de validation</span></div>
+<div class="line">  <span class="comment">// </span></div>
+<div class="line">  <span class="comment">// Avantages de safeParse() :</span></div>
+<div class="line">  <span class="comment">// - Pas d&#39;exception à gérer (pas de try/catch nécessaire)</span></div>
+<div class="line">  <span class="comment">// - Permet un contrôle fin de la réponse d&#39;erreur</span></div>
+<div class="line">  <span class="comment">// - Type-safe : TypeScript connaît le type de parsed.data</span></div>
+<div class="line">  <span class="keyword">const</span> parsed = <a class="code hl_variable" href="users_8ts.html#a95eb974f08c01953f09da11d1f3a228a">CreateUserSchema</a>.safeParse(req.body);</div>
+<div class="line">  </div>
+<div class="line">  <span class="comment">// Si la validation échoue, retourner immédiatement une erreur 400 Bad Request</span></div>
+<div class="line">  <span class="comment">// Le message générique &quot;Payload invalide&quot; ne révèle pas les détails de validation</span></div>
+<div class="line">  <span class="comment">// pour des raisons de sécurité (ne pas donner d&#39;indices aux attaquants)</span></div>
+<div class="line">  <span class="keywordflow">if</span> (!parsed.success) <span class="keywordflow">return</span> res.status(400).json({ message: <span class="stringliteral">&#39;Payload invalide.&#39;</span> });</div>
+<div class="line"> </div>
+<div class="line">  <span class="comment">// ═══════════════════════════════════════════════════════════════════════════</span></div>
+<div class="line">  <span class="comment">// ÉTAPE 2 : EXTRACTION DES DONNÉES VALIDÉES</span></div>
+<div class="line">  <span class="comment">// ═══════════════════════════════════════════════════════════════════════════</span></div>
+<div class="line">  <span class="comment">// </span></div>
+<div class="line">  <span class="comment">// Destructuration des données validées depuis parsed.data</span></div>
+<div class="line">  <span class="comment">// À ce stade, TypeScript garantit que :</span></div>
+<div class="line">  <span class="comment">// - email est un string au format email valide</span></div>
+<div class="line">  <span class="comment">// - password est un string d&#39;au moins 6 caractères</span></div>
+<div class="line">  <span class="comment">// - firstName est un string de 1 à 50 caractères</span></div>
+<div class="line">  <span class="comment">// - lastName est un string de 1 à 50 caractères</span></div>
+<div class="line">  <span class="comment">// - role est exactement &#39;admin&#39; ou &#39;ra&#39; (type literal)</span></div>
+<div class="line">  <span class="keyword">const</span> { <a class="code hl_variable" href="swagger_8ts.html#ae7737c7c1ae8d6242f6cebcbb2919fae">email</a>, password, firstName, lastName, role } = parsed.data;</div>
+<div class="line"> </div>
+<div class="line">  <span class="keywordflow">try</span> {</div>
+<div class="line">    <span class="comment">// ═══════════════════════════════════════════════════════════════════════════</span></div>
+<div class="line">    <span class="comment">// ÉTAPE 3 : HASHAGE SÉCURISÉ DU MOT DE PASSE AVEC BCRYPT</span></div>
+<div class="line">    <span class="comment">// ═══════════════════════════════════════════════════════════════════════════</span></div>
+<div class="line">    <span class="comment">// </span></div>
+<div class="line">    <span class="comment">// bcrypt.hash() effectue les opérations suivantes :</span></div>
+<div class="line">    <span class="comment">// 1. Génération d&#39;un salt aléatoire unique (10 rounds = 2^10 = 1024 itérations)</span></div>
+<div class="line">    <span class="comment">// 2. Combinaison du salt avec le mot de passe en clair</span></div>
+<div class="line">    <span class="comment">// 3. Application de l&#39;algorithme de hashage bcrypt</span></div>
+<div class="line">    <span class="comment">// 4. Retour du hash complet incluant le salt (format : $2b$10$...)</span></div>
+<div class="line">    <span class="comment">// </span></div>
+<div class="line">    <span class="comment">// Pourquoi bcrypt ?</span></div>
+<div class="line">    <span class="comment">// - Résistant aux attaques par force brute (intentionnellement lent)</span></div>
+<div class="line">    <span class="comment">// - Salt unique par mot de passe (protection contre les rainbow tables)</span></div>
+<div class="line">    <span class="comment">// - Coût ajustable (10 rounds = bon compromis sécurité/performance)</span></div>
+<div class="line">    <span class="comment">// - Standard de l&#39;industrie pour le hashage de mots de passe</span></div>
+<div class="line">    <span class="comment">// </span></div>
+<div class="line">    <span class="comment">// Le hash résultant fait environ 60 caractères et contient :</span></div>
+<div class="line">    <span class="comment">// - L&#39;algorithme utilisé ($2b$)</span></div>
+<div class="line">    <span class="comment">// - Le nombre de rounds ($10$)</span></div>
+<div class="line">    <span class="comment">// - Le salt (22 caractères)</span></div>
+<div class="line">    <span class="comment">// - Le hash du mot de passe (31 caractères)</span></div>
+<div class="line">    <span class="comment">// </span></div>
+<div class="line">    <span class="comment">// Exemple de hash : $2b$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy</span></div>
+<div class="line">    <span class="keyword">const</span> passwordHash = await bcrypt.hash(password, 10);</div>
+<div class="line">    </div>
+<div class="line">    <span class="comment">// ═══════════════════════════════════════════════════════════════════════════</span></div>
+<div class="line">    <span class="comment">// ÉTAPE 4 : INSERTION EN BASE DE DONNÉES POSTGRESQL</span></div>
+<div class="line">    <span class="comment">// ═══════════════════════════════════════════════════════════════════════════</span></div>
+<div class="line">    <span class="comment">// </span></div>
+<div class="line">    <span class="comment">// Requête SQL INSERT avec RETURNING pour récupérer l&#39;utilisateur créé</span></div>
+<div class="line">    <span class="comment">// </span></div>
+<div class="line">    <span class="comment">// Paramètres positionnels ($1, $2, etc.) :</span></div>
+<div class="line">    <span class="comment">// - Prévient les injections SQL (paramètres échappés automatiquement)</span></div>
+<div class="line">    <span class="comment">// - Permet la réutilisation du plan d&#39;exécution par PostgreSQL</span></div>
+<div class="line">    <span class="comment">// - Améliore les performances pour les requêtes répétées</span></div>
+<div class="line">    <span class="comment">// </span></div>
+<div class="line">    <span class="comment">// Clause RETURNING :</span></div>
+<div class="line">    <span class="comment">// - Retourne les données de la ligne insérée en une seule requête</span></div>
+<div class="line">    <span class="comment">// - Évite un SELECT supplémentaire après l&#39;INSERT</span></div>
+<div class="line">    <span class="comment">// - Garantit la cohérence (retourne exactement ce qui a été inséré)</span></div>
+<div class="line">    <span class="comment">// - Inclut les valeurs par défaut (created_at, is_archived, etc.)</span></div>
+<div class="line">    <span class="comment">// </span></div>
+<div class="line">    <span class="comment">// Colonnes retournées :</span></div>
+<div class="line">    <span class="comment">// - id : Généré automatiquement par la séquence PostgreSQL (SERIAL)</span></div>
+<div class="line">    <span class="comment">// - email, role, first_name, last_name : Valeurs insérées</span></div>
+<div class="line">    <span class="comment">// - created_at : Timestamp généré par DEFAULT now()</span></div>
+<div class="line">    <span class="comment">// - is_archived : Valeur par défaut false</span></div>
+<div class="line">    <span class="comment">// - archived_at : Valeur par défaut null</span></div>
+<div class="line">    <span class="comment">// - archived_by : Valeur par défaut null</span></div>
+<div class="line">    <span class="comment">// </span></div>
+<div class="line">    <span class="comment">// Note : password_hash n&#39;est PAS retourné pour des raisons de sécurité</span></div>
+<div class="line">    <span class="keyword">const</span> insert = await <a class="code hl_variable" href="db_8ts.html#a7a91d53315374ba3e2598eec34225352">pool</a>.query(</div>
+<div class="line">      `insert into users (<a class="code hl_variable" href="swagger_8ts.html#ae7737c7c1ae8d6242f6cebcbb2919fae">email</a>, password_hash, first_name, last_name, role)</div>
+<div class="line">       values ($1, $2, $3, $4, $5)</div>
+<div class="line">       returning <span class="keywordtype">id</span>,</div>
+<div class="line">                 <a class="code hl_variable" href="swagger_8ts.html#ae7737c7c1ae8d6242f6cebcbb2919fae">email</a>,</div>
+<div class="line">                 role,</div>
+<div class="line">                 first_name,</div>
+<div class="line">                 last_name,</div>
+<div class="line">                 created_at,</div>
+<div class="line">                 is_archived,</div>
+<div class="line">                 archived_at,</div>
+<div class="line">                 archived_by`,</div>
+<div class="line">      [</div>
+<div class="line">        <a class="code hl_variable" href="swagger_8ts.html#ae7737c7c1ae8d6242f6cebcbb2919fae">email</a>.trim(),      <span class="comment">// $1 : Email nettoyé (suppression espaces début/fin)</span></div>
+<div class="line">        passwordHash,      <span class="comment">// $2 : Hash bcrypt du mot de passe (jamais le mot de passe en clair)</span></div>
+<div class="line">        firstName.trim(),  <span class="comment">// $3 : Prénom nettoyé</span></div>
+<div class="line">        lastName.trim(),   <span class="comment">// $4 : Nom nettoyé</span></div>
+<div class="line">        role               <span class="comment">// $5 : Rôle validé (&#39;admin&#39; ou &#39;ra&#39;)</span></div>
+<div class="line">      ]</div>
+<div class="line">    );</div>
+<div class="line"> </div>
+<div class="line">    <span class="comment">// ═══════════════════════════════════════════════════════════════════════════</span></div>
+<div class="line">    <span class="comment">// ÉTAPE 5 : RETOUR DE LA RÉPONSE DE SUCCÈS</span></div>
+<div class="line">    <span class="comment">// ═══════════════════════════════════════════════════════════════════════════</span></div>
+<div class="line">    <span class="comment">// </span></div>
+<div class="line">    <span class="comment">// Status HTTP 201 Created :</span></div>
+<div class="line">    <span class="comment">// - Indique qu&#39;une nouvelle ressource a été créée avec succès</span></div>
+<div class="line">    <span class="comment">// - Différent de 200 OK qui indique une opération réussie sans création</span></div>
+<div class="line">    <span class="comment">// </span></div>
+<div class="line">    <span class="comment">// insert.rows[0] contient l&#39;utilisateur créé avec toutes ses propriétés</span></div>
+<div class="line">    <span class="comment">// Le password_hash n&#39;est pas inclus dans la réponse (sécurité)</span></div>
+<div class="line">    <span class="keywordflow">return</span> res.status(201).json(insert.rows[0]);</div>
+<div class="line">    </div>
+<div class="line">  } <span class="keywordflow">catch</span> (err: any) {</div>
+<div class="line">    <span class="comment">// ═══════════════════════════════════════════════════════════════════════════</span></div>
+<div class="line">    <span class="comment">// GESTION DES ERREURS POSTGRESQL</span></div>
+<div class="line">    <span class="comment">// ═══════════════════════════════════════════════════════════════════════════</span></div>
+<div class="line">    </div>
+<div class="line">    <span class="comment">// Code PostgreSQL 23505 : Violation de contrainte UNIQUE</span></div>
+<div class="line">    <span class="comment">// Se produit si l&#39;email existe déjà dans la table users</span></div>
+<div class="line">    <span class="comment">// </span></div>
+<div class="line">    <span class="comment">// Contrainte définie dans le schéma :</span></div>
+<div class="line">    <span class="comment">// CREATE UNIQUE INDEX users_email_key ON users(email);</span></div>
+<div class="line">    <span class="comment">// </span></div>
+<div class="line">    <span class="comment">// Pourquoi vérifier le code d&#39;erreur ?</span></div>
+<div class="line">    <span class="comment">// - Permet de retourner un message d&#39;erreur spécifique et utile</span></div>
+<div class="line">    <span class="comment">// - Évite de révéler la structure de la base de données</span></div>
+<div class="line">    <span class="comment">// - Améliore l&#39;expérience utilisateur (message clair)</span></div>
+<div class="line">    <span class="keywordflow">if</span> (err?.code === <span class="stringliteral">&#39;23505&#39;</span>) {</div>
+<div class="line">      <span class="keywordflow">return</span> res.status(409).json({ message: <span class="stringliteral">&#39;Email déjà utilisé.&#39;</span> });</div>
+<div class="line">    }</div>
+<div class="line">    </div>
+<div class="line">    <span class="comment">// Pour toute autre erreur :</span></div>
+<div class="line">    <span class="comment">// - Log l&#39;erreur complète dans la console (pour le débogage)</span></div>
+<div class="line">    <span class="comment">// - Retourne un message générique au client (sécurité)</span></div>
+<div class="line">    <span class="comment">// - Status 500 Internal Server Error</span></div>
+<div class="line">    console.error(err);</div>
+<div class="line">    <span class="keywordflow">return</span> res.status(500).json({ message: <span class="stringliteral">&#39;Erreur serveur.&#39;</span> });</div>
+<div class="line">  }</div>
+<div class="line">});</div>
+<div class="line"><span class="comment"></span> </div>
+<div class="line"><span class="comment">/**</span></div>
+<div class="line"><span class="comment"> * Schéma de validation Zod pour la modification d&#39;utilisateur</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Contraintes :</span></div>
+<div class="line"><span class="comment"> * - email : Format email valide</span></div>
+<div class="line"><span class="comment"> * - firstName : 1 à 50 caractères</span></div>
+<div class="line"><span class="comment"> * - lastName : 1 à 50 caractères</span></div>
+<div class="line"><span class="comment"> * - role : Doit être &#39;admin&#39; ou &#39;ra&#39;</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Note : Le mot de passe n&#39;est pas modifiable via cette route (voir PATCH /password)</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * @type {z.ZodObject}</span></div>
+<div class="line"><span class="comment"> */</span></div>
+<div class="line"><span class="keyword">const</span> <a id="_a7" name="_a7"></a><a class="code hl_variable" href="users_8ts.html#a3cf7d07e1698f23ca4b9ae0b0c5a64cf">UpdateUserSchema</a> = z.object({</div>
+<div class="line">  <a class="code hl_variable" href="swagger_8ts.html#ae7737c7c1ae8d6242f6cebcbb2919fae">email</a>: z.string().email(),</div>
+<div class="line">  firstName: z.string().min(1).max(50),</div>
+<div class="line">  lastName: z.string().min(1).max(50),</div>
+<div class="line">  role: z.enum([<span class="stringliteral">&#39;admin&#39;</span>, <span class="stringliteral">&#39;ra&#39;</span>]),</div>
+<div class="line">});</div>
+<div class="line"><span class="comment"></span> </div>
+<div class="line"><span class="comment">/**</span></div>
+<div class="line"><span class="comment"> * Route PUT /api/users/:id - Modifie un utilisateur existant</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Met à jour les informations d&#39;un utilisateur (email, nom, prénom, rôle).</span></div>
+<div class="line"><span class="comment"> * Le mot de passe n&#39;est pas modifiable via cette route (voir PATCH /password).</span></div>
+<div class="line"><span class="comment"> * Seuls les utilisateurs non archivés peuvent être modifiés.</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Sécurité :</span></div>
+<div class="line"><span class="comment"> * - Nécessite authentification JWT (requireAuth)</span></div>
+<div class="line"><span class="comment"> * - Nécessite rôle &#39;admin&#39; (requireRole)</span></div>
+<div class="line"><span class="comment"> * - Validation stricte du payload avec Zod</span></div>
+<div class="line"><span class="comment"> * - Trimming des champs texte</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Flux :</span></div>
+<div class="line"><span class="comment"> * 1. Validation de l&#39;ID (doit être un entier)</span></div>
+<div class="line"><span class="comment"> * 2. Validation du payload avec UpdateUserSchema</span></div>
+<div class="line"><span class="comment"> * 3. Mise à jour en base de données (uniquement si is_archived = false)</span></div>
+<div class="line"><span class="comment"> * 4. Retour de l&#39;utilisateur modifié</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Body attendu :</span></div>
+<div class="line"><span class="comment"> * ```json</span></div>
+<div class="line"><span class="comment"> * {</span></div>
+<div class="line"><span class="comment"> *   &quot;email&quot;: &quot;newemail@example.com&quot;,</span></div>
+<div class="line"><span class="comment"> *   &quot;firstName&quot;: &quot;Jean&quot;,</span></div>
+<div class="line"><span class="comment"> *   &quot;lastName&quot;: &quot;Dupont&quot;,</span></div>
+<div class="line"><span class="comment"> *   &quot;role&quot;: &quot;admin&quot; | &quot;ra&quot;</span></div>
+<div class="line"><span class="comment"> * }</span></div>
+<div class="line"><span class="comment"> * ```</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * @route PUT /api/users/:id</span></div>
+<div class="line"><span class="comment"> * @access Admin uniquement</span></div>
+<div class="line"><span class="comment"> * @param {number} req.params.id - ID de l&#39;utilisateur à modifier</span></div>
+<div class="line"><span class="comment"> * @param {Object} req.body - Nouvelles données de l&#39;utilisateur</span></div>
+<div class="line"><span class="comment"> * @returns {Object} 200 - Utilisateur modifié</span></div>
+<div class="line"><span class="comment"> * @returns {Object} 400 - ID ou payload invalide</span></div>
+<div class="line"><span class="comment"> * @returns {Object} 404 - Utilisateur introuvable ou archivé</span></div>
+<div class="line"><span class="comment"> * @returns {Object} 409 - Email déjà utilisé</span></div>
+<div class="line"><span class="comment"> * @returns {Object} 500 - Erreur serveur</span></div>
+<div class="line"><span class="comment"> */</span></div>
+<div class="line"><a class="code hl_variable" href="users_8ts.html#a1b0835ec08c6359b82f3211d5d716ae8">usersRouter</a>.put(<span class="stringliteral">&#39;/:id&#39;</span>, <a class="code hl_function" href="middleware_2auth_8ts.html#a11b90aff58d1271277cc8e979cafe62b">requireAuth</a>, <a class="code hl_function" href="rbac_8ts.html#af339746d649c69549c0799c24da36f2f">requireRole</a>([<span class="stringliteral">&#39;admin&#39;</span>]), async (req, res) =&gt; {</div>
+<div class="line">  <span class="keyword">const</span> <span class="keywordtype">id</span> = <a class="code hl_function" href="assignments_8ts.html#ae73c0e8a9f8dc21e25ab1af25aedccbc">toInt</a>(req.params.id);</div>
+<div class="line">  <span class="keywordflow">if</span> (<span class="keywordtype">id</span> === <span class="keyword">null</span>) <span class="keywordflow">return</span> res.status(400).json({ message: <span class="stringliteral">&#39;Identifiant invalide.&#39;</span> });</div>
+<div class="line"> </div>
+<div class="line">  <span class="keyword">const</span> parsed = <a class="code hl_variable" href="users_8ts.html#a3cf7d07e1698f23ca4b9ae0b0c5a64cf">UpdateUserSchema</a>.safeParse(req.body);</div>
+<div class="line">  <span class="keywordflow">if</span> (!parsed.success) <span class="keywordflow">return</span> res.status(400).json({ message: <span class="stringliteral">&#39;Payload invalide.&#39;</span> });</div>
+<div class="line"> </div>
+<div class="line">  <span class="keyword">const</span> { <a class="code hl_variable" href="swagger_8ts.html#ae7737c7c1ae8d6242f6cebcbb2919fae">email</a>, firstName, lastName, role } = parsed.data;</div>
+<div class="line"> </div>
+<div class="line">  <span class="keywordflow">try</span> {</div>
+<div class="line">    <span class="keyword">const</span> r = await <a class="code hl_variable" href="db_8ts.html#a7a91d53315374ba3e2598eec34225352">pool</a>.query(</div>
+<div class="line">      `update users</div>
+<div class="line">       <span class="keyword">set</span> <a class="code hl_variable" href="swagger_8ts.html#ae7737c7c1ae8d6242f6cebcbb2919fae">email</a> = $2,</div>
+<div class="line">           first_name = $3,</div>
+<div class="line">           last_name = $4,</div>
+<div class="line">           role = $5</div>
+<div class="line">       where <span class="keywordtype">id</span> = $1</div>
+<div class="line">         and is_archived = <span class="keyword">false</span></div>
+<div class="line">       returning <span class="keywordtype">id</span>,</div>
+<div class="line">                 <a class="code hl_variable" href="swagger_8ts.html#ae7737c7c1ae8d6242f6cebcbb2919fae">email</a>,</div>
+<div class="line">                 role,</div>
+<div class="line">                 first_name,</div>
+<div class="line">                 last_name,</div>
+<div class="line">                 created_at,</div>
+<div class="line">                 is_archived,</div>
+<div class="line">                 archived_at,</div>
+<div class="line">                 archived_by`,</div>
+<div class="line">      [<span class="keywordtype">id</span>, <a class="code hl_variable" href="swagger_8ts.html#ae7737c7c1ae8d6242f6cebcbb2919fae">email</a>.trim(), firstName.trim(), lastName.trim(), role]</div>
+<div class="line">    );</div>
+<div class="line"> </div>
+<div class="line">    <span class="keywordflow">if</span> (r.rowCount === 0) <span class="keywordflow">return</span> res.status(404).json({ message: <span class="stringliteral">&#39;Utilisateur introuvable.&#39;</span> });</div>
+<div class="line"> </div>
+<div class="line">    <span class="keywordflow">return</span> res.json(r.rows[0]);</div>
+<div class="line">  } <span class="keywordflow">catch</span> (err: any) {</div>
+<div class="line">    <span class="comment">// Code PostgreSQL 23505 : violation de contrainte unique (email déjà utilisé)</span></div>
+<div class="line">    <span class="keywordflow">if</span> (err?.code === <span class="stringliteral">&#39;23505&#39;</span>) {</div>
+<div class="line">      <span class="keywordflow">return</span> res.status(409).json({ message: <span class="stringliteral">&#39;Email déjà utilisé.&#39;</span> });</div>
+<div class="line">    }</div>
+<div class="line">    console.error(err);</div>
+<div class="line">    <span class="keywordflow">return</span> res.status(500).json({ message: <span class="stringliteral">&#39;Erreur serveur.&#39;</span> });</div>
+<div class="line">  }</div>
+<div class="line">});</div>
+<div class="line"><span class="comment"></span> </div>
+<div class="line"><span class="comment">/**</span></div>
+<div class="line"><span class="comment"> * Schéma de validation Zod pour le changement de mot de passe</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Contraintes :</span></div>
+<div class="line"><span class="comment"> * - password : Minimum 6 caractères</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * @type {z.ZodObject}</span></div>
+<div class="line"><span class="comment"> */</span></div>
+<div class="line"><span class="keyword">const</span> <a id="_a8" name="_a8"></a><a class="code hl_variable" href="users_8ts.html#a12056587f512cada56224343a1d0356d">UpdatePasswordSchema</a> = z.object({</div>
+<div class="line">  password: z.string().min(6),</div>
+<div class="line">});</div>
+<div class="line"><span class="comment"></span> </div>
+<div class="line"><span class="comment">/**</span></div>
+<div class="line"><span class="comment"> * Route PATCH /api/users/:id/password - Change le mot de passe d&#39;un utilisateur</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Met à jour uniquement le mot de passe d&#39;un utilisateur.</span></div>
+<div class="line"><span class="comment"> * Le nouveau mot de passe est hashé avec bcrypt (10 rounds).</span></div>
+<div class="line"><span class="comment"> * Seuls les utilisateurs non archivés peuvent avoir leur mot de passe modifié.</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Sécurité :</span></div>
+<div class="line"><span class="comment"> * - Nécessite authentification JWT (requireAuth)</span></div>
+<div class="line"><span class="comment"> * - Nécessite rôle &#39;admin&#39; (requireRole)</span></div>
+<div class="line"><span class="comment"> * - Hashage bcrypt avec salt de 10 rounds</span></div>
+<div class="line"><span class="comment"> * - Validation stricte du payload avec Zod</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Flux :</span></div>
+<div class="line"><span class="comment"> * 1. Validation de l&#39;ID (doit être un entier)</span></div>
+<div class="line"><span class="comment"> * 2. Validation du payload avec UpdatePasswordSchema</span></div>
+<div class="line"><span class="comment"> * 3. Hashage du nouveau mot de passe avec bcrypt</span></div>
+<div class="line"><span class="comment"> * 4. Mise à jour en base de données (uniquement si is_archived = false)</span></div>
+<div class="line"><span class="comment"> * 5. Retour d&#39;un message de confirmation</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Body attendu :</span></div>
+<div class="line"><span class="comment"> * ```json</span></div>
+<div class="line"><span class="comment"> * {</span></div>
+<div class="line"><span class="comment"> *   &quot;password&quot;: &quot;nouveaumotdepasse123&quot;</span></div>
+<div class="line"><span class="comment"> * }</span></div>
+<div class="line"><span class="comment"> * ```</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * @route PATCH /api/users/:id/password</span></div>
+<div class="line"><span class="comment"> * @access Admin uniquement</span></div>
+<div class="line"><span class="comment"> * @param {number} req.params.id - ID de l&#39;utilisateur</span></div>
+<div class="line"><span class="comment"> * @param {Object} req.body - Nouveau mot de passe</span></div>
+<div class="line"><span class="comment"> * @returns {Object} 200 - Confirmation de mise à jour</span></div>
+<div class="line"><span class="comment"> * @returns {Object} 400 - ID ou payload invalide</span></div>
+<div class="line"><span class="comment"> * @returns {Object} 404 - Utilisateur introuvable ou archivé</span></div>
+<div class="line"><span class="comment"> * @returns {Object} 500 - Erreur serveur</span></div>
+<div class="line"><span class="comment"> */</span></div>
+<div class="line"><a class="code hl_variable" href="users_8ts.html#a1b0835ec08c6359b82f3211d5d716ae8">usersRouter</a>.patch(<span class="stringliteral">&#39;/:id/password&#39;</span>, <a class="code hl_function" href="middleware_2auth_8ts.html#a11b90aff58d1271277cc8e979cafe62b">requireAuth</a>, <a class="code hl_function" href="rbac_8ts.html#af339746d649c69549c0799c24da36f2f">requireRole</a>([<span class="stringliteral">&#39;admin&#39;</span>]), async (req, res) =&gt; {</div>
+<div class="line">  <span class="keyword">const</span> <span class="keywordtype">id</span> = <a class="code hl_function" href="assignments_8ts.html#ae73c0e8a9f8dc21e25ab1af25aedccbc">toInt</a>(req.params.id);</div>
+<div class="line">  <span class="keywordflow">if</span> (<span class="keywordtype">id</span> === <span class="keyword">null</span>) <span class="keywordflow">return</span> res.status(400).json({ message: <span class="stringliteral">&#39;Identifiant invalide.&#39;</span> });</div>
+<div class="line"> </div>
+<div class="line">  <span class="keyword">const</span> parsed = <a class="code hl_variable" href="users_8ts.html#a12056587f512cada56224343a1d0356d">UpdatePasswordSchema</a>.safeParse(req.body);</div>
+<div class="line">  <span class="keywordflow">if</span> (!parsed.success) <span class="keywordflow">return</span> res.status(400).json({ message: <span class="stringliteral">&#39;Payload invalide.&#39;</span> });</div>
+<div class="line"> </div>
+<div class="line">  <span class="keyword">const</span> { password } = parsed.data;</div>
+<div class="line"> </div>
+<div class="line">  <span class="keywordflow">try</span> {</div>
+<div class="line">    <span class="comment">// Hashage du nouveau mot de passe avec bcrypt (10 rounds de salt)</span></div>
+<div class="line">    <span class="keyword">const</span> passwordHash = await bcrypt.hash(password, 10);</div>
+<div class="line">    </div>
+<div class="line">    <span class="keyword">const</span> r = await <a class="code hl_variable" href="db_8ts.html#a7a91d53315374ba3e2598eec34225352">pool</a>.query(</div>
+<div class="line">      `update users</div>
+<div class="line">       <span class="keyword">set</span> password_hash = $2</div>
+<div class="line">       where <span class="keywordtype">id</span> = $1</div>
+<div class="line">         and is_archived = <span class="keyword">false</span>`,</div>
+<div class="line">      [<span class="keywordtype">id</span>, passwordHash]</div>
+<div class="line">    );</div>
+<div class="line"> </div>
+<div class="line">    <span class="keywordflow">if</span> (r.rowCount === 0) <span class="keywordflow">return</span> res.status(404).json({ message: <span class="stringliteral">&#39;Utilisateur introuvable.&#39;</span> });</div>
+<div class="line"> </div>
+<div class="line">    <span class="keywordflow">return</span> res.json({ message: <span class="stringliteral">&#39;Mot de passe mis à jour.&#39;</span> });</div>
+<div class="line">  } <span class="keywordflow">catch</span> (err: any) {</div>
+<div class="line">    console.error(err);</div>
+<div class="line">    <span class="keywordflow">return</span> res.status(500).json({ message: <span class="stringliteral">&#39;Erreur serveur.&#39;</span> });</div>
+<div class="line">  }</div>
+<div class="line">});</div>
+<div class="line"><span class="comment"></span> </div>
+<div class="line"><span class="comment">/**</span></div>
+<div class="line"><span class="comment"> * Route PATCH /api/users/:id/archive - Archive un utilisateur (soft delete)</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Archive un utilisateur en mettant à jour les champs d&#39;archivage.</span></div>
+<div class="line"><span class="comment"> * L&#39;utilisateur archivé ne pourra plus se connecter mais ses données sont conservées.</span></div>
+<div class="line"><span class="comment"> * Un utilisateur ne peut pas s&#39;archiver lui-même (protection).</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Sécurité :</span></div>
+<div class="line"><span class="comment"> * - Nécessite authentification JWT (requireAuth)</span></div>
+<div class="line"><span class="comment"> * - Nécessite rôle &#39;admin&#39; (requireRole)</span></div>
+<div class="line"><span class="comment"> * - Protection contre l&#39;auto-archivage</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Traçabilité :</span></div>
+<div class="line"><span class="comment"> * - is_archived : Passé à true</span></div>
+<div class="line"><span class="comment"> * - archived_at : Timestamp actuel (now())</span></div>
+<div class="line"><span class="comment"> * - archived_by : ID de l&#39;utilisateur qui effectue l&#39;archivage</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Flux :</span></div>
+<div class="line"><span class="comment"> * 1. Validation de l&#39;ID (doit être un entier)</span></div>
+<div class="line"><span class="comment"> * 2. Vérification que l&#39;utilisateur n&#39;essaie pas de s&#39;archiver lui-même</span></div>
+<div class="line"><span class="comment"> * 3. Mise à jour des champs d&#39;archivage (uniquement si is_archived = false)</span></div>
+<div class="line"><span class="comment"> * 4. Retour de l&#39;utilisateur archivé avec les métadonnées d&#39;archivage</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Règles métier :</span></div>
+<div class="line"><span class="comment"> * - Un utilisateur ne peut pas s&#39;archiver lui-même</span></div>
+<div class="line"><span class="comment"> * - Seuls les utilisateurs non archivés peuvent être archivés</span></div>
+<div class="line"><span class="comment"> * - L&#39;archivage est traçable (qui et quand)</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * @route PATCH /api/users/:id/archive</span></div>
+<div class="line"><span class="comment"> * @access Admin uniquement</span></div>
+<div class="line"><span class="comment"> * @param {number} req.params.id - ID de l&#39;utilisateur à archiver</span></div>
+<div class="line"><span class="comment"> * @returns {Object} 200 - Utilisateur archivé avec métadonnées</span></div>
+<div class="line"><span class="comment"> * @returns {Object} 400 - ID invalide ou tentative d&#39;auto-archivage</span></div>
+<div class="line"><span class="comment"> * @returns {Object} 404 - Utilisateur introuvable ou déjà archivé</span></div>
+<div class="line"><span class="comment"> * @returns {Object} 500 - Erreur serveur</span></div>
+<div class="line"><span class="comment"> */</span></div>
+<div class="line"><a class="code hl_variable" href="users_8ts.html#a1b0835ec08c6359b82f3211d5d716ae8">usersRouter</a>.patch(<span class="stringliteral">&#39;/:id/archive&#39;</span>, <a class="code hl_function" href="middleware_2auth_8ts.html#a11b90aff58d1271277cc8e979cafe62b">requireAuth</a>, <a class="code hl_function" href="rbac_8ts.html#af339746d649c69549c0799c24da36f2f">requireRole</a>([<span class="stringliteral">&#39;admin&#39;</span>]), async (req, res) =&gt; {</div>
+<div class="line">  <span class="keyword">const</span> <span class="keywordtype">id</span> = <a class="code hl_function" href="assignments_8ts.html#ae73c0e8a9f8dc21e25ab1af25aedccbc">toInt</a>(req.params.id);</div>
+<div class="line">  <span class="keywordflow">if</span> (<span class="keywordtype">id</span> === <span class="keyword">null</span>) <span class="keywordflow">return</span> res.status(400).json({ message: <span class="stringliteral">&#39;Identifiant invalide.&#39;</span> });</div>
+<div class="line"> </div>
+<div class="line">  <span class="keyword">const</span> archivedBy = req.user?.id ?? <span class="keyword">null</span>;</div>
+<div class="line"> </div>
+<div class="line">  <span class="keywordflow">try</span> {</div>
+<div class="line">    <span class="comment">// Protection : empêcher l&#39;archivage de soi-même</span></div>
+<div class="line">    <span class="keywordflow">if</span> (<span class="keywordtype">id</span> === req.user?.id) {</div>
+<div class="line">      <span class="keywordflow">return</span> res.status(400).json({ message: <span class="stringliteral">&#39;Impossible de vous archiver vous-même.&#39;</span> });</div>
+<div class="line">    }</div>
+<div class="line"> </div>
+<div class="line">    <span class="keyword">const</span> r = await <a class="code hl_variable" href="db_8ts.html#a7a91d53315374ba3e2598eec34225352">pool</a>.query(</div>
+<div class="line">      `update users</div>
+<div class="line">       <span class="keyword">set</span> is_archived = <span class="keyword">true</span>,</div>
+<div class="line">           archived_at = now(),</div>
+<div class="line">           archived_by = $2</div>
+<div class="line">       where <span class="keywordtype">id</span> = $1</div>
+<div class="line">         and is_archived = <span class="keyword">false</span></div>
+<div class="line">       returning <span class="keywordtype">id</span>,</div>
+<div class="line">                 <a class="code hl_variable" href="swagger_8ts.html#ae7737c7c1ae8d6242f6cebcbb2919fae">email</a>,</div>
+<div class="line">                 role,</div>
+<div class="line">                 first_name,</div>
+<div class="line">                 last_name,</div>
+<div class="line">                 created_at,</div>
+<div class="line">                 is_archived,</div>
+<div class="line">                 archived_at,</div>
+<div class="line">                 archived_by`,</div>
+<div class="line">      [<span class="keywordtype">id</span>, archivedBy]</div>
+<div class="line">    );</div>
+<div class="line"> </div>
+<div class="line">    <span class="keywordflow">if</span> (r.rowCount === 0) <span class="keywordflow">return</span> res.status(404).json({ message: <span class="stringliteral">&#39;Utilisateur introuvable.&#39;</span> });</div>
+<div class="line"> </div>
+<div class="line">    <span class="keywordflow">return</span> res.json(r.rows[0]);</div>
+<div class="line">  } <span class="keywordflow">catch</span> (err: any) {</div>
+<div class="line">    console.error(err);</div>
+<div class="line">    <span class="keywordflow">return</span> res.status(500).json({ message: <span class="stringliteral">&#39;Erreur serveur.&#39;</span> });</div>
+<div class="line">  }</div>
+<div class="line">});</div>
+<div class="line"><span class="comment"></span> </div>
+<div class="line"><span class="comment">/**</span></div>
+<div class="line"><span class="comment"> * Route PATCH /api/users/:id/unarchive - Désarchive un utilisateur</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Restaure un utilisateur archivé en réinitialisant les champs d&#39;archivage.</span></div>
+<div class="line"><span class="comment"> * L&#39;utilisateur pourra à nouveau se connecter au système.</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Sécurité :</span></div>
+<div class="line"><span class="comment"> * - Nécessite authentification JWT (requireAuth)</span></div>
+<div class="line"><span class="comment"> * - Nécessite rôle &#39;admin&#39; (requireRole)</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Réinitialisation :</span></div>
+<div class="line"><span class="comment"> * - is_archived : Passé à false</span></div>
+<div class="line"><span class="comment"> * - archived_at : Remis à null</span></div>
+<div class="line"><span class="comment"> * - archived_by : Remis à null</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Flux :</span></div>
+<div class="line"><span class="comment"> * 1. Validation de l&#39;ID (doit être un entier)</span></div>
+<div class="line"><span class="comment"> * 2. Réinitialisation des champs d&#39;archivage (uniquement si is_archived = true)</span></div>
+<div class="line"><span class="comment"> * 3. Retour de l&#39;utilisateur désarchivé</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Règles métier :</span></div>
+<div class="line"><span class="comment"> * - Seuls les utilisateurs archivés peuvent être désarchivés</span></div>
+<div class="line"><span class="comment"> * - Toutes les métadonnées d&#39;archivage sont effacées</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * @route PATCH /api/users/:id/unarchive</span></div>
+<div class="line"><span class="comment"> * @access Admin uniquement</span></div>
+<div class="line"><span class="comment"> * @param {number} req.params.id - ID de l&#39;utilisateur à désarchiver</span></div>
+<div class="line"><span class="comment"> * @returns {Object} 200 - Utilisateur désarchivé</span></div>
+<div class="line"><span class="comment"> * @returns {Object} 400 - ID invalide</span></div>
+<div class="line"><span class="comment"> * @returns {Object} 404 - Utilisateur introuvable ou non archivé</span></div>
+<div class="line"><span class="comment"> * @returns {Object} 500 - Erreur serveur</span></div>
+<div class="line"><span class="comment"> */</span></div>
+<div class="line"><a class="code hl_variable" href="users_8ts.html#a1b0835ec08c6359b82f3211d5d716ae8">usersRouter</a>.patch(<span class="stringliteral">&#39;/:id/unarchive&#39;</span>, <a class="code hl_function" href="middleware_2auth_8ts.html#a11b90aff58d1271277cc8e979cafe62b">requireAuth</a>, <a class="code hl_function" href="rbac_8ts.html#af339746d649c69549c0799c24da36f2f">requireRole</a>([<span class="stringliteral">&#39;admin&#39;</span>]), async (req, res) =&gt; {</div>
+<div class="line">  <span class="keyword">const</span> <span class="keywordtype">id</span> = <a class="code hl_function" href="assignments_8ts.html#ae73c0e8a9f8dc21e25ab1af25aedccbc">toInt</a>(req.params.id);</div>
+<div class="line">  <span class="keywordflow">if</span> (<span class="keywordtype">id</span> === <span class="keyword">null</span>) <span class="keywordflow">return</span> res.status(400).json({ message: <span class="stringliteral">&#39;Identifiant invalide.&#39;</span> });</div>
+<div class="line"> </div>
+<div class="line">  <span class="keywordflow">try</span> {</div>
+<div class="line">    <span class="keyword">const</span> r = await <a class="code hl_variable" href="db_8ts.html#a7a91d53315374ba3e2598eec34225352">pool</a>.query(</div>
+<div class="line">      `update users</div>
+<div class="line">       <span class="keyword">set</span> is_archived = <span class="keyword">false</span>,</div>
+<div class="line">           archived_at = <span class="keyword">null</span>,</div>
+<div class="line">           archived_by = <span class="keyword">null</span></div>
+<div class="line">       where <span class="keywordtype">id</span> = $1</div>
+<div class="line">         and is_archived = <span class="keyword">true</span></div>
+<div class="line">       returning <span class="keywordtype">id</span>,</div>
+<div class="line">                 <a class="code hl_variable" href="swagger_8ts.html#ae7737c7c1ae8d6242f6cebcbb2919fae">email</a>,</div>
+<div class="line">                 role,</div>
+<div class="line">                 first_name,</div>
+<div class="line">                 last_name,</div>
+<div class="line">                 created_at,</div>
+<div class="line">                 is_archived,</div>
+<div class="line">                 archived_at,</div>
+<div class="line">                 archived_by`,</div>
+<div class="line">      [<span class="keywordtype">id</span>]</div>
+<div class="line">    );</div>
+<div class="line"> </div>
+<div class="line">    <span class="keywordflow">if</span> (r.rowCount === 0) <span class="keywordflow">return</span> res.status(404).json({ message: <span class="stringliteral">&#39;Utilisateur introuvable ou non archivé.&#39;</span> });</div>
+<div class="line"> </div>
+<div class="line">    <span class="keywordflow">return</span> res.json(r.rows[0]);</div>
+<div class="line">  } <span class="keywordflow">catch</span> (err: any) {</div>
+<div class="line">    console.error(err);</div>
+<div class="line">    <span class="keywordflow">return</span> res.status(500).json({ message: <span class="stringliteral">&#39;Erreur serveur.&#39;</span> });</div>
+<div class="line">  }</div>
+<div class="line">});</div>
+<div class="ttc" id="aassignments_8ts_html_ae73c0e8a9f8dc21e25ab1af25aedccbc"><div class="ttname"><a href="assignments_8ts.html#ae73c0e8a9f8dc21e25ab1af25aedccbc">toInt</a></div><div class="ttdeci">function toInt(v:unknown)</div><div class="ttdef"><b>Definition</b> <a href="assignments_8ts_source.html#l00063">assignments.ts:63</a></div></div>
+<div class="ttc" id="adb_8ts_html_a7a91d53315374ba3e2598eec34225352"><div class="ttname"><a href="db_8ts.html#a7a91d53315374ba3e2598eec34225352">pool</a></div><div class="ttdeci">export const pool</div><div class="ttdef"><b>Definition</b> <a href="db_8ts_source.html#l00086">db.ts:86</a></div></div>
+<div class="ttc" id="amiddleware_2auth_8ts_html_a11b90aff58d1271277cc8e979cafe62b"><div class="ttname"><a href="middleware_2auth_8ts.html#a11b90aff58d1271277cc8e979cafe62b">requireAuth</a></div><div class="ttdeci">function export requireAuth(req:Request, res:Response, next:NextFunction)</div><div class="ttdef"><b>Definition</b> <a href="middleware_2auth_8ts_source.html#l00041">auth.ts:41</a></div></div>
+<div class="ttc" id="arbac_8ts_html_af339746d649c69549c0799c24da36f2f"><div class="ttname"><a href="rbac_8ts.html#af339746d649c69549c0799c24da36f2f">requireRole</a></div><div class="ttdeci">function export requireRole(roles:AuthRole[])</div><div class="ttdef"><b>Definition</b> <a href="rbac_8ts_source.html#l00033">rbac.ts:33</a></div></div>
+<div class="ttc" id="aswagger_8ts_html_ae7737c7c1ae8d6242f6cebcbb2919fae"><div class="ttname"><a href="swagger_8ts.html#ae7737c7c1ae8d6242f6cebcbb2919fae">email</a></div><div class="ttdeci">const RA **Détection de conflits email</div><div class="ttdef"><b>Definition</b> <a href="swagger_8ts_source.html#l00040">swagger.ts:41</a></div></div>
+<div class="ttc" id="ausers_8ts_html_a12056587f512cada56224343a1d0356d"><div class="ttname"><a href="users_8ts.html#a12056587f512cada56224343a1d0356d">UpdatePasswordSchema</a></div><div class="ttdeci">const UpdatePasswordSchema</div><div class="ttdoc">Schéma de validation Zod pour le changement de mot de passe.</div><div class="ttdef"><b>Definition</b> <a href="users_8ts_source.html#l00444">users.ts:444</a></div></div>
+<div class="ttc" id="ausers_8ts_html_a1b0835ec08c6359b82f3211d5d716ae8"><div class="ttname"><a href="users_8ts.html#a1b0835ec08c6359b82f3211d5d716ae8">usersRouter</a></div><div class="ttdeci">export const usersRouter</div><div class="ttdoc">Router Express pour les routes utilisateurs Toutes les routes nécessitent authentification et rôle ad...</div><div class="ttdef"><b>Definition</b> <a href="users_8ts_source.html#l00058">users.ts:58</a></div></div>
+<div class="ttc" id="ausers_8ts_html_a3cf7d07e1698f23ca4b9ae0b0c5a64cf"><div class="ttname"><a href="users_8ts.html#a3cf7d07e1698f23ca4b9ae0b0c5a64cf">UpdateUserSchema</a></div><div class="ttdeci">const UpdateUserSchema</div><div class="ttdoc">Schéma de validation Zod pour la modification d&#39;utilisateur.</div><div class="ttdef"><b>Definition</b> <a href="users_8ts_source.html#l00347">users.ts:347</a></div></div>
+<div class="ttc" id="ausers_8ts_html_a95eb974f08c01953f09da11d1f3a228a"><div class="ttname"><a href="users_8ts.html#a95eb974f08c01953f09da11d1f3a228a">CreateUserSchema</a></div><div class="ttdeci">const CreateUserSchema</div><div class="ttdoc">Schéma de validation Zod pour la création d&#39;utilisateur.</div><div class="ttdef"><b>Definition</b> <a href="users_8ts_source.html#l00139">users.ts:139</a></div></div>
+</div><!-- fragment --> </div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">Généré le <span class="timestamp"></span> pour Gestion Horaires - Backend API par <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.1 </li>
+  </ul>
+</div>
+</body>
+</html>

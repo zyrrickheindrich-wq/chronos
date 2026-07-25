@@ -1,0 +1,240 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.1" xml:lang="fr">
+  <compounddef id="main_8ts" kind="file" language="Javascript">
+    <compoundname>main.ts</compoundname>
+    <sectiondef kind="var">
+      <memberdef kind="variable" id="main_8ts_1a59be084da8908b7d77ff34b25cd84488" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>import</definition>
+        <argsstring></argsstring>
+        <name>import</name>
+        <initializer>{ env } from &apos;./<ref refid="main_8ts_1a60c89747addd910da451340d1d1a54c2" kindref="member">env.js</ref>&apos;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main.ts" line="28" column="1" bodyfile="src/main.ts" bodystart="28" bodyend="28"/>
+      </memberdef>
+      <memberdef kind="variable" id="main_8ts_1a60c89747addd910da451340d1d1a54c2" prot="public" static="no" mutable="no">
+        <type><ref refid="main_8ts_1a59be084da8908b7d77ff34b25cd84488" kindref="member">import</ref> <ref refid="app_8ts_1a979397bcd61476f20722e963203a16ed" kindref="member">app</ref> from <ref refid="app_8ts_1a979397bcd61476f20722e963203a16ed" kindref="member">app</ref></type>
+        <definition>import app from app js</definition>
+        <argsstring></argsstring>
+        <name>js</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main.ts" line="30" column="20" bodyfile="src/main.ts" bodystart="30" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="main_8ts_1a9801699b25ccd0d281a2b3ff9cc2b1e0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>function async</type>
+        <definition>function async start</definition>
+        <argsstring>()</argsstring>
+        <name>start</name>
+        <briefdescription>
+<para>Fonction de démarrage du serveur HTTP. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Cette fonction asynchrone effectue les étapes suivantes :<orderedlist>
+<listitem><para>Teste la connexion à la base de données PostgreSQL</para>
+</listitem><listitem><para>Si la connexion échoue : affiche l&apos;erreur formatée et arrête le processus</para>
+</listitem><listitem><para>Si la connexion réussit : démarre le serveur HTTP Express</para>
+</listitem><listitem><para>Le serveur écoute sur le port configuré (env.PORT)</para>
+</listitem></orderedlist>
+</para>
+<para>Vérifications effectuées :<itemizedlist>
+<listitem><para>Connexion à PostgreSQL via <ref refid="db_8ts_1a1109a7578208c36266fc6647e8974a08" kindref="member">dbPing()</ref></para>
+</listitem><listitem><para>Formatage des erreurs de base de données pour faciliter le débogage</para>
+</listitem></itemizedlist>
+</para>
+<para>En cas de succès :<itemizedlist>
+<listitem><para>Le serveur écoute sur <ulink url="http://localhost:{PORT}">http://localhost:{PORT}</ulink></para>
+</listitem><listitem><para>Affiche un message de confirmation dans la console</para>
+</listitem><listitem><para>L&apos;application est prête à accepter des requêtes HTTP</para>
+</listitem></itemizedlist>
+</para>
+<para>En cas d&apos;échec :<itemizedlist>
+<listitem><para>Affiche l&apos;erreur formatée avec <ref refid="db_8ts_1ae54d36798adee6ef8b32406c77c4bd34" kindref="member">formatDbError()</ref></para>
+</listitem><listitem><para>Affiche l&apos;erreur complète pour le débogage</para>
+</listitem><listitem><para>Arrête le processus avec exit code 1</para>
+</listitem></itemizedlist>
+</para>
+<para>@async @function start <simplesect kind="return"><para>{Promise&lt;void&gt;} </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername>{Error}</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Si la connexion à la base de données échoue </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/main.ts" line="101" column="16" bodyfile="src/main.ts" bodystart="101" bodyend="118"/>
+        <references refid="app_8ts_1a979397bcd61476f20722e963203a16ed" compoundref="app_8ts" startline="19">app</references>
+        <references refid="db_8ts_1a1109a7578208c36266fc6647e8974a08" compoundref="db_8ts" startline="121" endline="124">dbPing</references>
+        <references refid="db_8ts_1ae54d36798adee6ef8b32406c77c4bd34" compoundref="db_8ts" startline="55" endline="72">formatDbError</references>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>@description Serveur HTTP principal - Démarrage de l&apos;application Express avec vérification de la base de données </para>
+    </briefdescription>
+    <detaileddescription>
+<para>Ce fichier est responsable du démarrage du serveur HTTP après avoir vérifié que la connexion à la base de données PostgreSQL est fonctionnelle.</para>
+<para>Flux de démarrage :<orderedlist>
+<listitem><para>Vérification de la connexion à la base de données (dbPing)</para>
+</listitem><listitem><para>Si succès : démarrage du serveur HTTP sur le port configuré</para>
+</listitem><listitem><para>Si échec : affichage de l&apos;erreur et arrêt du processus</para>
+</listitem></orderedlist>
+</para>
+<para>Gestion d&apos;erreurs :<itemizedlist>
+<listitem><para>Capture des exceptions non gérées (uncaughtException)</para>
+</listitem><listitem><para>Capture des promesses rejetées non gérées (unhandledRejection)</para>
+</listitem><listitem><para>Arrêt propre du processus en cas d&apos;erreur critique</para>
+</listitem></itemizedlist>
+</para>
+<para>Configuration :<itemizedlist>
+<listitem><para>Port d&apos;écoute : défini dans env.PORT (par défaut 4000)</para>
+</listitem><listitem><para>Base de données : connexion via DATABASE_URL </para>
+</listitem></itemizedlist>
+</para>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="comment">/**</highlight></codeline>
+<codeline lineno="2"><highlight class="comment"><sp/>*<sp/>@file<sp/>main.ts</highlight></codeline>
+<codeline lineno="3"><highlight class="comment"><sp/>*<sp/>@description<sp/>Serveur<sp/>HTTP<sp/>principal<sp/>-<sp/>Démarrage<sp/>de<sp/>l&apos;application<sp/>Express<sp/>avec<sp/>vérification<sp/>de<sp/>la<sp/>base<sp/>de<sp/>données</highlight></codeline>
+<codeline lineno="4"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="5"><highlight class="comment"><sp/>*<sp/>Ce<sp/>fichier<sp/>est<sp/>responsable<sp/>du<sp/>démarrage<sp/>du<sp/>serveur<sp/>HTTP<sp/>après<sp/>avoir<sp/>vérifié</highlight></codeline>
+<codeline lineno="6"><highlight class="comment"><sp/>*<sp/>que<sp/>la<sp/>connexion<sp/>à<sp/>la<sp/>base<sp/>de<sp/>données<sp/>PostgreSQL<sp/>est<sp/>fonctionnelle.</highlight></codeline>
+<codeline lineno="7"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="8"><highlight class="comment"><sp/>*<sp/>Flux<sp/>de<sp/>démarrage<sp/>:</highlight></codeline>
+<codeline lineno="9"><highlight class="comment"><sp/>*<sp/>1.<sp/>Vérification<sp/>de<sp/>la<sp/>connexion<sp/>à<sp/>la<sp/>base<sp/>de<sp/>données<sp/>(dbPing)</highlight></codeline>
+<codeline lineno="10"><highlight class="comment"><sp/>*<sp/>2.<sp/>Si<sp/>succès<sp/>:<sp/>démarrage<sp/>du<sp/>serveur<sp/>HTTP<sp/>sur<sp/>le<sp/>port<sp/>configuré</highlight></codeline>
+<codeline lineno="11"><highlight class="comment"><sp/>*<sp/>3.<sp/>Si<sp/>échec<sp/>:<sp/>affichage<sp/>de<sp/>l&apos;erreur<sp/>et<sp/>arrêt<sp/>du<sp/>processus</highlight></codeline>
+<codeline lineno="12"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="13"><highlight class="comment"><sp/>*<sp/>Gestion<sp/>d&apos;erreurs<sp/>:</highlight></codeline>
+<codeline lineno="14"><highlight class="comment"><sp/>*<sp/>-<sp/>Capture<sp/>des<sp/>exceptions<sp/>non<sp/>gérées<sp/>(uncaughtException)</highlight></codeline>
+<codeline lineno="15"><highlight class="comment"><sp/>*<sp/>-<sp/>Capture<sp/>des<sp/>promesses<sp/>rejetées<sp/>non<sp/>gérées<sp/>(unhandledRejection)</highlight></codeline>
+<codeline lineno="16"><highlight class="comment"><sp/>*<sp/>-<sp/>Arrêt<sp/>propre<sp/>du<sp/>processus<sp/>en<sp/>cas<sp/>d&apos;erreur<sp/>critique</highlight></codeline>
+<codeline lineno="17"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="18"><highlight class="comment"><sp/>*<sp/>Configuration<sp/>:</highlight></codeline>
+<codeline lineno="19"><highlight class="comment"><sp/>*<sp/>-<sp/>Port<sp/>d&apos;écoute<sp/>:<sp/>défini<sp/>dans<sp/>env.PORT<sp/>(par<sp/>défaut<sp/>4000)</highlight></codeline>
+<codeline lineno="20"><highlight class="comment"><sp/>*<sp/>-<sp/>Base<sp/>de<sp/>données<sp/>:<sp/>connexion<sp/>via<sp/>DATABASE_URL</highlight></codeline>
+<codeline lineno="21"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="22"><highlight class="comment"><sp/>*<sp/>@module<sp/>main</highlight></codeline>
+<codeline lineno="23"><highlight class="comment"><sp/>*<sp/>@requires<sp/>./env</highlight></codeline>
+<codeline lineno="24"><highlight class="comment"><sp/>*<sp/>@requires<sp/>./db</highlight></codeline>
+<codeline lineno="25"><highlight class="comment"><sp/>*<sp/>@requires<sp/>./app</highlight></codeline>
+<codeline lineno="26"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="27"><highlight class="normal"></highlight></codeline>
+<codeline lineno="28" refid="main_8ts_1a59be084da8908b7d77ff34b25cd84488" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>{<sp/>env<sp/>}<sp/>from<sp/></highlight><highlight class="stringliteral">&apos;./env.js&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="29"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>{<sp/><ref refid="db_8ts_1a1109a7578208c36266fc6647e8974a08" kindref="member">dbPing</ref>,<sp/><ref refid="db_8ts_1ae54d36798adee6ef8b32406c77c4bd34" kindref="member">formatDbError</ref><sp/>}<sp/>from<sp/></highlight><highlight class="stringliteral">&apos;./db.js&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="30" refid="main_8ts_1a60c89747addd910da451340d1d1a54c2" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/><ref refid="app_8ts_1a979397bcd61476f20722e963203a16ed" kindref="member">app</ref><sp/>from<sp/></highlight><highlight class="stringliteral">&apos;./app.js&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="31"><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline lineno="32"><highlight class="comment">/**</highlight></codeline>
+<codeline lineno="33"><highlight class="comment"><sp/>*<sp/>Gestionnaire<sp/>d&apos;exceptions<sp/>non<sp/>capturées<sp/>au<sp/>niveau<sp/>du<sp/>serveur<sp/>principal</highlight></codeline>
+<codeline lineno="34"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="35"><highlight class="comment"><sp/>*<sp/>Ce<sp/>gestionnaire<sp/>est<sp/>une<sp/>couche<sp/>de<sp/>sécurité<sp/>supplémentaire<sp/>après<sp/>celui<sp/>défini<sp/>dans<sp/>index.ts.</highlight></codeline>
+<codeline lineno="36"><highlight class="comment"><sp/>*<sp/>Il<sp/>capture<sp/>les<sp/>exceptions<sp/>qui<sp/>se<sp/>produisent<sp/>après<sp/>le<sp/>chargement<sp/>du<sp/>serveur.</highlight></codeline>
+<codeline lineno="37"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="38"><highlight class="comment"><sp/>*<sp/>@param<sp/>{Error}<sp/>err<sp/>-<sp/>L&apos;exception<sp/>non<sp/>capturée</highlight></codeline>
+<codeline lineno="39"><highlight class="comment"><sp/>*<sp/>@returns<sp/>{void}</highlight></codeline>
+<codeline lineno="40"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="41"><highlight class="normal">process.on(</highlight><highlight class="stringliteral">&quot;uncaughtException&quot;</highlight><highlight class="normal">,<sp/>(err:<sp/>any)<sp/>=&gt;<sp/>{</highlight></codeline>
+<codeline lineno="42"><highlight class="normal"><sp/><sp/>console.error(</highlight><highlight class="stringliteral">&quot;[uncaughtException]&quot;</highlight><highlight class="normal">,<sp/>err);</highlight></codeline>
+<codeline lineno="43"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">try</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="44"><highlight class="normal"><sp/><sp/><sp/><sp/>console.error(</highlight><highlight class="stringliteral">&quot;[uncaughtException<sp/>keys]&quot;</highlight><highlight class="normal">,<sp/>Object.getOwnPropertyNames(err<sp/>??<sp/>{}));</highlight></codeline>
+<codeline lineno="45"><highlight class="normal"><sp/><sp/><sp/><sp/>console.error(</highlight><highlight class="stringliteral">&quot;[uncaughtException<sp/>json]&quot;</highlight><highlight class="normal">,<sp/>JSON.stringify(err));</highlight></codeline>
+<codeline lineno="46"><highlight class="normal"><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">catch</highlight><highlight class="normal"><sp/>{}</highlight></codeline>
+<codeline lineno="47"><highlight class="normal"><sp/><sp/>console.error(</highlight><highlight class="stringliteral">&quot;[uncaughtException<sp/>stack]&quot;</highlight><highlight class="normal">,<sp/>err?.stack);</highlight></codeline>
+<codeline lineno="48"><highlight class="normal"><sp/><sp/>process.exit(1);</highlight></codeline>
+<codeline lineno="49"><highlight class="normal">});</highlight></codeline>
+<codeline lineno="50"><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline lineno="51"><highlight class="comment">/**</highlight></codeline>
+<codeline lineno="52"><highlight class="comment"><sp/>*<sp/>Gestionnaire<sp/>de<sp/>promesses<sp/>rejetées<sp/>non<sp/>gérées<sp/>au<sp/>niveau<sp/>du<sp/>serveur<sp/>principal</highlight></codeline>
+<codeline lineno="53"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="54"><highlight class="comment"><sp/>*<sp/>Ce<sp/>gestionnaire<sp/>est<sp/>une<sp/>couche<sp/>de<sp/>sécurité<sp/>supplémentaire<sp/>après<sp/>celui<sp/>défini<sp/>dans<sp/>index.ts.</highlight></codeline>
+<codeline lineno="55"><highlight class="comment"><sp/>*<sp/>Il<sp/>capture<sp/>les<sp/>promesses<sp/>rejetées<sp/>qui<sp/>se<sp/>produisent<sp/>après<sp/>le<sp/>chargement<sp/>du<sp/>serveur.</highlight></codeline>
+<codeline lineno="56"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="57"><highlight class="comment"><sp/>*<sp/>@param<sp/>{any}<sp/>reason<sp/>-<sp/>La<sp/>raison<sp/>du<sp/>rejet<sp/>de<sp/>la<sp/>promesse</highlight></codeline>
+<codeline lineno="58"><highlight class="comment"><sp/>*<sp/>@returns<sp/>{void}</highlight></codeline>
+<codeline lineno="59"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="60"><highlight class="normal">process.on(</highlight><highlight class="stringliteral">&quot;unhandledRejection&quot;</highlight><highlight class="normal">,<sp/>(reason:<sp/>any)<sp/>=&gt;<sp/>{</highlight></codeline>
+<codeline lineno="61"><highlight class="normal"><sp/><sp/>console.error(</highlight><highlight class="stringliteral">&quot;[unhandledRejection]&quot;</highlight><highlight class="normal">,<sp/>reason);</highlight></codeline>
+<codeline lineno="62"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">try</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="63"><highlight class="normal"><sp/><sp/><sp/><sp/>console.error(</highlight></codeline>
+<codeline lineno="64"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="stringliteral">&quot;[unhandledRejection<sp/>keys]&quot;</highlight><highlight class="normal">,</highlight></codeline>
+<codeline lineno="65"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>Object.getOwnPropertyNames(reason<sp/>??<sp/>{}),</highlight></codeline>
+<codeline lineno="66"><highlight class="normal"><sp/><sp/><sp/><sp/>);</highlight></codeline>
+<codeline lineno="67"><highlight class="normal"><sp/><sp/><sp/><sp/>console.error(</highlight><highlight class="stringliteral">&quot;[unhandledRejection<sp/>json]&quot;</highlight><highlight class="normal">,<sp/>JSON.stringify(reason));</highlight></codeline>
+<codeline lineno="68"><highlight class="normal"><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">catch</highlight><highlight class="normal"><sp/>{}</highlight></codeline>
+<codeline lineno="69"><highlight class="normal"><sp/><sp/>console.error(</highlight><highlight class="stringliteral">&quot;[unhandledRejection<sp/>stack]&quot;</highlight><highlight class="normal">,<sp/>reason?.stack);</highlight></codeline>
+<codeline lineno="70"><highlight class="normal"><sp/><sp/>process.exit(1);</highlight></codeline>
+<codeline lineno="71"><highlight class="normal">});</highlight></codeline>
+<codeline lineno="72"><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline lineno="73"><highlight class="comment">/**</highlight></codeline>
+<codeline lineno="74"><highlight class="comment"><sp/>*<sp/>Fonction<sp/>de<sp/>démarrage<sp/>du<sp/>serveur<sp/>HTTP</highlight></codeline>
+<codeline lineno="75"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="76"><highlight class="comment"><sp/>*<sp/>Cette<sp/>fonction<sp/>asynchrone<sp/>effectue<sp/>les<sp/>étapes<sp/>suivantes<sp/>:</highlight></codeline>
+<codeline lineno="77"><highlight class="comment"><sp/>*<sp/>1.<sp/>Teste<sp/>la<sp/>connexion<sp/>à<sp/>la<sp/>base<sp/>de<sp/>données<sp/>PostgreSQL</highlight></codeline>
+<codeline lineno="78"><highlight class="comment"><sp/>*<sp/>2.<sp/>Si<sp/>la<sp/>connexion<sp/>échoue<sp/>:<sp/>affiche<sp/>l&apos;erreur<sp/>formatée<sp/>et<sp/>arrête<sp/>le<sp/>processus</highlight></codeline>
+<codeline lineno="79"><highlight class="comment"><sp/>*<sp/>3.<sp/>Si<sp/>la<sp/>connexion<sp/>réussit<sp/>:<sp/>démarre<sp/>le<sp/>serveur<sp/>HTTP<sp/>Express</highlight></codeline>
+<codeline lineno="80"><highlight class="comment"><sp/>*<sp/>4.<sp/>Le<sp/>serveur<sp/>écoute<sp/>sur<sp/>le<sp/>port<sp/>configuré<sp/>(env.PORT)</highlight></codeline>
+<codeline lineno="81"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="82"><highlight class="comment"><sp/>*<sp/>Vérifications<sp/>effectuées<sp/>:</highlight></codeline>
+<codeline lineno="83"><highlight class="comment"><sp/>*<sp/>-<sp/>Connexion<sp/>à<sp/>PostgreSQL<sp/>via<sp/>dbPing()</highlight></codeline>
+<codeline lineno="84"><highlight class="comment"><sp/>*<sp/>-<sp/>Formatage<sp/>des<sp/>erreurs<sp/>de<sp/>base<sp/>de<sp/>données<sp/>pour<sp/>faciliter<sp/>le<sp/>débogage</highlight></codeline>
+<codeline lineno="85"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="86"><highlight class="comment"><sp/>*<sp/>En<sp/>cas<sp/>de<sp/>succès<sp/>:</highlight></codeline>
+<codeline lineno="87"><highlight class="comment"><sp/>*<sp/>-<sp/>Le<sp/>serveur<sp/>écoute<sp/>sur<sp/>http://localhost:{PORT}</highlight></codeline>
+<codeline lineno="88"><highlight class="comment"><sp/>*<sp/>-<sp/>Affiche<sp/>un<sp/>message<sp/>de<sp/>confirmation<sp/>dans<sp/>la<sp/>console</highlight></codeline>
+<codeline lineno="89"><highlight class="comment"><sp/>*<sp/>-<sp/>L&apos;application<sp/>est<sp/>prête<sp/>à<sp/>accepter<sp/>des<sp/>requêtes<sp/>HTTP</highlight></codeline>
+<codeline lineno="90"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="91"><highlight class="comment"><sp/>*<sp/>En<sp/>cas<sp/>d&apos;échec<sp/>:</highlight></codeline>
+<codeline lineno="92"><highlight class="comment"><sp/>*<sp/>-<sp/>Affiche<sp/>l&apos;erreur<sp/>formatée<sp/>avec<sp/>formatDbError()</highlight></codeline>
+<codeline lineno="93"><highlight class="comment"><sp/>*<sp/>-<sp/>Affiche<sp/>l&apos;erreur<sp/>complète<sp/>pour<sp/>le<sp/>débogage</highlight></codeline>
+<codeline lineno="94"><highlight class="comment"><sp/>*<sp/>-<sp/>Arrête<sp/>le<sp/>processus<sp/>avec<sp/>exit<sp/>code<sp/>1</highlight></codeline>
+<codeline lineno="95"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="96"><highlight class="comment"><sp/>*<sp/>@async</highlight></codeline>
+<codeline lineno="97"><highlight class="comment"><sp/>*<sp/>@function<sp/>start</highlight></codeline>
+<codeline lineno="98"><highlight class="comment"><sp/>*<sp/>@returns<sp/>{Promise&lt;void&gt;}</highlight></codeline>
+<codeline lineno="99"><highlight class="comment"><sp/>*<sp/>@throws<sp/>{Error}<sp/>Si<sp/>la<sp/>connexion<sp/>à<sp/>la<sp/>base<sp/>de<sp/>données<sp/>échoue</highlight></codeline>
+<codeline lineno="100"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="101" refid="main_8ts_1a9801699b25ccd0d281a2b3ff9cc2b1e0" refkind="member"><highlight class="normal">async<sp/></highlight><highlight class="keyword">function</highlight><highlight class="normal"><sp/><ref refid="main_8ts_1a9801699b25ccd0d281a2b3ff9cc2b1e0" kindref="member">start</ref>()<sp/>{</highlight></codeline>
+<codeline lineno="102"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">try</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="103"><highlight class="normal"><sp/><sp/><sp/><sp/>console.log(</highlight><highlight class="stringliteral">&apos;[server]<sp/>Testing<sp/>DB<sp/>connection...&apos;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="104"><highlight class="normal"><sp/><sp/><sp/><sp/>await<sp/><ref refid="db_8ts_1a1109a7578208c36266fc6647e8974a08" kindref="member">dbPing</ref>();</highlight></codeline>
+<codeline lineno="105"><highlight class="normal"><sp/><sp/><sp/><sp/>console.log(</highlight><highlight class="stringliteral">&apos;[server]<sp/>DB<sp/>connection<sp/>OK!&apos;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="106"><highlight class="normal"><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">catch</highlight><highlight class="normal"><sp/>(err:<sp/>any)<sp/>{</highlight></codeline>
+<codeline lineno="107"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>eslint-disable-next-line<sp/>no-console</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="108"><highlight class="normal"><sp/><sp/><sp/><sp/>console.error(</highlight><highlight class="stringliteral">&apos;[server]<sp/>DB<sp/>connection<sp/>failed:&apos;</highlight><highlight class="normal">,<sp/><ref refid="db_8ts_1ae54d36798adee6ef8b32406c77c4bd34" kindref="member">formatDbError</ref>(err));</highlight></codeline>
+<codeline lineno="109"><highlight class="normal"><sp/><sp/><sp/><sp/>console.error(</highlight><highlight class="stringliteral">&apos;[server]<sp/>Full<sp/>error:&apos;</highlight><highlight class="normal">,<sp/>err);</highlight></codeline>
+<codeline lineno="110"><highlight class="normal"><sp/><sp/><sp/><sp/>process.exit(1);</highlight></codeline>
+<codeline lineno="111"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="112"><highlight class="normal"></highlight></codeline>
+<codeline lineno="113"><highlight class="normal"><sp/><sp/><ref refid="app_8ts_1a979397bcd61476f20722e963203a16ed" kindref="member">app</ref>.listen(env.PORT,<sp/>()<sp/>=&gt;<sp/>{</highlight></codeline>
+<codeline lineno="114"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>eslint-disable-next-line<sp/>no-console</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="115"><highlight class="normal"><sp/><sp/><sp/><sp/>console.log(`[server]<sp/>listening<sp/>on<sp/>http:</highlight><highlight class="comment">//localhost:${env.PORT}`);</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="116"><highlight class="normal"><sp/><sp/><sp/><sp/>console.log(</highlight><highlight class="stringliteral">&apos;[server]<sp/>Ready<sp/>to<sp/>accept<sp/>requests&apos;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="117"><highlight class="normal"><sp/><sp/>});</highlight></codeline>
+<codeline lineno="118"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="119"><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline lineno="120"><highlight class="comment">/**</highlight></codeline>
+<codeline lineno="121"><highlight class="comment"><sp/>*<sp/>Appel<sp/>de<sp/>la<sp/>fonction<sp/>de<sp/>démarrage</highlight></codeline>
+<codeline lineno="122"><highlight class="comment"><sp/>*<sp/>Démarre<sp/>le<sp/>serveur<sp/>HTTP<sp/>après<sp/>vérification<sp/>de<sp/>la<sp/>base<sp/>de<sp/>données</highlight></codeline>
+<codeline lineno="123"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="124"><highlight class="normal"><ref refid="main_8ts_1a9801699b25ccd0d281a2b3ff9cc2b1e0" kindref="member">start</ref>();</highlight></codeline>
+    </programlisting>
+    <location file="src/main.ts"/>
+  </compounddef>
+</doxygen>

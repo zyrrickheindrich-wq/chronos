@@ -1,0 +1,149 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.1" xml:lang="fr">
+  <compounddef id="C_1_2Users_2bouce_2Desktop_2gestion-horaires_2server_2src_2db_8ts-example" kind="example">
+    <compoundname>C:/Users/bouce/Desktop/gestion-horaires/server/src/db.ts</compoundname>
+    <briefdescription>
+<para>Formate les erreurs de connexion PostgreSQL en messages lisibles. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>Formate les erreurs de connexion PostgreSQL en messages lisiblesAnalyse les codes d&apos;erreur PostgreSQL et système pour retourner des messages d&apos;erreur compréhensibles en français.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>err</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Objet d&apos;erreur PostgreSQL </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Message d&apos;erreur formaté en français</para>
+</simplesect>
+try { await pool.query(&apos;...&apos;); } catch (err) { console.error(formatDbError(err)); } <programlisting filename="C:/Users/bouce/Desktop/gestion-horaires/server/src/db.ts"><codeline><highlight class="comment">/**</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@file<sp/>db.ts</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@brief<sp/>Module<sp/>de<sp/>connexion<sp/>à<sp/>la<sp/>base<sp/>de<sp/>données<sp/>PostgreSQL</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Ce<sp/>module<sp/>configure<sp/>et<sp/>exporte<sp/>le<sp/>pool<sp/>de<sp/>connexions<sp/>PostgreSQL</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>utilisé<sp/>par<sp/>toute<sp/>l&apos;application<sp/>pour<sp/>interagir<sp/>avec<sp/>la<sp/>base<sp/>de<sp/>données.</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@module<sp/>db</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/><ref refid="db_8ts_1a2a397dd5e8ffe98ee929042280a4a0bc" kindref="member">pg</ref><sp/>from<sp/></highlight><highlight class="stringliteral">&apos;pg&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>{<sp/>env<sp/>}<sp/>from<sp/></highlight><highlight class="stringliteral">&apos;./env.js&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>{<sp/>Pool<sp/>}<sp/>=<sp/><ref refid="db_8ts_1a2a397dd5e8ffe98ee929042280a4a0bc" kindref="member">pg</ref>;</highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline><highlight class="comment">/**</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@brief<sp/>Masque<sp/>les<sp/>informations<sp/>sensibles<sp/>de<sp/>l&apos;URL<sp/>de<sp/>base<sp/>de<sp/>données</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Retire<sp/>le<sp/>mot<sp/>de<sp/>passe<sp/>de<sp/>l&apos;URL<sp/>de<sp/>connexion<sp/>pour<sp/>un<sp/>affichage<sp/>sécurisé</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>dans<sp/>les<sp/>logs.</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@param<sp/>url<sp/>URL<sp/>de<sp/>connexion<sp/>complète</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@returns<sp/>URL<sp/>masquée<sp/>sans<sp/>mot<sp/>de<sp/>passe</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@private</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="keyword">function</highlight><highlight class="normal"><sp/><ref refid="db_8ts_1a4c82994f1ffa8cea64c28582f3cc2e7c" kindref="member">redactDatabaseUrl</ref>(<ref refid="swagger_8ts_1a71cb96065f9c51ea2c98a3168f4b9e7f" kindref="member">url</ref>:<sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal">)<sp/>{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">try</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>u<sp/>=<sp/></highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>URL(<ref refid="swagger_8ts_1a71cb96065f9c51ea2c98a3168f4b9e7f" kindref="member">url</ref>);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>user<sp/>=<sp/>u.username<sp/>||<sp/></highlight><highlight class="stringliteral">&apos;unknown&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>host<sp/>=<sp/>u.hostname<sp/>||<sp/></highlight><highlight class="stringliteral">&apos;localhost&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>port<sp/>=<sp/>u.port<sp/>||<sp/></highlight><highlight class="stringliteral">&apos;5432&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>db<sp/>=<sp/>u.pathname?.replace(/^\</highlight><highlight class="comment">//,<sp/>&apos;&apos;)<sp/>||<sp/>&apos;&apos;;</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>`${u.protocol}</highlight><highlight class="comment">//${user}@${host}:${port}/${db}`;</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">catch</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="stringliteral">&apos;invalid<sp/>DATABASE_URL&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline><highlight class="normal">}</highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline><highlight class="comment">/**</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@brief<sp/>Formate<sp/>les<sp/>erreurs<sp/>de<sp/>connexion<sp/>PostgreSQL<sp/>en<sp/>messages<sp/>lisibles</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Analyse<sp/>les<sp/>codes<sp/>d&apos;erreur<sp/>PostgreSQL<sp/>et<sp/>système<sp/>pour<sp/>retourner</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>des<sp/>messages<sp/>d&apos;erreur<sp/>compréhensibles<sp/>en<sp/>français.</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@param<sp/>err<sp/>Objet<sp/>d&apos;erreur<sp/>PostgreSQL</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@returns<sp/>Message<sp/>d&apos;erreur<sp/>formaté<sp/>en<sp/>français</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@example</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>try<sp/>{</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/><sp/><sp/>await<sp/>pool.query(&apos;...&apos;);</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>}<sp/>catch<sp/>(err)<sp/>{</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/><sp/><sp/>console.error(formatDbError(err));</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>}</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal">export<sp/></highlight><highlight class="keyword">function</highlight><highlight class="normal"><sp/><ref refid="db_8ts_1ae54d36798adee6ef8b32406c77c4bd34" kindref="member">formatDbError</ref>(err:<sp/>any)<sp/>{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>code<sp/>=<sp/>err?.code;</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>sys<sp/>=<sp/>err?.errno<sp/>||<sp/>err?.cause?.code;</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(code<sp/>===<sp/></highlight><highlight class="stringliteral">&apos;28P01&apos;</highlight><highlight class="normal">)<sp/>{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="stringliteral">&quot;PostgreSQL:<sp/>mot<sp/>de<sp/>passe<sp/>incorrect<sp/>(SQLSTATE<sp/>28P01).&quot;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(sys<sp/>===<sp/></highlight><highlight class="stringliteral">&apos;ECONNREFUSED&apos;</highlight><highlight class="normal">)<sp/>{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="stringliteral">&apos;PostgreSQL:<sp/>connexion<sp/>refusée<sp/>(ECONNREFUSED).<sp/>Vérifie<sp/>que<sp/>PostgreSQL<sp/>est<sp/>démarré<sp/>et<sp/>que<sp/>le<sp/>port<sp/>est<sp/>bon.&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(sys<sp/>===<sp/></highlight><highlight class="stringliteral">&apos;ENOTFOUND&apos;</highlight><highlight class="normal">)<sp/>{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="stringliteral">&apos;PostgreSQL:<sp/>hôte<sp/>introuvable<sp/>(ENOTFOUND).<sp/>Vérifie<sp/>le<sp/>host<sp/>dans<sp/>DATABASE_URL.&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>`PostgreSQL:<sp/>erreur<sp/>de<sp/>connexion<sp/>(${code<sp/>||<sp/>sys<sp/>||<sp/></highlight><highlight class="stringliteral">&apos;unknown&apos;</highlight><highlight class="normal">}).`;</highlight></codeline>
+<codeline><highlight class="normal">}</highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline><highlight class="comment">/**</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@brief<sp/>Pool<sp/>de<sp/>connexions<sp/>PostgreSQL</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Instance<sp/>globale<sp/>du<sp/>pool<sp/>de<sp/>connexions<sp/>utilisée<sp/>par<sp/>toute<sp/>l&apos;application.</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Configurée<sp/>avec<sp/>la<sp/>chaîne<sp/>de<sp/>connexion<sp/>DATABASE_URL<sp/>depuis<sp/>les<sp/>variables<sp/>d&apos;environnement.</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@example</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>import<sp/>{<sp/>pool<sp/>}<sp/>from<sp/>&apos;./db.js&apos;;</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>const<sp/>result<sp/>=<sp/>await<sp/>pool.query(&apos;SELECT<sp/>*<sp/>FROM<sp/>users&apos;);</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@see<sp/>testConnection</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal">export<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="db_8ts_1a7a91d53315374ba3e2598eec34225352" kindref="member">pool</ref><sp/>=<sp/></highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/><ref refid="db_8ts_1a2a397dd5e8ffe98ee929042280a4a0bc" kindref="member">pg</ref>.Pool({</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>connectionString:<sp/>env.DATABASE_URL,</highlight></codeline>
+<codeline><highlight class="normal">});</highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline><highlight class="comment">/**</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@brief<sp/>Teste<sp/>la<sp/>connexion<sp/>à<sp/>la<sp/>base<sp/>de<sp/>données</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Effectue<sp/>une<sp/>requête<sp/>simple<sp/>pour<sp/>vérifier<sp/>que<sp/>la<sp/>connexion</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>à<sp/>PostgreSQL<sp/>fonctionne<sp/>correctement.</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@returns<sp/>Promise<sp/>qui<sp/>se<sp/>résout<sp/>si<sp/>la<sp/>connexion<sp/>réussit</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@throws<sp/>Error<sp/>si<sp/>la<sp/>connexion<sp/>échoue</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@example</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>await<sp/>testConnection();</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>console.log(&apos;Connexion<sp/>DB<sp/>OK&apos;);</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal">export<sp/>async<sp/></highlight><highlight class="keyword">function</highlight><highlight class="normal"><sp/><ref refid="db_8ts_1a3594a1520571d6c91925c8dbd094bc93" kindref="member">testConnection</ref>()<sp/>{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>eslint-disable-next-line<sp/>no-console</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>console.log(</highlight><highlight class="stringliteral">&apos;[db]<sp/>using&apos;</highlight><highlight class="normal">,<sp/><ref refid="db_8ts_1a4c82994f1ffa8cea64c28582f3cc2e7c" kindref="member">redactDatabaseUrl</ref>(env.DATABASE_URL));</highlight></codeline>
+<codeline><highlight class="normal">}</highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline><highlight class="comment">/**</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@brief<sp/>Vérifie<sp/>la<sp/>connexion<sp/>à<sp/>la<sp/>base<sp/>de<sp/>données</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Effectue<sp/>une<sp/>requête<sp/>simple<sp/>pour<sp/>vérifier<sp/>que<sp/>la<sp/>connexion</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>à<sp/>PostgreSQL<sp/>fonctionne<sp/>correctement.</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@returns<sp/>Promise<sp/>qui<sp/>se<sp/>résout<sp/>si<sp/>la<sp/>connexion<sp/>réussit</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@throws<sp/>Error<sp/>si<sp/>la<sp/>connexion<sp/>échoue</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@example</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>await<sp/>dbPing();</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>console.log(&apos;Connexion<sp/>DB<sp/>OK&apos;);</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal">export<sp/>async<sp/></highlight><highlight class="keyword">function</highlight><highlight class="normal"><sp/><ref refid="db_8ts_1a1109a7578208c36266fc6647e8974a08" kindref="member">dbPing</ref>()<sp/>{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>r<sp/>=<sp/>await<sp/><ref refid="db_8ts_1a7a91d53315374ba3e2598eec34225352" kindref="member">pool</ref>.query(</highlight><highlight class="stringliteral">&apos;select<sp/>1<sp/>as<sp/>ok&apos;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>r.rows?.[0]?.ok<sp/>===<sp/>1;</highlight></codeline>
+<codeline><highlight class="normal">}</highlight></codeline>
+</programlisting> </para>
+    </detaileddescription>
+    <location file="src/db.ts"/>
+  </compounddef>
+</doxygen>

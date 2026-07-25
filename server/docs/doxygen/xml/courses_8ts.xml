@@ -1,0 +1,712 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.1" xml:lang="fr">
+  <compounddef id="courses_8ts" kind="file" language="Javascript">
+    <compoundname>courses.ts</compoundname>
+    <sectiondef kind="var">
+      <memberdef kind="variable" id="courses_8ts_1a59be084da8908b7d77ff34b25cd84488" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>import</definition>
+        <argsstring></argsstring>
+        <name>import</name>
+        <initializer>{ Router } from &apos;<ref refid="app_8ts_1af0deccff0ccdd703412620ba83155b82" kindref="member">express</ref>&apos;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/routes/courses.ts" line="46" column="1" bodyfile="src/routes/courses.ts" bodystart="46" bodyend="46"/>
+      </memberdef>
+      <memberdef kind="variable" id="courses_8ts_1a88f853b0a50badde3e6258f6150dab2b" prot="public" static="no" mutable="no">
+        <type>export <ref refid="db_8ts_1a92b303b76a3f942ea819498907d5e83c" kindref="member">const</ref></type>
+        <definition>export const coursesRouter</definition>
+        <argsstring></argsstring>
+        <name>coursesRouter</name>
+        <initializer>= Router()</initializer>
+        <briefdescription>
+<para>Router Express pour les routes cours Toutes les routes nécessitent authentification et rôle ra @type {express.Router}. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/routes/courses.ts" line="57" column="14" bodyfile="src/routes/courses.ts" bodystart="57" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="courses_8ts_1ad4864e576aadab053762ae95a0b8cf68" prot="public" static="no" mutable="no">
+        <type><ref refid="db_8ts_1a92b303b76a3f942ea819498907d5e83c" kindref="member">const</ref></type>
+        <definition>const CreateCourseSchema</definition>
+        <argsstring></argsstring>
+        <name>CreateCourseSchema</name>
+        <initializer>                         = z.object({
+  name: z.string().min(1).max(200),
+  code: z.string().min(1).max(20).transform(val =&gt; val.toUpperCase()),
+  duration: z.coerce.number().int().positive(),
+  program: z.string().max(100).optional().default(&apos;&apos;),
+  studyLevel: z.string().max(100).optional().default(&apos;&apos;),
+  requiredRoomType: z.enum([&apos;classe&apos;, &apos;labo&apos;]).transform(val =&gt; val.toLowerCase()),
+})</initializer>
+        <briefdescription>
+<para>Schéma de validation Zod pour la création de cours. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Contraintes :<itemizedlist>
+<listitem><para>name : 1 à 200 caractères</para>
+</listitem><listitem><para>code : 1 à 20 caractères, automatiquement converti en majuscules</para>
+</listitem><listitem><para>duration : Nombre entier positif (minutes)</para>
+</listitem><listitem><para>program : Maximum 100 caractères, optionnel (défaut: &apos;&apos;)</para>
+</listitem><listitem><para>studyLevel : Maximum 100 caractères, optionnel (défaut: &apos;&apos;)</para>
+</listitem><listitem><para>requiredRoomType : &apos;classe&apos; ou &apos;labo&apos;, automatiquement converti en minuscules</para>
+</listitem></itemizedlist>
+</para>
+<para>Transformations automatiques :<itemizedlist>
+<listitem><para>code : Converti en majuscules (ex: &quot;inf1234&quot; → &quot;INF1234&quot;)</para>
+</listitem><listitem><para>requiredRoomType : Converti en minuscules (ex: &quot;Classe&quot; → &quot;classe&quot;)</para>
+</listitem></itemizedlist>
+</para>
+<para>@type {z.ZodObject} </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/routes/courses.ts" line="147" column="7" bodyfile="src/routes/courses.ts" bodystart="147" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="courses_8ts_1ad21c2afe15b214652108bf74a1488c22" prot="public" static="no" mutable="no">
+        <type><ref refid="db_8ts_1a92b303b76a3f942ea819498907d5e83c" kindref="member">const</ref></type>
+        <definition>const UpdateCourseSchema</definition>
+        <argsstring></argsstring>
+        <name>UpdateCourseSchema</name>
+        <initializer>                         = z.object({
+  name: z.string().min(1).max(200),
+  code: z.string().min(1).max(20).transform((val) =&gt; val.toUpperCase()),
+  duration: z.coerce.number().int().positive(),
+  program: z.string().max(100).optional().default(&apos;&apos;),
+  studyLevel: z.string().max(100).optional().default(&apos;&apos;),
+  requiredRoomType: z.enum([&apos;classe&apos;, &apos;labo&apos;]).transform((val) =&gt; val.toLowerCase()),
+})</initializer>
+        <briefdescription>
+<para>Schéma de validation Zod pour la modification de cours. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Identique au schéma de création (CreateCourseSchema)</para>
+<para>Contraintes :<itemizedlist>
+<listitem><para>name : 1 à 200 caractères</para>
+</listitem><listitem><para>code : 1 à 20 caractères, automatiquement converti en majuscules</para>
+</listitem><listitem><para>duration : Nombre entier positif (minutes)</para>
+</listitem><listitem><para>program : Maximum 100 caractères, optionnel (défaut: &apos;&apos;)</para>
+</listitem><listitem><para>studyLevel : Maximum 100 caractères, optionnel (défaut: &apos;&apos;)</para>
+</listitem><listitem><para>requiredRoomType : &apos;classe&apos; ou &apos;labo&apos;, automatiquement converti en minuscules</para>
+</listitem></itemizedlist>
+</para>
+<para>@type {z.ZodObject} </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/routes/courses.ts" line="310" column="7" bodyfile="src/routes/courses.ts" bodystart="310" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="courses_8ts_1ae73c0e8a9f8dc21e25ab1af25aedccbc" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>function</type>
+        <definition>function toInt</definition>
+        <argsstring>(v:unknown)</argsstring>
+        <name>toInt</name>
+        <param>
+          <type>v:unknown</type>
+          <defname>v:unknown</defname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/routes/courses.ts" line="73" column="10" bodyfile="src/routes/courses.ts" bodystart="73" bodyend="76"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>@description Routes de gestion des cours - CRUD complet avec archivage et validation métier </para>
+    </briefdescription>
+    <detaileddescription>
+<para>Ce module gère toutes les opérations liées aux cours du système. Les cours sont utilisés dans les planifications et doivent respecter des contraintes métier strictes.</para>
+<para>Fonctionnalités :<itemizedlist>
+<listitem><para>Liste des cours (incluant archivés)</para>
+</listitem><listitem><para>Création de cours avec validation du code unique</para>
+</listitem><listitem><para>Modification avec vérification de compatibilité des planifications</para>
+</listitem><listitem><para>Archivage avec vérification d&apos;utilisation</para>
+</listitem><listitem><para>Désarchivage</para>
+</listitem></itemizedlist>
+</para>
+<para>Sécurité :<itemizedlist>
+<listitem><para>Toutes les routes nécessitent authentification JWT (requireAuth)</para>
+</listitem><listitem><para>Toutes les routes nécessitent le rôle &apos;ra&apos; (requireRole)</para>
+</listitem><listitem><para>Validation stricte avec Zod</para>
+</listitem></itemizedlist>
+</para>
+<para>Règles métier :<itemizedlist>
+<listitem><para>Code de cours unique (contrainte DB)</para>
+</listitem><listitem><para>Type de salle requis : &apos;classe&apos; ou &apos;labo&apos;</para>
+</listitem><listitem><para>Impossible d&apos;archiver un cours utilisé dans une planification active</para>
+</listitem><listitem><para>Impossible de changer le type de salle si des planifications actives utilisent l&apos;ancien type</para>
+</listitem></itemizedlist>
+</para>
+<para>Archivage :<itemizedlist>
+<listitem><para>Soft delete : is_archived = true</para>
+</listitem><listitem><para>Traçabilité : archived_at (timestamp), archived_by (user_id)</para>
+</listitem><listitem><para>Vérification d&apos;utilisation avant archivage</para>
+</listitem></itemizedlist>
+</para>
+<para>Endpoints :<itemizedlist>
+<listitem><para>GET /api/courses : Liste tous les cours</para>
+</listitem><listitem><para>POST /api/courses : Crée un nouveau cours</para>
+</listitem><listitem><para>PUT /api/courses/:id : Modifie un cours</para>
+</listitem><listitem><para>PATCH /api/courses/:id/archive : Archive un cours</para>
+</listitem><listitem><para>PATCH /api/courses/:id/unarchive : Désarchive un cours </para>
+</listitem></itemizedlist>
+</para>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="comment">/**</highlight></codeline>
+<codeline lineno="2"><highlight class="comment"><sp/>*<sp/>@file<sp/>courses.ts</highlight></codeline>
+<codeline lineno="3"><highlight class="comment"><sp/>*<sp/>@description<sp/>Routes<sp/>de<sp/>gestion<sp/>des<sp/>cours<sp/>-<sp/>CRUD<sp/>complet<sp/>avec<sp/>archivage<sp/>et<sp/>validation<sp/>métier</highlight></codeline>
+<codeline lineno="4"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="5"><highlight class="comment"><sp/>*<sp/>Ce<sp/>module<sp/>gère<sp/>toutes<sp/>les<sp/>opérations<sp/>liées<sp/>aux<sp/>cours<sp/>du<sp/>système.</highlight></codeline>
+<codeline lineno="6"><highlight class="comment"><sp/>*<sp/>Les<sp/>cours<sp/>sont<sp/>utilisés<sp/>dans<sp/>les<sp/>planifications<sp/>et<sp/>doivent<sp/>respecter<sp/>des<sp/>contraintes<sp/>métier<sp/>strictes.</highlight></codeline>
+<codeline lineno="7"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="8"><highlight class="comment"><sp/>*<sp/>Fonctionnalités<sp/>:</highlight></codeline>
+<codeline lineno="9"><highlight class="comment"><sp/>*<sp/>-<sp/>Liste<sp/>des<sp/>cours<sp/>(incluant<sp/>archivés)</highlight></codeline>
+<codeline lineno="10"><highlight class="comment"><sp/>*<sp/>-<sp/>Création<sp/>de<sp/>cours<sp/>avec<sp/>validation<sp/>du<sp/>code<sp/>unique</highlight></codeline>
+<codeline lineno="11"><highlight class="comment"><sp/>*<sp/>-<sp/>Modification<sp/>avec<sp/>vérification<sp/>de<sp/>compatibilité<sp/>des<sp/>planifications</highlight></codeline>
+<codeline lineno="12"><highlight class="comment"><sp/>*<sp/>-<sp/>Archivage<sp/>avec<sp/>vérification<sp/>d&apos;utilisation</highlight></codeline>
+<codeline lineno="13"><highlight class="comment"><sp/>*<sp/>-<sp/>Désarchivage</highlight></codeline>
+<codeline lineno="14"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="15"><highlight class="comment"><sp/>*<sp/>Sécurité<sp/>:</highlight></codeline>
+<codeline lineno="16"><highlight class="comment"><sp/>*<sp/>-<sp/>Toutes<sp/>les<sp/>routes<sp/>nécessitent<sp/>authentification<sp/>JWT<sp/>(requireAuth)</highlight></codeline>
+<codeline lineno="17"><highlight class="comment"><sp/>*<sp/>-<sp/>Toutes<sp/>les<sp/>routes<sp/>nécessitent<sp/>le<sp/>rôle<sp/>&apos;ra&apos;<sp/>(requireRole)</highlight></codeline>
+<codeline lineno="18"><highlight class="comment"><sp/>*<sp/>-<sp/>Validation<sp/>stricte<sp/>avec<sp/>Zod</highlight></codeline>
+<codeline lineno="19"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="20"><highlight class="comment"><sp/>*<sp/>Règles<sp/>métier<sp/>:</highlight></codeline>
+<codeline lineno="21"><highlight class="comment"><sp/>*<sp/>-<sp/>Code<sp/>de<sp/>cours<sp/>unique<sp/>(contrainte<sp/>DB)</highlight></codeline>
+<codeline lineno="22"><highlight class="comment"><sp/>*<sp/>-<sp/>Type<sp/>de<sp/>salle<sp/>requis<sp/>:<sp/>&apos;classe&apos;<sp/>ou<sp/>&apos;labo&apos;</highlight></codeline>
+<codeline lineno="23"><highlight class="comment"><sp/>*<sp/>-<sp/>Impossible<sp/>d&apos;archiver<sp/>un<sp/>cours<sp/>utilisé<sp/>dans<sp/>une<sp/>planification<sp/>active</highlight></codeline>
+<codeline lineno="24"><highlight class="comment"><sp/>*<sp/>-<sp/>Impossible<sp/>de<sp/>changer<sp/>le<sp/>type<sp/>de<sp/>salle<sp/>si<sp/>des<sp/>planifications<sp/>actives<sp/>utilisent<sp/>l&apos;ancien<sp/>type</highlight></codeline>
+<codeline lineno="25"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="26"><highlight class="comment"><sp/>*<sp/>Archivage<sp/>:</highlight></codeline>
+<codeline lineno="27"><highlight class="comment"><sp/>*<sp/>-<sp/>Soft<sp/>delete<sp/>:<sp/>is_archived<sp/>=<sp/>true</highlight></codeline>
+<codeline lineno="28"><highlight class="comment"><sp/>*<sp/>-<sp/>Traçabilité<sp/>:<sp/>archived_at<sp/>(timestamp),<sp/>archived_by<sp/>(user_id)</highlight></codeline>
+<codeline lineno="29"><highlight class="comment"><sp/>*<sp/>-<sp/>Vérification<sp/>d&apos;utilisation<sp/>avant<sp/>archivage</highlight></codeline>
+<codeline lineno="30"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="31"><highlight class="comment"><sp/>*<sp/>Endpoints<sp/>:</highlight></codeline>
+<codeline lineno="32"><highlight class="comment"><sp/>*<sp/>-<sp/>GET<sp/>/api/courses<sp/>:<sp/>Liste<sp/>tous<sp/>les<sp/>cours</highlight></codeline>
+<codeline lineno="33"><highlight class="comment"><sp/>*<sp/>-<sp/>POST<sp/>/api/courses<sp/>:<sp/>Crée<sp/>un<sp/>nouveau<sp/>cours</highlight></codeline>
+<codeline lineno="34"><highlight class="comment"><sp/>*<sp/>-<sp/>PUT<sp/>/api/courses/:id<sp/>:<sp/>Modifie<sp/>un<sp/>cours</highlight></codeline>
+<codeline lineno="35"><highlight class="comment"><sp/>*<sp/>-<sp/>PATCH<sp/>/api/courses/:id/archive<sp/>:<sp/>Archive<sp/>un<sp/>cours</highlight></codeline>
+<codeline lineno="36"><highlight class="comment"><sp/>*<sp/>-<sp/>PATCH<sp/>/api/courses/:id/unarchive<sp/>:<sp/>Désarchive<sp/>un<sp/>cours</highlight></codeline>
+<codeline lineno="37"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="38"><highlight class="comment"><sp/>*<sp/>@module<sp/>routes/courses</highlight></codeline>
+<codeline lineno="39"><highlight class="comment"><sp/>*<sp/>@requires<sp/>express</highlight></codeline>
+<codeline lineno="40"><highlight class="comment"><sp/>*<sp/>@requires<sp/>zod</highlight></codeline>
+<codeline lineno="41"><highlight class="comment"><sp/>*<sp/>@requires<sp/>../db</highlight></codeline>
+<codeline lineno="42"><highlight class="comment"><sp/>*<sp/>@requires<sp/>../middleware/auth</highlight></codeline>
+<codeline lineno="43"><highlight class="comment"><sp/>*<sp/>@requires<sp/>../middleware/rbac</highlight></codeline>
+<codeline lineno="44"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="45"><highlight class="normal"></highlight></codeline>
+<codeline lineno="46" refid="courses_8ts_1a59be084da8908b7d77ff34b25cd84488" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>{<sp/>Router<sp/>}<sp/>from<sp/></highlight><highlight class="stringliteral">&apos;express&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="47"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>{<sp/>z<sp/>}<sp/>from<sp/></highlight><highlight class="stringliteral">&apos;zod&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="48"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>{<sp/><ref refid="db_8ts_1a7a91d53315374ba3e2598eec34225352" kindref="member">pool</ref><sp/>}<sp/>from<sp/></highlight><highlight class="stringliteral">&apos;../db.js&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="49"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>{<sp/><ref refid="middleware_2auth_8ts_1a11b90aff58d1271277cc8e979cafe62b" kindref="member">requireAuth</ref><sp/>}<sp/>from<sp/></highlight><highlight class="stringliteral">&apos;../middleware/auth.js&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="50"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>{<sp/><ref refid="rbac_8ts_1af339746d649c69549c0799c24da36f2f" kindref="member">requireRole</ref><sp/>}<sp/>from<sp/></highlight><highlight class="stringliteral">&apos;../middleware/rbac.js&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="51"><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline lineno="52"><highlight class="comment">/**</highlight></codeline>
+<codeline lineno="53"><highlight class="comment"><sp/>*<sp/>Router<sp/>Express<sp/>pour<sp/>les<sp/>routes<sp/>cours</highlight></codeline>
+<codeline lineno="54"><highlight class="comment"><sp/>*<sp/>Toutes<sp/>les<sp/>routes<sp/>nécessitent<sp/>authentification<sp/>et<sp/>rôle<sp/>ra</highlight></codeline>
+<codeline lineno="55"><highlight class="comment"><sp/>*<sp/>@type<sp/>{express.Router}</highlight></codeline>
+<codeline lineno="56"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="57" refid="courses_8ts_1a88f853b0a50badde3e6258f6150dab2b" refkind="member"><highlight class="normal">export<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="courses_8ts_1a88f853b0a50badde3e6258f6150dab2b" kindref="member">coursesRouter</ref><sp/>=<sp/>Router();</highlight></codeline>
+<codeline lineno="58"><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline lineno="59"><highlight class="comment">/**</highlight></codeline>
+<codeline lineno="60"><highlight class="comment"><sp/>*<sp/>Convertit<sp/>une<sp/>valeur<sp/>inconnue<sp/>en<sp/>entier</highlight></codeline>
+<codeline lineno="61"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="62"><highlight class="comment"><sp/>*<sp/>Utilisée<sp/>pour<sp/>valider<sp/>les<sp/>paramètres<sp/>d&apos;URL<sp/>(ex:<sp/>/courses/:id)</highlight></codeline>
+<codeline lineno="63"><highlight class="comment"><sp/>*<sp/>Retourne<sp/>null<sp/>si<sp/>la<sp/>conversion<sp/>échoue<sp/>pour<sp/>faciliter<sp/>la<sp/>validation</highlight></codeline>
+<codeline lineno="64"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="65"><highlight class="comment"><sp/>*<sp/>@param<sp/>{unknown}<sp/>v<sp/>-<sp/>Valeur<sp/>à<sp/>convertir<sp/>(généralement<sp/>req.params.id)</highlight></codeline>
+<codeline lineno="66"><highlight class="comment"><sp/>*<sp/>@returns<sp/>{number|null}<sp/>Entier<sp/>valide<sp/>ou<sp/>null<sp/>si<sp/>conversion<sp/>impossible</highlight></codeline>
+<codeline lineno="67"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="68"><highlight class="comment"><sp/>*<sp/>@example</highlight></codeline>
+<codeline lineno="69"><highlight class="comment"><sp/>*<sp/>toInt(&quot;123&quot;)<sp/>//<sp/>retourne<sp/>123</highlight></codeline>
+<codeline lineno="70"><highlight class="comment"><sp/>*<sp/>toInt(&quot;abc&quot;)<sp/>//<sp/>retourne<sp/>null</highlight></codeline>
+<codeline lineno="71"><highlight class="comment"><sp/>*<sp/>toInt(123)<sp/>//<sp/>retourne<sp/>123</highlight></codeline>
+<codeline lineno="72"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="73" refid="courses_8ts_1ae73c0e8a9f8dc21e25ab1af25aedccbc" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">function</highlight><highlight class="normal"><sp/><ref refid="courses_8ts_1ae73c0e8a9f8dc21e25ab1af25aedccbc" kindref="member">toInt</ref>(v:<sp/>unknown)<sp/>{</highlight></codeline>
+<codeline lineno="74"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>n<sp/>=<sp/>typeof<sp/>v<sp/>===<sp/></highlight><highlight class="stringliteral">&apos;string&apos;</highlight><highlight class="normal"><sp/>?<sp/>Number(v)<sp/>:<sp/>(v<sp/>as<sp/>number);</highlight></codeline>
+<codeline lineno="75"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>Number.isInteger(n)<sp/>?<sp/>n<sp/>:<sp/></highlight><highlight class="keyword">null</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="76"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="77"><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline lineno="78"><highlight class="comment">/**</highlight></codeline>
+<codeline lineno="79"><highlight class="comment"><sp/>*<sp/>Route<sp/>GET<sp/>/api/courses<sp/>-<sp/>Récupère<sp/>la<sp/>liste<sp/>de<sp/>tous<sp/>les<sp/>cours</highlight></codeline>
+<codeline lineno="80"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="81"><highlight class="comment"><sp/>*<sp/>Retourne<sp/>tous<sp/>les<sp/>cours<sp/>du<sp/>système,<sp/>incluant<sp/>les<sp/>cours<sp/>archivés.</highlight></codeline>
+<codeline lineno="82"><highlight class="comment"><sp/>*<sp/>Les<sp/>cours<sp/>sont<sp/>triés<sp/>par<sp/>code<sp/>alphabétique<sp/>croissant.</highlight></codeline>
+<codeline lineno="83"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="84"><highlight class="comment"><sp/>*<sp/>Sécurité<sp/>:</highlight></codeline>
+<codeline lineno="85"><highlight class="comment"><sp/>*<sp/>-<sp/>Nécessite<sp/>authentification<sp/>JWT<sp/>(requireAuth)</highlight></codeline>
+<codeline lineno="86"><highlight class="comment"><sp/>*<sp/>-<sp/>Nécessite<sp/>rôle<sp/>&apos;ra&apos;<sp/>(requireRole)</highlight></codeline>
+<codeline lineno="87"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="88"><highlight class="comment"><sp/>*<sp/>Champs<sp/>retournés<sp/>:</highlight></codeline>
+<codeline lineno="89"><highlight class="comment"><sp/>*<sp/>-<sp/>id<sp/>:<sp/>Identifiant<sp/>unique</highlight></codeline>
+<codeline lineno="90"><highlight class="comment"><sp/>*<sp/>-<sp/>name<sp/>:<sp/>Nom<sp/>du<sp/>cours</highlight></codeline>
+<codeline lineno="91"><highlight class="comment"><sp/>*<sp/>-<sp/>code<sp/>:<sp/>Code<sp/>unique<sp/>du<sp/>cours<sp/>(ex:<sp/>&quot;INF1234&quot;)</highlight></codeline>
+<codeline lineno="92"><highlight class="comment"><sp/>*<sp/>-<sp/>duration_minutes<sp/>:<sp/>Durée<sp/>en<sp/>minutes</highlight></codeline>
+<codeline lineno="93"><highlight class="comment"><sp/>*<sp/>-<sp/>program<sp/>:<sp/>Programme<sp/>d&apos;études<sp/>(optionnel)</highlight></codeline>
+<codeline lineno="94"><highlight class="comment"><sp/>*<sp/>-<sp/>study_level<sp/>:<sp/>Niveau<sp/>d&apos;études<sp/>(optionnel)</highlight></codeline>
+<codeline lineno="95"><highlight class="comment"><sp/>*<sp/>-<sp/>required_room_type<sp/>:<sp/>Type<sp/>de<sp/>salle<sp/>requis<sp/>(&apos;classe&apos;<sp/>ou<sp/>&apos;labo&apos;)</highlight></codeline>
+<codeline lineno="96"><highlight class="comment"><sp/>*<sp/>-<sp/>is_archived<sp/>:<sp/>Statut<sp/>d&apos;archivage<sp/>(boolean)</highlight></codeline>
+<codeline lineno="97"><highlight class="comment"><sp/>*<sp/>-<sp/>archived_at<sp/>:<sp/>Date<sp/>d&apos;archivage<sp/>(null<sp/>si<sp/>non<sp/>archivé)</highlight></codeline>
+<codeline lineno="98"><highlight class="comment"><sp/>*<sp/>-<sp/>archived_by<sp/>:<sp/>ID<sp/>de<sp/>l&apos;utilisateur<sp/>qui<sp/>a<sp/>archivé<sp/>(null<sp/>si<sp/>non<sp/>archivé)</highlight></codeline>
+<codeline lineno="99"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="100"><highlight class="comment"><sp/>*<sp/>@route<sp/>GET<sp/>/api/courses</highlight></codeline>
+<codeline lineno="101"><highlight class="comment"><sp/>*<sp/>@access<sp/>RA<sp/>uniquement</highlight></codeline>
+<codeline lineno="102"><highlight class="comment"><sp/>*<sp/>@returns<sp/>{Array&lt;Object&gt;}<sp/>200<sp/>-<sp/>Liste<sp/>des<sp/>cours</highlight></codeline>
+<codeline lineno="103"><highlight class="comment"><sp/>*<sp/>@returns<sp/>{Object}<sp/>500<sp/>-<sp/>Erreur<sp/>serveur</highlight></codeline>
+<codeline lineno="104"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="105"><highlight class="normal"><ref refid="courses_8ts_1a88f853b0a50badde3e6258f6150dab2b" kindref="member">coursesRouter</ref>.get(</highlight><highlight class="charliteral">&apos;/&apos;</highlight><highlight class="normal">,<sp/><ref refid="middleware_2auth_8ts_1a11b90aff58d1271277cc8e979cafe62b" kindref="member">requireAuth</ref>,<sp/><ref refid="rbac_8ts_1af339746d649c69549c0799c24da36f2f" kindref="member">requireRole</ref>([</highlight><highlight class="stringliteral">&apos;ra&apos;</highlight><highlight class="normal">]),<sp/>async<sp/>(_req,<sp/>res)<sp/>=&gt;<sp/>{</highlight></codeline>
+<codeline lineno="106"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">try</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="107"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>r<sp/>=<sp/>await<sp/><ref refid="db_8ts_1a7a91d53315374ba3e2598eec34225352" kindref="member">pool</ref>.query(</highlight></codeline>
+<codeline lineno="108"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>`select<sp/></highlight><highlight class="keywordtype">id</highlight><highlight class="normal">,</highlight></codeline>
+<codeline lineno="109"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>name,</highlight></codeline>
+<codeline lineno="110"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>code,</highlight></codeline>
+<codeline lineno="111"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>duration_minutes,</highlight></codeline>
+<codeline lineno="112"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>program,</highlight></codeline>
+<codeline lineno="113"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>study_level,</highlight></codeline>
+<codeline lineno="114"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>required_room_type,</highlight></codeline>
+<codeline lineno="115"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>is_archived,</highlight></codeline>
+<codeline lineno="116"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>archived_at,</highlight></codeline>
+<codeline lineno="117"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>archived_by</highlight></codeline>
+<codeline lineno="118"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/>from<sp/>courses</highlight></codeline>
+<codeline lineno="119"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/>order<sp/>by<sp/>code<sp/>asc`</highlight></codeline>
+<codeline lineno="120"><highlight class="normal"><sp/><sp/><sp/><sp/>);</highlight></codeline>
+<codeline lineno="121"><highlight class="normal"></highlight></codeline>
+<codeline lineno="122"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.json(r.rows);</highlight></codeline>
+<codeline lineno="123"><highlight class="normal"><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">catch</highlight><highlight class="normal"><sp/>(err:<sp/>any)<sp/>{</highlight></codeline>
+<codeline lineno="124"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>eslint-disable-next-line<sp/>no-console</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="125"><highlight class="normal"><sp/><sp/><sp/><sp/>console.error(err);</highlight></codeline>
+<codeline lineno="126"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.status(500).json({<sp/>message:<sp/></highlight><highlight class="stringliteral">&apos;Erreur<sp/>serveur.&apos;</highlight><highlight class="normal"><sp/>});</highlight></codeline>
+<codeline lineno="127"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="128"><highlight class="normal">});</highlight></codeline>
+<codeline lineno="129"><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline lineno="130"><highlight class="comment">/**</highlight></codeline>
+<codeline lineno="131"><highlight class="comment"><sp/>*<sp/>Schéma<sp/>de<sp/>validation<sp/>Zod<sp/>pour<sp/>la<sp/>création<sp/>de<sp/>cours</highlight></codeline>
+<codeline lineno="132"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="133"><highlight class="comment"><sp/>*<sp/>Contraintes<sp/>:</highlight></codeline>
+<codeline lineno="134"><highlight class="comment"><sp/>*<sp/>-<sp/>name<sp/>:<sp/>1<sp/>à<sp/>200<sp/>caractères</highlight></codeline>
+<codeline lineno="135"><highlight class="comment"><sp/>*<sp/>-<sp/>code<sp/>:<sp/>1<sp/>à<sp/>20<sp/>caractères,<sp/>automatiquement<sp/>converti<sp/>en<sp/>majuscules</highlight></codeline>
+<codeline lineno="136"><highlight class="comment"><sp/>*<sp/>-<sp/>duration<sp/>:<sp/>Nombre<sp/>entier<sp/>positif<sp/>(minutes)</highlight></codeline>
+<codeline lineno="137"><highlight class="comment"><sp/>*<sp/>-<sp/>program<sp/>:<sp/>Maximum<sp/>100<sp/>caractères,<sp/>optionnel<sp/>(défaut:<sp/>&apos;&apos;)</highlight></codeline>
+<codeline lineno="138"><highlight class="comment"><sp/>*<sp/>-<sp/>studyLevel<sp/>:<sp/>Maximum<sp/>100<sp/>caractères,<sp/>optionnel<sp/>(défaut:<sp/>&apos;&apos;)</highlight></codeline>
+<codeline lineno="139"><highlight class="comment"><sp/>*<sp/>-<sp/>requiredRoomType<sp/>:<sp/>&apos;classe&apos;<sp/>ou<sp/>&apos;labo&apos;,<sp/>automatiquement<sp/>converti<sp/>en<sp/>minuscules</highlight></codeline>
+<codeline lineno="140"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="141"><highlight class="comment"><sp/>*<sp/>Transformations<sp/>automatiques<sp/>:</highlight></codeline>
+<codeline lineno="142"><highlight class="comment"><sp/>*<sp/>-<sp/>code<sp/>:<sp/>Converti<sp/>en<sp/>majuscules<sp/>(ex:<sp/>&quot;inf1234&quot;<sp/>→<sp/>&quot;INF1234&quot;)</highlight></codeline>
+<codeline lineno="143"><highlight class="comment"><sp/>*<sp/>-<sp/>requiredRoomType<sp/>:<sp/>Converti<sp/>en<sp/>minuscules<sp/>(ex:<sp/>&quot;Classe&quot;<sp/>→<sp/>&quot;classe&quot;)</highlight></codeline>
+<codeline lineno="144"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="145"><highlight class="comment"><sp/>*<sp/>@type<sp/>{z.ZodObject}</highlight></codeline>
+<codeline lineno="146"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="147" refid="courses_8ts_1ad4864e576aadab053762ae95a0b8cf68" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="courses_8ts_1ad4864e576aadab053762ae95a0b8cf68" kindref="member">CreateCourseSchema</ref><sp/>=<sp/>z.object({</highlight></codeline>
+<codeline lineno="148"><highlight class="normal"><sp/><sp/>name:<sp/>z.string().min(1).max(200),</highlight></codeline>
+<codeline lineno="149"><highlight class="normal"><sp/><sp/>code:<sp/>z.string().min(1).max(20).transform(val<sp/>=&gt;<sp/>val.toUpperCase()),</highlight></codeline>
+<codeline lineno="150"><highlight class="normal"><sp/><sp/>duration:<sp/>z.coerce.number().int().positive(),</highlight></codeline>
+<codeline lineno="151"><highlight class="normal"><sp/><sp/>program:<sp/>z.string().max(100).optional().default(</highlight><highlight class="stringliteral">&apos;&apos;</highlight><highlight class="normal">),</highlight></codeline>
+<codeline lineno="152"><highlight class="normal"><sp/><sp/>studyLevel:<sp/>z.string().max(100).optional().default(</highlight><highlight class="stringliteral">&apos;&apos;</highlight><highlight class="normal">),</highlight></codeline>
+<codeline lineno="153"><highlight class="normal"><sp/><sp/>requiredRoomType:<sp/>z.enum([</highlight><highlight class="stringliteral">&apos;classe&apos;</highlight><highlight class="normal">,<sp/></highlight><highlight class="stringliteral">&apos;labo&apos;</highlight><highlight class="normal">]).transform(val<sp/>=&gt;<sp/>val.toLowerCase()),</highlight></codeline>
+<codeline lineno="154"><highlight class="normal">});</highlight></codeline>
+<codeline lineno="155"><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline lineno="156"><highlight class="comment">/**</highlight></codeline>
+<codeline lineno="157"><highlight class="comment"><sp/>*<sp/>Route<sp/>POST<sp/>/api/courses<sp/>-<sp/>Crée<sp/>un<sp/>nouveau<sp/>cours</highlight></codeline>
+<codeline lineno="158"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="159"><highlight class="comment"><sp/>*<sp/>Crée<sp/>un<sp/>cours<sp/>avec<sp/>validation<sp/>stricte<sp/>du<sp/>payload.</highlight></codeline>
+<codeline lineno="160"><highlight class="comment"><sp/>*<sp/>Le<sp/>code<sp/>doit<sp/>être<sp/>unique<sp/>dans<sp/>le<sp/>système<sp/>(contrainte<sp/>DB).</highlight></codeline>
+<codeline lineno="161"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="162"><highlight class="comment"><sp/>*<sp/>Sécurité<sp/>:</highlight></codeline>
+<codeline lineno="163"><highlight class="comment"><sp/>*<sp/>-<sp/>Nécessite<sp/>authentification<sp/>JWT<sp/>(requireAuth)</highlight></codeline>
+<codeline lineno="164"><highlight class="comment"><sp/>*<sp/>-<sp/>Nécessite<sp/>rôle<sp/>&apos;ra&apos;<sp/>(requireRole)</highlight></codeline>
+<codeline lineno="165"><highlight class="comment"><sp/>*<sp/>-<sp/>Validation<sp/>stricte<sp/>du<sp/>payload<sp/>avec<sp/>Zod</highlight></codeline>
+<codeline lineno="166"><highlight class="comment"><sp/>*<sp/>-<sp/>Trimming<sp/>des<sp/>champs<sp/>texte</highlight></codeline>
+<codeline lineno="167"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="168"><highlight class="comment"><sp/>*<sp/>Flux<sp/>:</highlight></codeline>
+<codeline lineno="169"><highlight class="comment"><sp/>*<sp/>1.<sp/>Validation<sp/>du<sp/>payload<sp/>avec<sp/>CreateCourseSchema</highlight></codeline>
+<codeline lineno="170"><highlight class="comment"><sp/>*<sp/>2.<sp/>Insertion<sp/>en<sp/>base<sp/>de<sp/>données</highlight></codeline>
+<codeline lineno="171"><highlight class="comment"><sp/>*<sp/>3.<sp/>Retour<sp/>du<sp/>cours<sp/>créé</highlight></codeline>
+<codeline lineno="172"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="173"><highlight class="comment"><sp/>*<sp/>Body<sp/>attendu<sp/>:</highlight></codeline>
+<codeline lineno="174"><highlight class="comment"><sp/>*<sp/>```json</highlight></codeline>
+<codeline lineno="175"><highlight class="comment"><sp/>*<sp/>{</highlight></codeline>
+<codeline lineno="176"><highlight class="comment"><sp/>*<sp/><sp/><sp/>&quot;name&quot;:<sp/>&quot;Programmation<sp/>Web&quot;,</highlight></codeline>
+<codeline lineno="177"><highlight class="comment"><sp/>*<sp/><sp/><sp/>&quot;code&quot;:<sp/>&quot;INF1234&quot;,</highlight></codeline>
+<codeline lineno="178"><highlight class="comment"><sp/>*<sp/><sp/><sp/>&quot;duration&quot;:<sp/>180,</highlight></codeline>
+<codeline lineno="179"><highlight class="comment"><sp/>*<sp/><sp/><sp/>&quot;program&quot;:<sp/>&quot;Informatique&quot;,</highlight></codeline>
+<codeline lineno="180"><highlight class="comment"><sp/>*<sp/><sp/><sp/>&quot;studyLevel&quot;:<sp/>&quot;Bac<sp/>2&quot;,</highlight></codeline>
+<codeline lineno="181"><highlight class="comment"><sp/>*<sp/><sp/><sp/>&quot;requiredRoomType&quot;:<sp/>&quot;labo&quot;</highlight></codeline>
+<codeline lineno="182"><highlight class="comment"><sp/>*<sp/>}</highlight></codeline>
+<codeline lineno="183"><highlight class="comment"><sp/>*<sp/>```</highlight></codeline>
+<codeline lineno="184"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="185"><highlight class="comment"><sp/>*<sp/>@route<sp/>POST<sp/>/api/courses</highlight></codeline>
+<codeline lineno="186"><highlight class="comment"><sp/>*<sp/>@access<sp/>RA<sp/>uniquement</highlight></codeline>
+<codeline lineno="187"><highlight class="comment"><sp/>*<sp/>@param<sp/>{Object}<sp/>req.body<sp/>-<sp/>Données<sp/>du<sp/>cours<sp/>à<sp/>créer</highlight></codeline>
+<codeline lineno="188"><highlight class="comment"><sp/>*<sp/>@returns<sp/>{Object}<sp/>201<sp/>-<sp/>Cours<sp/>créé</highlight></codeline>
+<codeline lineno="189"><highlight class="comment"><sp/>*<sp/>@returns<sp/>{Object}<sp/>400<sp/>-<sp/>Payload<sp/>invalide</highlight></codeline>
+<codeline lineno="190"><highlight class="comment"><sp/>*<sp/>@returns<sp/>{Object}<sp/>409<sp/>-<sp/>Code<sp/>déjà<sp/>utilisé<sp/>(contrainte<sp/>unique)</highlight></codeline>
+<codeline lineno="191"><highlight class="comment"><sp/>*<sp/>@returns<sp/>{Object}<sp/>500<sp/>-<sp/>Erreur<sp/>serveur</highlight></codeline>
+<codeline lineno="192"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="193"><highlight class="normal"><ref refid="courses_8ts_1a88f853b0a50badde3e6258f6150dab2b" kindref="member">coursesRouter</ref>.post(</highlight><highlight class="charliteral">&apos;/&apos;</highlight><highlight class="normal">,<sp/><ref refid="middleware_2auth_8ts_1a11b90aff58d1271277cc8e979cafe62b" kindref="member">requireAuth</ref>,<sp/><ref refid="rbac_8ts_1af339746d649c69549c0799c24da36f2f" kindref="member">requireRole</ref>([</highlight><highlight class="stringliteral">&apos;ra&apos;</highlight><highlight class="normal">]),<sp/>async<sp/>(req,<sp/>res)<sp/>=&gt;<sp/>{</highlight></codeline>
+<codeline lineno="194"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>parsed<sp/>=<sp/><ref refid="courses_8ts_1ad4864e576aadab053762ae95a0b8cf68" kindref="member">CreateCourseSchema</ref>.safeParse(req.body);</highlight></codeline>
+<codeline lineno="195"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!parsed.success)<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.status(400).json({<sp/>message:<sp/></highlight><highlight class="stringliteral">&apos;Payload<sp/>invalide.&apos;</highlight><highlight class="normal"><sp/>});</highlight></codeline>
+<codeline lineno="196"><highlight class="normal"></highlight></codeline>
+<codeline lineno="197"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>{<sp/>name,<sp/>code,<sp/>duration,<sp/>program,<sp/>studyLevel,<sp/>requiredRoomType<sp/>}<sp/>=<sp/>parsed.data;</highlight></codeline>
+<codeline lineno="198"><highlight class="normal"></highlight></codeline>
+<codeline lineno="199"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">try</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="200"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>insert<sp/>=<sp/>await<sp/><ref refid="db_8ts_1a7a91d53315374ba3e2598eec34225352" kindref="member">pool</ref>.query(</highlight></codeline>
+<codeline lineno="201"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>`insert<sp/>into<sp/>courses<sp/>(name,<sp/>code,<sp/>duration_minutes,<sp/>program,<sp/>study_level,<sp/>required_room_type)</highlight></codeline>
+<codeline lineno="202"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/>values<sp/>($1,<sp/>$2,<sp/>$3,<sp/>$4,<sp/>$5,<sp/>$6)</highlight></codeline>
+<codeline lineno="203"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/>returning<sp/></highlight><highlight class="keywordtype">id</highlight><highlight class="normal">,</highlight></codeline>
+<codeline lineno="204"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>name,</highlight></codeline>
+<codeline lineno="205"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>code,</highlight></codeline>
+<codeline lineno="206"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>duration_minutes,</highlight></codeline>
+<codeline lineno="207"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>program,</highlight></codeline>
+<codeline lineno="208"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>study_level,</highlight></codeline>
+<codeline lineno="209"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>required_room_type,</highlight></codeline>
+<codeline lineno="210"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>is_archived,</highlight></codeline>
+<codeline lineno="211"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>archived_at,</highlight></codeline>
+<codeline lineno="212"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>archived_by`,</highlight></codeline>
+<codeline lineno="213"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>[name.trim(),<sp/>code.trim(),<sp/>duration,<sp/>program?.trim()<sp/>??<sp/></highlight><highlight class="stringliteral">&apos;&apos;</highlight><highlight class="normal">,<sp/>studyLevel?.trim()<sp/>??<sp/></highlight><highlight class="stringliteral">&apos;&apos;</highlight><highlight class="normal">,<sp/>requiredRoomType.trim()]</highlight></codeline>
+<codeline lineno="214"><highlight class="normal"><sp/><sp/><sp/><sp/>);</highlight></codeline>
+<codeline lineno="215"><highlight class="normal"></highlight></codeline>
+<codeline lineno="216"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.status(201).json(insert.rows[0]);</highlight></codeline>
+<codeline lineno="217"><highlight class="normal"><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">catch</highlight><highlight class="normal"><sp/>(err:<sp/>any)<sp/>{</highlight></codeline>
+<codeline lineno="218"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Code<sp/>PostgreSQL<sp/>23505<sp/>:<sp/>violation<sp/>de<sp/>contrainte<sp/>unique<sp/>(code<sp/>déjà<sp/>utilisé)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="219"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(err?.code<sp/>===<sp/></highlight><highlight class="stringliteral">&apos;23505&apos;</highlight><highlight class="normal">)<sp/>{</highlight></codeline>
+<codeline lineno="220"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.status(409).json({<sp/>message:<sp/></highlight><highlight class="stringliteral">&apos;Code<sp/>déjà<sp/>utilisé.&apos;</highlight><highlight class="normal"><sp/>});</highlight></codeline>
+<codeline lineno="221"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="222"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>eslint-disable-next-line<sp/>no-console</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="223"><highlight class="normal"><sp/><sp/><sp/><sp/>console.error(err);</highlight></codeline>
+<codeline lineno="224"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.status(500).json({<sp/>message:<sp/></highlight><highlight class="stringliteral">&apos;Erreur<sp/>serveur.&apos;</highlight><highlight class="normal"><sp/>});</highlight></codeline>
+<codeline lineno="225"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="226"><highlight class="normal">});</highlight></codeline>
+<codeline lineno="227"><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline lineno="228"><highlight class="comment">/**</highlight></codeline>
+<codeline lineno="229"><highlight class="comment"><sp/>*<sp/>Route<sp/>PATCH<sp/>/api/courses/:id/unarchive<sp/>-<sp/>Désarchive<sp/>un<sp/>cours</highlight></codeline>
+<codeline lineno="230"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="231"><highlight class="comment"><sp/>*<sp/>Restaure<sp/>un<sp/>cours<sp/>archivé<sp/>en<sp/>réinitialisant<sp/>les<sp/>champs<sp/>d&apos;archivage.</highlight></codeline>
+<codeline lineno="232"><highlight class="comment"><sp/>*<sp/>Le<sp/>cours<sp/>pourra<sp/>à<sp/>nouveau<sp/>être<sp/>utilisé<sp/>dans<sp/>les<sp/>planifications.</highlight></codeline>
+<codeline lineno="233"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="234"><highlight class="comment"><sp/>*<sp/>Sécurité<sp/>:</highlight></codeline>
+<codeline lineno="235"><highlight class="comment"><sp/>*<sp/>-<sp/>Nécessite<sp/>authentification<sp/>JWT<sp/>(requireAuth)</highlight></codeline>
+<codeline lineno="236"><highlight class="comment"><sp/>*<sp/>-<sp/>Nécessite<sp/>rôle<sp/>&apos;ra&apos;<sp/>(requireRole)</highlight></codeline>
+<codeline lineno="237"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="238"><highlight class="comment"><sp/>*<sp/>Réinitialisation<sp/>:</highlight></codeline>
+<codeline lineno="239"><highlight class="comment"><sp/>*<sp/>-<sp/>is_archived<sp/>:<sp/>Passé<sp/>à<sp/>false</highlight></codeline>
+<codeline lineno="240"><highlight class="comment"><sp/>*<sp/>-<sp/>archived_at<sp/>:<sp/>Remis<sp/>à<sp/>null</highlight></codeline>
+<codeline lineno="241"><highlight class="comment"><sp/>*<sp/>-<sp/>archived_by<sp/>:<sp/>Remis<sp/>à<sp/>null</highlight></codeline>
+<codeline lineno="242"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="243"><highlight class="comment"><sp/>*<sp/>Flux<sp/>:</highlight></codeline>
+<codeline lineno="244"><highlight class="comment"><sp/>*<sp/>1.<sp/>Validation<sp/>de<sp/>l&apos;ID<sp/>(doit<sp/>être<sp/>un<sp/>entier)</highlight></codeline>
+<codeline lineno="245"><highlight class="comment"><sp/>*<sp/>2.<sp/>Réinitialisation<sp/>des<sp/>champs<sp/>d&apos;archivage<sp/>(uniquement<sp/>si<sp/>is_archived<sp/>=<sp/>true)</highlight></codeline>
+<codeline lineno="246"><highlight class="comment"><sp/>*<sp/>3.<sp/>Retour<sp/>du<sp/>cours<sp/>désarchivé</highlight></codeline>
+<codeline lineno="247"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="248"><highlight class="comment"><sp/>*<sp/>Règles<sp/>métier<sp/>:</highlight></codeline>
+<codeline lineno="249"><highlight class="comment"><sp/>*<sp/>-<sp/>Seuls<sp/>les<sp/>cours<sp/>archivés<sp/>peuvent<sp/>être<sp/>désarchivés</highlight></codeline>
+<codeline lineno="250"><highlight class="comment"><sp/>*<sp/>-<sp/>Toutes<sp/>les<sp/>métadonnées<sp/>d&apos;archivage<sp/>sont<sp/>effacées</highlight></codeline>
+<codeline lineno="251"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="252"><highlight class="comment"><sp/>*<sp/>@route<sp/>PATCH<sp/>/api/courses/:id/unarchive</highlight></codeline>
+<codeline lineno="253"><highlight class="comment"><sp/>*<sp/>@access<sp/>RA<sp/>uniquement</highlight></codeline>
+<codeline lineno="254"><highlight class="comment"><sp/>*<sp/>@param<sp/>{number}<sp/>req.params.id<sp/>-<sp/>ID<sp/>du<sp/>cours<sp/>à<sp/>désarchiver</highlight></codeline>
+<codeline lineno="255"><highlight class="comment"><sp/>*<sp/>@returns<sp/>{Object}<sp/>200<sp/>-<sp/>Cours<sp/>désarchivé</highlight></codeline>
+<codeline lineno="256"><highlight class="comment"><sp/>*<sp/>@returns<sp/>{Object}<sp/>400<sp/>-<sp/>ID<sp/>invalide</highlight></codeline>
+<codeline lineno="257"><highlight class="comment"><sp/>*<sp/>@returns<sp/>{Object}<sp/>404<sp/>-<sp/>Cours<sp/>introuvable<sp/>ou<sp/>non<sp/>archivé</highlight></codeline>
+<codeline lineno="258"><highlight class="comment"><sp/>*<sp/>@returns<sp/>{Object}<sp/>500<sp/>-<sp/>Erreur<sp/>serveur</highlight></codeline>
+<codeline lineno="259"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="260"><highlight class="normal"><ref refid="courses_8ts_1a88f853b0a50badde3e6258f6150dab2b" kindref="member">coursesRouter</ref>.patch(</highlight><highlight class="stringliteral">&apos;/:id/unarchive&apos;</highlight><highlight class="normal">,<sp/><ref refid="middleware_2auth_8ts_1a11b90aff58d1271277cc8e979cafe62b" kindref="member">requireAuth</ref>,<sp/><ref refid="rbac_8ts_1af339746d649c69549c0799c24da36f2f" kindref="member">requireRole</ref>([</highlight><highlight class="stringliteral">&apos;ra&apos;</highlight><highlight class="normal">]),<sp/>async<sp/>(req,<sp/>res)<sp/>=&gt;<sp/>{</highlight></codeline>
+<codeline lineno="261"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">id</highlight><highlight class="normal"><sp/>=<sp/><ref refid="courses_8ts_1ae73c0e8a9f8dc21e25ab1af25aedccbc" kindref="member">toInt</ref>(req.params.id);</highlight></codeline>
+<codeline lineno="262"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keywordtype">id</highlight><highlight class="normal"><sp/>===<sp/></highlight><highlight class="keyword">null</highlight><highlight class="normal">)<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.status(400).json({<sp/>message:<sp/></highlight><highlight class="stringliteral">&apos;Identifiant<sp/>invalide.&apos;</highlight><highlight class="normal"><sp/>});</highlight></codeline>
+<codeline lineno="263"><highlight class="normal"></highlight></codeline>
+<codeline lineno="264"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">try</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="265"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>r<sp/>=<sp/>await<sp/><ref refid="db_8ts_1a7a91d53315374ba3e2598eec34225352" kindref="member">pool</ref>.query(</highlight></codeline>
+<codeline lineno="266"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>`update<sp/>courses</highlight></codeline>
+<codeline lineno="267"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">set</highlight><highlight class="normal"><sp/>is_archived<sp/>=<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">,</highlight></codeline>
+<codeline lineno="268"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>archived_at<sp/>=<sp/></highlight><highlight class="keyword">null</highlight><highlight class="normal">,</highlight></codeline>
+<codeline lineno="269"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>archived_by<sp/>=<sp/></highlight><highlight class="keyword">null</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="270"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/>where<sp/></highlight><highlight class="keywordtype">id</highlight><highlight class="normal"><sp/>=<sp/>$1</highlight></codeline>
+<codeline lineno="271"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>and<sp/>is_archived<sp/>=<sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="272"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/>returning<sp/></highlight><highlight class="keywordtype">id</highlight><highlight class="normal">,</highlight></codeline>
+<codeline lineno="273"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>name,</highlight></codeline>
+<codeline lineno="274"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>code,</highlight></codeline>
+<codeline lineno="275"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>duration_minutes,</highlight></codeline>
+<codeline lineno="276"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>program,</highlight></codeline>
+<codeline lineno="277"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>study_level,</highlight></codeline>
+<codeline lineno="278"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>required_room_type,</highlight></codeline>
+<codeline lineno="279"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>is_archived,</highlight></codeline>
+<codeline lineno="280"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>archived_at,</highlight></codeline>
+<codeline lineno="281"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>archived_by`,</highlight></codeline>
+<codeline lineno="282"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>[</highlight><highlight class="keywordtype">id</highlight><highlight class="normal">]</highlight></codeline>
+<codeline lineno="283"><highlight class="normal"><sp/><sp/><sp/><sp/>);</highlight></codeline>
+<codeline lineno="284"><highlight class="normal"></highlight></codeline>
+<codeline lineno="285"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(r.rowCount<sp/>===<sp/>0)<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.status(404).json({<sp/>message:<sp/></highlight><highlight class="stringliteral">&apos;Cours<sp/>introuvable<sp/>ou<sp/>non<sp/>archivé.&apos;</highlight><highlight class="normal"><sp/>});</highlight></codeline>
+<codeline lineno="286"><highlight class="normal"></highlight></codeline>
+<codeline lineno="287"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.json(r.rows[0]);</highlight></codeline>
+<codeline lineno="288"><highlight class="normal"><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">catch</highlight><highlight class="normal"><sp/>(err:<sp/>any)<sp/>{</highlight></codeline>
+<codeline lineno="289"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>eslint-disable-next-line<sp/>no-console</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="290"><highlight class="normal"><sp/><sp/><sp/><sp/>console.error(err);</highlight></codeline>
+<codeline lineno="291"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.status(500).json({<sp/>message:<sp/></highlight><highlight class="stringliteral">&apos;Erreur<sp/>serveur.&apos;</highlight><highlight class="normal"><sp/>});</highlight></codeline>
+<codeline lineno="292"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="293"><highlight class="normal">});</highlight></codeline>
+<codeline lineno="294"><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline lineno="295"><highlight class="comment">/**</highlight></codeline>
+<codeline lineno="296"><highlight class="comment"><sp/>*<sp/>Schéma<sp/>de<sp/>validation<sp/>Zod<sp/>pour<sp/>la<sp/>modification<sp/>de<sp/>cours</highlight></codeline>
+<codeline lineno="297"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="298"><highlight class="comment"><sp/>*<sp/>Identique<sp/>au<sp/>schéma<sp/>de<sp/>création<sp/>(CreateCourseSchema)</highlight></codeline>
+<codeline lineno="299"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="300"><highlight class="comment"><sp/>*<sp/>Contraintes<sp/>:</highlight></codeline>
+<codeline lineno="301"><highlight class="comment"><sp/>*<sp/>-<sp/>name<sp/>:<sp/>1<sp/>à<sp/>200<sp/>caractères</highlight></codeline>
+<codeline lineno="302"><highlight class="comment"><sp/>*<sp/>-<sp/>code<sp/>:<sp/>1<sp/>à<sp/>20<sp/>caractères,<sp/>automatiquement<sp/>converti<sp/>en<sp/>majuscules</highlight></codeline>
+<codeline lineno="303"><highlight class="comment"><sp/>*<sp/>-<sp/>duration<sp/>:<sp/>Nombre<sp/>entier<sp/>positif<sp/>(minutes)</highlight></codeline>
+<codeline lineno="304"><highlight class="comment"><sp/>*<sp/>-<sp/>program<sp/>:<sp/>Maximum<sp/>100<sp/>caractères,<sp/>optionnel<sp/>(défaut:<sp/>&apos;&apos;)</highlight></codeline>
+<codeline lineno="305"><highlight class="comment"><sp/>*<sp/>-<sp/>studyLevel<sp/>:<sp/>Maximum<sp/>100<sp/>caractères,<sp/>optionnel<sp/>(défaut:<sp/>&apos;&apos;)</highlight></codeline>
+<codeline lineno="306"><highlight class="comment"><sp/>*<sp/>-<sp/>requiredRoomType<sp/>:<sp/>&apos;classe&apos;<sp/>ou<sp/>&apos;labo&apos;,<sp/>automatiquement<sp/>converti<sp/>en<sp/>minuscules</highlight></codeline>
+<codeline lineno="307"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="308"><highlight class="comment"><sp/>*<sp/>@type<sp/>{z.ZodObject}</highlight></codeline>
+<codeline lineno="309"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="310" refid="courses_8ts_1ad21c2afe15b214652108bf74a1488c22" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="courses_8ts_1ad21c2afe15b214652108bf74a1488c22" kindref="member">UpdateCourseSchema</ref><sp/>=<sp/>z.object({</highlight></codeline>
+<codeline lineno="311"><highlight class="normal"><sp/><sp/>name:<sp/>z.string().min(1).max(200),</highlight></codeline>
+<codeline lineno="312"><highlight class="normal"><sp/><sp/>code:<sp/>z.string().min(1).max(20).transform((val)<sp/>=&gt;<sp/>val.toUpperCase()),</highlight></codeline>
+<codeline lineno="313"><highlight class="normal"><sp/><sp/>duration:<sp/>z.coerce.number().int().positive(),</highlight></codeline>
+<codeline lineno="314"><highlight class="normal"><sp/><sp/>program:<sp/>z.string().max(100).optional().default(</highlight><highlight class="stringliteral">&apos;&apos;</highlight><highlight class="normal">),</highlight></codeline>
+<codeline lineno="315"><highlight class="normal"><sp/><sp/>studyLevel:<sp/>z.string().max(100).optional().default(</highlight><highlight class="stringliteral">&apos;&apos;</highlight><highlight class="normal">),</highlight></codeline>
+<codeline lineno="316"><highlight class="normal"><sp/><sp/>requiredRoomType:<sp/>z.enum([</highlight><highlight class="stringliteral">&apos;classe&apos;</highlight><highlight class="normal">,<sp/></highlight><highlight class="stringliteral">&apos;labo&apos;</highlight><highlight class="normal">]).transform((val)<sp/>=&gt;<sp/>val.toLowerCase()),</highlight></codeline>
+<codeline lineno="317"><highlight class="normal">});</highlight></codeline>
+<codeline lineno="318"><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline lineno="319"><highlight class="comment">/**</highlight></codeline>
+<codeline lineno="320"><highlight class="comment"><sp/>*<sp/>Route<sp/>PUT<sp/>/api/courses/:id<sp/>-<sp/>Modifie<sp/>un<sp/>cours<sp/>existant</highlight></codeline>
+<codeline lineno="321"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="322"><highlight class="comment"><sp/>*<sp/>Met<sp/>à<sp/>jour<sp/>les<sp/>informations<sp/>d&apos;un<sp/>cours<sp/>avec<sp/>validation<sp/>métier<sp/>stricte.</highlight></codeline>
+<codeline lineno="323"><highlight class="comment"><sp/>*<sp/>Si<sp/>le<sp/>type<sp/>de<sp/>salle<sp/>requis<sp/>change,<sp/>vérifie<sp/>qu&apos;aucune<sp/>planification<sp/>active</highlight></codeline>
+<codeline lineno="324"><highlight class="comment"><sp/>*<sp/>n&apos;utilise<sp/>une<sp/>salle<sp/>de<sp/>l&apos;ancien<sp/>type<sp/>(règle<sp/>métier<sp/>critique).</highlight></codeline>
+<codeline lineno="325"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="326"><highlight class="comment"><sp/>*<sp/>Sécurité<sp/>:</highlight></codeline>
+<codeline lineno="327"><highlight class="comment"><sp/>*<sp/>-<sp/>Nécessite<sp/>authentification<sp/>JWT<sp/>(requireAuth)</highlight></codeline>
+<codeline lineno="328"><highlight class="comment"><sp/>*<sp/>-<sp/>Nécessite<sp/>rôle<sp/>&apos;ra&apos;<sp/>(requireRole)</highlight></codeline>
+<codeline lineno="329"><highlight class="comment"><sp/>*<sp/>-<sp/>Validation<sp/>stricte<sp/>du<sp/>payload<sp/>avec<sp/>Zod</highlight></codeline>
+<codeline lineno="330"><highlight class="comment"><sp/>*<sp/>-<sp/>Trimming<sp/>des<sp/>champs<sp/>texte</highlight></codeline>
+<codeline lineno="331"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="332"><highlight class="comment"><sp/>*<sp/>Règles<sp/>métier<sp/>:</highlight></codeline>
+<codeline lineno="333"><highlight class="comment"><sp/>*<sp/>-<sp/>Si<sp/>required_room_type<sp/>change,<sp/>vérifier<sp/>qu&apos;aucune<sp/>planification<sp/>active</highlight></codeline>
+<codeline lineno="334"><highlight class="comment"><sp/>*<sp/><sp/><sp/>n&apos;utilise<sp/>une<sp/>salle<sp/>de<sp/>l&apos;ancien<sp/>type</highlight></codeline>
+<codeline lineno="335"><highlight class="comment"><sp/>*<sp/>-<sp/>Exemple<sp/>:<sp/>Si<sp/>un<sp/>cours<sp/>passe<sp/>de<sp/>&apos;labo&apos;<sp/>à<sp/>&apos;classe&apos;,<sp/>vérifier<sp/>qu&apos;aucune</highlight></codeline>
+<codeline lineno="336"><highlight class="comment"><sp/>*<sp/><sp/><sp/>planification<sp/>active<sp/>n&apos;utilise<sp/>un<sp/>labo<sp/>pour<sp/>ce<sp/>cours</highlight></codeline>
+<codeline lineno="337"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="338"><highlight class="comment"><sp/>*<sp/>Flux<sp/>:</highlight></codeline>
+<codeline lineno="339"><highlight class="comment"><sp/>*<sp/>1.<sp/>Validation<sp/>de<sp/>l&apos;ID<sp/>(doit<sp/>être<sp/>un<sp/>entier)</highlight></codeline>
+<codeline lineno="340"><highlight class="comment"><sp/>*<sp/>2.<sp/>Validation<sp/>du<sp/>payload<sp/>avec<sp/>UpdateCourseSchema</highlight></codeline>
+<codeline lineno="341"><highlight class="comment"><sp/>*<sp/>3.<sp/>Récupération<sp/>du<sp/>type<sp/>de<sp/>salle<sp/>actuel</highlight></codeline>
+<codeline lineno="342"><highlight class="comment"><sp/>*<sp/>4.<sp/>Si<sp/>le<sp/>type<sp/>change<sp/>:<sp/>vérification<sp/>des<sp/>planifications<sp/>actives</highlight></codeline>
+<codeline lineno="343"><highlight class="comment"><sp/>*<sp/>5.<sp/>Si<sp/>conflit<sp/>:<sp/>retour<sp/>erreur<sp/>409</highlight></codeline>
+<codeline lineno="344"><highlight class="comment"><sp/>*<sp/>6.<sp/>Sinon<sp/>:<sp/>mise<sp/>à<sp/>jour<sp/>en<sp/>base<sp/>de<sp/>données</highlight></codeline>
+<codeline lineno="345"><highlight class="comment"><sp/>*<sp/>7.<sp/>Retour<sp/>du<sp/>cours<sp/>modifié</highlight></codeline>
+<codeline lineno="346"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="347"><highlight class="comment"><sp/>*<sp/>Body<sp/>attendu<sp/>:</highlight></codeline>
+<codeline lineno="348"><highlight class="comment"><sp/>*<sp/>```json</highlight></codeline>
+<codeline lineno="349"><highlight class="comment"><sp/>*<sp/>{</highlight></codeline>
+<codeline lineno="350"><highlight class="comment"><sp/>*<sp/><sp/><sp/>&quot;name&quot;:<sp/>&quot;Programmation<sp/>Web<sp/>Avancée&quot;,</highlight></codeline>
+<codeline lineno="351"><highlight class="comment"><sp/>*<sp/><sp/><sp/>&quot;code&quot;:<sp/>&quot;INF1234&quot;,</highlight></codeline>
+<codeline lineno="352"><highlight class="comment"><sp/>*<sp/><sp/><sp/>&quot;duration&quot;:<sp/>180,</highlight></codeline>
+<codeline lineno="353"><highlight class="comment"><sp/>*<sp/><sp/><sp/>&quot;program&quot;:<sp/>&quot;Informatique&quot;,</highlight></codeline>
+<codeline lineno="354"><highlight class="comment"><sp/>*<sp/><sp/><sp/>&quot;studyLevel&quot;:<sp/>&quot;Bac<sp/>3&quot;,</highlight></codeline>
+<codeline lineno="355"><highlight class="comment"><sp/>*<sp/><sp/><sp/>&quot;requiredRoomType&quot;:<sp/>&quot;classe&quot;</highlight></codeline>
+<codeline lineno="356"><highlight class="comment"><sp/>*<sp/>}</highlight></codeline>
+<codeline lineno="357"><highlight class="comment"><sp/>*<sp/>```</highlight></codeline>
+<codeline lineno="358"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="359"><highlight class="comment"><sp/>*<sp/>@route<sp/>PUT<sp/>/api/courses/:id</highlight></codeline>
+<codeline lineno="360"><highlight class="comment"><sp/>*<sp/>@access<sp/>RA<sp/>uniquement</highlight></codeline>
+<codeline lineno="361"><highlight class="comment"><sp/>*<sp/>@param<sp/>{number}<sp/>req.params.id<sp/>-<sp/>ID<sp/>du<sp/>cours<sp/>à<sp/>modifier</highlight></codeline>
+<codeline lineno="362"><highlight class="comment"><sp/>*<sp/>@param<sp/>{Object}<sp/>req.body<sp/>-<sp/>Nouvelles<sp/>données<sp/>du<sp/>cours</highlight></codeline>
+<codeline lineno="363"><highlight class="comment"><sp/>*<sp/>@returns<sp/>{Object}<sp/>200<sp/>-<sp/>Cours<sp/>modifié</highlight></codeline>
+<codeline lineno="364"><highlight class="comment"><sp/>*<sp/>@returns<sp/>{Object}<sp/>400<sp/>-<sp/>ID<sp/>ou<sp/>payload<sp/>invalide</highlight></codeline>
+<codeline lineno="365"><highlight class="comment"><sp/>*<sp/>@returns<sp/>{Object}<sp/>404<sp/>-<sp/>Cours<sp/>introuvable<sp/>ou<sp/>archivé</highlight></codeline>
+<codeline lineno="366"><highlight class="comment"><sp/>*<sp/>@returns<sp/>{Object}<sp/>409<sp/>-<sp/>Code<sp/>déjà<sp/>utilisé<sp/>OU<sp/>conflit<sp/>de<sp/>type<sp/>de<sp/>salle</highlight></codeline>
+<codeline lineno="367"><highlight class="comment"><sp/>*<sp/>@returns<sp/>{Object}<sp/>500<sp/>-<sp/>Erreur<sp/>serveur</highlight></codeline>
+<codeline lineno="368"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="369"><highlight class="normal"><ref refid="courses_8ts_1a88f853b0a50badde3e6258f6150dab2b" kindref="member">coursesRouter</ref>.put(</highlight><highlight class="stringliteral">&apos;/:id&apos;</highlight><highlight class="normal">,<sp/><ref refid="middleware_2auth_8ts_1a11b90aff58d1271277cc8e979cafe62b" kindref="member">requireAuth</ref>,<sp/><ref refid="rbac_8ts_1af339746d649c69549c0799c24da36f2f" kindref="member">requireRole</ref>([</highlight><highlight class="stringliteral">&apos;ra&apos;</highlight><highlight class="normal">]),<sp/>async<sp/>(req,<sp/>res)<sp/>=&gt;<sp/>{</highlight></codeline>
+<codeline lineno="370"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">id</highlight><highlight class="normal"><sp/>=<sp/><ref refid="courses_8ts_1ae73c0e8a9f8dc21e25ab1af25aedccbc" kindref="member">toInt</ref>(req.params.id);</highlight></codeline>
+<codeline lineno="371"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keywordtype">id</highlight><highlight class="normal"><sp/>===<sp/></highlight><highlight class="keyword">null</highlight><highlight class="normal">)<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.status(400).json({<sp/>message:<sp/></highlight><highlight class="stringliteral">&apos;Identifiant<sp/>invalide.&apos;</highlight><highlight class="normal"><sp/>});</highlight></codeline>
+<codeline lineno="372"><highlight class="normal"></highlight></codeline>
+<codeline lineno="373"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>parsed<sp/>=<sp/><ref refid="courses_8ts_1ad21c2afe15b214652108bf74a1488c22" kindref="member">UpdateCourseSchema</ref>.safeParse(req.body);</highlight></codeline>
+<codeline lineno="374"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!parsed.success)<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.status(400).json({<sp/>message:<sp/></highlight><highlight class="stringliteral">&apos;Payload<sp/>invalide.&apos;</highlight><highlight class="normal"><sp/>});</highlight></codeline>
+<codeline lineno="375"><highlight class="normal"></highlight></codeline>
+<codeline lineno="376"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>{<sp/>name,<sp/>code,<sp/>duration,<sp/>program,<sp/>studyLevel,<sp/>requiredRoomType<sp/>}<sp/>=<sp/>parsed.data;</highlight></codeline>
+<codeline lineno="377"><highlight class="normal"></highlight></codeline>
+<codeline lineno="378"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">try</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="379"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Récupérer<sp/>le<sp/>type<sp/>actuel<sp/>pour<sp/>vérifier<sp/>le<sp/>changement</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="380"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>currentCourse<sp/>=<sp/>await<sp/><ref refid="db_8ts_1a7a91d53315374ba3e2598eec34225352" kindref="member">pool</ref>.query(</highlight></codeline>
+<codeline lineno="381"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>`select<sp/>required_room_type<sp/>from<sp/>courses<sp/>where<sp/></highlight><highlight class="keywordtype">id</highlight><highlight class="normal"><sp/>=<sp/>$1<sp/>and<sp/>is_archived<sp/>=<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">`,</highlight></codeline>
+<codeline lineno="382"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>[</highlight><highlight class="keywordtype">id</highlight><highlight class="normal">]</highlight></codeline>
+<codeline lineno="383"><highlight class="normal"><sp/><sp/><sp/><sp/>);</highlight></codeline>
+<codeline lineno="384"><highlight class="normal"></highlight></codeline>
+<codeline lineno="385"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(currentCourse.rowCount<sp/>===<sp/>0)<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.status(404).json({<sp/>message:<sp/></highlight><highlight class="stringliteral">&apos;Cours<sp/>introuvable.&apos;</highlight><highlight class="normal"><sp/>});</highlight></codeline>
+<codeline lineno="386"><highlight class="normal"></highlight></codeline>
+<codeline lineno="387"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>currentType<sp/>=<sp/>currentCourse.rows[0]?.required_room_type;</highlight></codeline>
+<codeline lineno="388"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="389"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Vérification<sp/>métier<sp/>:<sp/>si<sp/>le<sp/>type<sp/>de<sp/>salle<sp/>change,<sp/>vérifier<sp/>les<sp/>planifications<sp/>actives</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="390"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(currentType<sp/>&amp;&amp;<sp/>requiredRoomType.trim().toLowerCase()<sp/>!==<sp/>currentType.trim().toLowerCase())<sp/>{</highlight></codeline>
+<codeline lineno="391"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Le<sp/>type<sp/>requis<sp/>change<sp/>—<sp/>vérifier<sp/>qu&apos;aucune<sp/>planification<sp/>active<sp/>n&apos;utilise<sp/>une<sp/>salle<sp/>de<sp/>l&apos;ancien<sp/>type</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="392"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>typeConflict<sp/>=<sp/>await<sp/><ref refid="db_8ts_1a7a91d53315374ba3e2598eec34225352" kindref="member">pool</ref>.query(</highlight></codeline>
+<codeline lineno="393"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>`SELECT<sp/>1</highlight></codeline>
+<codeline lineno="394"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>FROM<sp/>plannings<sp/>p</highlight></codeline>
+<codeline lineno="395"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>JOIN<sp/>rooms<sp/>r<sp/>ON<sp/>r.id<sp/>=<sp/>p.room_id</highlight></codeline>
+<codeline lineno="396"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>WHERE<sp/>p.course_id<sp/>=<sp/>$1</highlight></codeline>
+<codeline lineno="397"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>AND<sp/>p.status<sp/>&lt;&gt;<sp/></highlight><highlight class="stringliteral">&apos;CANCELLED&apos;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="398"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>AND<sp/>LOWER(r.type)<sp/>=<sp/>LOWER($2)</highlight></codeline>
+<codeline lineno="399"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>LIMIT<sp/>1`,</highlight></codeline>
+<codeline lineno="400"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>[</highlight><highlight class="keywordtype">id</highlight><highlight class="normal">,<sp/>currentType]</highlight></codeline>
+<codeline lineno="401"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>);</highlight></codeline>
+<codeline lineno="402"><highlight class="normal"></highlight></codeline>
+<codeline lineno="403"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>((typeConflict.rowCount<sp/>??<sp/>0)<sp/>&gt;<sp/>0)<sp/>{</highlight></codeline>
+<codeline lineno="404"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.status(409).json({</highlight></codeline>
+<codeline lineno="405"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>message:<sp/>`Impossible<sp/>de<sp/>changer<sp/>le<sp/><ref refid="middleware_2auth_8ts_1a0fc6c254ef91d3c8d5918bba369d35b6" kindref="member">type</ref><sp/>requis<sp/>:<sp/>des<sp/>planifications<sp/>actives<sp/>utilisent<sp/>une<sp/>salle<sp/>de<sp/><ref refid="middleware_2auth_8ts_1a0fc6c254ef91d3c8d5918bba369d35b6" kindref="member">type</ref><sp/></highlight><highlight class="stringliteral">&quot;${currentType}&quot;</highlight><highlight class="normal">.`</highlight></codeline>
+<codeline lineno="406"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>});</highlight></codeline>
+<codeline lineno="407"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="408"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="409"><highlight class="normal"></highlight></codeline>
+<codeline lineno="410"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>r<sp/>=<sp/>await<sp/><ref refid="db_8ts_1a7a91d53315374ba3e2598eec34225352" kindref="member">pool</ref>.query(</highlight></codeline>
+<codeline lineno="411"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>`update<sp/>courses</highlight></codeline>
+<codeline lineno="412"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">set</highlight><highlight class="normal"><sp/>name<sp/>=<sp/>$2,</highlight></codeline>
+<codeline lineno="413"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>code<sp/>=<sp/>$3,</highlight></codeline>
+<codeline lineno="414"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>duration_minutes<sp/>=<sp/>$4,</highlight></codeline>
+<codeline lineno="415"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>program<sp/>=<sp/>$5,</highlight></codeline>
+<codeline lineno="416"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>study_level<sp/>=<sp/>$6,</highlight></codeline>
+<codeline lineno="417"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>required_room_type<sp/>=<sp/>$7</highlight></codeline>
+<codeline lineno="418"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/>where<sp/></highlight><highlight class="keywordtype">id</highlight><highlight class="normal"><sp/>=<sp/>$1</highlight></codeline>
+<codeline lineno="419"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>and<sp/>is_archived<sp/>=<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="420"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/>returning<sp/></highlight><highlight class="keywordtype">id</highlight><highlight class="normal">,</highlight></codeline>
+<codeline lineno="421"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>name,</highlight></codeline>
+<codeline lineno="422"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>code,</highlight></codeline>
+<codeline lineno="423"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>duration_minutes,</highlight></codeline>
+<codeline lineno="424"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>program,</highlight></codeline>
+<codeline lineno="425"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>study_level,</highlight></codeline>
+<codeline lineno="426"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>required_room_type,</highlight></codeline>
+<codeline lineno="427"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>is_archived,</highlight></codeline>
+<codeline lineno="428"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>archived_at,</highlight></codeline>
+<codeline lineno="429"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>archived_by`,</highlight></codeline>
+<codeline lineno="430"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>[</highlight></codeline>
+<codeline lineno="431"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">id</highlight><highlight class="normal">,</highlight></codeline>
+<codeline lineno="432"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>name.trim(),</highlight></codeline>
+<codeline lineno="433"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>code.trim(),</highlight></codeline>
+<codeline lineno="434"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>duration,</highlight></codeline>
+<codeline lineno="435"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>program?.trim()<sp/>??<sp/></highlight><highlight class="stringliteral">&apos;&apos;</highlight><highlight class="normal">,</highlight></codeline>
+<codeline lineno="436"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>studyLevel?.trim()<sp/>??<sp/></highlight><highlight class="stringliteral">&apos;&apos;</highlight><highlight class="normal">,</highlight></codeline>
+<codeline lineno="437"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>requiredRoomType.trim(),</highlight></codeline>
+<codeline lineno="438"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>]</highlight></codeline>
+<codeline lineno="439"><highlight class="normal"><sp/><sp/><sp/><sp/>);</highlight></codeline>
+<codeline lineno="440"><highlight class="normal"></highlight></codeline>
+<codeline lineno="441"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(r.rowCount<sp/>===<sp/>0)<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.status(404).json({<sp/>message:<sp/></highlight><highlight class="stringliteral">&apos;Cours<sp/>introuvable.&apos;</highlight><highlight class="normal"><sp/>});</highlight></codeline>
+<codeline lineno="442"><highlight class="normal"></highlight></codeline>
+<codeline lineno="443"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.json(r.rows[0]);</highlight></codeline>
+<codeline lineno="444"><highlight class="normal"><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">catch</highlight><highlight class="normal"><sp/>(err:<sp/>any)<sp/>{</highlight></codeline>
+<codeline lineno="445"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Code<sp/>PostgreSQL<sp/>23505<sp/>:<sp/>violation<sp/>de<sp/>contrainte<sp/>unique<sp/>(code<sp/>déjà<sp/>utilisé)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="446"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(err?.code<sp/>===<sp/></highlight><highlight class="stringliteral">&apos;23505&apos;</highlight><highlight class="normal">)<sp/>{</highlight></codeline>
+<codeline lineno="447"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.status(409).json({<sp/>message:<sp/></highlight><highlight class="stringliteral">&apos;Code<sp/>déjà<sp/>utilisé.&apos;</highlight><highlight class="normal"><sp/>});</highlight></codeline>
+<codeline lineno="448"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="449"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>eslint-disable-next-line<sp/>no-console</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="450"><highlight class="normal"><sp/><sp/><sp/><sp/>console.error(err);</highlight></codeline>
+<codeline lineno="451"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.status(500).json({<sp/>message:<sp/></highlight><highlight class="stringliteral">&apos;Erreur<sp/>serveur.&apos;</highlight><highlight class="normal"><sp/>});</highlight></codeline>
+<codeline lineno="452"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="453"><highlight class="normal">});</highlight></codeline>
+<codeline lineno="454"><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline lineno="455"><highlight class="comment">/**</highlight></codeline>
+<codeline lineno="456"><highlight class="comment"><sp/>*<sp/>Route<sp/>PATCH<sp/>/api/courses/:id/archive<sp/>-<sp/>Archive<sp/>un<sp/>cours<sp/>(soft<sp/>delete)</highlight></codeline>
+<codeline lineno="457"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="458"><highlight class="comment"><sp/>*<sp/>Archive<sp/>un<sp/>cours<sp/>en<sp/>mettant<sp/>à<sp/>jour<sp/>les<sp/>champs<sp/>d&apos;archivage.</highlight></codeline>
+<codeline lineno="459"><highlight class="comment"><sp/>*<sp/>Le<sp/>cours<sp/>ne<sp/>pourra<sp/>plus<sp/>être<sp/>utilisé<sp/>dans<sp/>de<sp/>nouvelles<sp/>planifications.</highlight></codeline>
+<codeline lineno="460"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="461"><highlight class="comment"><sp/>*<sp/>Règle<sp/>métier<sp/>critique<sp/>:</highlight></codeline>
+<codeline lineno="462"><highlight class="comment"><sp/>*<sp/>-<sp/>Un<sp/>cours<sp/>ne<sp/>peut<sp/>être<sp/>archivé<sp/>que<sp/>s&apos;il<sp/>n&apos;est<sp/>utilisé<sp/>dans<sp/>aucune<sp/>planification<sp/>active</highlight></codeline>
+<codeline lineno="463"><highlight class="comment"><sp/>*<sp/>-<sp/>Les<sp/>planifications<sp/>annulées<sp/>(status<sp/>=<sp/>&apos;CANCELLED&apos;)<sp/>ne<sp/>bloquent<sp/>pas<sp/>l&apos;archivage</highlight></codeline>
+<codeline lineno="464"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="465"><highlight class="comment"><sp/>*<sp/>Sécurité<sp/>:</highlight></codeline>
+<codeline lineno="466"><highlight class="comment"><sp/>*<sp/>-<sp/>Nécessite<sp/>authentification<sp/>JWT<sp/>(requireAuth)</highlight></codeline>
+<codeline lineno="467"><highlight class="comment"><sp/>*<sp/>-<sp/>Nécessite<sp/>rôle<sp/>&apos;ra&apos;<sp/>(requireRole)</highlight></codeline>
+<codeline lineno="468"><highlight class="comment"><sp/>*<sp/>-<sp/>Vérification<sp/>d&apos;utilisation<sp/>avant<sp/>archivage</highlight></codeline>
+<codeline lineno="469"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="470"><highlight class="comment"><sp/>*<sp/>Traçabilité<sp/>:</highlight></codeline>
+<codeline lineno="471"><highlight class="comment"><sp/>*<sp/>-<sp/>is_archived<sp/>:<sp/>Passé<sp/>à<sp/>true</highlight></codeline>
+<codeline lineno="472"><highlight class="comment"><sp/>*<sp/>-<sp/>archived_at<sp/>:<sp/>Timestamp<sp/>actuel<sp/>(now())</highlight></codeline>
+<codeline lineno="473"><highlight class="comment"><sp/>*<sp/>-<sp/>archived_by<sp/>:<sp/>ID<sp/>de<sp/>l&apos;utilisateur<sp/>qui<sp/>effectue<sp/>l&apos;archivage</highlight></codeline>
+<codeline lineno="474"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="475"><highlight class="comment"><sp/>*<sp/>Flux<sp/>:</highlight></codeline>
+<codeline lineno="476"><highlight class="comment"><sp/>*<sp/>1.<sp/>Validation<sp/>de<sp/>l&apos;ID<sp/>(doit<sp/>être<sp/>un<sp/>entier)</highlight></codeline>
+<codeline lineno="477"><highlight class="comment"><sp/>*<sp/>2.<sp/>Vérification<sp/>que<sp/>le<sp/>cours<sp/>n&apos;est<sp/>pas<sp/>utilisé<sp/>dans<sp/>une<sp/>planification<sp/>active</highlight></codeline>
+<codeline lineno="478"><highlight class="comment"><sp/>*<sp/>3.<sp/>Si<sp/>utilisé<sp/>:<sp/>retour<sp/>erreur<sp/>409</highlight></codeline>
+<codeline lineno="479"><highlight class="comment"><sp/>*<sp/>4.<sp/>Sinon<sp/>:<sp/>mise<sp/>à<sp/>jour<sp/>des<sp/>champs<sp/>d&apos;archivage</highlight></codeline>
+<codeline lineno="480"><highlight class="comment"><sp/>*<sp/>5.<sp/>Retour<sp/>du<sp/>cours<sp/>archivé<sp/>avec<sp/>métadonnées</highlight></codeline>
+<codeline lineno="481"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="482"><highlight class="comment"><sp/>*<sp/>@route<sp/>PATCH<sp/>/api/courses/:id/archive</highlight></codeline>
+<codeline lineno="483"><highlight class="comment"><sp/>*<sp/>@access<sp/>RA<sp/>uniquement</highlight></codeline>
+<codeline lineno="484"><highlight class="comment"><sp/>*<sp/>@param<sp/>{number}<sp/>req.params.id<sp/>-<sp/>ID<sp/>du<sp/>cours<sp/>à<sp/>archiver</highlight></codeline>
+<codeline lineno="485"><highlight class="comment"><sp/>*<sp/>@returns<sp/>{Object}<sp/>200<sp/>-<sp/>Cours<sp/>archivé<sp/>avec<sp/>métadonnées</highlight></codeline>
+<codeline lineno="486"><highlight class="comment"><sp/>*<sp/>@returns<sp/>{Object}<sp/>400<sp/>-<sp/>ID<sp/>invalide</highlight></codeline>
+<codeline lineno="487"><highlight class="comment"><sp/>*<sp/>@returns<sp/>{Object}<sp/>404<sp/>-<sp/>Cours<sp/>introuvable<sp/>ou<sp/>déjà<sp/>archivé</highlight></codeline>
+<codeline lineno="488"><highlight class="comment"><sp/>*<sp/>@returns<sp/>{Object}<sp/>409<sp/>-<sp/>Cours<sp/>utilisé<sp/>dans<sp/>une<sp/>planification<sp/>active</highlight></codeline>
+<codeline lineno="489"><highlight class="comment"><sp/>*<sp/>@returns<sp/>{Object}<sp/>500<sp/>-<sp/>Erreur<sp/>serveur</highlight></codeline>
+<codeline lineno="490"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="491"><highlight class="normal"><ref refid="courses_8ts_1a88f853b0a50badde3e6258f6150dab2b" kindref="member">coursesRouter</ref>.patch(</highlight><highlight class="stringliteral">&apos;/:id/archive&apos;</highlight><highlight class="normal">,<sp/><ref refid="middleware_2auth_8ts_1a11b90aff58d1271277cc8e979cafe62b" kindref="member">requireAuth</ref>,<sp/><ref refid="rbac_8ts_1af339746d649c69549c0799c24da36f2f" kindref="member">requireRole</ref>([</highlight><highlight class="stringliteral">&apos;ra&apos;</highlight><highlight class="normal">]),<sp/>async<sp/>(req,<sp/>res)<sp/>=&gt;<sp/>{</highlight></codeline>
+<codeline lineno="492"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">id</highlight><highlight class="normal"><sp/>=<sp/><ref refid="courses_8ts_1ae73c0e8a9f8dc21e25ab1af25aedccbc" kindref="member">toInt</ref>(req.params.id);</highlight></codeline>
+<codeline lineno="493"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keywordtype">id</highlight><highlight class="normal"><sp/>===<sp/></highlight><highlight class="keyword">null</highlight><highlight class="normal">)<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.status(400).json({<sp/>message:<sp/></highlight><highlight class="stringliteral">&apos;Identifiant<sp/>invalide.&apos;</highlight><highlight class="normal"><sp/>});</highlight></codeline>
+<codeline lineno="494"><highlight class="normal"></highlight></codeline>
+<codeline lineno="495"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>archivedBy<sp/>=<sp/>req.user?.id<sp/>??<sp/></highlight><highlight class="keyword">null</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="496"><highlight class="normal"></highlight></codeline>
+<codeline lineno="497"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">try</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="498"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Vérifier<sp/>si<sp/>le<sp/>cours<sp/>est<sp/>utilisé<sp/>dans<sp/>une<sp/>planification<sp/>non<sp/>annulée</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="499"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>usageCheck<sp/>=<sp/>await<sp/><ref refid="db_8ts_1a7a91d53315374ba3e2598eec34225352" kindref="member">pool</ref>.query(</highlight></codeline>
+<codeline lineno="500"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>`SELECT<sp/>1<sp/></highlight></codeline>
+<codeline lineno="501"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/>FROM<sp/>plannings<sp/></highlight></codeline>
+<codeline lineno="502"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/>WHERE<sp/>course_id<sp/>=<sp/>$1<sp/></highlight></codeline>
+<codeline lineno="503"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>AND<sp/>status<sp/>&lt;&gt;<sp/></highlight><highlight class="stringliteral">&apos;CANCELLED&apos;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="504"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/>LIMIT<sp/>1`,</highlight></codeline>
+<codeline lineno="505"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>[</highlight><highlight class="keywordtype">id</highlight><highlight class="normal">]</highlight></codeline>
+<codeline lineno="506"><highlight class="normal"><sp/><sp/><sp/><sp/>);</highlight></codeline>
+<codeline lineno="507"><highlight class="normal"></highlight></codeline>
+<codeline lineno="508"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>((usageCheck.rowCount<sp/>??<sp/>0)<sp/>&gt;<sp/>0)<sp/>{</highlight></codeline>
+<codeline lineno="509"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.status(409).json({<sp/></highlight></codeline>
+<codeline lineno="510"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>message:<sp/></highlight><highlight class="stringliteral">&apos;Impossible<sp/>:<sp/>ce<sp/>cours<sp/>est<sp/>utilisé<sp/>dans<sp/>une<sp/>planification<sp/>active.&apos;</highlight><highlight class="normal"><sp/></highlight></codeline>
+<codeline lineno="511"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>});</highlight></codeline>
+<codeline lineno="512"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="513"><highlight class="normal"></highlight></codeline>
+<codeline lineno="514"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>r<sp/>=<sp/>await<sp/><ref refid="db_8ts_1a7a91d53315374ba3e2598eec34225352" kindref="member">pool</ref>.query(</highlight></codeline>
+<codeline lineno="515"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>`update<sp/>courses</highlight></codeline>
+<codeline lineno="516"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">set</highlight><highlight class="normal"><sp/>is_archived<sp/>=<sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">,</highlight></codeline>
+<codeline lineno="517"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>archived_at<sp/>=<sp/>now(),</highlight></codeline>
+<codeline lineno="518"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>archived_by<sp/>=<sp/>$2</highlight></codeline>
+<codeline lineno="519"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/>where<sp/></highlight><highlight class="keywordtype">id</highlight><highlight class="normal"><sp/>=<sp/>$1</highlight></codeline>
+<codeline lineno="520"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>and<sp/>is_archived<sp/>=<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="521"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/>returning<sp/></highlight><highlight class="keywordtype">id</highlight><highlight class="normal">,</highlight></codeline>
+<codeline lineno="522"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>name,</highlight></codeline>
+<codeline lineno="523"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>code,</highlight></codeline>
+<codeline lineno="524"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>duration_minutes,</highlight></codeline>
+<codeline lineno="525"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>program,</highlight></codeline>
+<codeline lineno="526"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>study_level,</highlight></codeline>
+<codeline lineno="527"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>required_room_type,</highlight></codeline>
+<codeline lineno="528"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>is_archived,</highlight></codeline>
+<codeline lineno="529"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>archived_at,</highlight></codeline>
+<codeline lineno="530"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>archived_by`,</highlight></codeline>
+<codeline lineno="531"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>[</highlight><highlight class="keywordtype">id</highlight><highlight class="normal">,<sp/>archivedBy]</highlight></codeline>
+<codeline lineno="532"><highlight class="normal"><sp/><sp/><sp/><sp/>);</highlight></codeline>
+<codeline lineno="533"><highlight class="normal"></highlight></codeline>
+<codeline lineno="534"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(r.rowCount<sp/>===<sp/>0)<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.status(404).json({<sp/>message:<sp/></highlight><highlight class="stringliteral">&apos;Cours<sp/>introuvable.&apos;</highlight><highlight class="normal"><sp/>});</highlight></codeline>
+<codeline lineno="535"><highlight class="normal"></highlight></codeline>
+<codeline lineno="536"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.json(r.rows[0]);</highlight></codeline>
+<codeline lineno="537"><highlight class="normal"><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">catch</highlight><highlight class="normal"><sp/>(err:<sp/>any)<sp/>{</highlight></codeline>
+<codeline lineno="538"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>eslint-disable-next-line<sp/>no-console</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="539"><highlight class="normal"><sp/><sp/><sp/><sp/>console.error(err);</highlight></codeline>
+<codeline lineno="540"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.status(500).json({<sp/>message:<sp/></highlight><highlight class="stringliteral">&apos;Erreur<sp/>serveur.&apos;</highlight><highlight class="normal"><sp/>});</highlight></codeline>
+<codeline lineno="541"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="542"><highlight class="normal">});</highlight></codeline>
+    </programlisting>
+    <location file="src/routes/courses.ts"/>
+  </compounddef>
+</doxygen>

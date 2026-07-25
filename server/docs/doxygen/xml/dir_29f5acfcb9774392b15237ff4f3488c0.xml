@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.1" xml:lang="fr">
+  <compounddef id="dir_29f5acfcb9774392b15237ff4f3488c0" kind="dir">
+    <compoundname>src/routes</compoundname>
+    <innerfile refid="assignments_8ts">assignments.ts</innerfile>
+    <innerfile refid="assignments__put_8ts">assignments_put.ts</innerfile>
+    <innerfile refid="routes_2auth_8ts">auth.ts</innerfile>
+    <innerfile refid="courses_8ts">courses.ts</innerfile>
+    <innerfile refid="health_8ts">health.ts</innerfile>
+    <innerfile refid="plannings_8ts">plannings.ts</innerfile>
+    <innerfile refid="professors_8ts">professors.ts</innerfile>
+    <innerfile refid="rooms_8ts">rooms.ts</innerfile>
+    <innerfile refid="users_8ts">users.ts</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="src/routes/"/>
+  </compounddef>
+</doxygen>

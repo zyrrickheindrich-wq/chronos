@@ -1,0 +1,346 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.16.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Gestion Horaires - Backend API: Référence du fichier src/app.ts</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Gestion Horaires - Backend API<span id="projectnumber">&#160;1.0.0</span>
+   </div>
+   <div id="projectbrief">API REST pour la gestion des horaires et planifications - La Cité</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.16.1 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Recherche',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('app_8ts.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Référence du fichier app.ts</div></div>
+</div><!--header-->
+<div class="contents">
+
+<div class="textblock">
+<h3>Description</h3>
+<p>Fichier de configuration principale de l'application Express. Assemble tous les middlewares, routes et gestionnaires d'erreurs globaux.</p>
+
+<h3>Responsabilités</h3>
+<ul>
+  <li>Création de l'instance Express</li>
+  <li>Configuration CORS (origines autorisées, headers, credentials)</li>
+  <li>Parsing JSON du corps des requêtes (limite 10MB)</li>
+  <li>Enregistrement de tous les routers (auth, users, courses, etc.)</li>
+  <li>Gestionnaire d'erreurs global pour capturer les exceptions non gérées</li>
+  <li>Export de l'application pour utilisation dans main.ts et les tests</li>
+</ul>
+
+<h3>Ordre de montage des middlewares</h3>
+<pre style="background: #f5f5f5; padding: 10px; border-radius: 4px;">
+1. cors(corsOptions)           - Headers CORS
+2. express.json({limit:'10mb'})- Parsing JSON
+3. express.urlencoded()        - Parsing form
+4. /api/auth                   - Routes authentification
+5. /api/users                  - Routes utilisateurs
+6. /api/courses                - Routes cours
+7. /api/professors             - Routes professeurs
+8. /api/rooms                  - Routes salles
+9. /api/plannings              - Routes planifications
+10. /api/assignments           - Routes affectations
+11. Error handler global       - Capture des erreurs
+</pre>
+
+<h3>Configuration CORS</h3>
+<pre style="background: #f5f5f5; padding: 10px; border-radius: 4px;">
+const corsOptions = {
+  origin: env.CORS_ORIGIN,       // Origine configurable via .env
+  credentials: true,              // Cookies/tokens acceptés
+  allowedHeaders: [
+    'Content-Type',
+    'Authorization'               // Pour les JWT
+  ]
+};
+</pre>
+
+<h3>Gestionnaire d'erreurs global</h3>
+<p>Capture toutes les exceptions non gérées et retourne un 500 avec un message générique (sans exposer les détails internes pour des raisons de sécurité).</p>
+<pre style="background: #f5f5f5; padding: 10px; border-radius: 4px;">
+app.use((err, req, res, next) => {
+  console.error(err);
+  res.status(500).json({ 
+    message: 'Erreur interne du serveur' 
+  });
+});
+</pre>
+
+<h3>Utilisation dans les tests</h3>
+<pre style="background: #f5f5f5; padding: 10px; border-radius: 4px;">
+import request from 'supertest';
+import { app } from '../src/app.js';
+
+describe('POST /api/auth/login', () =&gt; {
+  it('devrait retourner 200 avec credentials valides', async () =&gt; {
+    const res = await request(app)
+      .post('/api/auth/login')
+      .send({ email: 'admin@lacite.ca', password: 'admin123' });
+    
+    expect(res.status).toBe(200);
+    expect(res.body.token).toBeDefined();
+  });
+});
+</pre>
+</div>
+
+<p><a href="app_8ts_source.html">Aller au code source de ce fichier.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
+Variables</h2></td></tr>
+<tr class="memitem:af0deccff0ccdd703412620ba83155b82" id="r_af0deccff0ccdd703412620ba83155b82"><td class="memItemLeft"><a class="el" href="#a59be084da8908b7d77ff34b25cd84488">import</a> express from&#160;</td><td class="memItemRight"><a class="el" href="#af0deccff0ccdd703412620ba83155b82">express</a></td></tr>
+<tr class="memitem:af4ac9e8184c264c92c77d4619cb808be" id="r_af4ac9e8184c264c92c77d4619cb808be"><td class="memItemLeft"><a class="el" href="#a59be084da8908b7d77ff34b25cd84488">import</a> cors from&#160;</td><td class="memItemRight"><a class="el" href="#af4ac9e8184c264c92c77d4619cb808be">cors</a></td></tr>
+<tr class="memitem:a59be084da8908b7d77ff34b25cd84488" id="r_a59be084da8908b7d77ff34b25cd84488"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a59be084da8908b7d77ff34b25cd84488">import</a> { env } from './<a class="el" href="main_8ts.html#a60c89747addd910da451340d1d1a54c2">env.js</a>'</td></tr>
+<tr class="memitem:a979397bcd61476f20722e963203a16ed" id="r_a979397bcd61476f20722e963203a16ed"><td class="memItemLeft"><a class="el" href="db_8ts.html#a92b303b76a3f942ea819498907d5e83c">const</a>&#160;</td><td class="memItemRight"><a class="el" href="#a979397bcd61476f20722e963203a16ed">app</a> = <a class="el" href="#af0deccff0ccdd703412620ba83155b82">express</a>()</td></tr>
+<tr class="memdesc:a979397bcd61476f20722e963203a16ed"><td class="mdescLeft">&#160;</td><td class="mdescRight">Instance principale de l'application Express @type {express.Application}.  <br /></td></tr>
+<tr class="memitem:a91be01a306ebc2a37302b3663eed3fbd" id="r_a91be01a306ebc2a37302b3663eed3fbd"><td class="memItemLeft"><a class="el" href="db_8ts.html#a92b303b76a3f942ea819498907d5e83c">const</a>&#160;</td><td class="memItemRight"><a class="el" href="#a91be01a306ebc2a37302b3663eed3fbd">corsOptions</a></td></tr>
+<tr class="memdesc:a91be01a306ebc2a37302b3663eed3fbd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configuration CORS pour autoriser les requêtes cross-origin.  <br /></td></tr>
+<tr class="memitem:a377c94a47bffec8b8aa50942d46a3124" id="r_a377c94a47bffec8b8aa50942d46a3124"><td class="memItemLeft"><a class="el" href="db_8ts.html#a92b303b76a3f942ea819498907d5e83c">const</a>&#160;</td><td class="memItemRight"><a class="el" href="#a377c94a47bffec8b8aa50942d46a3124">credentials</a></td></tr>
+<tr class="memitem:af4b301660d56e700f3be215fb58154d4" id="r_af4b301660d56e700f3be215fb58154d4"><td class="memItemLeft">allowedHeaders&#160;</td><td class="memItemRight"><a class="el" href="#af4b301660d56e700f3be215fb58154d4">__pad0__</a></td></tr>
+<tr class="memitem:a8c49c9829fd7cfd848bf96c9b7b57aea" id="r_a8c49c9829fd7cfd848bf96c9b7b57aea"><td class="memItemLeft">allowedHeaders&#160;</td><td class="memItemRight"><a class="el" href="#a8c49c9829fd7cfd848bf96c9b7b57aea">Authorization</a></td></tr>
+</table>
+<a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Documentation des variables</h2>
+<a id="af4b301660d56e700f3be215fb58154d4" name="af4b301660d56e700f3be215fb58154d4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af4b301660d56e700f3be215fb58154d4">&#9670;&#160;</a></span>__pad0__</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">allowedHeaders __pad0__</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Définition à la ligne <a class="el" href="app_8ts_source.html#l00052">52</a> du fichier <a class="el" href="app_8ts_source.html">app.ts</a>.</p>
+
+</div>
+</div>
+<a id="a979397bcd61476f20722e963203a16ed" name="a979397bcd61476f20722e963203a16ed"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a979397bcd61476f20722e963203a16ed">&#9670;&#160;</a></span>app</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">export default app = <a class="el" href="#af0deccff0ccdd703412620ba83155b82">express</a>()</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Instance principale de l'application Express @type {express.Application}. </p>
+
+<p class="definition">Définition à la ligne <a class="el" href="app_8ts_source.html#l00019">19</a> du fichier <a class="el" href="app_8ts_source.html">app.ts</a>.</p>
+
+<p class="reference">Référencé par <a class="el" href="main_8ts_source.html#l00101">start()</a>.</p>
+
+</div>
+</div>
+<a id="a8c49c9829fd7cfd848bf96c9b7b57aea" name="a8c49c9829fd7cfd848bf96c9b7b57aea"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8c49c9829fd7cfd848bf96c9b7b57aea">&#9670;&#160;</a></span>Authorization</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">allowedHeaders Authorization</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Définition à la ligne <a class="el" href="app_8ts_source.html#l00052">52</a> du fichier <a class="el" href="app_8ts_source.html">app.ts</a>.</p>
+
+</div>
+</div>
+<a id="af4ac9e8184c264c92c77d4619cb808be" name="af4ac9e8184c264c92c77d4619cb808be"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af4ac9e8184c264c92c77d4619cb808be">&#9670;&#160;</a></span>cors</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a59be084da8908b7d77ff34b25cd84488">import</a> cors from cors</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Définition à la ligne <a class="el" href="app_8ts_source.html#l00003">3</a> du fichier <a class="el" href="app_8ts_source.html">app.ts</a>.</p>
+
+</div>
+</div>
+<a id="a91be01a306ebc2a37302b3663eed3fbd" name="a91be01a306ebc2a37302b3663eed3fbd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a91be01a306ebc2a37302b3663eed3fbd">&#9670;&#160;</a></span>corsOptions</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="db_8ts.html#a92b303b76a3f942ea819498907d5e83c">const</a> corsOptions</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Configuration CORS pour autoriser les requêtes cross-origin. </p>
+<p>Origines autorisées :</p><ul>
+<li>localhost:3000 : Frontend React en développement</li>
+<li>localhost:5173 : Frontend Vite en développement</li>
+<li>localhost:3001 : Frontend alternatif</li>
+<li>localhost:3003 : Frontend alternatif</li>
+</ul>
+<p>Options de sécurité :</p><ul>
+<li>credentials: true - Autorise l'envoi de cookies et headers d'authentification</li>
+<li>methods: Liste des méthodes HTTP autorisées</li>
+<li>allowedHeaders: Headers autorisés dans les requêtes</li>
+</ul>
+<p>@type {cors.CorsOptions} </p>
+
+<p class="definition">Définition à la ligne <a class="el" href="app_8ts_source.html#l00037">37</a> du fichier <a class="el" href="app_8ts_source.html">app.ts</a>.</p>
+
+</div>
+</div>
+<a id="a377c94a47bffec8b8aa50942d46a3124" name="a377c94a47bffec8b8aa50942d46a3124"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a377c94a47bffec8b8aa50942d46a3124">&#9670;&#160;</a></span>credentials</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="db_8ts.html#a92b303b76a3f942ea819498907d5e83c">const</a> credentials</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Définition à la ligne <a class="el" href="app_8ts_source.html#l00050">50</a> du fichier <a class="el" href="app_8ts_source.html">app.ts</a>.</p>
+
+</div>
+</div>
+<a id="af0deccff0ccdd703412620ba83155b82" name="af0deccff0ccdd703412620ba83155b82"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af0deccff0ccdd703412620ba83155b82">&#9670;&#160;</a></span>express</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a59be084da8908b7d77ff34b25cd84488">import</a> express from express</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Définition à la ligne <a class="el" href="app_8ts_source.html#l00002">2</a> du fichier <a class="el" href="app_8ts_source.html">app.ts</a>.</p>
+
+</div>
+</div>
+<a id="a59be084da8908b7d77ff34b25cd84488" name="a59be084da8908b7d77ff34b25cd84488"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a59be084da8908b7d77ff34b25cd84488">&#9670;&#160;</a></span>import</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">import { env } from './<a class="el" href="main_8ts.html#a60c89747addd910da451340d1d1a54c2">env.js</a>'</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Définition à la ligne <a class="el" href="app_8ts_source.html#l00004">4</a> du fichier <a class="el" href="app_8ts_source.html">app.ts</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="app_8ts.html">app.ts</a></li>
+    <li class="footer">Généré le <span class="timestamp"></span> pour Gestion Horaires - Backend API par <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.1 </li>
+  </ul>
+</div>
+</body>
+</html>

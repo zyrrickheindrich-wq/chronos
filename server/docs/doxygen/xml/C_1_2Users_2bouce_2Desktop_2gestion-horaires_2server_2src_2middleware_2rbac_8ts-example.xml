@@ -1,0 +1,71 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.1" xml:lang="fr">
+  <compounddef id="C_1_2Users_2bouce_2Desktop_2gestion-horaires_2server_2src_2middleware_2rbac_8ts-example" kind="example">
+    <compoundname>C:/Users/bouce/Desktop/gestion-horaires/server/src/middleware/rbac.ts</compoundname>
+    <briefdescription>
+<para>Middleware de vérification de rôle. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>Middleware de vérification de rôleCrée un middleware qui vérifie si l&apos;utilisateur authentifié possède l&apos;un des rôles autorisés. Doit être utilisé après requireAuth.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>roles</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Liste des rôles autorisés à accéder à la route </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Middleware Express qui vérifie le rôle</para>
+</simplesect>
+// Autoriser uniquement les admins router.delete(&apos;/users/:id&apos;, requireAuth, requireRole([&apos;admin&apos;]), deleteUser); <programlisting filename="C:/Users/bouce/Desktop/gestion-horaires/server/src/middleware/rbac.ts"><codeline><highlight class="comment">/**</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@file<sp/>rbac.ts</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@brief<sp/>Middleware<sp/>de<sp/>contrôle<sp/>d&apos;accès<sp/>basé<sp/>sur<sp/>les<sp/>rôles<sp/>(RBAC)</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Ce<sp/>module<sp/>implémente<sp/>le<sp/>Role-Based<sp/>Access<sp/>Control<sp/>pour<sp/>restreindre</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>l&apos;accès<sp/>aux<sp/>routes<sp/>selon<sp/>le<sp/>rôle<sp/>de<sp/>l&apos;utilisateur.</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@module<sp/>middleware/rbac</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/><ref refid="middleware_2auth_8ts_1a0fc6c254ef91d3c8d5918bba369d35b6" kindref="member">type</ref><sp/>{<sp/>NextFunction,<sp/>Request,<sp/>Response<sp/>}<sp/>from<sp/></highlight><highlight class="stringliteral">&apos;express&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/><ref refid="middleware_2auth_8ts_1a0fc6c254ef91d3c8d5918bba369d35b6" kindref="member">type</ref><sp/>{<sp/><ref refid="middleware_2auth_8ts_1ab79226d509f0c8f33655770351ff4946" kindref="member">AuthRole</ref><sp/>}<sp/>from<sp/></highlight><highlight class="stringliteral">&apos;./auth.js&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline><highlight class="comment">/**</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@brief<sp/>Middleware<sp/>de<sp/>vérification<sp/>de<sp/>rôle</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Crée<sp/>un<sp/>middleware<sp/>qui<sp/>vérifie<sp/>si<sp/>l&apos;utilisateur<sp/>authentifié<sp/>possède</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>l&apos;un<sp/>des<sp/>rôles<sp/>autorisés.<sp/>Doit<sp/>être<sp/>utilisé<sp/>après<sp/>requireAuth.</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@param<sp/>roles<sp/>Liste<sp/>des<sp/>rôles<sp/>autorisés<sp/>à<sp/>accéder<sp/>à<sp/>la<sp/>route</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@returns<sp/>Middleware<sp/>Express<sp/>qui<sp/>vérifie<sp/>le<sp/>rôle</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@example</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>//<sp/>Autoriser<sp/>uniquement<sp/>les<sp/>admins</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>router.delete(&apos;/users/:id&apos;,<sp/>requireAuth,<sp/>requireRole([&apos;admin&apos;]),<sp/>deleteUser);</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@example</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>//<sp/>Autoriser<sp/>admins<sp/>et<sp/>RA</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>router.get(&apos;/plannings&apos;,<sp/>requireAuth,<sp/>requireRole([&apos;admin&apos;,<sp/>&apos;ra&apos;]),<sp/>getPlannings);</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@see<sp/>requireAuth</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal">export<sp/></highlight><highlight class="keyword">function</highlight><highlight class="normal"><sp/><ref refid="rbac_8ts_1af339746d649c69549c0799c24da36f2f" kindref="member">requireRole</ref>(roles:<sp/><ref refid="middleware_2auth_8ts_1ab79226d509f0c8f33655770351ff4946" kindref="member">AuthRole</ref>[])<sp/>{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>(req:<sp/>Request,<sp/>res:<sp/>Response,<sp/>next:<sp/>NextFunction)<sp/>=&gt;<sp/>{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>role<sp/>=<sp/>req.user?.role;</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!role)<sp/>{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.status(401).json({<sp/>message:<sp/></highlight><highlight class="stringliteral">&apos;Unauthorized&apos;</highlight><highlight class="normal"><sp/>});</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>userRole<sp/>=<sp/>String(role).toLowerCase();</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>allowed<sp/>=<sp/>roles.map((r)<sp/>=&gt;<sp/>String(r).toLowerCase());</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!allowed.includes(userRole))<sp/>{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.status(403).json({<sp/>message:<sp/></highlight><highlight class="stringliteral">&apos;Forbidden&apos;</highlight><highlight class="normal"><sp/>});</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>next();</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>};</highlight></codeline>
+<codeline><highlight class="normal">}</highlight></codeline>
+</programlisting> </para>
+    </detaileddescription>
+    <location file="src/middleware/rbac.ts"/>
+  </compounddef>
+</doxygen>

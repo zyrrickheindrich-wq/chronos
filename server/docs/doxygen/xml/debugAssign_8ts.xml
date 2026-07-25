@@ -1,0 +1,109 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.1" xml:lang="fr">
+  <compounddef id="debugAssign_8ts" kind="file" language="Javascript">
+    <compoundname>debugAssign.ts</compoundname>
+    <sectiondef kind="var">
+      <memberdef kind="variable" id="debugAssign_8ts_1a59be084da8908b7d77ff34b25cd84488" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>import</definition>
+        <argsstring></argsstring>
+        <name>import</name>
+        <initializer>{ <ref refid="db_8ts_1a7a91d53315374ba3e2598eec34225352" kindref="member">pool</ref> } from &apos;./<ref refid="main_8ts_1a60c89747addd910da451340d1d1a54c2" kindref="member">db.js</ref>&apos;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/debugAssign.ts" line="1" column="1" bodyfile="src/debugAssign.ts" bodystart="1" bodyend="1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="debugAssign_8ts_1a96fd903d2ed036b62fc97be1371e5018" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>function async</type>
+        <definition>function async debugAssign</definition>
+        <argsstring>()</argsstring>
+        <name>debugAssign</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/debugAssign.ts" line="3" column="16" bodyfile="src/debugAssign.ts" bodystart="3" bodyend="62"/>
+        <references refid="db_8ts_1a7a91d53315374ba3e2598eec34225352" compoundref="db_8ts" startline="86">pool</references>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1" refid="debugAssign_8ts_1a59be084da8908b7d77ff34b25cd84488" refkind="member"><highlight class="keyword">import</highlight><highlight class="normal"><sp/>{<sp/><ref refid="db_8ts_1a7a91d53315374ba3e2598eec34225352" kindref="member">pool</ref><sp/>}<sp/>from<sp/></highlight><highlight class="stringliteral">&apos;./db.js&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight></codeline>
+<codeline lineno="3" refid="debugAssign_8ts_1a96fd903d2ed036b62fc97be1371e5018" refkind="member"><highlight class="normal">async<sp/></highlight><highlight class="keyword">function</highlight><highlight class="normal"><sp/><ref refid="debugAssign_8ts_1a96fd903d2ed036b62fc97be1371e5018" kindref="member">debugAssign</ref>()<sp/>{</highlight></codeline>
+<codeline lineno="4"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>client<sp/>=<sp/>await<sp/><ref refid="db_8ts_1a7a91d53315374ba3e2598eec34225352" kindref="member">pool</ref>.connect();</highlight></codeline>
+<codeline lineno="5"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">try</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="6"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Trouver<sp/>une<sp/>planification<sp/>sans<sp/>affectation</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>planning<sp/>=<sp/>await<sp/>client.query(`</highlight></codeline>
+<codeline lineno="8"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>SELECT<sp/>p.id,<sp/>p.day_date,<sp/>p.start_time,<sp/>p.end_time,<sp/>c.name<sp/>as<sp/>course_name,<sp/>r.name<sp/>as<sp/>room_name</highlight></codeline>
+<codeline lineno="9"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>FROM<sp/>plannings<sp/>p</highlight></codeline>
+<codeline lineno="10"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>JOIN<sp/>courses<sp/>c<sp/>ON<sp/>c.id<sp/>=<sp/>p.course_id</highlight></codeline>
+<codeline lineno="11"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>JOIN<sp/>rooms<sp/>r<sp/>ON<sp/>r.id<sp/>=<sp/>p.room_id</highlight></codeline>
+<codeline lineno="12"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>LEFT<sp/>JOIN<sp/>assignments<sp/>a<sp/>ON<sp/>a.planning_id<sp/>=<sp/>p.id</highlight></codeline>
+<codeline lineno="13"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>WHERE<sp/>a.id<sp/>IS<sp/>NULL</highlight></codeline>
+<codeline lineno="14"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>AND<sp/>p.status<sp/>=<sp/></highlight><highlight class="stringliteral">&apos;PLANNED&apos;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="15"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>LIMIT<sp/>1</highlight></codeline>
+<codeline lineno="16"><highlight class="normal"><sp/><sp/><sp/><sp/>`);</highlight></codeline>
+<codeline lineno="17"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="18"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(planning.rowCount<sp/>===<sp/>0)<sp/>{</highlight></codeline>
+<codeline lineno="19"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>console.log(</highlight><highlight class="stringliteral">&apos;Aucune<sp/>planification<sp/>sans<sp/>affectation<sp/>trouvée&apos;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="20"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="21"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="22"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="23"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>p<sp/>=<sp/>planning.rows[0];</highlight></codeline>
+<codeline lineno="24"><highlight class="normal"><sp/><sp/><sp/><sp/>console.log(</highlight><highlight class="stringliteral">&apos;Planification<sp/>testée:&apos;</highlight><highlight class="normal">,<sp/>p);</highlight></codeline>
+<codeline lineno="25"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="26"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Prendre<sp/>un<sp/>prof<sp/>au<sp/>hasard</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="27"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>prof<sp/>=<sp/>await<sp/>client.query(</highlight><highlight class="stringliteral">&apos;SELECT<sp/>id,<sp/>first_name,<sp/>last_name<sp/>FROM<sp/>professors<sp/>LIMIT<sp/>1&apos;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="28"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(prof.rowCount<sp/>===<sp/>0)<sp/>{</highlight></codeline>
+<codeline lineno="29"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>console.log(</highlight><highlight class="stringliteral">&apos;Aucun<sp/>prof<sp/>trouvé&apos;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="30"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="31"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="32"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="33"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>professor<sp/>=<sp/>prof.rows[0];</highlight></codeline>
+<codeline lineno="34"><highlight class="normal"><sp/><sp/><sp/><sp/>console.log(</highlight><highlight class="stringliteral">&apos;Prof<sp/>testé:&apos;</highlight><highlight class="normal">,<sp/>professor);</highlight></codeline>
+<codeline lineno="35"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="36"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Vérifier<sp/>sa<sp/>disponibilité<sp/>pour<sp/>cette<sp/>date/plage</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="37"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>avail<sp/>=<sp/>await<sp/>client.query(`</highlight></codeline>
+<codeline lineno="38"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>SELECT<sp/>1</highlight></codeline>
+<codeline lineno="39"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>FROM<sp/>professor_availability<sp/>pa</highlight></codeline>
+<codeline lineno="40"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>WHERE<sp/>pa.professor_id<sp/>=<sp/>$1</highlight></codeline>
+<codeline lineno="41"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>AND<sp/>pa.day_date<sp/>=<sp/>$2</highlight></codeline>
+<codeline lineno="42"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>AND<sp/>pa.start_time<sp/>&lt;=<sp/>$3</highlight></codeline>
+<codeline lineno="43"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>AND<sp/>pa.end_time<sp/>&gt;=<sp/>$4</highlight></codeline>
+<codeline lineno="44"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>LIMIT<sp/>1</highlight></codeline>
+<codeline lineno="45"><highlight class="normal"><sp/><sp/><sp/><sp/>`,<sp/>[professor.id,<sp/>p.day_date,<sp/>p.start_time,<sp/>p.end_time]);</highlight></codeline>
+<codeline lineno="46"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="47"><highlight class="normal"><sp/><sp/><sp/><sp/>console.log(</highlight><highlight class="stringliteral">&apos;Disponible?&apos;</highlight><highlight class="normal">,<sp/>(avail.rowCount<sp/>??<sp/>0)<sp/>&gt;<sp/>0);</highlight></codeline>
+<codeline lineno="48"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="49"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Afficher<sp/>toutes<sp/>les<sp/>dispos<sp/>de<sp/>ce<sp/>prof<sp/>pour<sp/>cette<sp/>date</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="50"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>allAvail<sp/>=<sp/>await<sp/>client.query(`</highlight></codeline>
+<codeline lineno="51"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>SELECT<sp/>start_time,<sp/>end_time</highlight></codeline>
+<codeline lineno="52"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>FROM<sp/>professor_availability<sp/>pa</highlight></codeline>
+<codeline lineno="53"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>WHERE<sp/>pa.professor_id<sp/>=<sp/>$1</highlight></codeline>
+<codeline lineno="54"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>AND<sp/>pa.day_date<sp/>=<sp/>$2</highlight></codeline>
+<codeline lineno="55"><highlight class="normal"><sp/><sp/><sp/><sp/>`,<sp/>[professor.id,<sp/>p.day_date]);</highlight></codeline>
+<codeline lineno="56"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="57"><highlight class="normal"><sp/><sp/><sp/><sp/>console.log(</highlight><highlight class="stringliteral">&apos;Toutes<sp/>les<sp/>dispos<sp/>du<sp/>prof<sp/>ce<sp/>jour:&apos;</highlight><highlight class="normal">,<sp/>allAvail.rows);</highlight></codeline>
+<codeline lineno="58"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="59"><highlight class="normal"><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">finally</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="60"><highlight class="normal"><sp/><sp/><sp/><sp/>client.release();</highlight></codeline>
+<codeline lineno="61"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="62"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="63"><highlight class="normal"></highlight></codeline>
+<codeline lineno="64"><highlight class="normal"><ref refid="debugAssign_8ts_1a96fd903d2ed036b62fc97be1371e5018" kindref="member">debugAssign</ref>().catch(console.error);</highlight></codeline>
+    </programlisting>
+    <location file="src/debugAssign.ts"/>
+  </compounddef>
+</doxygen>

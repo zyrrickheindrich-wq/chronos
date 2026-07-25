@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.1" xml:lang="fr">
+  <compounddef id="dir_1826a32a9d780ddbaf96ec88be56c4cd" kind="dir">
+    <compoundname>src/services</compoundname>
+    <innerfile refid="assignmentCompatibilityService_8ts">assignmentCompatibilityService.ts</innerfile>
+    <innerfile refid="conflictService_8ts">conflictService.ts</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="src/services/"/>
+  </compounddef>
+</doxygen>

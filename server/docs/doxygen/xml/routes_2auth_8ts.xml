@@ -1,0 +1,279 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.1" xml:lang="fr">
+  <compounddef id="routes_2auth_8ts" kind="file" language="Javascript">
+    <compoundname>auth.ts</compoundname>
+    <sectiondef kind="var">
+      <memberdef kind="variable" id="routes_2auth_8ts_1a59be084da8908b7d77ff34b25cd84488" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>import</definition>
+        <argsstring></argsstring>
+        <name>import</name>
+        <initializer>{ Router } from &apos;<ref refid="app_8ts_1af0deccff0ccdd703412620ba83155b82" kindref="member">express</ref>&apos;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/routes/auth.ts" line="27" column="1" bodyfile="src/routes/auth.ts" bodystart="27" bodyend="27"/>
+      </memberdef>
+      <memberdef kind="variable" id="routes_2auth_8ts_1ab5631d3231d65c55fe92cda9f97da385" prot="public" static="no" mutable="no">
+        <type><ref refid="middleware_2auth_8ts_1a59be084da8908b7d77ff34b25cd84488" kindref="member">import</ref> bcrypt from</type>
+        <definition>import bcrypt from bcryptjs</definition>
+        <argsstring></argsstring>
+        <name>bcryptjs</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/routes/auth.ts" line="28" column="20" bodyfile="src/routes/auth.ts" bodystart="28" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="routes_2auth_8ts_1a026b9d1fccfbe47a5983158e82ef9b07" prot="public" static="no" mutable="no">
+        <type>export <ref refid="db_8ts_1a92b303b76a3f942ea819498907d5e83c" kindref="member">const</ref></type>
+        <definition>export const authRouter</definition>
+        <argsstring></argsstring>
+        <name>authRouter</name>
+        <initializer>= Router()</initializer>
+        <briefdescription>
+<para>Router Express pour les endpoints d&apos;authentification @type {Router}. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/routes/auth.ts" line="38" column="14" bodyfile="src/routes/auth.ts" bodystart="38" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="routes_2auth_8ts_1ae7d6984dcb8916a2c52909c789f7a648" prot="public" static="no" mutable="no">
+        <type><ref refid="db_8ts_1a92b303b76a3f942ea819498907d5e83c" kindref="member">const</ref></type>
+        <definition>const LoginSchema</definition>
+        <argsstring></argsstring>
+        <name>LoginSchema</name>
+        <initializer>                  = z.object({
+  email: z.string().<ref refid="swagger_8ts_1ae7737c7c1ae8d6242f6cebcbb2919fae" kindref="member">email</ref>(),      
+  password: z.string().min(1),    
+})</initializer>
+        <briefdescription>
+<para>Schéma de validation Zod pour la connexion utilisateur Valide les données envoyées lors de la tentative de connexion. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>@type {z.ZodObject}</para>
+<para>Contraintes :<itemizedlist>
+<listitem><para>email : Format email valide (ex: <ulink url="mailto:user@example.com">user@example.com</ulink>)</para>
+</listitem><listitem><para>password : Chaîne non vide (minimum 1 caractère) </para>
+</listitem></itemizedlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/routes/auth.ts" line="50" column="7" bodyfile="src/routes/auth.ts" bodystart="50" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>@description Route d&apos;authentification - Gère la connexion des utilisateurs et la validation des tokens JWT </para>
+    </briefdescription>
+    <detaileddescription>
+<para>Fonctionnalités principales :<itemizedlist>
+<listitem><para>POST /api/auth/login : Authentification des utilisateurs avec email/mot de passe</para>
+</listitem><listitem><para>GET /api/auth/me : Récupération des informations de l&apos;utilisateur connecté</para>
+</listitem></itemizedlist>
+</para>
+<para>Sécurité :<itemizedlist>
+<listitem><para>Validation des entrées avec Zod</para>
+</listitem><listitem><para>Hashage des mots de passe avec bcryptjs</para>
+</listitem><listitem><para>Génération de tokens JWT avec rôle inclus</para>
+</listitem><listitem><para>Protection contre les tentatives d&apos;intrusion</para>
+</listitem></itemizedlist>
+</para>
+<para>Rôles supportés :<itemizedlist>
+<listitem><para>admin : Gestion complète des utilisateurs et du système</para>
+</listitem><listitem><para>ra : Responsable administratif (gestion des plannings, cours, salles, professeurs) </para>
+</listitem></itemizedlist>
+</para>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="comment">/**</highlight></codeline>
+<codeline lineno="2"><highlight class="comment"><sp/>*<sp/>@file<sp/>auth.ts</highlight></codeline>
+<codeline lineno="3"><highlight class="comment"><sp/>*<sp/>@description<sp/>Route<sp/>d&apos;authentification<sp/>-<sp/>Gère<sp/>la<sp/>connexion<sp/>des<sp/>utilisateurs<sp/>et<sp/>la<sp/>validation<sp/>des<sp/>tokens<sp/>JWT</highlight></codeline>
+<codeline lineno="4"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="5"><highlight class="comment"><sp/>*<sp/>Fonctionnalités<sp/>principales<sp/>:</highlight></codeline>
+<codeline lineno="6"><highlight class="comment"><sp/>*<sp/>-<sp/>POST<sp/>/api/auth/login<sp/>:<sp/>Authentification<sp/>des<sp/>utilisateurs<sp/>avec<sp/>email/mot<sp/>de<sp/>passe</highlight></codeline>
+<codeline lineno="7"><highlight class="comment"><sp/>*<sp/>-<sp/>GET<sp/>/api/auth/me<sp/>:<sp/>Récupération<sp/>des<sp/>informations<sp/>de<sp/>l&apos;utilisateur<sp/>connecté</highlight></codeline>
+<codeline lineno="8"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="9"><highlight class="comment"><sp/>*<sp/>Sécurité<sp/>:</highlight></codeline>
+<codeline lineno="10"><highlight class="comment"><sp/>*<sp/>-<sp/>Validation<sp/>des<sp/>entrées<sp/>avec<sp/>Zod</highlight></codeline>
+<codeline lineno="11"><highlight class="comment"><sp/>*<sp/>-<sp/>Hashage<sp/>des<sp/>mots<sp/>de<sp/>passe<sp/>avec<sp/>bcryptjs</highlight></codeline>
+<codeline lineno="12"><highlight class="comment"><sp/>*<sp/>-<sp/>Génération<sp/>de<sp/>tokens<sp/>JWT<sp/>avec<sp/>rôle<sp/>inclus</highlight></codeline>
+<codeline lineno="13"><highlight class="comment"><sp/>*<sp/>-<sp/>Protection<sp/>contre<sp/>les<sp/>tentatives<sp/>d&apos;intrusion</highlight></codeline>
+<codeline lineno="14"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="15"><highlight class="comment"><sp/>*<sp/>Rôles<sp/>supportés<sp/>:</highlight></codeline>
+<codeline lineno="16"><highlight class="comment"><sp/>*<sp/>-<sp/>admin<sp/>:<sp/>Gestion<sp/>complète<sp/>des<sp/>utilisateurs<sp/>et<sp/>du<sp/>système</highlight></codeline>
+<codeline lineno="17"><highlight class="comment"><sp/>*<sp/>-<sp/>ra<sp/>:<sp/>Responsable<sp/>administratif<sp/>(gestion<sp/>des<sp/>plannings,<sp/>cours,<sp/>salles,<sp/>professeurs)</highlight></codeline>
+<codeline lineno="18"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="19"><highlight class="comment"><sp/>*<sp/>@module<sp/>auth</highlight></codeline>
+<codeline lineno="20"><highlight class="comment"><sp/>*<sp/>@requires<sp/>express</highlight></codeline>
+<codeline lineno="21"><highlight class="comment"><sp/>*<sp/>@requires<sp/>bcryptjs</highlight></codeline>
+<codeline lineno="22"><highlight class="comment"><sp/>*<sp/>@requires<sp/>zod</highlight></codeline>
+<codeline lineno="23"><highlight class="comment"><sp/>*<sp/>@requires<sp/>../db.js</highlight></codeline>
+<codeline lineno="24"><highlight class="comment"><sp/>*<sp/>@requires<sp/>../middleware/auth.js</highlight></codeline>
+<codeline lineno="25"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="26"><highlight class="normal"></highlight></codeline>
+<codeline lineno="27" refid="routes_2auth_8ts_1a59be084da8908b7d77ff34b25cd84488" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>{<sp/>Router<sp/>}<sp/>from<sp/></highlight><highlight class="stringliteral">&apos;express&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="28" refid="routes_2auth_8ts_1ab5631d3231d65c55fe92cda9f97da385" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>bcrypt<sp/>from<sp/></highlight><highlight class="stringliteral">&apos;bcryptjs&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="29"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>{<sp/>z<sp/>}<sp/>from<sp/></highlight><highlight class="stringliteral">&apos;zod&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="30"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>{<sp/><ref refid="db_8ts_1a7a91d53315374ba3e2598eec34225352" kindref="member">pool</ref><sp/>}<sp/>from<sp/></highlight><highlight class="stringliteral">&apos;../db.js&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="31"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>{<sp/><ref refid="middleware_2auth_8ts_1a7b945f277f9d55a2e186ae8a73a3e2fb" kindref="member">signToken</ref><sp/>}<sp/>from<sp/></highlight><highlight class="stringliteral">&apos;../middleware/auth.js&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="32"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>{<sp/><ref refid="middleware_2auth_8ts_1a11b90aff58d1271277cc8e979cafe62b" kindref="member">requireAuth</ref><sp/>}<sp/>from<sp/></highlight><highlight class="stringliteral">&apos;../middleware/auth.js&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="33"><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline lineno="34"><highlight class="comment">/**</highlight></codeline>
+<codeline lineno="35"><highlight class="comment"><sp/>*<sp/>Router<sp/>Express<sp/>pour<sp/>les<sp/>endpoints<sp/>d&apos;authentification</highlight></codeline>
+<codeline lineno="36"><highlight class="comment"><sp/>*<sp/>@type<sp/>{Router}</highlight></codeline>
+<codeline lineno="37"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="38" refid="routes_2auth_8ts_1a026b9d1fccfbe47a5983158e82ef9b07" refkind="member"><highlight class="normal">export<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="routes_2auth_8ts_1a026b9d1fccfbe47a5983158e82ef9b07" kindref="member">authRouter</ref><sp/>=<sp/>Router();</highlight></codeline>
+<codeline lineno="39"><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline lineno="40"><highlight class="comment">/**</highlight></codeline>
+<codeline lineno="41"><highlight class="comment"><sp/>*<sp/>Schéma<sp/>de<sp/>validation<sp/>Zod<sp/>pour<sp/>la<sp/>connexion<sp/>utilisateur</highlight></codeline>
+<codeline lineno="42"><highlight class="comment"><sp/>*<sp/>Valide<sp/>les<sp/>données<sp/>envoyées<sp/>lors<sp/>de<sp/>la<sp/>tentative<sp/>de<sp/>connexion</highlight></codeline>
+<codeline lineno="43"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="44"><highlight class="comment"><sp/>*<sp/>@type<sp/>{z.ZodObject}</highlight></codeline>
+<codeline lineno="45"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="46"><highlight class="comment"><sp/>*<sp/>Contraintes<sp/>:</highlight></codeline>
+<codeline lineno="47"><highlight class="comment"><sp/>*<sp/>-<sp/>email<sp/>:<sp/>Format<sp/>email<sp/>valide<sp/>(ex:<sp/>user@example.com)</highlight></codeline>
+<codeline lineno="48"><highlight class="comment"><sp/>*<sp/>-<sp/>password<sp/>:<sp/>Chaîne<sp/>non<sp/>vide<sp/>(minimum<sp/>1<sp/>caractère)</highlight></codeline>
+<codeline lineno="49"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="50" refid="routes_2auth_8ts_1ae7d6984dcb8916a2c52909c789f7a648" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="routes_2auth_8ts_1ae7d6984dcb8916a2c52909c789f7a648" kindref="member">LoginSchema</ref><sp/>=<sp/>z.object({</highlight></codeline>
+<codeline lineno="51"><highlight class="normal"><sp/><sp/><ref refid="swagger_8ts_1ae7737c7c1ae8d6242f6cebcbb2919fae" kindref="member">email</ref>:<sp/>z.string().email(),<sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Email<sp/>au<sp/>format<sp/>valide</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="52"><highlight class="normal"><sp/><sp/>password:<sp/>z.string().min(1),<sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Mot<sp/>de<sp/>passe<sp/>non<sp/>vide</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="53"><highlight class="normal">});</highlight></codeline>
+<codeline lineno="54"><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline lineno="55"><highlight class="comment">/**</highlight></codeline>
+<codeline lineno="56"><highlight class="comment"><sp/>*<sp/>Route<sp/>POST<sp/>/api/auth/login<sp/>-<sp/>Authentifie<sp/>un<sp/>utilisateur<sp/>et<sp/>génère<sp/>un<sp/>token<sp/>JWT</highlight></codeline>
+<codeline lineno="57"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="58"><highlight class="comment"><sp/>*<sp/>Processus<sp/>d&apos;authentification<sp/>:</highlight></codeline>
+<codeline lineno="59"><highlight class="comment"><sp/>*<sp/>1.<sp/>Validation<sp/>du<sp/>payload<sp/>(email<sp/>+<sp/>password)</highlight></codeline>
+<codeline lineno="60"><highlight class="comment"><sp/>*<sp/>2.<sp/>Recherche<sp/>de<sp/>l&apos;utilisateur<sp/>par<sp/>email</highlight></codeline>
+<codeline lineno="61"><highlight class="comment"><sp/>*<sp/>3.<sp/>Vérification<sp/>que<sp/>l&apos;utilisateur<sp/>n&apos;est<sp/>pas<sp/>archivé</highlight></codeline>
+<codeline lineno="62"><highlight class="comment"><sp/>*<sp/>4.<sp/>Comparaison<sp/>du<sp/>mot<sp/>de<sp/>passe<sp/>avec<sp/>le<sp/>hash<sp/>stocké</highlight></codeline>
+<codeline lineno="63"><highlight class="comment"><sp/>*<sp/>5.<sp/>Normalisation<sp/>du<sp/>rôle<sp/>(admin<sp/>ou<sp/>ra)</highlight></codeline>
+<codeline lineno="64"><highlight class="comment"><sp/>*<sp/>6.<sp/>Génération<sp/>du<sp/>token<sp/>JWT<sp/>avec<sp/>payload<sp/>{id,<sp/>role}</highlight></codeline>
+<codeline lineno="65"><highlight class="comment"><sp/>*<sp/>7.<sp/>Retour<sp/>du<sp/>token<sp/>et<sp/>des<sp/>informations<sp/>utilisateur</highlight></codeline>
+<codeline lineno="66"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="67"><highlight class="comment"><sp/>*<sp/>@route<sp/>POST<sp/>/api/auth/login</highlight></codeline>
+<codeline lineno="68"><highlight class="comment"><sp/>*<sp/>@access<sp/>Public</highlight></codeline>
+<codeline lineno="69"><highlight class="comment"><sp/>*<sp/>@param<sp/>{Object}<sp/>req.body<sp/>-<sp/>Credentials<sp/>de<sp/>connexion</highlight></codeline>
+<codeline lineno="70"><highlight class="comment"><sp/>*<sp/>@param<sp/>{string}<sp/>req.body.email<sp/>-<sp/>Email<sp/>de<sp/>l&apos;utilisateur</highlight></codeline>
+<codeline lineno="71"><highlight class="comment"><sp/>*<sp/>@param<sp/>{string}<sp/>req.body.password<sp/>-<sp/>Mot<sp/>de<sp/>passe<sp/>en<sp/>clair</highlight></codeline>
+<codeline lineno="72"><highlight class="comment"><sp/>*<sp/>@returns<sp/>{Object}<sp/>200<sp/>-<sp/>Token<sp/>JWT<sp/>+<sp/>informations<sp/>utilisateur</highlight></codeline>
+<codeline lineno="73"><highlight class="comment"><sp/>*<sp/>@returns<sp/>{Object}<sp/>400<sp/>-<sp/>Payload<sp/>invalide</highlight></codeline>
+<codeline lineno="74"><highlight class="comment"><sp/>*<sp/>@returns<sp/>{Object}<sp/>401<sp/>-<sp/>Identifiants<sp/>invalides<sp/>(email<sp/>ou<sp/>mot<sp/>de<sp/>passe<sp/>incorrect)</highlight></codeline>
+<codeline lineno="75"><highlight class="comment"><sp/>*<sp/>@returns<sp/>{Object}<sp/>500<sp/>-<sp/>Erreur<sp/>serveur</highlight></codeline>
+<codeline lineno="76"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="77"><highlight class="normal"><ref refid="routes_2auth_8ts_1a026b9d1fccfbe47a5983158e82ef9b07" kindref="member">authRouter</ref>.post(</highlight><highlight class="stringliteral">&apos;/auth/login&apos;</highlight><highlight class="normal">,<sp/>async<sp/>(req,<sp/>res)<sp/>=&gt;<sp/>{</highlight></codeline>
+<codeline lineno="78"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>ÉTAPE<sp/>1<sp/>:<sp/>Validation<sp/>du<sp/>payload<sp/>avec<sp/>Zod</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="79"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>parsed<sp/>=<sp/><ref refid="routes_2auth_8ts_1ae7d6984dcb8916a2c52909c789f7a648" kindref="member">LoginSchema</ref>.safeParse(req.body);</highlight></codeline>
+<codeline lineno="80"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>Si<sp/>la<sp/>validation<sp/>échoue,<sp/>retourner<sp/>une<sp/>erreur<sp/>400</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="81"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!parsed.success)<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.status(400).json({<sp/>message:<sp/></highlight><highlight class="stringliteral">&apos;Payload<sp/>invalide.&apos;</highlight><highlight class="normal"><sp/>});</highlight></codeline>
+<codeline lineno="82"><highlight class="normal"></highlight></codeline>
+<codeline lineno="83"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>Extraction<sp/>des<sp/>credentials<sp/>validés</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="84"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>{<sp/><ref refid="swagger_8ts_1ae7737c7c1ae8d6242f6cebcbb2919fae" kindref="member">email</ref>,<sp/>password<sp/>}<sp/>=<sp/>parsed.data;</highlight></codeline>
+<codeline lineno="85"><highlight class="normal"></highlight></codeline>
+<codeline lineno="86"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>ÉTAPE<sp/>2<sp/>:<sp/>Recherche<sp/>de<sp/>l&apos;utilisateur<sp/>dans<sp/>la<sp/>base<sp/>de<sp/>données</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="87"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>Requête<sp/>SQL<sp/>pour<sp/>récupérer<sp/>l&apos;utilisateur<sp/>par<sp/>email</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="88"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>Filtre<sp/>is_archived<sp/>=<sp/>false<sp/>pour<sp/>exclure<sp/>les<sp/>utilisateurs<sp/>archivés</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="89"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>{<sp/>rows<sp/>}<sp/>=<sp/>await<sp/><ref refid="db_8ts_1a7a91d53315374ba3e2598eec34225352" kindref="member">pool</ref>.query(</highlight></codeline>
+<codeline lineno="90"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="stringliteral">&apos;select<sp/>id,<sp/>email,<sp/>role,<sp/>password_hash<sp/>from<sp/>users<sp/>where<sp/>email<sp/>=<sp/>$1<sp/>AND<sp/>is_archived<sp/>=<sp/>false&apos;</highlight><highlight class="normal">,<sp/></highlight></codeline>
+<codeline lineno="91"><highlight class="normal"><sp/><sp/><sp/><sp/>[<ref refid="swagger_8ts_1ae7737c7c1ae8d6242f6cebcbb2919fae" kindref="member">email</ref>]</highlight></codeline>
+<codeline lineno="92"><highlight class="normal"><sp/><sp/>);</highlight></codeline>
+<codeline lineno="93"><highlight class="normal"></highlight></codeline>
+<codeline lineno="94"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>Extraction<sp/>du<sp/>premier<sp/>résultat<sp/>(email<sp/>est<sp/>unique)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="95"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>u<sp/>=<sp/>rows[0];</highlight></codeline>
+<codeline lineno="96"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>SÉCURITÉ<sp/>:<sp/>Si<sp/>aucun<sp/>utilisateur<sp/>trouvé,<sp/>retourner<sp/>un<sp/>message<sp/>générique</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="97"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>Ne<sp/>pas<sp/>révéler<sp/>si<sp/>l&apos;email<sp/>existe<sp/>ou<sp/>non<sp/>(protection<sp/>contre<sp/>l&apos;énumération)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="98"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!u)<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.status(401).json({<sp/>message:<sp/></highlight><highlight class="stringliteral">&apos;Identifiants<sp/>invalides.&apos;</highlight><highlight class="normal"><sp/>});</highlight></codeline>
+<codeline lineno="99"><highlight class="normal"></highlight></codeline>
+<codeline lineno="100"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>ÉTAPE<sp/>3<sp/>:<sp/>Vérification<sp/>du<sp/>mot<sp/>de<sp/>passe</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="101"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>Utilisation<sp/>de<sp/>bcrypt.compare<sp/>pour<sp/>comparer<sp/>le<sp/>mot<sp/>de<sp/>passe<sp/>en<sp/>clair<sp/>avec<sp/>le<sp/>hash</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="102"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>bcrypt<sp/>gère<sp/>automatiquement<sp/>le<sp/>salt<sp/>stocké<sp/>dans<sp/>le<sp/>hash</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="103"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>ok<sp/>=<sp/>await<sp/>bcrypt.compare(password,<sp/>u.password_hash);</highlight></codeline>
+<codeline lineno="104"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>SÉCURITÉ<sp/>:<sp/>Si<sp/>le<sp/>mot<sp/>de<sp/>passe<sp/>ne<sp/>correspond<sp/>pas,<sp/>retourner<sp/>le<sp/>même<sp/>message<sp/>générique</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="105"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>Ne<sp/>pas<sp/>révéler<sp/>si<sp/>l&apos;email<sp/>ou<sp/>le<sp/>mot<sp/>de<sp/>passe<sp/>est<sp/>incorrect<sp/>(protection<sp/>contre<sp/>les<sp/>attaques)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="106"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!ok)<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.status(401).json({<sp/>message:<sp/></highlight><highlight class="stringliteral">&apos;Identifiants<sp/>invalides.&apos;</highlight><highlight class="normal"><sp/>});</highlight></codeline>
+<codeline lineno="107"><highlight class="normal"></highlight></codeline>
+<codeline lineno="108"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>ÉTAPE<sp/>4<sp/>:<sp/>Normalisation<sp/>du<sp/>rôle<sp/>utilisateur</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="109"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>Conversion<sp/>en<sp/>minuscules<sp/>et<sp/>validation<sp/>:<sp/>seuls<sp/>&apos;admin&apos;<sp/>et<sp/>&apos;ra&apos;<sp/>sont<sp/>acceptés</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="110"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>Par<sp/>défaut,<sp/>tout<sp/>rôle<sp/>non-admin<sp/>devient<sp/>&apos;ra&apos;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="111"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>role<sp/>=<sp/>String(u.role<sp/>||<sp/></highlight><highlight class="stringliteral">&apos;&apos;</highlight><highlight class="normal">).toLowerCase()<sp/>===<sp/></highlight><highlight class="stringliteral">&apos;admin&apos;</highlight><highlight class="normal"><sp/>?<sp/></highlight><highlight class="stringliteral">&apos;admin&apos;</highlight><highlight class="normal"><sp/>:<sp/></highlight><highlight class="stringliteral">&apos;ra&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="112"><highlight class="normal"><sp/><sp/></highlight></codeline>
+<codeline lineno="113"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>ÉTAPE<sp/>5<sp/>:<sp/>Génération<sp/>du<sp/>token<sp/>JWT</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="114"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>Le<sp/>token<sp/>contient<sp/>le<sp/>payload<sp/>{id,<sp/>role}<sp/>et<sp/>est<sp/>signé<sp/>avec<sp/>la<sp/>clé<sp/>secrète</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="115"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>Utilise<sp/>la<sp/>fonction<sp/>signToken<sp/>du<sp/>middleware<sp/>auth</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="116"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>token<sp/>=<sp/><ref refid="middleware_2auth_8ts_1a7b945f277f9d55a2e186ae8a73a3e2fb" kindref="member">signToken</ref>({<sp/>id:<sp/>u.id,<sp/>role<sp/>});</highlight></codeline>
+<codeline lineno="117"><highlight class="normal"><sp/><sp/></highlight></codeline>
+<codeline lineno="118"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>ÉTAPE<sp/>6<sp/>:<sp/>Retour<sp/>de<sp/>la<sp/>réponse<sp/>de<sp/>succès</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="119"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>Retourne<sp/>le<sp/>token<sp/>JWT<sp/>et<sp/>les<sp/>informations<sp/>utilisateur<sp/>(sans<sp/>le<sp/>password_hash)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="120"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.json({<sp/></highlight></codeline>
+<codeline lineno="121"><highlight class="normal"><sp/><sp/><sp/><sp/>token,<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Token<sp/>JWT<sp/>pour<sp/>les<sp/>requêtes<sp/>authentifiées</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="122"><highlight class="normal"><sp/><sp/><sp/><sp/>user:<sp/>{<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Informations<sp/>utilisateur</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="123"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>id:<sp/>u.id,<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>ID<sp/>de<sp/>l&apos;utilisateur</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="124"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="swagger_8ts_1ae7737c7c1ae8d6242f6cebcbb2919fae" kindref="member">email</ref>:<sp/>u.email,<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Email<sp/>de<sp/>l&apos;utilisateur</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="125"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>role<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Rôle<sp/>normalisé<sp/>(admin<sp/>ou<sp/>ra)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="126"><highlight class="normal"><sp/><sp/><sp/><sp/>}<sp/></highlight></codeline>
+<codeline lineno="127"><highlight class="normal"><sp/><sp/>});</highlight></codeline>
+<codeline lineno="128"><highlight class="normal">});</highlight></codeline>
+<codeline lineno="129"><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline lineno="130"><highlight class="comment">/**</highlight></codeline>
+<codeline lineno="131"><highlight class="comment"><sp/>*<sp/>Route<sp/>GET<sp/>/api/auth/me<sp/>-<sp/>Récupère<sp/>les<sp/>informations<sp/>de<sp/>l&apos;utilisateur<sp/>connecté</highlight></codeline>
+<codeline lineno="132"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="133"><highlight class="comment"><sp/>*<sp/>Processus<sp/>:</highlight></codeline>
+<codeline lineno="134"><highlight class="comment"><sp/>*<sp/>1.<sp/>Vérification<sp/>du<sp/>token<sp/>JWT<sp/>via<sp/>middleware<sp/>requireAuth</highlight></codeline>
+<codeline lineno="135"><highlight class="comment"><sp/>*<sp/>2.<sp/>Extraction<sp/>de<sp/>l&apos;ID<sp/>utilisateur<sp/>depuis<sp/>req.user<sp/>(injecté<sp/>par<sp/>le<sp/>middleware)</highlight></codeline>
+<codeline lineno="136"><highlight class="comment"><sp/>*<sp/>3.<sp/>Recherche<sp/>de<sp/>l&apos;utilisateur<sp/>dans<sp/>la<sp/>base<sp/>de<sp/>données</highlight></codeline>
+<codeline lineno="137"><highlight class="comment"><sp/>*<sp/>4.<sp/>Vérification<sp/>que<sp/>l&apos;utilisateur<sp/>n&apos;est<sp/>pas<sp/>archivé</highlight></codeline>
+<codeline lineno="138"><highlight class="comment"><sp/>*<sp/>5.<sp/>Normalisation<sp/>du<sp/>rôle</highlight></codeline>
+<codeline lineno="139"><highlight class="comment"><sp/>*<sp/>6.<sp/>Retour<sp/>des<sp/>informations<sp/>utilisateur</highlight></codeline>
+<codeline lineno="140"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="141"><highlight class="comment"><sp/>*<sp/>@route<sp/>GET<sp/>/api/auth/me</highlight></codeline>
+<codeline lineno="142"><highlight class="comment"><sp/>*<sp/>@access<sp/>Authentifié<sp/>(admin<sp/>ou<sp/>ra)</highlight></codeline>
+<codeline lineno="143"><highlight class="comment"><sp/>*<sp/>@returns<sp/>{Object}<sp/>200<sp/>-<sp/>Informations<sp/>de<sp/>l&apos;utilisateur<sp/>connecté</highlight></codeline>
+<codeline lineno="144"><highlight class="comment"><sp/>*<sp/>@returns<sp/>{Object}<sp/>401<sp/>-<sp/>Non<sp/>autorisé<sp/>(token<sp/>invalide<sp/>ou<sp/>manquant)</highlight></codeline>
+<codeline lineno="145"><highlight class="comment"><sp/>*<sp/>@returns<sp/>{Object}<sp/>404<sp/>-<sp/>Utilisateur<sp/>introuvable<sp/>ou<sp/>archivé</highlight></codeline>
+<codeline lineno="146"><highlight class="comment"><sp/>*<sp/>@returns<sp/>{Object}<sp/>500<sp/>-<sp/>Erreur<sp/>serveur</highlight></codeline>
+<codeline lineno="147"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="148"><highlight class="normal"><ref refid="routes_2auth_8ts_1a026b9d1fccfbe47a5983158e82ef9b07" kindref="member">authRouter</ref>.get(</highlight><highlight class="stringliteral">&apos;/auth/me&apos;</highlight><highlight class="normal">,<sp/><ref refid="middleware_2auth_8ts_1a11b90aff58d1271277cc8e979cafe62b" kindref="member">requireAuth</ref>,<sp/>async<sp/>(req,<sp/>res)<sp/>=&gt;<sp/>{</highlight></codeline>
+<codeline lineno="149"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>ÉTAPE<sp/>1<sp/>:<sp/>Extraction<sp/>de<sp/>l&apos;ID<sp/>utilisateur<sp/>depuis<sp/>le<sp/>token<sp/>JWT</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="150"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>req.user<sp/>est<sp/>injecté<sp/>par<sp/>le<sp/>middleware<sp/>requireAuth<sp/>après<sp/>validation<sp/>du<sp/>token</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="151"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>userId<sp/>=<sp/>req.user?.id;</highlight></codeline>
+<codeline lineno="152"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>Si<sp/>pas<sp/>d&apos;ID<sp/>(token<sp/>invalide<sp/>ou<sp/>manquant),<sp/>retourner<sp/>401</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="153"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!userId)<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.status(401).json({<sp/>message:<sp/></highlight><highlight class="stringliteral">&apos;Non<sp/>autorisé.&apos;</highlight><highlight class="normal"><sp/>});</highlight></codeline>
+<codeline lineno="154"><highlight class="normal"></highlight></codeline>
+<codeline lineno="155"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>ÉTAPE<sp/>2<sp/>:<sp/>Recherche<sp/>de<sp/>l&apos;utilisateur<sp/>dans<sp/>la<sp/>base<sp/>de<sp/>données</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="156"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>Requête<sp/>SQL<sp/>pour<sp/>récupérer<sp/>les<sp/>informations<sp/>de<sp/>l&apos;utilisateur<sp/>par<sp/>ID</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="157"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>Filtre<sp/>is_archived<sp/>=<sp/>false<sp/>pour<sp/>exclure<sp/>les<sp/>utilisateurs<sp/>archivés</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="158"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>r<sp/>=<sp/>await<sp/><ref refid="db_8ts_1a7a91d53315374ba3e2598eec34225352" kindref="member">pool</ref>.query(</highlight></codeline>
+<codeline lineno="159"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="stringliteral">&apos;select<sp/>id,<sp/>email,<sp/>role,<sp/>created_at<sp/>from<sp/>users<sp/>where<sp/>id<sp/>=<sp/>$1<sp/>AND<sp/>is_archived<sp/>=<sp/>false&apos;</highlight><highlight class="normal">,<sp/></highlight></codeline>
+<codeline lineno="160"><highlight class="normal"><sp/><sp/><sp/><sp/>[userId]</highlight></codeline>
+<codeline lineno="161"><highlight class="normal"><sp/><sp/>);</highlight></codeline>
+<codeline lineno="162"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>Si<sp/>l&apos;utilisateur<sp/>n&apos;existe<sp/>pas<sp/>ou<sp/>est<sp/>archivé,<sp/>retourner<sp/>404</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="163"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(r.rowCount<sp/>===<sp/>0)<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.status(404).json({<sp/>message:<sp/></highlight><highlight class="stringliteral">&apos;Utilisateur<sp/>introuvable.&apos;</highlight><highlight class="normal"><sp/>});</highlight></codeline>
+<codeline lineno="164"><highlight class="normal"></highlight></codeline>
+<codeline lineno="165"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>ÉTAPE<sp/>3<sp/>:<sp/>Extraction<sp/>des<sp/>données<sp/>utilisateur<sp/>avec<sp/>typage<sp/>strict</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="166"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>u<sp/>=<sp/>r.rows[0]<sp/>as<sp/>{<sp/>id:<sp/>number;<sp/><ref refid="swagger_8ts_1ae7737c7c1ae8d6242f6cebcbb2919fae" kindref="member">email</ref>:<sp/>string;<sp/>role:<sp/>string;<sp/>created_at:<sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal"><sp/>};</highlight></codeline>
+<codeline lineno="167"><highlight class="normal"><sp/><sp/></highlight></codeline>
+<codeline lineno="168"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>ÉTAPE<sp/>4<sp/>:<sp/>Normalisation<sp/>du<sp/>rôle<sp/>utilisateur</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="169"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>Même<sp/>logique<sp/>que<sp/>pour<sp/>/login<sp/>:<sp/>seuls<sp/>&apos;admin&apos;<sp/>et<sp/>&apos;ra&apos;<sp/>sont<sp/>acceptés</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="170"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>role<sp/>=<sp/>String(u.role<sp/>||<sp/></highlight><highlight class="stringliteral">&apos;&apos;</highlight><highlight class="normal">).toLowerCase()<sp/>===<sp/></highlight><highlight class="stringliteral">&apos;admin&apos;</highlight><highlight class="normal"><sp/>?<sp/></highlight><highlight class="stringliteral">&apos;admin&apos;</highlight><highlight class="normal"><sp/>:<sp/></highlight><highlight class="stringliteral">&apos;ra&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="171"><highlight class="normal"></highlight></codeline>
+<codeline lineno="172"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>ÉTAPE<sp/>5<sp/>:<sp/>Retour<sp/>des<sp/>informations<sp/>utilisateur</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="173"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>Retourne<sp/>les<sp/>données<sp/>de<sp/>l&apos;utilisateur<sp/>connecté<sp/>(sans<sp/>le<sp/>password_hash)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="174"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.json({<sp/></highlight></codeline>
+<codeline lineno="175"><highlight class="normal"><sp/><sp/><sp/><sp/>id:<sp/>u.id,<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>ID<sp/>de<sp/>l&apos;utilisateur</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="176"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="swagger_8ts_1ae7737c7c1ae8d6242f6cebcbb2919fae" kindref="member">email</ref>:<sp/>u.email,<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Email<sp/>de<sp/>l&apos;utilisateur</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="177"><highlight class="normal"><sp/><sp/><sp/><sp/>role,<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Rôle<sp/>normalisé<sp/>(admin<sp/>ou<sp/>ra)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="178"><highlight class="normal"><sp/><sp/><sp/><sp/>createdAt:<sp/>u.created_at<sp/><sp/></highlight><highlight class="comment">//<sp/>Date<sp/>de<sp/>création<sp/>du<sp/>compte</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="179"><highlight class="normal"><sp/><sp/>});</highlight></codeline>
+<codeline lineno="180"><highlight class="normal">});</highlight></codeline>
+    </programlisting>
+    <location file="src/routes/auth.ts"/>
+  </compounddef>
+</doxygen>

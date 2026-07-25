@@ -1,0 +1,167 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.16.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Gestion Horaires - Backend API: Référence du fichier docs/app_main.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Gestion Horaires - Backend API<span id="projectnumber">&#160;1.0.0</span>
+   </div>
+   <div id="projectbrief">API REST pour la gestion des horaires et planifications - La Cité</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.16.1 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Recherche',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('app__main_8h.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Référence du fichier app_main.h</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Documentation de l'application principale Express.  
+<a href="#details">Plus de détails...</a></p>
+
+<p><a href="app__main_8h_source.html">Aller au code source de ce fichier.</a></p>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Description détaillée</h2>
+<div class="textblock"><p>Documentation de l'application principale Express. </p>
+<p>Ce fichier configure l'application Express avec tous les middlewares nécessaires et enregistre toutes les routes de l'API. Il gère la configuration CORS pour permettre les requêtes cross-origin depuis le frontend React.</p>
+<h1 class="doxsection"><a class="anchor" id="architecture"></a>
+Architecture de l'API</h1>
+<p>L'API REST est organisée en modules fonctionnels :</p><ul>
+<li>/api/health : Vérification de l'état de santé de l'application et de la base de données</li>
+<li>/api/auth : Authentification (login, récupération profil utilisateur)</li>
+<li>/api/users : Gestion des utilisateurs (CRUD, archivage)</li>
+<li>/api/courses : Gestion des cours (CRUD, archivage)</li>
+<li>/api/rooms : Gestion des salles (CRUD, archivage)</li>
+<li>/api/professors : Gestion des professeurs et disponibilités (CRUD, archivage)</li>
+<li>/api/assignments : Gestion des affectations professeur-planification</li>
+<li>/api/plannings : Gestion des planifications (CRUD, annulation, réactivation)</li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="middlewares"></a>
+Middlewares configurés</h1>
+<ul>
+<li>CORS : Autorise les requêtes depuis localhost:3000, 5173, 3001, 3003</li>
+<li>express.json : Parse les requêtes JSON (limite 1MB)</li>
+<li>Routes : Enregistrement de tous les routers de l'application</li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="security"></a>
+Sécurité</h1>
+<ul>
+<li>CORS configuré avec credentials et méthodes HTTP spécifiques</li>
+<li>Limite de taille de payload à 1MB pour éviter les attaques DoS</li>
+<li>Authentification JWT gérée par les middlewares requireAuth et requireRole</li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="demo"></a>
+Démonstration vidéo</h1>
+<dl class="section user"><dt>Vidéo complète de démonstration (12 minutes)</dt><dd></dd></dl>
+<p> 
+<div style="background-color: #e8f4fd; border: 2px solid #2196F3; padding: 15px; margin: 10px 0; border-radius: 8px;">
+  <h3 style="color: #1976D2; margin-top: 0;"> Démonstration vidéo complète</h3>
+  <p><strong>Durée :</strong> 12 minutes</p>
+  <p><strong>Contenu :</strong> Authentification, détection de conflits, Swagger, tests CI/CD</p>
+  <p>
+    <a href="https://www.youtube.com/watch?v=QZh_xIUQR1M" target="_blank" style="background-color: #ff0000; color: white; padding: 8px 16px; text-decoration: none; border-radius: 4px; font-weight: bold;">
+      Regarder la vidéo sur YouTube
+    </a>
+  </p>
+</div>
+</p>
+<dl class="section see"><dt>Voir également</dt><dd><a href="https://www.youtube.com/watch?v=QZh_xIUQR1M">https://www.youtube.com/watch?v=QZh_xIUQR1M</a> "Démonstration complète du projet" </dd>
+<dd>
+<a href="https://github.com/gais06000/projet-exercice-git">https://github.com/gais06000/projet-exercice-git</a> "Dépôt GitHub" </dd></dl>
+
+<p class="definition">Définition dans le fichier <a class="el" href="app__main_8h_source.html">app_main.h</a>.</p>
+</div></div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_49e56c817e5e54854c35e136979f97ca.html">docs</a></li><li class="navelem"><a href="app__main_8h.html">app_main.h</a></li>
+    <li class="footer">Généré le <span class="timestamp"></span> pour Gestion Horaires - Backend API par <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.1 </li>
+  </ul>
+</div>
+</body>
+</html>

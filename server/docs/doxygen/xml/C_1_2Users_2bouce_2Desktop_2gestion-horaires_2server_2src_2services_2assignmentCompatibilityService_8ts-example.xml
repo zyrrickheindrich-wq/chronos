@@ -1,0 +1,154 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.1" xml:lang="fr">
+  <compounddef id="C_1_2Users_2bouce_2Desktop_2gestion-horaires_2server_2src_2services_2assignmentCompatibilityService_8ts-example" kind="example">
+    <compoundname>C:/Users/bouce/Desktop/gestion-horaires/server/src/services/assignmentCompatibilityService.ts</compoundname>
+    <briefdescription>
+<para>Tokenise une chaîne de caractères en mots-clés. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>Tokenise une chaîne de caractères en mots-clésCette fonction découpe une chaîne en tokens (mots) en utilisant une expression régulière qui sépare sur les caractères non-alphanumériques. Supporte les caractères français avec accents.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>input</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Chaîne de caractères à tokeniser </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Tableau de tokens (mots &gt;= 3 caractères, en minuscules)</para>
+</simplesect>
+tokenize(&quot;Informatique &amp; Réseaux&quot;); // Retourne: [&quot;informatique&quot;, &quot;réseaux&quot;] <programlisting filename="C:/Users/bouce/Desktop/gestion-horaires/server/src/services/assignmentCompatibilityService.ts"><codeline><highlight class="comment">/**</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@file<sp/>assignmentCompatibilityService.ts</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@description<sp/>Service<sp/>de<sp/>compatibilité<sp/>professeur-cours<sp/>-<sp/>Logique<sp/>métier<sp/>d&apos;affectation</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Ce<sp/>service<sp/>implémente<sp/>l&apos;algorithme<sp/>de<sp/>compatibilité<sp/>entre<sp/>la<sp/>spécialité<sp/>d&apos;un<sp/>professeur</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>et<sp/>le<sp/>contexte<sp/>d&apos;un<sp/>cours<sp/>pour<sp/>garantir<sp/>des<sp/>affectations<sp/>pertinentes.</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Fonctionnalités<sp/>principales<sp/>:</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>Tokenisation<sp/>de<sp/>la<sp/>spécialité<sp/>professeur<sp/>en<sp/>mots-clés</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>Extraction<sp/>du<sp/>contexte<sp/>cours<sp/>(code,<sp/>nom,<sp/>programme)</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>Algorithme<sp/>de<sp/>matching<sp/>basé<sp/>sur<sp/>la<sp/>présence<sp/>de<sp/>tokens<sp/>communs</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Algorithme<sp/>de<sp/>compatibilité<sp/>:</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>1.<sp/>Extraire<sp/>les<sp/>tokens<sp/>(mots<sp/>&gt;=<sp/>3<sp/>caractères)<sp/>de<sp/>la<sp/>spécialité<sp/>professeur</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>2.<sp/>Construire<sp/>le<sp/>contexte<sp/>cours<sp/>:<sp/>code<sp/>+<sp/>nom<sp/>+<sp/>programme</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>3.<sp/>Vérifier<sp/>si<sp/>au<sp/>moins<sp/>un<sp/>token<sp/>spécialité<sp/>apparaît<sp/>dans<sp/>le<sp/>contexte<sp/>cours</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Règles<sp/>métier<sp/>:</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>Si<sp/>professeur<sp/>sans<sp/>spécialité<sp/>→<sp/>compatible<sp/>avec<sp/>tous<sp/>les<sp/>cours</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>Si<sp/>cours<sp/>sans<sp/>contexte<sp/>→<sp/>compatible<sp/>avec<sp/>tous<sp/>les<sp/>professeurs</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>Matching<sp/>insensible<sp/>à<sp/>la<sp/>casse<sp/>et<sp/>aux<sp/>accents</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>Support<sp/>des<sp/>mots<sp/>français<sp/>(à,<sp/>â,<sp/>ä,<sp/>é,<sp/>è,<sp/>ê,<sp/>ë,<sp/>î,<sp/>ï,<sp/>ô,<sp/>ö,<sp/>ù,<sp/>û,<sp/>ü,<sp/>ç)</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Cas<sp/>d&apos;usage<sp/>:</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>Validation<sp/>avant<sp/>affectation<sp/>professeur<sp/>à<sp/>une<sp/>planification</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>Suggestion<sp/>de<sp/>professeurs<sp/>compatibles<sp/>pour<sp/>un<sp/>cours</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>Filtrage<sp/>des<sp/>professeurs<sp/>dans<sp/>l&apos;interface<sp/>d&apos;affectation</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@module<sp/>assignmentCompatibilityService</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@exports<sp/>CourseContext</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@exports<sp/>isProfessorCompatibleWithCourse</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal">export<sp/><ref refid="middleware_2auth_8ts_1a0fc6c254ef91d3c8d5918bba369d35b6" kindref="member">type</ref><sp/><ref refid="assignmentCompatibilityService_8ts_1a1c94d3f656bae7e92a225109edd6c810" kindref="member">CourseContext</ref><sp/>=<sp/>{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>code?:<sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal"><sp/>|<sp/></highlight><highlight class="keyword">null</highlight><highlight class="normal">;</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>name?:<sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal"><sp/>|<sp/></highlight><highlight class="keyword">null</highlight><highlight class="normal">;</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>program?:<sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal"><sp/>|<sp/></highlight><highlight class="keyword">null</highlight><highlight class="normal">;</highlight></codeline>
+<codeline><highlight class="normal">};</highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline><highlight class="comment">/**</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@brief<sp/>Tokenise<sp/>une<sp/>chaîne<sp/>de<sp/>caractères<sp/>en<sp/>mots-clés</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Cette<sp/>fonction<sp/>découpe<sp/>une<sp/>chaîne<sp/>en<sp/>tokens<sp/>(mots)<sp/>en<sp/>utilisant<sp/>une<sp/>expression</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>régulière<sp/>qui<sp/>sépare<sp/>sur<sp/>les<sp/>caractères<sp/>non-alphanumériques.</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Supporte<sp/>les<sp/>caractères<sp/>français<sp/>avec<sp/>accents.</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@param<sp/>input<sp/>Chaîne<sp/>de<sp/>caractères<sp/>à<sp/>tokeniser</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@returns<sp/>Tableau<sp/>de<sp/>tokens<sp/>(mots<sp/>&gt;=<sp/>3<sp/>caractères,<sp/>en<sp/>minuscules)</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@example</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>tokenize(&quot;Informatique<sp/>&amp;<sp/>Réseaux&quot;);</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>//<sp/>Retourne:<sp/>[&quot;informatique&quot;,<sp/>&quot;réseaux&quot;]</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@private</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="keyword">function</highlight><highlight class="normal"><sp/><ref refid="assignmentCompatibilityService_8ts_1a8643e5f833e7134d9ba55a85510da67a" kindref="member">tokenize</ref>(input:<sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal">):<sp/>string[]<sp/>{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>String(input)</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/>.trim()</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/>.toLowerCase()</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/>.split(/[^a-z0-9àâäéèêëîïôöùûüç]+/i)</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/>.map((t)<sp/>=&gt;<sp/>t.trim())</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/>.filter((t)<sp/>=&gt;<sp/>t.length<sp/>&gt;=<sp/>3);</highlight></codeline>
+<codeline><highlight class="normal">}</highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline><highlight class="comment">/**</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@brief<sp/>Vérifie<sp/>la<sp/>compatibilité<sp/>entre<sp/>la<sp/>spécialité<sp/>d&apos;un<sp/>professeur<sp/>et<sp/>un<sp/>cours</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Cette<sp/>fonction<sp/>implémente<sp/>l&apos;algorithme<sp/>de<sp/>matching<sp/>entre<sp/>la<sp/>spécialité<sp/>d&apos;un<sp/>professeur</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>et<sp/>le<sp/>contexte<sp/>d&apos;un<sp/>cours<sp/>(code,<sp/>nom,<sp/>programme).<sp/>Le<sp/>matching<sp/>est<sp/>basé<sp/>sur<sp/>la<sp/>présence</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>de<sp/>tokens<sp/>communs<sp/>entre<sp/>la<sp/>spécialité<sp/>et<sp/>le<sp/>contexte<sp/>cours.</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Règles<sp/>de<sp/>compatibilité<sp/>:</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>Si<sp/>professeur<sp/>sans<sp/>spécialité<sp/>→<sp/>compatible<sp/>avec<sp/>tous<sp/>les<sp/>cours</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>Si<sp/>cours<sp/>sans<sp/>contexte<sp/>→<sp/>compatible<sp/>avec<sp/>tous<sp/>les<sp/>professeurs</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>Sinon<sp/>:<sp/>au<sp/>moins<sp/>un<sp/>token<sp/>de<sp/>la<sp/>spécialité<sp/>doit<sp/>apparaître<sp/>dans<sp/>le<sp/>contexte<sp/>cours</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Le<sp/>matching<sp/>est<sp/>insensible<sp/>à<sp/>la<sp/>casse<sp/>et<sp/>aux<sp/>accents.</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@param<sp/>professorSpecialty<sp/>Spécialité<sp/>du<sp/>professeur<sp/>(peut<sp/>être<sp/>null/undefined)</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@param<sp/>course<sp/>Contexte<sp/>du<sp/>cours<sp/>(code,<sp/>nom,<sp/>programme)</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@returns<sp/>true<sp/>si<sp/>le<sp/>professeur<sp/>est<sp/>compatible<sp/>avec<sp/>le<sp/>cours,<sp/>false<sp/>sinon</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@example</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>//<sp/>Cas<sp/>compatible</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>isProfessorCompatibleWithCourse(&quot;Informatique&quot;,<sp/>{</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/><sp/><sp/>code:<sp/>&quot;INFO101&quot;,</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/><sp/><sp/>name:<sp/>&quot;Programmation<sp/>Web&quot;,</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/><sp/><sp/>program:<sp/>&quot;Informatique&quot;</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>});</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>//<sp/>Retourne:<sp/>true</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@example</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>//<sp/>Cas<sp/>incompatible</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>isProfessorCompatibleWithCourse(&quot;Mathématiques&quot;,<sp/>{</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/><sp/><sp/>code:<sp/>&quot;INFO101&quot;,</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/><sp/><sp/>name:<sp/>&quot;Programmation<sp/>Web&quot;,</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/><sp/><sp/>program:<sp/>&quot;Informatique&quot;</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>});</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>//<sp/>Retourne:<sp/>false</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@example</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>//<sp/>Professeur<sp/>sans<sp/>spécialité<sp/>=<sp/>compatible<sp/>avec<sp/>tout</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>isProfessorCompatibleWithCourse(&quot;&quot;,<sp/>{</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/><sp/><sp/>code:<sp/>&quot;MATH101&quot;,</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/><sp/><sp/>name:<sp/>&quot;Algèbre&quot;,</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/><sp/><sp/>program:<sp/>&quot;Mathématiques&quot;</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>});</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>//<sp/>Retourne:<sp/>true</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@see<sp/>CourseContext</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@see<sp/>tokenize</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal">export<sp/></highlight><highlight class="keyword">function</highlight><highlight class="normal"><sp/>isProfessorCompatibleWithCourse(</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>professorSpecialty:<sp/>unknown,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>course:<sp/><ref refid="assignmentCompatibilityService_8ts_1a1c94d3f656bae7e92a225109edd6c810" kindref="member">CourseContext</ref></highlight></codeline>
+<codeline><highlight class="normal">):<sp/>boolean<sp/>{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="db_8ts_1a92b303b76a3f942ea819498907d5e83c" kindref="member">const</ref><sp/>specialty<sp/>=<sp/>String(professorSpecialty<sp/>||<sp/></highlight><highlight class="stringliteral">&apos;&apos;</highlight><highlight class="normal">).trim().toLowerCase();</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!specialty)<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">;</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>courseContext<sp/>=<sp/>`${String(course?.code<sp/>||<sp/></highlight><highlight class="stringliteral">&apos;&apos;</highlight><highlight class="normal">)}<sp/>${String(course?.name<sp/>||<sp/></highlight><highlight class="stringliteral">&apos;&apos;</highlight><highlight class="normal">)}<sp/>${String(course?.program<sp/>||<sp/></highlight><highlight class="stringliteral">&apos;&apos;</highlight><highlight class="normal">)}`</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/>.trim()</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/>.toLowerCase();</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!courseContext)<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">;</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>specialtyTokens<sp/>=<sp/><ref refid="assignmentCompatibilityService_8ts_1a8643e5f833e7134d9ba55a85510da67a" kindref="member">tokenize</ref>(specialty);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(specialtyTokens.length<sp/>===<sp/>0)<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">;</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>specialtyTokens.some((token)<sp/>=&gt;<sp/>courseContext.includes(token));</highlight></codeline>
+<codeline><highlight class="normal">}</highlight></codeline>
+</programlisting> </para>
+    </detaileddescription>
+    <location file="src/services/assignmentCompatibilityService.ts"/>
+  </compounddef>
+</doxygen>

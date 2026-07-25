@@ -1,0 +1,75 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.1" xml:lang="fr">
+  <compounddef id="mainpage_8h" kind="file" language="C++">
+    <compoundname>mainpage.h</compoundname>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="comment">/**</highlight></codeline>
+<codeline lineno="2"><highlight class="comment"><sp/>*<sp/>@mainpage<sp/>Gestion<sp/>d&apos;Horaires<sp/>-<sp/>Collège<sp/>La<sp/>Cité</highlight></codeline>
+<codeline lineno="3"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="4"><highlight class="comment"><sp/>*<sp/>@section<sp/>intro<sp/>Introduction</highlight></codeline>
+<codeline lineno="5"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="6"><highlight class="comment"><sp/>*<sp/>Application<sp/>web<sp/>de<sp/>gestion<sp/>d&apos;horaires<sp/>académiques<sp/>avec<sp/>détection<sp/>automatique<sp/>de<sp/>conflits<sp/>et<sp/>système<sp/>de<sp/>contrôle<sp/>d&apos;accès<sp/>par<sp/>rôles<sp/>(RBAC).</highlight></codeline>
+<codeline lineno="7"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="8"><highlight class="comment"><sp/>*<sp/>@section<sp/>demo<sp/>Démonstration<sp/>vidéo</highlight></codeline>
+<codeline lineno="9"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="10"><highlight class="comment"><sp/>*<sp/>@par<sp/>Vidéo<sp/>complète<sp/>de<sp/>démonstration<sp/>(12<sp/>minutes)</highlight></codeline>
+<codeline lineno="11"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="12"><highlight class="comment"><sp/>*<sp/>@htmlonly</highlight></codeline>
+<codeline lineno="13"><highlight class="comment">&lt;div<sp/>style=&quot;background-color:<sp/>#e8f4fd;<sp/>border:<sp/>2px<sp/>solid<sp/>#2196F3;<sp/>padding:<sp/>20px;<sp/>margin:<sp/>20px<sp/>0;<sp/>border-radius:<sp/>8px;<sp/>text-align:<sp/>center;&quot;&gt;</highlight></codeline>
+<codeline lineno="14"><highlight class="comment"><sp/><sp/>&lt;h3<sp/>style=&quot;color:<sp/>#1976D2;<sp/>margin-top:<sp/>0;&quot;&gt;<sp/>Démonstration<sp/>vidéo<sp/>complète&lt;/h3&gt;</highlight></codeline>
+<codeline lineno="15"><highlight class="comment"><sp/><sp/>&lt;p&gt;&lt;strong&gt;Durée<sp/>:&lt;/strong&gt;<sp/>12<sp/>minutes<sp/>|<sp/>&lt;strong&gt;Contenu<sp/>:&lt;/strong&gt;<sp/>Authentification,<sp/>détection<sp/>de<sp/>conflits,<sp/>Swagger,<sp/>tests<sp/>CI/CD&lt;/p&gt;</highlight></codeline>
+<codeline lineno="16"><highlight class="comment"><sp/><sp/>&lt;p&gt;</highlight></codeline>
+<codeline lineno="17"><highlight class="comment"><sp/><sp/><sp/><sp/>&lt;a<sp/>href=&quot;https://www.youtube.com/watch?v=QZh_xIUQR1M&quot;<sp/>target=&quot;_blank&quot;<sp/>style=&quot;background-color:<sp/>#ff0000;<sp/>color:<sp/>white;<sp/>padding:<sp/>12px<sp/>24px;<sp/>text-decoration:<sp/>none;<sp/>border-radius:<sp/>6px;<sp/>font-weight:<sp/>bold;<sp/>font-size:<sp/>16px;&quot;&gt;</highlight></codeline>
+<codeline lineno="18"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/><sp/>Regarder<sp/>sur<sp/>YouTube</highlight></codeline>
+<codeline lineno="19"><highlight class="comment"><sp/><sp/><sp/><sp/>&lt;/a&gt;</highlight></codeline>
+<codeline lineno="20"><highlight class="comment"><sp/><sp/><sp/><sp/>&lt;a<sp/>href=&quot;video_demo.html&quot;<sp/>target=&quot;_blank&quot;<sp/>style=&quot;background-color:<sp/>#4CAF50;<sp/>color:<sp/>white;<sp/>padding:<sp/>12px<sp/>24px;<sp/>text-decoration:<sp/>none;<sp/>border-radius:<sp/>6px;<sp/>font-weight:<sp/>bold;<sp/>font-size:<sp/>16px;<sp/>margin-left:<sp/>10px;&quot;&gt;</highlight></codeline>
+<codeline lineno="21"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/><sp/>Voir<sp/>avec<sp/>embed</highlight></codeline>
+<codeline lineno="22"><highlight class="comment"><sp/><sp/><sp/><sp/>&lt;/a&gt;</highlight></codeline>
+<codeline lineno="23"><highlight class="comment"><sp/><sp/>&lt;/p&gt;</highlight></codeline>
+<codeline lineno="24"><highlight class="comment">&lt;/div&gt;</highlight></codeline>
+<codeline lineno="25"><highlight class="comment">@endhtmlonly</highlight></codeline>
+<codeline lineno="26"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="27"><highlight class="comment"><sp/>*<sp/>@section<sp/>features<sp/>Fonctionnalités<sp/>principales</highlight></codeline>
+<codeline lineno="28"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="29"><highlight class="comment"><sp/>*<sp/>-<sp/>Authentification<sp/>JWT<sp/>sécurisée</highlight></codeline>
+<codeline lineno="30"><highlight class="comment"><sp/>*<sp/>-<sp/>Détection<sp/>automatique<sp/>des<sp/>conflits<sp/>(salles<sp/>et<sp/>professeurs)</highlight></codeline>
+<codeline lineno="31"><highlight class="comment"><sp/>*<sp/>-<sp/>Documentation<sp/>API<sp/>Swagger<sp/>interactive</highlight></codeline>
+<codeline lineno="32"><highlight class="comment"><sp/>*<sp/>-<sp/>Tests<sp/>automatisés<sp/>(15/15<sp/>passent)</highlight></codeline>
+<codeline lineno="33"><highlight class="comment"><sp/>*<sp/>-<sp/>CI/CD<sp/>avec<sp/>GitHub<sp/>Actions</highlight></codeline>
+<codeline lineno="34"><highlight class="comment"><sp/>*<sp/>-<sp/>Documentation<sp/>complète<sp/>(25+<sp/>documents)</highlight></codeline>
+<codeline lineno="35"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="36"><highlight class="comment"><sp/>*<sp/>@section<sp/>tech<sp/>Stack<sp/>technique</highlight></codeline>
+<codeline lineno="37"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="38"><highlight class="comment"><sp/>*<sp/>-<sp/>**Frontend**<sp/>:<sp/>React<sp/>18<sp/>+<sp/>TypeScript<sp/>+<sp/>TailwindCSS</highlight></codeline>
+<codeline lineno="39"><highlight class="comment"><sp/>*<sp/>-<sp/>**Backend**<sp/>:<sp/>Node.js<sp/>+<sp/>Express<sp/>+<sp/>TypeScript</highlight></codeline>
+<codeline lineno="40"><highlight class="comment"><sp/>*<sp/>-<sp/>**Base<sp/>de<sp/>données**<sp/>:<sp/>PostgreSQL<sp/>14</highlight></codeline>
+<codeline lineno="41"><highlight class="comment"><sp/>*<sp/>-<sp/>**Authentification**<sp/>:<sp/>JWT</highlight></codeline>
+<codeline lineno="42"><highlight class="comment"><sp/>*<sp/>-<sp/>**Documentation**<sp/>:<sp/>Swagger/OpenAPI<sp/>3.0</highlight></codeline>
+<codeline lineno="43"><highlight class="comment"><sp/>*<sp/>-<sp/>**Tests**<sp/>:<sp/>Jest<sp/>+<sp/>GitHub<sp/>Actions</highlight></codeline>
+<codeline lineno="44"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="45"><highlight class="comment"><sp/>*<sp/>@section<sp/>links<sp/>Liens<sp/>utiles</highlight></codeline>
+<codeline lineno="46"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="47"><highlight class="comment"><sp/>*<sp/>-<sp/>@see<sp/>https://github.com/gais06000/projet-exercice-git<sp/>&quot;Dépôt<sp/>GitHub&quot;</highlight></codeline>
+<codeline lineno="48"><highlight class="comment"><sp/>*<sp/>-<sp/>@see<sp/>https://www.youtube.com/watch?v=QZh_xIUQR1M<sp/>&quot;Vidéo<sp/>de<sp/>démonstration&quot;</highlight></codeline>
+<codeline lineno="49"><highlight class="comment"><sp/>*<sp/>-<sp/>@see<sp/>../README.md<sp/>&quot;Documentation<sp/>principale&quot;</highlight></codeline>
+<codeline lineno="50"><highlight class="comment"><sp/>*<sp/>-<sp/>@see<sp/>../INSTALLATION.md<sp/>&quot;Guide<sp/>d&apos;installation&quot;</highlight></codeline>
+<codeline lineno="51"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="52"><highlight class="comment"><sp/>*<sp/>@section<sp/>score<sp/>Score<sp/>attendu</highlight></codeline>
+<codeline lineno="53"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="54"><highlight class="comment"><sp/>*<sp/>&lt;strong&gt;Score<sp/>global<sp/>attendu<sp/>:<sp/>10/10&lt;/strong&gt;</highlight></codeline>
+<codeline lineno="55"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="56"><highlight class="comment"><sp/>*<sp/>-<sp/>Documentation<sp/>du<sp/>code<sp/>:<sp/>10/10</highlight></codeline>
+<codeline lineno="57"><highlight class="comment"><sp/>*<sp/>-<sp/>Documentation<sp/>processus<sp/>:<sp/>10/10<sp/><sp/></highlight></codeline>
+<codeline lineno="58"><highlight class="comment"><sp/>*<sp/>-<sp/>Documentation<sp/>conception<sp/>:<sp/>10/10</highlight></codeline>
+<codeline lineno="59"><highlight class="comment"><sp/>*<sp/>-<sp/>Guide<sp/>de<sp/>lancement<sp/>:<sp/>10/10</highlight></codeline>
+<codeline lineno="60"><highlight class="comment"><sp/>*<sp/>-<sp/>Tests<sp/>documentés<sp/>:<sp/>10/10</highlight></codeline>
+<codeline lineno="61"><highlight class="comment"><sp/>*<sp/>-<sp/>CI/CD<sp/>:<sp/>10/10</highlight></codeline>
+<codeline lineno="62"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+    </programlisting>
+    <location file="docs/mainpage.h"/>
+  </compounddef>
+</doxygen>

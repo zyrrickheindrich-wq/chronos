@@ -1,0 +1,266 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.16.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Gestion Horaires - Backend API: Référence du fichier src/env.ts</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Gestion Horaires - Backend API<span id="projectnumber">&#160;1.0.0</span>
+   </div>
+   <div id="projectbrief">API REST pour la gestion des horaires et planifications - La Cité</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.16.1 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Recherche',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('env_8ts.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Référence du fichier env.ts</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Validation et chargement des variables d'environnement avec Zod.</p>
+
+<div class="textblock">
+<h3>Description</h3>
+<p>Ce module charge les variables d'environnement depuis <code>.env</code> et les valide avec Zod. Si une variable requise est manquante ou invalide, le processus s'arrête immédiatement avec un message d'erreur clair.</p>
+
+<h3>Variables requises</h3>
+<table style="border-collapse: collapse; width: 100%;">
+  <tr style="background: #f2f2f2;"><th style="border:1px solid #ddd;padding:8px;">Variable</th><th style="border:1px solid #ddd;padding:8px;">Type</th><th style="border:1px solid #ddd;padding:8px;">Contrainte</th><th style="border:1px solid #ddd;padding:8px;">Exemple</th></tr>
+  <tr><td style="border:1px solid #ddd;padding:8px;">PORT</td><td style="border:1px solid #ddd;padding:8px;">number</td><td style="border:1px solid #ddd;padding:8px;">Coerce number</td><td style="border:1px solid #ddd;padding:8px;">3001</td></tr>
+  <tr><td style="border:1px solid #ddd;padding:8px;">DATABASE_URL</td><td style="border:1px solid #ddd;padding:8px;">string</td><td style="border:1px solid #ddd;padding:8px;">URL postgres://</td><td style="border:1px solid #ddd;padding:8px;">postgres://user:pass@host/db</td></tr>
+  <tr><td style="border:1px solid #ddd;padding:8px;">JWT_SECRET</td><td style="border:1px solid #ddd;padding:8px;">string</td><td style="border:1px solid #ddd;padding:8px;">Min 16 caractères</td><td style="border:1px solid #ddd;padding:8px;">votresecretfort16+chars</td></tr>
+  <tr><td style="border:1px solid #ddd;padding:8px;">JWT_EXPIRES_IN</td><td style="border:1px solid #ddd;padding:8px;">string</td><td style="border:1px solid #ddd;padding:8px;">Format durée</td><td style="border:1px solid #ddd;padding:8px;">24h, 7d, 30m</td></tr>
+  <tr><td style="border:1px solid #ddd;padding:8px;">CORS_ORIGIN</td><td style="border:1px solid #ddd;padding:8px;">string</td><td style="border:1px solid #ddd;padding:8px;">URL valide</td><td style="border:1px solid #ddd;padding:8px;">http://localhost:3000</td></tr>
+</table>
+
+<h3>Schéma Zod</h3>
+<pre style="background: #f5f5f5; padding: 10px; border-radius: 4px;">
+const envSchema = z.object({
+  PORT: z.coerce.number().default(3001),
+  DATABASE_URL: z.string().url(),
+  JWT_SECRET: z.string().min(16, 'JWT_SECRET doit faire au moins 16 caractères'),
+  JWT_EXPIRES_IN: z.string().default('24h'),
+  CORS_ORIGIN: z.string().url(),
+  NODE_ENV: z.enum(['development', 'production', 'test']).default('development'),
+});
+
+export const env = envSchema.parse(process.env);
+</pre>
+
+<h3>Chargement du fichier .env</h3>
+<p>Le fichier <code>.env</code> est chargé automatiquement par <code>dotenv.config()</code> :</p>
+<pre style="background: #f5f5f5; padding: 10px; border-radius: 4px;">
+import dotenv from 'dotenv';
+dotenv.config();  // Charge .env dans process.env
+
+// Puis la validation Zod
+export const env = envSchema.parse(process.env);
+</pre>
+
+<h3>Comportement en cas d'erreur</h3>
+<p>Si la validation échoue, le processus s'arrête avec exit code 1 :</p>
+<pre style="background: #f5f5f5; padding: 10px; border-radius: 4px;">
+❌ Validation env failed: 
+  - JWT_SECRET: String must contain at least 16 character(s)
+  - DATABASE_URL: Invalid url
+
+Process exited with code 1
+</pre>
+
+<h3>Exemple .env</h3>
+<pre style="background: #1e1e1e; color: #d4d4d4; padding: 10px; border-radius: 4px;">
+# Serveur
+PORT=3001
+NODE_ENV=development
+
+# Base de données
+DATABASE_URL=postgres://postgres:motdepasse@localhost:5432/gestion_horaires
+
+# JWT
+JWT_SECRET=monsecretfortsuperlong_32caracteres_minimum
+JWT_EXPIRES_IN=24h
+
+# CORS
+CORS_ORIGIN=http://localhost:3000
+</pre>
+
+<h3>Utilisation dans le code</h3>
+<pre style="background: #f5f5f5; padding: 10px; border-radius: 4px;">
+import { env } from './env.js';
+
+// Démarrer le serveur sur le port configuré
+app.listen(env.PORT, () =&gt; {
+  console.log(`Serveur démarré sur le port ${env.PORT}`);
+});
+
+// Utiliser le secret JWT
+const token = jwt.sign(payload, env.JWT_SECRET, { 
+  expiresIn: env.JWT_EXPIRES_IN 
+});
+
+// Configurer CORS
+app.use(cors({ origin: env.CORS_ORIGIN }));
+</pre>
+
+<h3>Sécurité</h3>
+<ul>
+  <li>Le fichier <code>.env</code> ne doit JAMAIS être committé (gitignore)</li>
+  <li>Utiliser <code>.env.example</code> comme template sans valeurs sensibles</li>
+  <li>En production, utiliser des secrets managers (AWS Secrets, Vault, etc.)</li>
+  <li>JWT_SECRET doit être cryptographiquement aléatoire (pas un mot de dictionnaire)</li>
+</ul>
+</div>
+
+<p><a href="env_8ts_source.html">Aller au code source de ce fichier.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
+Variables</h2></td></tr>
+<tr class="memitem:a7915d01bec9411e95ebf62e18d424d06" id="r_a7915d01bec9411e95ebf62e18d424d06"><td class="memItemLeft"><a class="el" href="#a59be084da8908b7d77ff34b25cd84488">import</a> dotenv from&#160;</td><td class="memItemRight"><a class="el" href="#a7915d01bec9411e95ebf62e18d424d06">dotenv</a></td></tr>
+<tr class="memitem:a59be084da8908b7d77ff34b25cd84488" id="r_a59be084da8908b7d77ff34b25cd84488"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a59be084da8908b7d77ff34b25cd84488">import</a> { z } from 'zod'</td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Description détaillée</h2>
+<div class="textblock"><p>@description Validation et chargement des variables d'environnement avec Zod </p>
+<p>Ce fichier charge les variables d'environnement depuis le fichier .env et les valide avec un schéma Zod strict. Si une variable est manquante ou invalide, l'application s'arrête immédiatement avec un message d'erreur clair.</p>
+<p>Variables d'environnement requises :</p><ul>
+<li>PORT : Port d'écoute du serveur HTTP (par défaut 4000)</li>
+<li>CORS_ORIGIN : Origine autorisée pour CORS (par défaut <a href="http://localhost:3000">http://localhost:3000</a>)</li>
+<li>JWT_SECRET : Clé secrète pour signer les tokens JWT (minimum 16 caractères)</li>
+<li>JWT_EXPIRES_IN : Durée de validité des tokens JWT (par défaut 24h)</li>
+<li>DATABASE_URL : URL de connexion PostgreSQL (format: postgresql://user:password@host:port/database)</li>
+</ul>
+<p>Sécurité :</p><ul>
+<li>JWT_SECRET doit faire au moins 16 caractères</li>
+<li>DATABASE_URL est obligatoire et ne peut pas être vide</li>
+<li>Validation stricte avec Zod avant le démarrage de l'application</li>
+<li>Arrêt immédiat si une variable est invalide </li>
+</ul>
+
+<p class="definition">Définition dans le fichier <a class="el" href="env_8ts_source.html">env.ts</a>.</p>
+</div><a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Documentation des variables</h2>
+<a id="a7915d01bec9411e95ebf62e18d424d06" name="a7915d01bec9411e95ebf62e18d424d06"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7915d01bec9411e95ebf62e18d424d06">&#9670;&#160;</a></span>dotenv</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a59be084da8908b7d77ff34b25cd84488">import</a> dotenv from dotenv</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Définition à la ligne <a class="el" href="env_8ts_source.html#l00027">27</a> du fichier <a class="el" href="env_8ts_source.html">env.ts</a>.</p>
+
+</div>
+</div>
+<a id="a59be084da8908b7d77ff34b25cd84488" name="a59be084da8908b7d77ff34b25cd84488"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a59be084da8908b7d77ff34b25cd84488">&#9670;&#160;</a></span>import</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">import { z } from 'zod'</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Définition à la ligne <a class="el" href="env_8ts_source.html#l00028">28</a> du fichier <a class="el" href="env_8ts_source.html">env.ts</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="env_8ts.html">env.ts</a></li>
+    <li class="footer">Généré le <span class="timestamp"></span> pour Gestion Horaires - Backend API par <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.1 </li>
+  </ul>
+</div>
+</body>
+</html>

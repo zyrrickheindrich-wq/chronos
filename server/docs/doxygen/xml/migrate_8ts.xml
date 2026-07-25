@@ -1,0 +1,146 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.1" xml:lang="fr">
+  <compounddef id="migrate_8ts" kind="file" language="Javascript">
+    <compoundname>migrate.ts</compoundname>
+    <sectiondef kind="var">
+      <memberdef kind="variable" id="migrate_8ts_1a59be084da8908b7d77ff34b25cd84488" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>import</definition>
+        <argsstring></argsstring>
+        <name>import</name>
+        <initializer>{ readFile, readdir } from &apos;node:fs/promises&apos;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/migrate.ts" line="1" column="1" bodyfile="src/migrate.ts" bodystart="1" bodyend="1"/>
+      </memberdef>
+      <memberdef kind="variable" id="migrate_8ts_1ab5631d3231d65c55fe92cda9f97da385" prot="public" static="no" mutable="no">
+        <type><ref refid="migrate_8ts_1a59be084da8908b7d77ff34b25cd84488" kindref="member">import</ref> bcrypt from</type>
+        <definition>import bcrypt from bcryptjs</definition>
+        <argsstring></argsstring>
+        <name>bcryptjs</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/migrate.ts" line="4" column="20" bodyfile="src/migrate.ts" bodystart="4" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="migrate_8ts_1a294b73e8f446f5f1c4c017b92f6d23b6" prot="public" static="no" mutable="no">
+        <type><ref refid="db_8ts_1a92b303b76a3f942ea819498907d5e83c" kindref="member">const</ref></type>
+        <definition>const SAFE_MIGRATIONS</definition>
+        <argsstring></argsstring>
+        <name>SAFE_MIGRATIONS</name>
+        <initializer>                      = new Set([
+  &apos;001_init.sql&apos;,
+  &apos;003_add_created_by_column.sql&apos;,
+  &apos;005_professors_specialty_not_null.sql&apos;,
+])</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/migrate.ts" line="6" column="7" bodyfile="src/migrate.ts" bodystart="6" bodyend="-1"/>
+        <referencedby refid="migrate_8ts_1ae2fff4f28f6b88627b3ab78ca0d90558" compoundref="migrate_8ts" startline="12" endline="60">migrate</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="migrate_8ts_1ae2fff4f28f6b88627b3ab78ca0d90558" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>function async</type>
+        <definition>function async migrate</definition>
+        <argsstring>()</argsstring>
+        <name>migrate</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/migrate.ts" line="12" column="16" bodyfile="src/migrate.ts" bodystart="12" bodyend="60"/>
+        <references refid="migrate_8ts_1ae2fff4f28f6b88627b3ab78ca0d90558" compoundref="migrate_8ts" startline="12" endline="60">migrate</references>
+        <references refid="db_8ts_1a7a91d53315374ba3e2598eec34225352" compoundref="db_8ts" startline="86">pool</references>
+        <references refid="migrate_8ts_1a294b73e8f446f5f1c4c017b92f6d23b6" compoundref="migrate_8ts" startline="6">SAFE_MIGRATIONS</references>
+        <referencedby refid="migrate_8ts_1ae2fff4f28f6b88627b3ab78ca0d90558" compoundref="migrate_8ts" startline="12" endline="60">migrate</referencedby>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1" refid="migrate_8ts_1a59be084da8908b7d77ff34b25cd84488" refkind="member"><highlight class="keyword">import</highlight><highlight class="normal"><sp/>{<sp/>readFile,<sp/>readdir<sp/>}<sp/>from<sp/></highlight><highlight class="stringliteral">&apos;node:fs/promises&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>{<sp/>join<sp/>}<sp/>from<sp/></highlight><highlight class="stringliteral">&apos;node:path&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>{<sp/><ref refid="db_8ts_1a7a91d53315374ba3e2598eec34225352" kindref="member">pool</ref><sp/>}<sp/>from<sp/></highlight><highlight class="stringliteral">&apos;./db.js&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="4" refid="migrate_8ts_1ab5631d3231d65c55fe92cda9f97da385" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>bcrypt<sp/>from<sp/></highlight><highlight class="stringliteral">&apos;bcryptjs&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight></codeline>
+<codeline lineno="6" refid="migrate_8ts_1a294b73e8f446f5f1c4c017b92f6d23b6" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="migrate_8ts_1a294b73e8f446f5f1c4c017b92f6d23b6" kindref="member">SAFE_MIGRATIONS</ref><sp/>=<sp/></highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>Set([</highlight></codeline>
+<codeline lineno="7"><highlight class="normal"><sp/><sp/></highlight><highlight class="stringliteral">&apos;001_init.sql&apos;</highlight><highlight class="normal">,</highlight></codeline>
+<codeline lineno="8"><highlight class="normal"><sp/><sp/></highlight><highlight class="stringliteral">&apos;003_add_created_by_column.sql&apos;</highlight><highlight class="normal">,</highlight></codeline>
+<codeline lineno="9"><highlight class="normal"><sp/><sp/></highlight><highlight class="stringliteral">&apos;005_professors_specialty_not_null.sql&apos;</highlight><highlight class="normal">,</highlight></codeline>
+<codeline lineno="10"><highlight class="normal">]);</highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight></codeline>
+<codeline lineno="12" refid="migrate_8ts_1ae2fff4f28f6b88627b3ab78ca0d90558" refkind="member"><highlight class="normal">async<sp/></highlight><highlight class="keyword">function</highlight><highlight class="normal"><sp/><ref refid="migrate_8ts_1ae2fff4f28f6b88627b3ab78ca0d90558" kindref="member">migrate</ref>()<sp/>{</highlight></codeline>
+<codeline lineno="13"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>client<sp/>=<sp/>await<sp/><ref refid="db_8ts_1a7a91d53315374ba3e2598eec34225352" kindref="member">pool</ref>.connect();</highlight></codeline>
+<codeline lineno="14"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">try</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="15"><highlight class="normal"><sp/><sp/><sp/><sp/>await<sp/>client.query(</highlight></codeline>
+<codeline lineno="16"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>`create<sp/>table<sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>not<sp/>exists<sp/>schema_migrations<sp/>(</highlight></codeline>
+<codeline lineno="17"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>filename<sp/>text<sp/>primary<sp/>key,</highlight></codeline>
+<codeline lineno="18"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>applied_at<sp/>timestamptz<sp/>not<sp/></highlight><highlight class="keyword">null</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal"><sp/>now()</highlight></codeline>
+<codeline lineno="19"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/>)`</highlight></codeline>
+<codeline lineno="20"><highlight class="normal"><sp/><sp/><sp/><sp/>);</highlight></codeline>
+<codeline lineno="21"><highlight class="normal"></highlight></codeline>
+<codeline lineno="22"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>migrationsDir<sp/>=<sp/>join(process.cwd(),<sp/></highlight><highlight class="stringliteral">&apos;migrations&apos;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="23"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>files<sp/>=<sp/>(await<sp/>readdir(migrationsDir))</highlight></codeline>
+<codeline lineno="24"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>.filter((name)<sp/>=&gt;<sp/>name.toLowerCase().endsWith(</highlight><highlight class="stringliteral">&apos;.sql&apos;</highlight><highlight class="normal">))</highlight></codeline>
+<codeline lineno="25"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>.filter((name)<sp/>=&gt;<sp/><ref refid="migrate_8ts_1a294b73e8f446f5f1c4c017b92f6d23b6" kindref="member">SAFE_MIGRATIONS</ref>.has(name))</highlight></codeline>
+<codeline lineno="26"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>.sort((a,<sp/>b)<sp/>=&gt;<sp/>a.localeCompare(b));</highlight></codeline>
+<codeline lineno="27"><highlight class="normal"></highlight></codeline>
+<codeline lineno="28"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>filename<sp/>of<sp/>files)<sp/>{</highlight></codeline>
+<codeline lineno="29"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>alreadyApplied<sp/>=<sp/>await<sp/>client.query(</highlight></codeline>
+<codeline lineno="30"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="stringliteral">&apos;select<sp/>1<sp/>from<sp/>schema_migrations<sp/>where<sp/>filename<sp/>=<sp/>$1<sp/>limit<sp/>1&apos;</highlight><highlight class="normal">,</highlight></codeline>
+<codeline lineno="31"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>[filename]</highlight></codeline>
+<codeline lineno="32"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>);</highlight></codeline>
+<codeline lineno="33"><highlight class="normal"></highlight></codeline>
+<codeline lineno="34"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>((alreadyApplied.rowCount<sp/>??<sp/>0)<sp/>&gt;<sp/>0)<sp/>{</highlight></codeline>
+<codeline lineno="35"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">continue</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="36"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="37"><highlight class="normal"></highlight></codeline>
+<codeline lineno="38"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>file<sp/>=<sp/>join(migrationsDir,<sp/>filename);</highlight></codeline>
+<codeline lineno="39"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>sql<sp/>=<sp/>await<sp/>readFile(file,<sp/></highlight><highlight class="stringliteral">&apos;utf8&apos;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="40"><highlight class="normal"></highlight></codeline>
+<codeline lineno="41"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>await<sp/>client.query(</highlight><highlight class="stringliteral">&apos;BEGIN&apos;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="42"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">try</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="43"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>await<sp/>client.query(sql);</highlight></codeline>
+<codeline lineno="44"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>await<sp/>client.query(</highlight><highlight class="stringliteral">&apos;insert<sp/>into<sp/>schema_migrations<sp/>(filename)<sp/>values<sp/>($1)&apos;</highlight><highlight class="normal">,<sp/>[filename]);</highlight></codeline>
+<codeline lineno="45"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>await<sp/>client.query(</highlight><highlight class="stringliteral">&apos;COMMIT&apos;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="46"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>eslint-disable-next-line<sp/>no-console</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="47"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>console.log(`[<ref refid="migrate_8ts_1ae2fff4f28f6b88627b3ab78ca0d90558" kindref="member">migrate</ref>]<sp/>applied<sp/>${filename}`);</highlight></codeline>
+<codeline lineno="48"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">catch</highlight><highlight class="normal"><sp/>(err)<sp/>{</highlight></codeline>
+<codeline lineno="49"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>await<sp/>client.query(</highlight><highlight class="stringliteral">&apos;ROLLBACK&apos;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="50"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">throw</highlight><highlight class="normal"><sp/>err;</highlight></codeline>
+<codeline lineno="51"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="52"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="53"><highlight class="normal"></highlight></codeline>
+<codeline lineno="54"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>passwordHash<sp/>=<sp/>await<sp/>bcrypt.hash(</highlight><highlight class="stringliteral">&apos;password&apos;</highlight><highlight class="normal">,<sp/>10);</highlight></codeline>
+<codeline lineno="55"><highlight class="normal"><sp/><sp/><sp/><sp/>await<sp/>client.query(</highlight><highlight class="stringliteral">&apos;update<sp/>users<sp/>set<sp/>password_hash<sp/>=<sp/>$1<sp/>where<sp/>password_hash<sp/>=<sp/>$2&apos;</highlight><highlight class="normal">,<sp/>[passwordHash,<sp/></highlight><highlight class="stringliteral">&apos;TEMP&apos;</highlight><highlight class="normal">]);</highlight></codeline>
+<codeline lineno="56"><highlight class="normal"><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">finally</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="57"><highlight class="normal"><sp/><sp/><sp/><sp/>client.release();</highlight></codeline>
+<codeline lineno="58"><highlight class="normal"><sp/><sp/><sp/><sp/>await<sp/><ref refid="db_8ts_1a7a91d53315374ba3e2598eec34225352" kindref="member">pool</ref>.end();</highlight></codeline>
+<codeline lineno="59"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="60"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="61"><highlight class="normal"></highlight></codeline>
+<codeline lineno="62"><highlight class="normal"><ref refid="migrate_8ts_1ae2fff4f28f6b88627b3ab78ca0d90558" kindref="member">migrate</ref>().catch((e)<sp/>=&gt;<sp/>{</highlight></codeline>
+<codeline lineno="63"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>eslint-disable-next-line<sp/>no-console</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="64"><highlight class="normal"><sp/><sp/>console.error(e);</highlight></codeline>
+<codeline lineno="65"><highlight class="normal"><sp/><sp/>process.exit(1);</highlight></codeline>
+<codeline lineno="66"><highlight class="normal">});</highlight></codeline>
+    </programlisting>
+    <location file="src/migrate.ts"/>
+  </compounddef>
+</doxygen>

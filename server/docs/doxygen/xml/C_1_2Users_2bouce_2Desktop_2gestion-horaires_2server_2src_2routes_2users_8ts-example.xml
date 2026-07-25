@@ -1,0 +1,678 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.1" xml:lang="fr">
+  <compounddef id="C_1_2Users_2bouce_2Desktop_2gestion-horaires_2server_2src_2routes_2users_8ts-example" kind="example">
+    <compoundname>C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/users.ts</compoundname>
+    <briefdescription>
+<para>Convertit une valeur inconnue en entier. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>Convertit une valeur inconnue en entierUtilisée pour valider les paramètres d&apos;URL (ex: /users/:id) Retourne null si la conversion échoue pour faciliter la validation</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>{unknown}</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>v - Valeur à convertir (généralement req.params.id) </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>{number|null} Entier valide ou null si conversion impossible</para>
+</simplesect>
+toInt(&quot;123&quot;) // retourne 123 toInt(&quot;abc&quot;) // retourne null toInt(123) // retourne 123 <programlisting filename="C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/users.ts"><codeline><highlight class="comment">/**</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@file<sp/>users.ts</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@description<sp/>Routes<sp/>de<sp/>gestion<sp/>des<sp/>utilisateurs<sp/>-<sp/>CRUD<sp/>complet<sp/>avec<sp/>archivage<sp/>(soft<sp/>delete)</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Ce<sp/>module<sp/>gère<sp/>toutes<sp/>les<sp/>opérations<sp/>liées<sp/>aux<sp/>utilisateurs<sp/>du<sp/>système.</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Seuls<sp/>les<sp/>administrateurs<sp/>peuvent<sp/>accéder<sp/>à<sp/>ces<sp/>routes.</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Fonctionnalités<sp/>:</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>Liste<sp/>des<sp/>utilisateurs<sp/>(incluant<sp/>archivés)</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>Création<sp/>d&apos;utilisateur<sp/>avec<sp/>hashage<sp/>bcrypt</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>Modification<sp/>des<sp/>informations<sp/>utilisateur</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>Changement<sp/>de<sp/>mot<sp/>de<sp/>passe</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>Archivage<sp/>(soft<sp/>delete)<sp/>avec<sp/>traçabilité</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>Désarchivage</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Sécurité<sp/>:</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>Toutes<sp/>les<sp/>routes<sp/>nécessitent<sp/>authentification<sp/>JWT<sp/>(requireAuth)</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>Toutes<sp/>les<sp/>routes<sp/>nécessitent<sp/>le<sp/>rôle<sp/>&apos;admin&apos;<sp/>(requireRole)</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>Hashage<sp/>bcrypt<sp/>avec<sp/>salt<sp/>de<sp/>10<sp/>rounds</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>Protection<sp/>contre<sp/>l&apos;auto-archivage</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>Validation<sp/>stricte<sp/>avec<sp/>Zod</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Archivage<sp/>:</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>Soft<sp/>delete<sp/>:<sp/>is_archived<sp/>=<sp/>true</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>Traçabilité<sp/>:<sp/>archived_at<sp/>(timestamp),<sp/>archived_by<sp/>(user_id)</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>Les<sp/>utilisateurs<sp/>archivés<sp/>ne<sp/>peuvent<sp/>pas<sp/>se<sp/>connecter</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>Un<sp/>utilisateur<sp/>ne<sp/>peut<sp/>pas<sp/>s&apos;archiver<sp/>lui-même</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Endpoints<sp/>:</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>GET<sp/>/api/users<sp/>:<sp/>Liste<sp/>tous<sp/>les<sp/>utilisateurs</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>POST<sp/>/api/users<sp/>:<sp/>Crée<sp/>un<sp/>nouvel<sp/>utilisateur</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>PUT<sp/>/api/users/:id<sp/>:<sp/>Modifie<sp/>un<sp/>utilisateur</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>PATCH<sp/>/api/users/:id/password<sp/>:<sp/>Change<sp/>le<sp/>mot<sp/>de<sp/>passe</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>PATCH<sp/>/api/users/:id/archive<sp/>:<sp/>Archive<sp/>un<sp/>utilisateur</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>PATCH<sp/>/api/users/:id/unarchive<sp/>:<sp/>Désarchive<sp/>un<sp/>utilisateur</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@module<sp/>routes/users</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@requires<sp/>express</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@requires<sp/>bcryptjs</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@requires<sp/>zod</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@requires<sp/>../db</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@requires<sp/>../middleware/auth</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@requires<sp/>../middleware/rbac</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>{<sp/>Router<sp/>}<sp/>from<sp/></highlight><highlight class="stringliteral">&apos;express&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>bcrypt<sp/>from<sp/></highlight><highlight class="stringliteral">&apos;bcryptjs&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>{<sp/>z<sp/>}<sp/>from<sp/></highlight><highlight class="stringliteral">&apos;zod&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>{<sp/><ref refid="db_8ts_1a7a91d53315374ba3e2598eec34225352" kindref="member">pool</ref><sp/>}<sp/>from<sp/></highlight><highlight class="stringliteral">&apos;../db.js&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>{<sp/><ref refid="middleware_2auth_8ts_1a11b90aff58d1271277cc8e979cafe62b" kindref="member">requireAuth</ref><sp/>}<sp/>from<sp/></highlight><highlight class="stringliteral">&apos;../middleware/auth.js&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>{<sp/><ref refid="rbac_8ts_1af339746d649c69549c0799c24da36f2f" kindref="member">requireRole</ref><sp/>}<sp/>from<sp/></highlight><highlight class="stringliteral">&apos;../middleware/rbac.js&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline><highlight class="comment">/**</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Router<sp/>Express<sp/>pour<sp/>les<sp/>routes<sp/>utilisateurs</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Toutes<sp/>les<sp/>routes<sp/>nécessitent<sp/>authentification<sp/>et<sp/>rôle<sp/>admin</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@type<sp/>{express.Router}</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal">export<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="users_8ts_1a1b0835ec08c6359b82f3211d5d716ae8" kindref="member">usersRouter</ref><sp/>=<sp/>Router();</highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline><highlight class="comment">/**</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Convertit<sp/>une<sp/>valeur<sp/>inconnue<sp/>en<sp/>entier</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Utilisée<sp/>pour<sp/>valider<sp/>les<sp/>paramètres<sp/>d&apos;URL<sp/>(ex:<sp/>/users/:id)</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Retourne<sp/>null<sp/>si<sp/>la<sp/>conversion<sp/>échoue<sp/>pour<sp/>faciliter<sp/>la<sp/>validation</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@param<sp/>{unknown}<sp/>v<sp/>-<sp/>Valeur<sp/>à<sp/>convertir<sp/>(généralement<sp/>req.params.id)</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@returns<sp/>{number|null}<sp/>Entier<sp/>valide<sp/>ou<sp/>null<sp/>si<sp/>conversion<sp/>impossible</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@example</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>toInt(&quot;123&quot;)<sp/>//<sp/>retourne<sp/>123</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>toInt(&quot;abc&quot;)<sp/>//<sp/>retourne<sp/>null</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>toInt(123)<sp/>//<sp/>retourne<sp/>123</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="keyword">function</highlight><highlight class="normal"><sp/><ref refid="assignments_8ts_1ae73c0e8a9f8dc21e25ab1af25aedccbc" kindref="member">toInt</ref>(v:<sp/>unknown)<sp/>{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>n<sp/>=<sp/>typeof<sp/>v<sp/>===<sp/></highlight><highlight class="stringliteral">&apos;string&apos;</highlight><highlight class="normal"><sp/>?<sp/>Number(v)<sp/>:<sp/>(v<sp/>as<sp/>number);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>Number.isInteger(n)<sp/>?<sp/>n<sp/>:<sp/></highlight><highlight class="keyword">null</highlight><highlight class="normal">;</highlight></codeline>
+<codeline><highlight class="normal">}</highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline><highlight class="comment">/**</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Route<sp/>GET<sp/>/api/users<sp/>-<sp/>Récupère<sp/>la<sp/>liste<sp/>de<sp/>tous<sp/>les<sp/>utilisateurs</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Retourne<sp/>tous<sp/>les<sp/>utilisateurs<sp/>du<sp/>système,<sp/>incluant<sp/>les<sp/>utilisateurs<sp/>archivés.</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Les<sp/>utilisateurs<sp/>sont<sp/>triés<sp/>par<sp/>date<sp/>de<sp/>création<sp/>décroissante<sp/>(plus<sp/>récents<sp/>en<sp/>premier).</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Sécurité<sp/>:</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>Nécessite<sp/>authentification<sp/>JWT<sp/>(requireAuth)</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>Nécessite<sp/>rôle<sp/>&apos;admin&apos;<sp/>(requireRole)</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Champs<sp/>retournés<sp/>:</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>id<sp/>:<sp/>Identifiant<sp/>unique</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>email<sp/>:<sp/>Adresse<sp/>email</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>role<sp/>:<sp/>Rôle<sp/>(admin<sp/>ou<sp/>ra)</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>first_name<sp/>:<sp/>Prénom</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>last_name<sp/>:<sp/>Nom</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>created_at<sp/>:<sp/>Date<sp/>de<sp/>création</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>is_archived<sp/>:<sp/>Statut<sp/>d&apos;archivage<sp/>(boolean)</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>archived_at<sp/>:<sp/>Date<sp/>d&apos;archivage<sp/>(null<sp/>si<sp/>non<sp/>archivé)</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>archived_by<sp/>:<sp/>ID<sp/>de<sp/>l&apos;utilisateur<sp/>qui<sp/>a<sp/>archivé<sp/>(null<sp/>si<sp/>non<sp/>archivé)</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@route<sp/>GET<sp/>/api/users</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@access<sp/>Admin<sp/>uniquement</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@returns<sp/>{Array&lt;Object&gt;}<sp/>200<sp/>-<sp/>Liste<sp/>des<sp/>utilisateurs</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@returns<sp/>{Object}<sp/>500<sp/>-<sp/>Erreur<sp/>serveur</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><ref refid="users_8ts_1a1b0835ec08c6359b82f3211d5d716ae8" kindref="member">usersRouter</ref>.get(</highlight><highlight class="charliteral">&apos;/&apos;</highlight><highlight class="normal">,<sp/><ref refid="middleware_2auth_8ts_1a11b90aff58d1271277cc8e979cafe62b" kindref="member">requireAuth</ref>,<sp/><ref refid="rbac_8ts_1af339746d649c69549c0799c24da36f2f" kindref="member">requireRole</ref>([</highlight><highlight class="stringliteral">&apos;admin&apos;</highlight><highlight class="normal">]),<sp/>async<sp/>(_req,<sp/>res)<sp/>=&gt;<sp/>{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">try</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>r<sp/>=<sp/>await<sp/><ref refid="db_8ts_1a7a91d53315374ba3e2598eec34225352" kindref="member">pool</ref>.query(</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>`select<sp/></highlight><highlight class="keywordtype">id</highlight><highlight class="normal">,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="swagger_8ts_1ae7737c7c1ae8d6242f6cebcbb2919fae" kindref="member">email</ref>,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>role,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>first_name,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>last_name,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>created_at,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>is_archived,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>archived_at,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>archived_by</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/>from<sp/>users</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/>order<sp/>by<sp/>created_at<sp/>desc`</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/>);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.json(r.rows);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">catch</highlight><highlight class="normal"><sp/>(err:<sp/>any)<sp/>{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/>console.error(err);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.status(500).json({<sp/>message:<sp/></highlight><highlight class="stringliteral">&apos;Erreur<sp/>serveur.&apos;</highlight><highlight class="normal"><sp/>});</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline><highlight class="normal">});</highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline><highlight class="comment">/**</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Schéma<sp/>de<sp/>validation<sp/>Zod<sp/>pour<sp/>la<sp/>création<sp/>d&apos;utilisateur</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Contraintes<sp/>:</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>email<sp/>:<sp/>Format<sp/>email<sp/>valide<sp/>(validation<sp/>Zod)</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>password<sp/>:<sp/>Minimum<sp/>6<sp/>caractères</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>firstName<sp/>:<sp/>1<sp/>à<sp/>50<sp/>caractères</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>lastName<sp/>:<sp/>1<sp/>à<sp/>50<sp/>caractères</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>role<sp/>:<sp/>Doit<sp/>être<sp/>&apos;admin&apos;<sp/>ou<sp/>&apos;ra&apos;</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@type<sp/>{z.ZodObject}</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="users_8ts_1a95eb974f08c01953f09da11d1f3a228a" kindref="member">CreateUserSchema</ref><sp/>=<sp/>z.object({</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="swagger_8ts_1ae7737c7c1ae8d6242f6cebcbb2919fae" kindref="member">email</ref>:<sp/>z.string().email(),</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>password:<sp/>z.string().min(6),</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>firstName:<sp/>z.string().min(1).max(50),</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>lastName:<sp/>z.string().min(1).max(50),</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>role:<sp/>z.enum([</highlight><highlight class="stringliteral">&apos;admin&apos;</highlight><highlight class="normal">,<sp/></highlight><highlight class="stringliteral">&apos;ra&apos;</highlight><highlight class="normal">]),</highlight></codeline>
+<codeline><highlight class="normal">});</highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline><highlight class="comment">/**</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Route<sp/>POST<sp/>/api/users<sp/>-<sp/>Crée<sp/>un<sp/>nouvel<sp/>utilisateur</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Crée<sp/>un<sp/>utilisateur<sp/>avec<sp/>hashage<sp/>sécurisé<sp/>du<sp/>mot<sp/>de<sp/>passe<sp/>(bcrypt,<sp/>10<sp/>rounds).</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>L&apos;email<sp/>doit<sp/>être<sp/>unique<sp/>dans<sp/>le<sp/>système.</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Sécurité<sp/>:</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>Nécessite<sp/>authentification<sp/>JWT<sp/>(requireAuth)</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>Nécessite<sp/>rôle<sp/>&apos;admin&apos;<sp/>(requireRole)</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>Hashage<sp/>bcrypt<sp/>avec<sp/>salt<sp/>de<sp/>10<sp/>rounds</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>Validation<sp/>stricte<sp/>du<sp/>payload<sp/>avec<sp/>Zod</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>Trimming<sp/>des<sp/>champs<sp/>texte<sp/>pour<sp/>éviter<sp/>les<sp/>espaces<sp/>parasites</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Flux<sp/>:</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>1.<sp/>Validation<sp/>du<sp/>payload<sp/>avec<sp/>CreateUserSchema</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>2.<sp/>Hashage<sp/>du<sp/>mot<sp/>de<sp/>passe<sp/>avec<sp/>bcrypt</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>3.<sp/>Insertion<sp/>en<sp/>base<sp/>de<sp/>données</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>4.<sp/>Retour<sp/>de<sp/>l&apos;utilisateur<sp/>créé<sp/>(sans<sp/>le<sp/>hash<sp/>du<sp/>mot<sp/>de<sp/>passe)</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Body<sp/>attendu<sp/>:</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>```json</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>{</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/><sp/><sp/>&quot;email&quot;:<sp/>&quot;user@example.com&quot;,</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/><sp/><sp/>&quot;password&quot;:<sp/>&quot;motdepasse123&quot;,</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/><sp/><sp/>&quot;firstName&quot;:<sp/>&quot;Jean&quot;,</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/><sp/><sp/>&quot;lastName&quot;:<sp/>&quot;Dupont&quot;,</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/><sp/><sp/>&quot;role&quot;:<sp/>&quot;admin&quot;<sp/>|<sp/>&quot;ra&quot;</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>}</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>```</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@route<sp/>POST<sp/>/api/users</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@access<sp/>Admin<sp/>uniquement</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@param<sp/>{Object}<sp/>req.body<sp/>-<sp/>Données<sp/>de<sp/>l&apos;utilisateur<sp/>à<sp/>créer</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@returns<sp/>{Object}<sp/>201<sp/>-<sp/>Utilisateur<sp/>créé</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@returns<sp/>{Object}<sp/>400<sp/>-<sp/>Payload<sp/>invalide</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@returns<sp/>{Object}<sp/>409<sp/>-<sp/>Email<sp/>déjà<sp/>utilisé<sp/>(contrainte<sp/>unique)</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@returns<sp/>{Object}<sp/>500<sp/>-<sp/>Erreur<sp/>serveur</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><ref refid="users_8ts_1a1b0835ec08c6359b82f3211d5d716ae8" kindref="member">usersRouter</ref>.post(</highlight><highlight class="charliteral">&apos;/&apos;</highlight><highlight class="normal">,<sp/><ref refid="middleware_2auth_8ts_1a11b90aff58d1271277cc8e979cafe62b" kindref="member">requireAuth</ref>,<sp/><ref refid="rbac_8ts_1af339746d649c69549c0799c24da36f2f" kindref="member">requireRole</ref>([</highlight><highlight class="stringliteral">&apos;admin&apos;</highlight><highlight class="normal">]),<sp/>async<sp/>(req,<sp/>res)<sp/>=&gt;<sp/>{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>═══════════════════════════════════════════════════════════════════════════</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>ÉTAPE<sp/>1<sp/>:<sp/>VALIDATION<sp/>DU<sp/>PAYLOAD<sp/>AVEC<sp/>ZOD</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>═══════════════════════════════════════════════════════════════════════════</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/></highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>safeParse()<sp/>valide<sp/>le<sp/>corps<sp/>de<sp/>la<sp/>requête<sp/>(req.body)<sp/>contre<sp/>le<sp/>schéma<sp/>CreateUserSchema</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>Contrairement<sp/>à<sp/>parse(),<sp/>safeParse()<sp/>ne<sp/>lève<sp/>pas<sp/>d&apos;exception<sp/>en<sp/>cas<sp/>d&apos;erreur</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/></highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>Retour<sp/>de<sp/>safeParse()<sp/>:</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>-<sp/>success:<sp/>true<sp/><sp/>→<sp/>parsed.data<sp/>contient<sp/>les<sp/>données<sp/>validées<sp/>et<sp/>typées</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>-<sp/>success:<sp/>false<sp/>→<sp/>parsed.error<sp/>contient<sp/>les<sp/>détails<sp/>des<sp/>erreurs<sp/>de<sp/>validation</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/></highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>Avantages<sp/>de<sp/>safeParse()<sp/>:</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>-<sp/>Pas<sp/>d&apos;exception<sp/>à<sp/>gérer<sp/>(pas<sp/>de<sp/>try/catch<sp/>nécessaire)</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>-<sp/>Permet<sp/>un<sp/>contrôle<sp/>fin<sp/>de<sp/>la<sp/>réponse<sp/>d&apos;erreur</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>-<sp/>Type-safe<sp/>:<sp/>TypeScript<sp/>connaît<sp/>le<sp/>type<sp/>de<sp/>parsed.data</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>parsed<sp/>=<sp/><ref refid="users_8ts_1a95eb974f08c01953f09da11d1f3a228a" kindref="member">CreateUserSchema</ref>.safeParse(req.body);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>Si<sp/>la<sp/>validation<sp/>échoue,<sp/>retourner<sp/>immédiatement<sp/>une<sp/>erreur<sp/>400<sp/>Bad<sp/>Request</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>Le<sp/>message<sp/>générique<sp/>&quot;Payload<sp/>invalide&quot;<sp/>ne<sp/>révèle<sp/>pas<sp/>les<sp/>détails<sp/>de<sp/>validation</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>pour<sp/>des<sp/>raisons<sp/>de<sp/>sécurité<sp/>(ne<sp/>pas<sp/>donner<sp/>d&apos;indices<sp/>aux<sp/>attaquants)</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!parsed.success)<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.status(400).json({<sp/>message:<sp/></highlight><highlight class="stringliteral">&apos;Payload<sp/>invalide.&apos;</highlight><highlight class="normal"><sp/>});</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>═══════════════════════════════════════════════════════════════════════════</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>ÉTAPE<sp/>2<sp/>:<sp/>EXTRACTION<sp/>DES<sp/>DONNÉES<sp/>VALIDÉES</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>═══════════════════════════════════════════════════════════════════════════</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/></highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>Destructuration<sp/>des<sp/>données<sp/>validées<sp/>depuis<sp/>parsed.data</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>À<sp/>ce<sp/>stade,<sp/>TypeScript<sp/>garantit<sp/>que<sp/>:</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>-<sp/>email<sp/>est<sp/>un<sp/>string<sp/>au<sp/>format<sp/>email<sp/>valide</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>-<sp/>password<sp/>est<sp/>un<sp/>string<sp/>d&apos;au<sp/>moins<sp/>6<sp/>caractères</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>-<sp/>firstName<sp/>est<sp/>un<sp/>string<sp/>de<sp/>1<sp/>à<sp/>50<sp/>caractères</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>-<sp/>lastName<sp/>est<sp/>un<sp/>string<sp/>de<sp/>1<sp/>à<sp/>50<sp/>caractères</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>-<sp/>role<sp/>est<sp/>exactement<sp/>&apos;admin&apos;<sp/>ou<sp/>&apos;ra&apos;<sp/>(type<sp/>literal)</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>{<sp/><ref refid="swagger_8ts_1ae7737c7c1ae8d6242f6cebcbb2919fae" kindref="member">email</ref>,<sp/>password,<sp/>firstName,<sp/>lastName,<sp/>role<sp/>}<sp/>=<sp/>parsed.data;</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">try</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>═══════════════════════════════════════════════════════════════════════════</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>ÉTAPE<sp/>3<sp/>:<sp/>HASHAGE<sp/>SÉCURISÉ<sp/>DU<sp/>MOT<sp/>DE<sp/>PASSE<sp/>AVEC<sp/>BCRYPT</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>═══════════════════════════════════════════════════════════════════════════</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/></highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>bcrypt.hash()<sp/>effectue<sp/>les<sp/>opérations<sp/>suivantes<sp/>:</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>1.<sp/>Génération<sp/>d&apos;un<sp/>salt<sp/>aléatoire<sp/>unique<sp/>(10<sp/>rounds<sp/>=<sp/>2^10<sp/>=<sp/>1024<sp/>itérations)</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>2.<sp/>Combinaison<sp/>du<sp/>salt<sp/>avec<sp/>le<sp/>mot<sp/>de<sp/>passe<sp/>en<sp/>clair</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>3.<sp/>Application<sp/>de<sp/>l&apos;algorithme<sp/>de<sp/>hashage<sp/>bcrypt</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>4.<sp/>Retour<sp/>du<sp/>hash<sp/>complet<sp/>incluant<sp/>le<sp/>salt<sp/>(format<sp/>:<sp/>$2b$10$...)</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/></highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Pourquoi<sp/>bcrypt<sp/>?</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>-<sp/>Résistant<sp/>aux<sp/>attaques<sp/>par<sp/>force<sp/>brute<sp/>(intentionnellement<sp/>lent)</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>-<sp/>Salt<sp/>unique<sp/>par<sp/>mot<sp/>de<sp/>passe<sp/>(protection<sp/>contre<sp/>les<sp/>rainbow<sp/>tables)</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>-<sp/>Coût<sp/>ajustable<sp/>(10<sp/>rounds<sp/>=<sp/>bon<sp/>compromis<sp/>sécurité/performance)</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>-<sp/>Standard<sp/>de<sp/>l&apos;industrie<sp/>pour<sp/>le<sp/>hashage<sp/>de<sp/>mots<sp/>de<sp/>passe</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/></highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Le<sp/>hash<sp/>résultant<sp/>fait<sp/>environ<sp/>60<sp/>caractères<sp/>et<sp/>contient<sp/>:</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>-<sp/>L&apos;algorithme<sp/>utilisé<sp/>($2b$)</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>-<sp/>Le<sp/>nombre<sp/>de<sp/>rounds<sp/>($10$)</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>-<sp/>Le<sp/>salt<sp/>(22<sp/>caractères)</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>-<sp/>Le<sp/>hash<sp/>du<sp/>mot<sp/>de<sp/>passe<sp/>(31<sp/>caractères)</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/></highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Exemple<sp/>de<sp/>hash<sp/>:<sp/>$2b$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>passwordHash<sp/>=<sp/>await<sp/>bcrypt.hash(password,<sp/>10);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>═══════════════════════════════════════════════════════════════════════════</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>ÉTAPE<sp/>4<sp/>:<sp/>INSERTION<sp/>EN<sp/>BASE<sp/>DE<sp/>DONNÉES<sp/>POSTGRESQL</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>═══════════════════════════════════════════════════════════════════════════</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/></highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Requête<sp/>SQL<sp/>INSERT<sp/>avec<sp/>RETURNING<sp/>pour<sp/>récupérer<sp/>l&apos;utilisateur<sp/>créé</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/></highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Paramètres<sp/>positionnels<sp/>($1,<sp/>$2,<sp/>etc.)<sp/>:</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>-<sp/>Prévient<sp/>les<sp/>injections<sp/>SQL<sp/>(paramètres<sp/>échappés<sp/>automatiquement)</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>-<sp/>Permet<sp/>la<sp/>réutilisation<sp/>du<sp/>plan<sp/>d&apos;exécution<sp/>par<sp/>PostgreSQL</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>-<sp/>Améliore<sp/>les<sp/>performances<sp/>pour<sp/>les<sp/>requêtes<sp/>répétées</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/></highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Clause<sp/>RETURNING<sp/>:</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>-<sp/>Retourne<sp/>les<sp/>données<sp/>de<sp/>la<sp/>ligne<sp/>insérée<sp/>en<sp/>une<sp/>seule<sp/>requête</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>-<sp/>Évite<sp/>un<sp/>SELECT<sp/>supplémentaire<sp/>après<sp/>l&apos;INSERT</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>-<sp/>Garantit<sp/>la<sp/>cohérence<sp/>(retourne<sp/>exactement<sp/>ce<sp/>qui<sp/>a<sp/>été<sp/>inséré)</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>-<sp/>Inclut<sp/>les<sp/>valeurs<sp/>par<sp/>défaut<sp/>(created_at,<sp/>is_archived,<sp/>etc.)</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/></highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Colonnes<sp/>retournées<sp/>:</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>-<sp/>id<sp/>:<sp/>Généré<sp/>automatiquement<sp/>par<sp/>la<sp/>séquence<sp/>PostgreSQL<sp/>(SERIAL)</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>-<sp/>email,<sp/>role,<sp/>first_name,<sp/>last_name<sp/>:<sp/>Valeurs<sp/>insérées</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>-<sp/>created_at<sp/>:<sp/>Timestamp<sp/>généré<sp/>par<sp/>DEFAULT<sp/>now()</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>-<sp/>is_archived<sp/>:<sp/>Valeur<sp/>par<sp/>défaut<sp/>false</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>-<sp/>archived_at<sp/>:<sp/>Valeur<sp/>par<sp/>défaut<sp/>null</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>-<sp/>archived_by<sp/>:<sp/>Valeur<sp/>par<sp/>défaut<sp/>null</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/></highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Note<sp/>:<sp/>password_hash<sp/>n&apos;est<sp/>PAS<sp/>retourné<sp/>pour<sp/>des<sp/>raisons<sp/>de<sp/>sécurité</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>insert<sp/>=<sp/>await<sp/><ref refid="db_8ts_1a7a91d53315374ba3e2598eec34225352" kindref="member">pool</ref>.query(</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>`insert<sp/>into<sp/>users<sp/>(<ref refid="swagger_8ts_1ae7737c7c1ae8d6242f6cebcbb2919fae" kindref="member">email</ref>,<sp/>password_hash,<sp/>first_name,<sp/>last_name,<sp/>role)</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/>values<sp/>($1,<sp/>$2,<sp/>$3,<sp/>$4,<sp/>$5)</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/>returning<sp/></highlight><highlight class="keywordtype">id</highlight><highlight class="normal">,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="swagger_8ts_1ae7737c7c1ae8d6242f6cebcbb2919fae" kindref="member">email</ref>,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>role,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>first_name,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>last_name,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>created_at,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>is_archived,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>archived_at,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>archived_by`,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>[</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="swagger_8ts_1ae7737c7c1ae8d6242f6cebcbb2919fae" kindref="member">email</ref>.trim(),<sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>$1<sp/>:<sp/>Email<sp/>nettoyé<sp/>(suppression<sp/>espaces<sp/>début/fin)</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>passwordHash,<sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>$2<sp/>:<sp/>Hash<sp/>bcrypt<sp/>du<sp/>mot<sp/>de<sp/>passe<sp/>(jamais<sp/>le<sp/>mot<sp/>de<sp/>passe<sp/>en<sp/>clair)</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>firstName.trim(),<sp/><sp/></highlight><highlight class="comment">//<sp/>$3<sp/>:<sp/>Prénom<sp/>nettoyé</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>lastName.trim(),<sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>$4<sp/>:<sp/>Nom<sp/>nettoyé</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>role<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>$5<sp/>:<sp/>Rôle<sp/>validé<sp/>(&apos;admin&apos;<sp/>ou<sp/>&apos;ra&apos;)</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>]</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/>);</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>═══════════════════════════════════════════════════════════════════════════</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>ÉTAPE<sp/>5<sp/>:<sp/>RETOUR<sp/>DE<sp/>LA<sp/>RÉPONSE<sp/>DE<sp/>SUCCÈS</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>═══════════════════════════════════════════════════════════════════════════</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/></highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Status<sp/>HTTP<sp/>201<sp/>Created<sp/>:</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>-<sp/>Indique<sp/>qu&apos;une<sp/>nouvelle<sp/>ressource<sp/>a<sp/>été<sp/>créée<sp/>avec<sp/>succès</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>-<sp/>Différent<sp/>de<sp/>200<sp/>OK<sp/>qui<sp/>indique<sp/>une<sp/>opération<sp/>réussie<sp/>sans<sp/>création</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/></highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>insert.rows[0]<sp/>contient<sp/>l&apos;utilisateur<sp/>créé<sp/>avec<sp/>toutes<sp/>ses<sp/>propriétés</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Le<sp/>password_hash<sp/>n&apos;est<sp/>pas<sp/>inclus<sp/>dans<sp/>la<sp/>réponse<sp/>(sécurité)</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.status(201).json(insert.rows[0]);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">catch</highlight><highlight class="normal"><sp/>(err:<sp/>any)<sp/>{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>═══════════════════════════════════════════════════════════════════════════</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>GESTION<sp/>DES<sp/>ERREURS<sp/>POSTGRESQL</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>═══════════════════════════════════════════════════════════════════════════</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Code<sp/>PostgreSQL<sp/>23505<sp/>:<sp/>Violation<sp/>de<sp/>contrainte<sp/>UNIQUE</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Se<sp/>produit<sp/>si<sp/>l&apos;email<sp/>existe<sp/>déjà<sp/>dans<sp/>la<sp/>table<sp/>users</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/></highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Contrainte<sp/>définie<sp/>dans<sp/>le<sp/>schéma<sp/>:</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>CREATE<sp/>UNIQUE<sp/>INDEX<sp/>users_email_key<sp/>ON<sp/>users(email);</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/></highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Pourquoi<sp/>vérifier<sp/>le<sp/>code<sp/>d&apos;erreur<sp/>?</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>-<sp/>Permet<sp/>de<sp/>retourner<sp/>un<sp/>message<sp/>d&apos;erreur<sp/>spécifique<sp/>et<sp/>utile</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>-<sp/>Évite<sp/>de<sp/>révéler<sp/>la<sp/>structure<sp/>de<sp/>la<sp/>base<sp/>de<sp/>données</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>-<sp/>Améliore<sp/>l&apos;expérience<sp/>utilisateur<sp/>(message<sp/>clair)</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(err?.code<sp/>===<sp/></highlight><highlight class="stringliteral">&apos;23505&apos;</highlight><highlight class="normal">)<sp/>{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.status(409).json({<sp/>message:<sp/></highlight><highlight class="stringliteral">&apos;Email<sp/>déjà<sp/>utilisé.&apos;</highlight><highlight class="normal"><sp/>});</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Pour<sp/>toute<sp/>autre<sp/>erreur<sp/>:</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>-<sp/>Log<sp/>l&apos;erreur<sp/>complète<sp/>dans<sp/>la<sp/>console<sp/>(pour<sp/>le<sp/>débogage)</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>-<sp/>Retourne<sp/>un<sp/>message<sp/>générique<sp/>au<sp/>client<sp/>(sécurité)</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>-<sp/>Status<sp/>500<sp/>Internal<sp/>Server<sp/>Error</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/>console.error(err);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.status(500).json({<sp/>message:<sp/></highlight><highlight class="stringliteral">&apos;Erreur<sp/>serveur.&apos;</highlight><highlight class="normal"><sp/>});</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline><highlight class="normal">});</highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline><highlight class="comment">/**</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Schéma<sp/>de<sp/>validation<sp/>Zod<sp/>pour<sp/>la<sp/>modification<sp/>d&apos;utilisateur</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Contraintes<sp/>:</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>email<sp/>:<sp/>Format<sp/>email<sp/>valide</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>firstName<sp/>:<sp/>1<sp/>à<sp/>50<sp/>caractères</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>lastName<sp/>:<sp/>1<sp/>à<sp/>50<sp/>caractères</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>role<sp/>:<sp/>Doit<sp/>être<sp/>&apos;admin&apos;<sp/>ou<sp/>&apos;ra&apos;</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Note<sp/>:<sp/>Le<sp/>mot<sp/>de<sp/>passe<sp/>n&apos;est<sp/>pas<sp/>modifiable<sp/>via<sp/>cette<sp/>route<sp/>(voir<sp/>PATCH<sp/>/password)</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@type<sp/>{z.ZodObject}</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="users_8ts_1a3cf7d07e1698f23ca4b9ae0b0c5a64cf" kindref="member">UpdateUserSchema</ref><sp/>=<sp/>z.object({</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="swagger_8ts_1ae7737c7c1ae8d6242f6cebcbb2919fae" kindref="member">email</ref>:<sp/>z.string().email(),</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>firstName:<sp/>z.string().min(1).max(50),</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>lastName:<sp/>z.string().min(1).max(50),</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>role:<sp/>z.enum([</highlight><highlight class="stringliteral">&apos;admin&apos;</highlight><highlight class="normal">,<sp/></highlight><highlight class="stringliteral">&apos;ra&apos;</highlight><highlight class="normal">]),</highlight></codeline>
+<codeline><highlight class="normal">});</highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline><highlight class="comment">/**</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Route<sp/>PUT<sp/>/api/users/:id<sp/>-<sp/>Modifie<sp/>un<sp/>utilisateur<sp/>existant</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Met<sp/>à<sp/>jour<sp/>les<sp/>informations<sp/>d&apos;un<sp/>utilisateur<sp/>(email,<sp/>nom,<sp/>prénom,<sp/>rôle).</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Le<sp/>mot<sp/>de<sp/>passe<sp/>n&apos;est<sp/>pas<sp/>modifiable<sp/>via<sp/>cette<sp/>route<sp/>(voir<sp/>PATCH<sp/>/password).</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Seuls<sp/>les<sp/>utilisateurs<sp/>non<sp/>archivés<sp/>peuvent<sp/>être<sp/>modifiés.</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Sécurité<sp/>:</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>Nécessite<sp/>authentification<sp/>JWT<sp/>(requireAuth)</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>Nécessite<sp/>rôle<sp/>&apos;admin&apos;<sp/>(requireRole)</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>Validation<sp/>stricte<sp/>du<sp/>payload<sp/>avec<sp/>Zod</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>Trimming<sp/>des<sp/>champs<sp/>texte</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Flux<sp/>:</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>1.<sp/>Validation<sp/>de<sp/>l&apos;ID<sp/>(doit<sp/>être<sp/>un<sp/>entier)</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>2.<sp/>Validation<sp/>du<sp/>payload<sp/>avec<sp/>UpdateUserSchema</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>3.<sp/>Mise<sp/>à<sp/>jour<sp/>en<sp/>base<sp/>de<sp/>données<sp/>(uniquement<sp/>si<sp/>is_archived<sp/>=<sp/>false)</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>4.<sp/>Retour<sp/>de<sp/>l&apos;utilisateur<sp/>modifié</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Body<sp/>attendu<sp/>:</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>```json</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>{</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/><sp/><sp/>&quot;email&quot;:<sp/>&quot;newemail@example.com&quot;,</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/><sp/><sp/>&quot;firstName&quot;:<sp/>&quot;Jean&quot;,</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/><sp/><sp/>&quot;lastName&quot;:<sp/>&quot;Dupont&quot;,</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/><sp/><sp/>&quot;role&quot;:<sp/>&quot;admin&quot;<sp/>|<sp/>&quot;ra&quot;</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>}</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>```</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@route<sp/>PUT<sp/>/api/users/:id</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@access<sp/>Admin<sp/>uniquement</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@param<sp/>{number}<sp/>req.params.id<sp/>-<sp/>ID<sp/>de<sp/>l&apos;utilisateur<sp/>à<sp/>modifier</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@param<sp/>{Object}<sp/>req.body<sp/>-<sp/>Nouvelles<sp/>données<sp/>de<sp/>l&apos;utilisateur</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@returns<sp/>{Object}<sp/>200<sp/>-<sp/>Utilisateur<sp/>modifié</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@returns<sp/>{Object}<sp/>400<sp/>-<sp/>ID<sp/>ou<sp/>payload<sp/>invalide</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@returns<sp/>{Object}<sp/>404<sp/>-<sp/>Utilisateur<sp/>introuvable<sp/>ou<sp/>archivé</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@returns<sp/>{Object}<sp/>409<sp/>-<sp/>Email<sp/>déjà<sp/>utilisé</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@returns<sp/>{Object}<sp/>500<sp/>-<sp/>Erreur<sp/>serveur</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><ref refid="users_8ts_1a1b0835ec08c6359b82f3211d5d716ae8" kindref="member">usersRouter</ref>.put(</highlight><highlight class="stringliteral">&apos;/:id&apos;</highlight><highlight class="normal">,<sp/><ref refid="middleware_2auth_8ts_1a11b90aff58d1271277cc8e979cafe62b" kindref="member">requireAuth</ref>,<sp/><ref refid="rbac_8ts_1af339746d649c69549c0799c24da36f2f" kindref="member">requireRole</ref>([</highlight><highlight class="stringliteral">&apos;admin&apos;</highlight><highlight class="normal">]),<sp/>async<sp/>(req,<sp/>res)<sp/>=&gt;<sp/>{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">id</highlight><highlight class="normal"><sp/>=<sp/><ref refid="assignments_8ts_1ae73c0e8a9f8dc21e25ab1af25aedccbc" kindref="member">toInt</ref>(req.params.id);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keywordtype">id</highlight><highlight class="normal"><sp/>===<sp/></highlight><highlight class="keyword">null</highlight><highlight class="normal">)<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.status(400).json({<sp/>message:<sp/></highlight><highlight class="stringliteral">&apos;Identifiant<sp/>invalide.&apos;</highlight><highlight class="normal"><sp/>});</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>parsed<sp/>=<sp/><ref refid="users_8ts_1a3cf7d07e1698f23ca4b9ae0b0c5a64cf" kindref="member">UpdateUserSchema</ref>.safeParse(req.body);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!parsed.success)<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.status(400).json({<sp/>message:<sp/></highlight><highlight class="stringliteral">&apos;Payload<sp/>invalide.&apos;</highlight><highlight class="normal"><sp/>});</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>{<sp/><ref refid="swagger_8ts_1ae7737c7c1ae8d6242f6cebcbb2919fae" kindref="member">email</ref>,<sp/>firstName,<sp/>lastName,<sp/>role<sp/>}<sp/>=<sp/>parsed.data;</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">try</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>r<sp/>=<sp/>await<sp/><ref refid="db_8ts_1a7a91d53315374ba3e2598eec34225352" kindref="member">pool</ref>.query(</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>`update<sp/>users</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">set</highlight><highlight class="normal"><sp/><ref refid="swagger_8ts_1ae7737c7c1ae8d6242f6cebcbb2919fae" kindref="member">email</ref><sp/>=<sp/>$2,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>first_name<sp/>=<sp/>$3,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>last_name<sp/>=<sp/>$4,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>role<sp/>=<sp/>$5</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/>where<sp/></highlight><highlight class="keywordtype">id</highlight><highlight class="normal"><sp/>=<sp/>$1</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>and<sp/>is_archived<sp/>=<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/>returning<sp/></highlight><highlight class="keywordtype">id</highlight><highlight class="normal">,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="swagger_8ts_1ae7737c7c1ae8d6242f6cebcbb2919fae" kindref="member">email</ref>,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>role,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>first_name,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>last_name,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>created_at,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>is_archived,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>archived_at,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>archived_by`,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>[</highlight><highlight class="keywordtype">id</highlight><highlight class="normal">,<sp/><ref refid="swagger_8ts_1ae7737c7c1ae8d6242f6cebcbb2919fae" kindref="member">email</ref>.trim(),<sp/>firstName.trim(),<sp/>lastName.trim(),<sp/>role]</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/>);</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(r.rowCount<sp/>===<sp/>0)<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.status(404).json({<sp/>message:<sp/></highlight><highlight class="stringliteral">&apos;Utilisateur<sp/>introuvable.&apos;</highlight><highlight class="normal"><sp/>});</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.json(r.rows[0]);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">catch</highlight><highlight class="normal"><sp/>(err:<sp/>any)<sp/>{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Code<sp/>PostgreSQL<sp/>23505<sp/>:<sp/>violation<sp/>de<sp/>contrainte<sp/>unique<sp/>(email<sp/>déjà<sp/>utilisé)</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(err?.code<sp/>===<sp/></highlight><highlight class="stringliteral">&apos;23505&apos;</highlight><highlight class="normal">)<sp/>{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.status(409).json({<sp/>message:<sp/></highlight><highlight class="stringliteral">&apos;Email<sp/>déjà<sp/>utilisé.&apos;</highlight><highlight class="normal"><sp/>});</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/>console.error(err);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.status(500).json({<sp/>message:<sp/></highlight><highlight class="stringliteral">&apos;Erreur<sp/>serveur.&apos;</highlight><highlight class="normal"><sp/>});</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline><highlight class="normal">});</highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline><highlight class="comment">/**</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Schéma<sp/>de<sp/>validation<sp/>Zod<sp/>pour<sp/>le<sp/>changement<sp/>de<sp/>mot<sp/>de<sp/>passe</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Contraintes<sp/>:</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>password<sp/>:<sp/>Minimum<sp/>6<sp/>caractères</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@type<sp/>{z.ZodObject}</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="users_8ts_1a12056587f512cada56224343a1d0356d" kindref="member">UpdatePasswordSchema</ref><sp/>=<sp/>z.object({</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>password:<sp/>z.string().min(6),</highlight></codeline>
+<codeline><highlight class="normal">});</highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline><highlight class="comment">/**</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Route<sp/>PATCH<sp/>/api/users/:id/password<sp/>-<sp/>Change<sp/>le<sp/>mot<sp/>de<sp/>passe<sp/>d&apos;un<sp/>utilisateur</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Met<sp/>à<sp/>jour<sp/>uniquement<sp/>le<sp/>mot<sp/>de<sp/>passe<sp/>d&apos;un<sp/>utilisateur.</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Le<sp/>nouveau<sp/>mot<sp/>de<sp/>passe<sp/>est<sp/>hashé<sp/>avec<sp/>bcrypt<sp/>(10<sp/>rounds).</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Seuls<sp/>les<sp/>utilisateurs<sp/>non<sp/>archivés<sp/>peuvent<sp/>avoir<sp/>leur<sp/>mot<sp/>de<sp/>passe<sp/>modifié.</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Sécurité<sp/>:</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>Nécessite<sp/>authentification<sp/>JWT<sp/>(requireAuth)</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>Nécessite<sp/>rôle<sp/>&apos;admin&apos;<sp/>(requireRole)</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>Hashage<sp/>bcrypt<sp/>avec<sp/>salt<sp/>de<sp/>10<sp/>rounds</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>Validation<sp/>stricte<sp/>du<sp/>payload<sp/>avec<sp/>Zod</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Flux<sp/>:</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>1.<sp/>Validation<sp/>de<sp/>l&apos;ID<sp/>(doit<sp/>être<sp/>un<sp/>entier)</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>2.<sp/>Validation<sp/>du<sp/>payload<sp/>avec<sp/>UpdatePasswordSchema</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>3.<sp/>Hashage<sp/>du<sp/>nouveau<sp/>mot<sp/>de<sp/>passe<sp/>avec<sp/>bcrypt</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>4.<sp/>Mise<sp/>à<sp/>jour<sp/>en<sp/>base<sp/>de<sp/>données<sp/>(uniquement<sp/>si<sp/>is_archived<sp/>=<sp/>false)</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>5.<sp/>Retour<sp/>d&apos;un<sp/>message<sp/>de<sp/>confirmation</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Body<sp/>attendu<sp/>:</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>```json</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>{</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/><sp/><sp/>&quot;password&quot;:<sp/>&quot;nouveaumotdepasse123&quot;</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>}</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>```</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@route<sp/>PATCH<sp/>/api/users/:id/password</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@access<sp/>Admin<sp/>uniquement</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@param<sp/>{number}<sp/>req.params.id<sp/>-<sp/>ID<sp/>de<sp/>l&apos;utilisateur</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@param<sp/>{Object}<sp/>req.body<sp/>-<sp/>Nouveau<sp/>mot<sp/>de<sp/>passe</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@returns<sp/>{Object}<sp/>200<sp/>-<sp/>Confirmation<sp/>de<sp/>mise<sp/>à<sp/>jour</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@returns<sp/>{Object}<sp/>400<sp/>-<sp/>ID<sp/>ou<sp/>payload<sp/>invalide</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@returns<sp/>{Object}<sp/>404<sp/>-<sp/>Utilisateur<sp/>introuvable<sp/>ou<sp/>archivé</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@returns<sp/>{Object}<sp/>500<sp/>-<sp/>Erreur<sp/>serveur</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><ref refid="users_8ts_1a1b0835ec08c6359b82f3211d5d716ae8" kindref="member">usersRouter</ref>.patch(</highlight><highlight class="stringliteral">&apos;/:id/password&apos;</highlight><highlight class="normal">,<sp/><ref refid="middleware_2auth_8ts_1a11b90aff58d1271277cc8e979cafe62b" kindref="member">requireAuth</ref>,<sp/><ref refid="rbac_8ts_1af339746d649c69549c0799c24da36f2f" kindref="member">requireRole</ref>([</highlight><highlight class="stringliteral">&apos;admin&apos;</highlight><highlight class="normal">]),<sp/>async<sp/>(req,<sp/>res)<sp/>=&gt;<sp/>{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">id</highlight><highlight class="normal"><sp/>=<sp/><ref refid="assignments_8ts_1ae73c0e8a9f8dc21e25ab1af25aedccbc" kindref="member">toInt</ref>(req.params.id);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keywordtype">id</highlight><highlight class="normal"><sp/>===<sp/></highlight><highlight class="keyword">null</highlight><highlight class="normal">)<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.status(400).json({<sp/>message:<sp/></highlight><highlight class="stringliteral">&apos;Identifiant<sp/>invalide.&apos;</highlight><highlight class="normal"><sp/>});</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>parsed<sp/>=<sp/><ref refid="users_8ts_1a12056587f512cada56224343a1d0356d" kindref="member">UpdatePasswordSchema</ref>.safeParse(req.body);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!parsed.success)<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.status(400).json({<sp/>message:<sp/></highlight><highlight class="stringliteral">&apos;Payload<sp/>invalide.&apos;</highlight><highlight class="normal"><sp/>});</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>{<sp/>password<sp/>}<sp/>=<sp/>parsed.data;</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">try</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Hashage<sp/>du<sp/>nouveau<sp/>mot<sp/>de<sp/>passe<sp/>avec<sp/>bcrypt<sp/>(10<sp/>rounds<sp/>de<sp/>salt)</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>passwordHash<sp/>=<sp/>await<sp/>bcrypt.hash(password,<sp/>10);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>r<sp/>=<sp/>await<sp/><ref refid="db_8ts_1a7a91d53315374ba3e2598eec34225352" kindref="member">pool</ref>.query(</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>`update<sp/>users</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">set</highlight><highlight class="normal"><sp/>password_hash<sp/>=<sp/>$2</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/>where<sp/></highlight><highlight class="keywordtype">id</highlight><highlight class="normal"><sp/>=<sp/>$1</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>and<sp/>is_archived<sp/>=<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">`,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>[</highlight><highlight class="keywordtype">id</highlight><highlight class="normal">,<sp/>passwordHash]</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/>);</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(r.rowCount<sp/>===<sp/>0)<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.status(404).json({<sp/>message:<sp/></highlight><highlight class="stringliteral">&apos;Utilisateur<sp/>introuvable.&apos;</highlight><highlight class="normal"><sp/>});</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.json({<sp/>message:<sp/></highlight><highlight class="stringliteral">&apos;Mot<sp/>de<sp/>passe<sp/>mis<sp/>à<sp/>jour.&apos;</highlight><highlight class="normal"><sp/>});</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">catch</highlight><highlight class="normal"><sp/>(err:<sp/>any)<sp/>{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/>console.error(err);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.status(500).json({<sp/>message:<sp/></highlight><highlight class="stringliteral">&apos;Erreur<sp/>serveur.&apos;</highlight><highlight class="normal"><sp/>});</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline><highlight class="normal">});</highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline><highlight class="comment">/**</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Route<sp/>PATCH<sp/>/api/users/:id/archive<sp/>-<sp/>Archive<sp/>un<sp/>utilisateur<sp/>(soft<sp/>delete)</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Archive<sp/>un<sp/>utilisateur<sp/>en<sp/>mettant<sp/>à<sp/>jour<sp/>les<sp/>champs<sp/>d&apos;archivage.</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>L&apos;utilisateur<sp/>archivé<sp/>ne<sp/>pourra<sp/>plus<sp/>se<sp/>connecter<sp/>mais<sp/>ses<sp/>données<sp/>sont<sp/>conservées.</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Un<sp/>utilisateur<sp/>ne<sp/>peut<sp/>pas<sp/>s&apos;archiver<sp/>lui-même<sp/>(protection).</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Sécurité<sp/>:</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>Nécessite<sp/>authentification<sp/>JWT<sp/>(requireAuth)</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>Nécessite<sp/>rôle<sp/>&apos;admin&apos;<sp/>(requireRole)</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>Protection<sp/>contre<sp/>l&apos;auto-archivage</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Traçabilité<sp/>:</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>is_archived<sp/>:<sp/>Passé<sp/>à<sp/>true</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>archived_at<sp/>:<sp/>Timestamp<sp/>actuel<sp/>(now())</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>archived_by<sp/>:<sp/>ID<sp/>de<sp/>l&apos;utilisateur<sp/>qui<sp/>effectue<sp/>l&apos;archivage</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Flux<sp/>:</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>1.<sp/>Validation<sp/>de<sp/>l&apos;ID<sp/>(doit<sp/>être<sp/>un<sp/>entier)</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>2.<sp/>Vérification<sp/>que<sp/>l&apos;utilisateur<sp/>n&apos;essaie<sp/>pas<sp/>de<sp/>s&apos;archiver<sp/>lui-même</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>3.<sp/>Mise<sp/>à<sp/>jour<sp/>des<sp/>champs<sp/>d&apos;archivage<sp/>(uniquement<sp/>si<sp/>is_archived<sp/>=<sp/>false)</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>4.<sp/>Retour<sp/>de<sp/>l&apos;utilisateur<sp/>archivé<sp/>avec<sp/>les<sp/>métadonnées<sp/>d&apos;archivage</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Règles<sp/>métier<sp/>:</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>Un<sp/>utilisateur<sp/>ne<sp/>peut<sp/>pas<sp/>s&apos;archiver<sp/>lui-même</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>Seuls<sp/>les<sp/>utilisateurs<sp/>non<sp/>archivés<sp/>peuvent<sp/>être<sp/>archivés</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>L&apos;archivage<sp/>est<sp/>traçable<sp/>(qui<sp/>et<sp/>quand)</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@route<sp/>PATCH<sp/>/api/users/:id/archive</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@access<sp/>Admin<sp/>uniquement</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@param<sp/>{number}<sp/>req.params.id<sp/>-<sp/>ID<sp/>de<sp/>l&apos;utilisateur<sp/>à<sp/>archiver</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@returns<sp/>{Object}<sp/>200<sp/>-<sp/>Utilisateur<sp/>archivé<sp/>avec<sp/>métadonnées</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@returns<sp/>{Object}<sp/>400<sp/>-<sp/>ID<sp/>invalide<sp/>ou<sp/>tentative<sp/>d&apos;auto-archivage</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@returns<sp/>{Object}<sp/>404<sp/>-<sp/>Utilisateur<sp/>introuvable<sp/>ou<sp/>déjà<sp/>archivé</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@returns<sp/>{Object}<sp/>500<sp/>-<sp/>Erreur<sp/>serveur</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><ref refid="users_8ts_1a1b0835ec08c6359b82f3211d5d716ae8" kindref="member">usersRouter</ref>.patch(</highlight><highlight class="stringliteral">&apos;/:id/archive&apos;</highlight><highlight class="normal">,<sp/><ref refid="middleware_2auth_8ts_1a11b90aff58d1271277cc8e979cafe62b" kindref="member">requireAuth</ref>,<sp/><ref refid="rbac_8ts_1af339746d649c69549c0799c24da36f2f" kindref="member">requireRole</ref>([</highlight><highlight class="stringliteral">&apos;admin&apos;</highlight><highlight class="normal">]),<sp/>async<sp/>(req,<sp/>res)<sp/>=&gt;<sp/>{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">id</highlight><highlight class="normal"><sp/>=<sp/><ref refid="assignments_8ts_1ae73c0e8a9f8dc21e25ab1af25aedccbc" kindref="member">toInt</ref>(req.params.id);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keywordtype">id</highlight><highlight class="normal"><sp/>===<sp/></highlight><highlight class="keyword">null</highlight><highlight class="normal">)<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.status(400).json({<sp/>message:<sp/></highlight><highlight class="stringliteral">&apos;Identifiant<sp/>invalide.&apos;</highlight><highlight class="normal"><sp/>});</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>archivedBy<sp/>=<sp/>req.user?.id<sp/>??<sp/></highlight><highlight class="keyword">null</highlight><highlight class="normal">;</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">try</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Protection<sp/>:<sp/>empêcher<sp/>l&apos;archivage<sp/>de<sp/>soi-même</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keywordtype">id</highlight><highlight class="normal"><sp/>===<sp/>req.user?.id)<sp/>{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.status(400).json({<sp/>message:<sp/></highlight><highlight class="stringliteral">&apos;Impossible<sp/>de<sp/>vous<sp/>archiver<sp/>vous-même.&apos;</highlight><highlight class="normal"><sp/>});</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>r<sp/>=<sp/>await<sp/><ref refid="db_8ts_1a7a91d53315374ba3e2598eec34225352" kindref="member">pool</ref>.query(</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>`update<sp/>users</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">set</highlight><highlight class="normal"><sp/>is_archived<sp/>=<sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>archived_at<sp/>=<sp/>now(),</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>archived_by<sp/>=<sp/>$2</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/>where<sp/></highlight><highlight class="keywordtype">id</highlight><highlight class="normal"><sp/>=<sp/>$1</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>and<sp/>is_archived<sp/>=<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/>returning<sp/></highlight><highlight class="keywordtype">id</highlight><highlight class="normal">,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="swagger_8ts_1ae7737c7c1ae8d6242f6cebcbb2919fae" kindref="member">email</ref>,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>role,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>first_name,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>last_name,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>created_at,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>is_archived,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>archived_at,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>archived_by`,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>[</highlight><highlight class="keywordtype">id</highlight><highlight class="normal">,<sp/>archivedBy]</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/>);</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(r.rowCount<sp/>===<sp/>0)<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.status(404).json({<sp/>message:<sp/></highlight><highlight class="stringliteral">&apos;Utilisateur<sp/>introuvable.&apos;</highlight><highlight class="normal"><sp/>});</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.json(r.rows[0]);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">catch</highlight><highlight class="normal"><sp/>(err:<sp/>any)<sp/>{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/>console.error(err);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.status(500).json({<sp/>message:<sp/></highlight><highlight class="stringliteral">&apos;Erreur<sp/>serveur.&apos;</highlight><highlight class="normal"><sp/>});</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline><highlight class="normal">});</highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline><highlight class="comment">/**</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Route<sp/>PATCH<sp/>/api/users/:id/unarchive<sp/>-<sp/>Désarchive<sp/>un<sp/>utilisateur</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Restaure<sp/>un<sp/>utilisateur<sp/>archivé<sp/>en<sp/>réinitialisant<sp/>les<sp/>champs<sp/>d&apos;archivage.</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>L&apos;utilisateur<sp/>pourra<sp/>à<sp/>nouveau<sp/>se<sp/>connecter<sp/>au<sp/>système.</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Sécurité<sp/>:</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>Nécessite<sp/>authentification<sp/>JWT<sp/>(requireAuth)</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>Nécessite<sp/>rôle<sp/>&apos;admin&apos;<sp/>(requireRole)</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Réinitialisation<sp/>:</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>is_archived<sp/>:<sp/>Passé<sp/>à<sp/>false</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>archived_at<sp/>:<sp/>Remis<sp/>à<sp/>null</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>archived_by<sp/>:<sp/>Remis<sp/>à<sp/>null</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Flux<sp/>:</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>1.<sp/>Validation<sp/>de<sp/>l&apos;ID<sp/>(doit<sp/>être<sp/>un<sp/>entier)</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>2.<sp/>Réinitialisation<sp/>des<sp/>champs<sp/>d&apos;archivage<sp/>(uniquement<sp/>si<sp/>is_archived<sp/>=<sp/>true)</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>3.<sp/>Retour<sp/>de<sp/>l&apos;utilisateur<sp/>désarchivé</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Règles<sp/>métier<sp/>:</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>Seuls<sp/>les<sp/>utilisateurs<sp/>archivés<sp/>peuvent<sp/>être<sp/>désarchivés</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>-<sp/>Toutes<sp/>les<sp/>métadonnées<sp/>d&apos;archivage<sp/>sont<sp/>effacées</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@route<sp/>PATCH<sp/>/api/users/:id/unarchive</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@access<sp/>Admin<sp/>uniquement</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@param<sp/>{number}<sp/>req.params.id<sp/>-<sp/>ID<sp/>de<sp/>l&apos;utilisateur<sp/>à<sp/>désarchiver</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@returns<sp/>{Object}<sp/>200<sp/>-<sp/>Utilisateur<sp/>désarchivé</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@returns<sp/>{Object}<sp/>400<sp/>-<sp/>ID<sp/>invalide</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@returns<sp/>{Object}<sp/>404<sp/>-<sp/>Utilisateur<sp/>introuvable<sp/>ou<sp/>non<sp/>archivé</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@returns<sp/>{Object}<sp/>500<sp/>-<sp/>Erreur<sp/>serveur</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><ref refid="users_8ts_1a1b0835ec08c6359b82f3211d5d716ae8" kindref="member">usersRouter</ref>.patch(</highlight><highlight class="stringliteral">&apos;/:id/unarchive&apos;</highlight><highlight class="normal">,<sp/><ref refid="middleware_2auth_8ts_1a11b90aff58d1271277cc8e979cafe62b" kindref="member">requireAuth</ref>,<sp/><ref refid="rbac_8ts_1af339746d649c69549c0799c24da36f2f" kindref="member">requireRole</ref>([</highlight><highlight class="stringliteral">&apos;admin&apos;</highlight><highlight class="normal">]),<sp/>async<sp/>(req,<sp/>res)<sp/>=&gt;<sp/>{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">id</highlight><highlight class="normal"><sp/>=<sp/><ref refid="assignments_8ts_1ae73c0e8a9f8dc21e25ab1af25aedccbc" kindref="member">toInt</ref>(req.params.id);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keywordtype">id</highlight><highlight class="normal"><sp/>===<sp/></highlight><highlight class="keyword">null</highlight><highlight class="normal">)<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.status(400).json({<sp/>message:<sp/></highlight><highlight class="stringliteral">&apos;Identifiant<sp/>invalide.&apos;</highlight><highlight class="normal"><sp/>});</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">try</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>r<sp/>=<sp/>await<sp/><ref refid="db_8ts_1a7a91d53315374ba3e2598eec34225352" kindref="member">pool</ref>.query(</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>`update<sp/>users</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">set</highlight><highlight class="normal"><sp/>is_archived<sp/>=<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>archived_at<sp/>=<sp/></highlight><highlight class="keyword">null</highlight><highlight class="normal">,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>archived_by<sp/>=<sp/></highlight><highlight class="keyword">null</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/>where<sp/></highlight><highlight class="keywordtype">id</highlight><highlight class="normal"><sp/>=<sp/>$1</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>and<sp/>is_archived<sp/>=<sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/>returning<sp/></highlight><highlight class="keywordtype">id</highlight><highlight class="normal">,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="swagger_8ts_1ae7737c7c1ae8d6242f6cebcbb2919fae" kindref="member">email</ref>,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>role,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>first_name,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>last_name,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>created_at,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>is_archived,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>archived_at,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>archived_by`,</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>[</highlight><highlight class="keywordtype">id</highlight><highlight class="normal">]</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/>);</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(r.rowCount<sp/>===<sp/>0)<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.status(404).json({<sp/>message:<sp/></highlight><highlight class="stringliteral">&apos;Utilisateur<sp/>introuvable<sp/>ou<sp/>non<sp/>archivé.&apos;</highlight><highlight class="normal"><sp/>});</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.json(r.rows[0]);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">catch</highlight><highlight class="normal"><sp/>(err:<sp/>any)<sp/>{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/>console.error(err);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.status(500).json({<sp/>message:<sp/></highlight><highlight class="stringliteral">&apos;Erreur<sp/>serveur.&apos;</highlight><highlight class="normal"><sp/>});</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline><highlight class="normal">});</highlight></codeline>
+</programlisting> </para>
+    </detaileddescription>
+    <location file="src/routes/users.ts"/>
+  </compounddef>
+</doxygen>

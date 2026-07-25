@@ -1,0 +1,361 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.16.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Gestion Horaires - Backend API: Référence du fichier src/services/conflictService.ts</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Gestion Horaires - Backend API<span id="projectnumber">&#160;1.0.0</span>
+   </div>
+   <div id="projectbrief">API REST pour la gestion des horaires et planifications - La Cité</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.16.1 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Recherche',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('conflictService_8ts.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Référence du fichier conflictService.ts</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Service de gestion des conflits - Logique métier extraite des routes.</p>
+
+<div class="textblock">
+<h3>Description</h3>
+<p>Module central de détection des conflits horaires. Centralise la logique métier pour garantir la cohérence du système de planification et éviter les conflits (professeur sur 2 cours simultanés, salle double-réservée, etc.).</p>
+
+<h3>Interfaces exportées</h3>
+
+<h4>TimeSlot</h4>
+<pre style="background: #f5f5f5; padding: 10px; border-radius: 4px;">
+interface TimeSlot {
+  date: string;        // 'YYYY-MM-DD'
+  startTime: string;   // 'HH:MM'
+  endTime: string;     // 'HH:MM'
+}
+</pre>
+
+<h4>ConflictCheck</h4>
+<pre style="background: #f5f5f5; padding: 10px; border-radius: 4px;">
+interface ConflictCheck {
+  professorId: number;
+  timeSlot: TimeSlot;
+  planningId?: number;   // Exclure lors des modifications
+  assignmentId?: number; // Exclure lors des modifications
+}
+</pre>
+
+<h3>Fonctions exportées</h3>
+<ul>
+  <li><b>checkProfessorConflict(client, check)</b> - Détecte conflits horaires professeur</li>
+  <li><b>checkRoomConflict(client, roomId, timeSlot, excludePlanningId?)</b> - Détecte conflits salle</li>
+  <li><b>hasProfessorAvailability(client, professorId)</b> - Vérifie si disponibilités définies</li>
+  <li><b>checkProfessorAvailability(client, professorId, timeSlot)</b> - Vérifie disponibilité exacte</li>
+</ul>
+
+<h3>Algorithme de chevauchement</h3>
+<p>Deux intervalles [startA, endA] et [startB, endB] se chevauchent si et seulement si :</p>
+<pre style="background: #f5f5f5; padding: 10px; border-radius: 4px;">
+(startA &lt; endB) AND (startB &lt; endA)
+</pre>
+
+<h3>Requête SQL type (checkProfessorConflict)</h3>
+<pre style="background: #f5f5f5; padding: 10px; border-radius: 4px;">
+SELECT 1 
+FROM assignments a
+JOIN plannings p ON a.planning_id = p.id
+WHERE a.professor_id = $1
+  AND p.day_date = $2
+  AND (
+    (p.start_time &lt; $3 AND p.end_time &gt; $3) OR
+    (p.start_time &lt; $4 AND p.end_time &gt; $4) OR
+    (p.start_time &gt;= $3 AND p.start_time &lt; $4)
+  )
+  AND p.id != $5  -- Exclusion modification
+LIMIT 1
+</pre>
+
+<h3>Utilisation typique</h3>
+<pre style="background: #f5f5f5; padding: 10px; border-radius: 4px;">
+// Dans POST /api/assignments
+const client = await pool.connect();
+try {
+  await client.query('BEGIN');
+  
+  const hasConflict = await checkProfessorConflict(client, {
+    professorId,
+    timeSlot: { date, startTime, endTime }
+  });
+  
+  if (hasConflict) {
+    await client.query('ROLLBACK');
+    return res.status(409).json({ 
+      message: 'Ce professeur est déjà occupé' 
+    });
+  }
+  
+  // ... autres vérifications et insertion
+  await client.query('COMMIT');
+} finally {
+  client.release();
+}
+</pre>
+
+<h3>Performance</h3>
+<ul>
+  <li><b>Index utilisés :</b> <code>(professor_id, day_date)</code>, <code>(room_id, day_date)</code></li>
+  <li><b>LIMIT 1 :</b> Arrêt au premier conflit trouvé</li>
+  <li><b>Paramétrisation :</b> Protection contre injection SQL</li>
+  <li><b>Pas de données transférées :</b> SELECT 1 (juste savoir si ça existe)</li>
+</ul>
+</div>
+
+<p><a href="conflictService_8ts_source.html">Aller au code source de ce fichier.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
+Variables</h2></td></tr>
+<tr class="memitem:a2e7227eb647b7eec4af142ead2f6f6e6" id="r_a2e7227eb647b7eec4af142ead2f6f6e6"><td class="memItemLeft">export interface&#160;</td><td class="memItemRight"><a class="el" href="#a2e7227eb647b7eec4af142ead2f6f6e6">TimeSlot</a></td></tr>
+<tr class="memitem:ae5ff697dcec43230b56b6cbdad9564f8" id="r_ae5ff697dcec43230b56b6cbdad9564f8"><td class="memItemLeft">startTime&#160;</td><td class="memItemRight"><a class="el" href="#ae5ff697dcec43230b56b6cbdad9564f8">__pad0__</a></td></tr>
+<tr class="memitem:aba0d2c830b7713b486d099c3cc5e799f" id="r_aba0d2c830b7713b486d099c3cc5e799f"><td class="memItemLeft">endTime&#160;</td><td class="memItemRight"><a class="el" href="#aba0d2c830b7713b486d099c3cc5e799f">__pad1__</a></td></tr>
+<tr class="memitem:a5da262c0e8897fae3421a8944de3ea80" id="r_a5da262c0e8897fae3421a8944de3ea80"><td class="memItemLeft">export interface&#160;</td><td class="memItemRight"><a class="el" href="#a5da262c0e8897fae3421a8944de3ea80">ConflictCheck</a></td></tr>
+<tr class="memitem:af0507d40c81739a2668598cc64c19e98" id="r_af0507d40c81739a2668598cc64c19e98"><td class="memItemLeft">planningId&#160;</td><td class="memItemRight"><a class="el" href="#af0507d40c81739a2668598cc64c19e98">__pad2__</a></td></tr>
+<tr class="memitem:afb4840a6d698fa3cb804226ed95f02aa" id="r_afb4840a6d698fa3cb804226ed95f02aa"><td class="memItemLeft">assignmentId&#160;</td><td class="memItemRight"><a class="el" href="#afb4840a6d698fa3cb804226ed95f02aa">__pad3__</a></td></tr>
+<tr class="memitem:a5d80b3a601cac1501d9bbc7ec34a8441" id="r_a5d80b3a601cac1501d9bbc7ec34a8441"><td class="memItemLeft">timeSlot&#160;</td><td class="memItemRight"><a class="el" href="#a5d80b3a601cac1501d9bbc7ec34a8441">__pad4__</a></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Description détaillée</h2>
+<div class="textblock"><p>@description Service de gestion des conflits - Logique métier extraite des routes </p>
+<p>Ce service centralise toute la logique de détection de conflits horaires pour garantir la cohérence du système de planification. Il est utilisé par les routes assignments et plannings.</p>
+<p>Fonctionnalités principales :</p><ul>
+<li>Détection des conflits horaires professeur (chevauchement de créneaux)</li>
+<li>Détection des conflits de salle (double réservation)</li>
+<li>Validation des disponibilités professeur</li>
+<li>Gestion des exclusions (modification d'une planification existante)</li>
+</ul>
+<p>Algorithme de détection de conflit : Deux créneaux [startA, endA] et [startB, endB] sont en conflit si : (startA &lt; endB) AND (startB &lt; endA)</p>
+<p>Cas d'usage :</p><ul>
+<li>Création de planification : Vérifie disponibilité salle</li>
+<li>Affectation professeur : Vérifie disponibilité et compatibilité</li>
+<li>Modification planification : Exclut la planification actuelle de la vérification</li>
+</ul>
+<p>Performance :</p><ul>
+<li>Requêtes SQL optimisées avec index appropriés</li>
+<li>Utilisation de LIMIT 1 pour arrêter la recherche au premier conflit</li>
+<li>Paramétrisation pour éviter l'injection SQL </li>
+</ul>
+
+<p class="definition">Définition dans le fichier <a class="el" href="conflictService_8ts_source.html">conflictService.ts</a>.</p>
+</div><a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Documentation des variables</h2>
+<a id="ae5ff697dcec43230b56b6cbdad9564f8" name="ae5ff697dcec43230b56b6cbdad9564f8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae5ff697dcec43230b56b6cbdad9564f8">&#9670;&#160;</a></span>__pad0__</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">startTime __pad0__</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Définition à la ligne <a class="el" href="conflictService_8ts_source.html#l00039">39</a> du fichier <a class="el" href="conflictService_8ts_source.html">conflictService.ts</a>.</p>
+
+</div>
+</div>
+<a id="aba0d2c830b7713b486d099c3cc5e799f" name="aba0d2c830b7713b486d099c3cc5e799f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aba0d2c830b7713b486d099c3cc5e799f">&#9670;&#160;</a></span>__pad1__</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">endTime __pad1__</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Définition à la ligne <a class="el" href="conflictService_8ts_source.html#l00040">40</a> du fichier <a class="el" href="conflictService_8ts_source.html">conflictService.ts</a>.</p>
+
+</div>
+</div>
+<a id="af0507d40c81739a2668598cc64c19e98" name="af0507d40c81739a2668598cc64c19e98"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af0507d40c81739a2668598cc64c19e98">&#9670;&#160;</a></span>__pad2__</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">planningId __pad2__</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Définition à la ligne <a class="el" href="conflictService_8ts_source.html#l00045">45</a> du fichier <a class="el" href="conflictService_8ts_source.html">conflictService.ts</a>.</p>
+
+</div>
+</div>
+<a id="afb4840a6d698fa3cb804226ed95f02aa" name="afb4840a6d698fa3cb804226ed95f02aa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afb4840a6d698fa3cb804226ed95f02aa">&#9670;&#160;</a></span>__pad3__</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">assignmentId __pad3__</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Définition à la ligne <a class="el" href="conflictService_8ts_source.html#l00046">46</a> du fichier <a class="el" href="conflictService_8ts_source.html">conflictService.ts</a>.</p>
+
+</div>
+</div>
+<a id="a5d80b3a601cac1501d9bbc7ec34a8441" name="a5d80b3a601cac1501d9bbc7ec34a8441"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5d80b3a601cac1501d9bbc7ec34a8441">&#9670;&#160;</a></span>__pad4__</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">timeSlot __pad4__</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Définition à la ligne <a class="el" href="conflictService_8ts_source.html#l00047">47</a> du fichier <a class="el" href="conflictService_8ts_source.html">conflictService.ts</a>.</p>
+
+</div>
+</div>
+<a id="a5da262c0e8897fae3421a8944de3ea80" name="a5da262c0e8897fae3421a8944de3ea80"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5da262c0e8897fae3421a8944de3ea80">&#9670;&#160;</a></span>ConflictCheck</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">export interface ConflictCheck</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Valeur initiale :</b><div class="fragment"><div class="line">{</div>
+<div class="line">  professorId: number</div>
+</div><!-- fragment --><dl class="section examples"><dt>Exemples</dt><dd><a class="el" href="C_1_2Users_2bouce_2Desktop_2gestion-horaires_2server_2src_2services_2conflictService_8ts-example.html#_a1">C:/Users/bouce/Desktop/gestion-horaires/server/src/services/conflictService.ts</a>.</dd>
+</dl>
+
+<p class="definition">Définition à la ligne <a class="el" href="conflictService_8ts_source.html#l00043">43</a> du fichier <a class="el" href="conflictService_8ts_source.html">conflictService.ts</a>.</p>
+
+</div>
+</div>
+<a id="a2e7227eb647b7eec4af142ead2f6f6e6" name="a2e7227eb647b7eec4af142ead2f6f6e6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2e7227eb647b7eec4af142ead2f6f6e6">&#9670;&#160;</a></span>TimeSlot</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">export interface TimeSlot</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Valeur initiale :</b><div class="fragment"><div class="line">{</div>
+<div class="line">  date: <span class="keywordtype">string</span></div>
+</div><!-- fragment --><dl class="section examples"><dt>Exemples</dt><dd><a class="el" href="C_1_2Users_2bouce_2Desktop_2gestion-horaires_2server_2src_2services_2conflictService_8ts-example.html#_a0">C:/Users/bouce/Desktop/gestion-horaires/server/src/services/conflictService.ts</a>.</dd>
+</dl>
+
+<p class="definition">Définition à la ligne <a class="el" href="conflictService_8ts_source.html#l00037">37</a> du fichier <a class="el" href="conflictService_8ts_source.html">conflictService.ts</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="dir_1826a32a9d780ddbaf96ec88be56c4cd.html">services</a></li><li class="navelem"><a href="conflictService_8ts.html">conflictService.ts</a></li>
+    <li class="footer">Généré le <span class="timestamp"></span> pour Gestion Horaires - Backend API par <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.1 </li>
+  </ul>
+</div>
+</body>
+</html>

@@ -1,0 +1,340 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.16.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Gestion Horaires - Backend API: Référence du fichier src/swagger.ts</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Gestion Horaires - Backend API<span id="projectnumber">&#160;1.0.0</span>
+   </div>
+   <div id="projectbrief">API REST pour la gestion des horaires et planifications - La Cité</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.16.1 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Recherche',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('swagger_8ts.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Référence du fichier swagger.ts</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>@description Configuration Swagger/OpenAPI pour la documentation automatique de l'API  
+<a href="#details">Plus de détails...</a></p>
+
+<p><a href="swagger_8ts_source.html">Aller au code source de ce fichier.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
+Variables</h2></td></tr>
+<tr class="memitem:a32a9c1a89d5f7ba26b31619470b72cb9" id="r_a32a9c1a89d5f7ba26b31619470b72cb9"><td class="memItemLeft"><a class="el" href="#a59be084da8908b7d77ff34b25cd84488">import</a> swaggerJsdoc from swagger&#160;</td><td class="memItemRight"><a class="el" href="#a32a9c1a89d5f7ba26b31619470b72cb9">jsdoc</a></td></tr>
+<tr class="memitem:adc338aaac62d4f33c911c6c2e1a8a32e" id="r_adc338aaac62d4f33c911c6c2e1a8a32e"><td class="memItemLeft"><a class="el" href="#a59be084da8908b7d77ff34b25cd84488">import</a> swaggerUi from swagger ui&#160;</td><td class="memItemRight"><a class="el" href="#adc338aaac62d4f33c911c6c2e1a8a32e">express</a></td></tr>
+<tr class="memitem:a59be084da8908b7d77ff34b25cd84488" id="r_a59be084da8908b7d77ff34b25cd84488"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a59be084da8908b7d77ff34b25cd84488">import</a> { Express } from '<a class="el" href="#adc338aaac62d4f33c911c6c2e1a8a32e">express</a>'</td></tr>
+<tr class="memitem:a6b1285222f4ef73d43bbdf47f521d189" id="r_a6b1285222f4ef73d43bbdf47f521d189"><td class="memItemLeft"><a class="el" href="db_8ts.html#a92b303b76a3f942ea819498907d5e83c">const</a>&#160;</td><td class="memItemRight"><a class="el" href="#a6b1285222f4ef73d43bbdf47f521d189">options</a></td></tr>
+<tr class="memitem:abc524d59d08eac27d532440320ea0718" id="r_abc524d59d08eac27d532440320ea0718"><td class="memItemLeft"><a class="el" href="db_8ts.html#a92b303b76a3f942ea819498907d5e83c">const</a>&#160;</td><td class="memItemRight"><a class="el" href="#abc524d59d08eac27d532440320ea0718">info</a></td></tr>
+<tr class="memitem:a265a39dcf2f0b7c6b96574362aa01ad9" id="r_a265a39dcf2f0b7c6b96574362aa01ad9"><td class="memItemLeft"><a class="el" href="db_8ts.html#a92b303b76a3f942ea819498907d5e83c">const</a>&#160;</td><td class="memItemRight"><a class="el" href="#a265a39dcf2f0b7c6b96574362aa01ad9">version</a></td></tr>
+<tr class="memitem:aa3a1e2451ad8722ba3513353e016c7ac" id="r_aa3a1e2451ad8722ba3513353e016c7ac"><td class="memItemLeft"><a class="el" href="db_8ts.html#a92b303b76a3f942ea819498907d5e83c">const</a>&#160;</td><td class="memItemRight"><a class="el" href="#aa3a1e2451ad8722ba3513353e016c7ac">description</a></td></tr>
+<tr class="memitem:ad40428bc4964c1566ac47841af8f5f6e" id="r_ad40428bc4964c1566ac47841af8f5f6e"><td class="memItemLeft"><a class="el" href="db_8ts.html#a92b303b76a3f942ea819498907d5e83c">const</a> RA **Détection de conflits&#160;</td><td class="memItemRight"><a class="el" href="#ad40428bc4964c1566ac47841af8f5f6e">contact</a></td></tr>
+<tr class="memitem:ae7737c7c1ae8d6242f6cebcbb2919fae" id="r_ae7737c7c1ae8d6242f6cebcbb2919fae"><td class="memItemLeft"><a class="el" href="db_8ts.html#a92b303b76a3f942ea819498907d5e83c">const</a> RA **Détection de conflits&#160;</td><td class="memItemRight"><a class="el" href="#ae7737c7c1ae8d6242f6cebcbb2919fae">email</a></td></tr>
+<tr class="memitem:a70c2055aa88889e93c6457e9e5aa7653" id="r_a70c2055aa88889e93c6457e9e5aa7653"><td class="memItemLeft"><a class="el" href="db_8ts.html#a92b303b76a3f942ea819498907d5e83c">const</a> RA **Détection de conflits&#160;</td><td class="memItemRight"><a class="el" href="#a70c2055aa88889e93c6457e9e5aa7653">license</a></td></tr>
+<tr class="memitem:a71cb96065f9c51ea2c98a3168f4b9e7f" id="r_a71cb96065f9c51ea2c98a3168f4b9e7f"><td class="memItemLeft"><a class="el" href="db_8ts.html#a92b303b76a3f942ea819498907d5e83c">const</a> RA **Détection de conflits&#160;</td><td class="memItemRight"><a class="el" href="#a71cb96065f9c51ea2c98a3168f4b9e7f">url</a></td></tr>
+<tr class="memitem:aabd22639cb8a29d64930f9901429f27c" id="r_aabd22639cb8a29d64930f9901429f27c"><td class="memItemLeft"><a class="el" href="db_8ts.html#a92b303b76a3f942ea819498907d5e83c">const</a> RA **Détection de conflits&#160;</td><td class="memItemRight"><a class="el" href="#aabd22639cb8a29d64930f9901429f27c">servers</a></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Description détaillée</h2>
+<div class="textblock"><p>@description Configuration Swagger/OpenAPI pour la documentation automatique de l'API </p>
+<p>Cette configuration génère une documentation interactive accessible via /api-docs Elle documente tous les endpoints REST avec leurs paramètres, réponses et exemples. </p>
+
+<p class="definition">Définition dans le fichier <a class="el" href="swagger_8ts_source.html">swagger.ts</a>.</p>
+</div><a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Documentation des variables</h2>
+<a id="ad40428bc4964c1566ac47841af8f5f6e" name="ad40428bc4964c1566ac47841af8f5f6e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad40428bc4964c1566ac47841af8f5f6e">&#9670;&#160;</a></span>contact</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="db_8ts.html#a92b303b76a3f942ea819498907d5e83c">const</a> RA** Détection de conflits contact</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Définition à la ligne <a class="el" href="swagger_8ts_source.html#l00038">38</a> du fichier <a class="el" href="swagger_8ts_source.html">swagger.ts</a>.</p>
+
+</div>
+</div>
+<a id="aa3a1e2451ad8722ba3513353e016c7ac" name="aa3a1e2451ad8722ba3513353e016c7ac"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa3a1e2451ad8722ba3513353e016c7ac">&#9670;&#160;</a></span>description</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="db_8ts.html#a92b303b76a3f942ea819498907d5e83c">const</a> description</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Définition à la ligne <a class="el" href="swagger_8ts_source.html#l00019">19</a> du fichier <a class="el" href="swagger_8ts_source.html">swagger.ts</a>.</p>
+
+</div>
+</div>
+<a id="ae7737c7c1ae8d6242f6cebcbb2919fae" name="ae7737c7c1ae8d6242f6cebcbb2919fae"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae7737c7c1ae8d6242f6cebcbb2919fae">&#9670;&#160;</a></span>email</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="db_8ts.html#a92b303b76a3f942ea819498907d5e83c">const</a> RA** Détection de conflits email</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<dl class="section examples"><dt>Exemples</dt><dd><a class="el" href="C_1_2Users_2bouce_2Desktop_2gestion-horaires_2server_2src_2routes_2users_8ts-example.html#_a5">C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/users.ts</a>.</dd>
+</dl>
+
+<p class="definition">Définition à la ligne <a class="el" href="swagger_8ts_source.html#l00040">40</a> du fichier <a class="el" href="swagger_8ts_source.html">swagger.ts</a>.</p>
+
+</div>
+</div>
+<a id="adc338aaac62d4f33c911c6c2e1a8a32e" name="adc338aaac62d4f33c911c6c2e1a8a32e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adc338aaac62d4f33c911c6c2e1a8a32e">&#9670;&#160;</a></span>express</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a59be084da8908b7d77ff34b25cd84488">import</a> swaggerUi from swagger ui express</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Définition à la ligne <a class="el" href="swagger_8ts_source.html#l00010">10</a> du fichier <a class="el" href="swagger_8ts_source.html">swagger.ts</a>.</p>
+
+</div>
+</div>
+<a id="a59be084da8908b7d77ff34b25cd84488" name="a59be084da8908b7d77ff34b25cd84488"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a59be084da8908b7d77ff34b25cd84488">&#9670;&#160;</a></span>import</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">import { Express } from '<a class="el" href="#adc338aaac62d4f33c911c6c2e1a8a32e">express</a>'</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Définition à la ligne <a class="el" href="swagger_8ts_source.html#l00011">11</a> du fichier <a class="el" href="swagger_8ts_source.html">swagger.ts</a>.</p>
+
+</div>
+</div>
+<a id="abc524d59d08eac27d532440320ea0718" name="abc524d59d08eac27d532440320ea0718"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abc524d59d08eac27d532440320ea0718">&#9670;&#160;</a></span>info</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="db_8ts.html#a92b303b76a3f942ea819498907d5e83c">const</a> info</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Définition à la ligne <a class="el" href="swagger_8ts_source.html#l00016">16</a> du fichier <a class="el" href="swagger_8ts_source.html">swagger.ts</a>.</p>
+
+</div>
+</div>
+<a id="a32a9c1a89d5f7ba26b31619470b72cb9" name="a32a9c1a89d5f7ba26b31619470b72cb9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a32a9c1a89d5f7ba26b31619470b72cb9">&#9670;&#160;</a></span>jsdoc</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a59be084da8908b7d77ff34b25cd84488">import</a> swaggerJsdoc from swagger jsdoc</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Définition à la ligne <a class="el" href="swagger_8ts_source.html#l00009">9</a> du fichier <a class="el" href="swagger_8ts_source.html">swagger.ts</a>.</p>
+
+</div>
+</div>
+<a id="a70c2055aa88889e93c6457e9e5aa7653" name="a70c2055aa88889e93c6457e9e5aa7653"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a70c2055aa88889e93c6457e9e5aa7653">&#9670;&#160;</a></span>license</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="db_8ts.html#a92b303b76a3f942ea819498907d5e83c">const</a> RA** Détection de conflits license</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Définition à la ligne <a class="el" href="swagger_8ts_source.html#l00042">42</a> du fichier <a class="el" href="swagger_8ts_source.html">swagger.ts</a>.</p>
+
+</div>
+</div>
+<a id="a6b1285222f4ef73d43bbdf47f521d189" name="a6b1285222f4ef73d43bbdf47f521d189"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6b1285222f4ef73d43bbdf47f521d189">&#9670;&#160;</a></span>options</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="db_8ts.html#a92b303b76a3f942ea819498907d5e83c">const</a> options</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Définition à la ligne <a class="el" href="swagger_8ts_source.html#l00013">13</a> du fichier <a class="el" href="swagger_8ts_source.html">swagger.ts</a>.</p>
+
+<p class="reference">Référencé par <a class="el" href="middleware_2auth_8ts_source.html#l00033">signToken()</a>.</p>
+
+</div>
+</div>
+<a id="aabd22639cb8a29d64930f9901429f27c" name="aabd22639cb8a29d64930f9901429f27c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aabd22639cb8a29d64930f9901429f27c">&#9670;&#160;</a></span>servers</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="db_8ts.html#a92b303b76a3f942ea819498907d5e83c">const</a> RA** Détection de conflits servers</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Définition à la ligne <a class="el" href="swagger_8ts_source.html#l00047">47</a> du fichier <a class="el" href="swagger_8ts_source.html">swagger.ts</a>.</p>
+
+</div>
+</div>
+<a id="a71cb96065f9c51ea2c98a3168f4b9e7f" name="a71cb96065f9c51ea2c98a3168f4b9e7f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a71cb96065f9c51ea2c98a3168f4b9e7f">&#9670;&#160;</a></span>url</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="db_8ts.html#a92b303b76a3f942ea819498907d5e83c">const</a> RA** Détection de conflits url</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<dl class="section examples"><dt>Exemples</dt><dd><a class="el" href="C_1_2Users_2bouce_2Desktop_2gestion-horaires_2server_2src_2db_8ts-example.html#_a2">C:/Users/bouce/Desktop/gestion-horaires/server/src/db.ts</a>.</dd>
+</dl>
+
+<p class="definition">Définition à la ligne <a class="el" href="swagger_8ts_source.html#l00044">44</a> du fichier <a class="el" href="swagger_8ts_source.html">swagger.ts</a>.</p>
+
+<p class="reference">Référencé par <a class="el" href="db_8ts_source.html#l00026">redactDatabaseUrl()</a>.</p>
+
+</div>
+</div>
+<a id="a265a39dcf2f0b7c6b96574362aa01ad9" name="a265a39dcf2f0b7c6b96574362aa01ad9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a265a39dcf2f0b7c6b96574362aa01ad9">&#9670;&#160;</a></span>version</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="db_8ts.html#a92b303b76a3f942ea819498907d5e83c">const</a> version</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Définition à la ligne <a class="el" href="swagger_8ts_source.html#l00018">18</a> du fichier <a class="el" href="swagger_8ts_source.html">swagger.ts</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="swagger_8ts.html">swagger.ts</a></li>
+    <li class="footer">Généré le <span class="timestamp"></span> pour Gestion Horaires - Backend API par <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.1 </li>
+  </ul>
+</div>
+</body>
+</html>

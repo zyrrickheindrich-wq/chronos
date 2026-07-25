@@ -1,0 +1,380 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.16.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Gestion Horaires - Backend API: C:/Users/bouce/Desktop/gestion-horaires/server/src/services/conflictService.ts</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Gestion Horaires - Backend API<span id="projectnumber">&#160;1.0.0</span>
+   </div>
+   <div id="projectbrief">API REST pour la gestion des horaires et planifications - La Cité</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.16.1 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Recherche',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('C_1_2Users_2bouce_2Desktop_2gestion-horaires_2server_2src_2services_2conflictService_8ts-example.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">C:/Users/bouce/Desktop/gestion-horaires/server/src/services/conflictService.ts</div></div>
+</div><!--header-->
+<div class="contents">
+<p>Vérifie si un professeur a un conflit d'horaire pour un créneau donné</p>
+<p>Vérifie si un professeur a un conflit d'horaire pour un créneau donnéCette fonction interroge la base de données pour détecter si un professeur est déjà affecté à un autre cours sur un créneau qui chevauche le créneau demandé. Utilise l'algorithme : (startA &lt; endB) AND (startB &lt; endA)</p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">client</td><td>Client de connexion PostgreSQL </td></tr>
+    <tr><td class="paramname">check</td><td>Objet contenant professorId, timeSlot et IDs optionnels à exclure </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Renvoie</dt><dd>true si un conflit est détecté, false sinon</dd></dl>
+<p>const hasConflict = await checkProfessorConflict(client, { professorId: 1, timeSlot: { date: '2026-03-24', startTime: '09:00', endTime: '11:00' } });</p>
+<dl class="section see"><dt>Voir également</dt><dd><a class="el" href="conflictService_8ts.html#a5da262c0e8897fae3421a8944de3ea80">ConflictCheck</a> </dd>
+<dd>
+<a class="el" href="conflictService_8ts.html#a2e7227eb647b7eec4af142ead2f6f6e6">TimeSlot</a></dd></dl>
+<div class="fragment"><div class="line"><span class="comment">/**</span></div>
+<div class="line"><span class="comment"> * @file conflictService.ts</span></div>
+<div class="line"><span class="comment"> * @description Service de gestion des conflits - Logique métier extraite des routes</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Ce service centralise toute la logique de détection de conflits horaires pour garantir</span></div>
+<div class="line"><span class="comment"> * la cohérence du système de planification. Il est utilisé par les routes assignments et plannings.</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Fonctionnalités principales :</span></div>
+<div class="line"><span class="comment"> * - Détection des conflits horaires professeur (chevauchement de créneaux)</span></div>
+<div class="line"><span class="comment"> * - Détection des conflits de salle (double réservation)</span></div>
+<div class="line"><span class="comment"> * - Validation des disponibilités professeur</span></div>
+<div class="line"><span class="comment"> * - Gestion des exclusions (modification d&#39;une planification existante)</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Algorithme de détection de conflit :</span></div>
+<div class="line"><span class="comment"> * Deux créneaux [startA, endA] et [startB, endB] sont en conflit si :</span></div>
+<div class="line"><span class="comment"> * (startA &lt; endB) AND (startB &lt; endA)</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Cas d&#39;usage :</span></div>
+<div class="line"><span class="comment"> * - Création de planification : Vérifie disponibilité salle</span></div>
+<div class="line"><span class="comment"> * - Affectation professeur : Vérifie disponibilité et compatibilité</span></div>
+<div class="line"><span class="comment"> * - Modification planification : Exclut la planification actuelle de la vérification</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Performance :</span></div>
+<div class="line"><span class="comment"> * - Requêtes SQL optimisées avec index appropriés</span></div>
+<div class="line"><span class="comment"> * - Utilisation de LIMIT 1 pour arrêter la recherche au premier conflit</span></div>
+<div class="line"><span class="comment"> * - Paramétrisation pour éviter l&#39;injection SQL</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * @module conflictService</span></div>
+<div class="line"><span class="comment"> * @exports TimeSlot</span></div>
+<div class="line"><span class="comment"> * @exports ConflictCheck</span></div>
+<div class="line"><span class="comment"> * @exports checkProfessorConflict</span></div>
+<div class="line"><span class="comment"> * @exports checkRoomConflict</span></div>
+<div class="line"><span class="comment"> * @exports hasProfessorAvailability</span></div>
+<div class="line"><span class="comment"> * @exports checkProfessorAvailability</span></div>
+<div class="line"><span class="comment"> */</span></div>
+<div class="line"> </div>
+<div class="line">export <span class="keyword">interface </span><a id="_a0" name="_a0"></a><a class="code hl_variable" href="conflictService_8ts.html#a2e7227eb647b7eec4af142ead2f6f6e6">TimeSlot</a> {</div>
+<div class="line">  date: string;</div>
+<div class="line">  startTime: string;</div>
+<div class="line">  endTime: string;</div>
+<div class="line">}</div>
+<div class="line"> </div>
+<div class="line">export <span class="keyword">interface </span><a id="_a1" name="_a1"></a><a class="code hl_variable" href="conflictService_8ts.html#a5da262c0e8897fae3421a8944de3ea80">ConflictCheck</a> {</div>
+<div class="line">  professorId: number;</div>
+<div class="line">  planningId?: number;</div>
+<div class="line">  assignmentId?: number;</div>
+<div class="line">  timeSlot: <a class="code hl_variable" href="conflictService_8ts.html#a2e7227eb647b7eec4af142ead2f6f6e6">TimeSlot</a>;</div>
+<div class="line">}</div>
+<div class="line"><span class="comment"></span> </div>
+<div class="line"><span class="comment">/**</span></div>
+<div class="line"><span class="comment"> * @brief Vérifie si un professeur a un conflit d&#39;horaire pour un créneau donné</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Cette fonction interroge la base de données pour détecter si un professeur</span></div>
+<div class="line"><span class="comment"> * est déjà affecté à un autre cours sur un créneau qui chevauche le créneau demandé.</span></div>
+<div class="line"><span class="comment"> * Utilise l&#39;algorithme : (startA &lt; endB) AND (startB &lt; endA)</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * @param client Client de connexion PostgreSQL</span></div>
+<div class="line"><span class="comment"> * @param check Objet contenant professorId, timeSlot et IDs optionnels à exclure</span></div>
+<div class="line"><span class="comment"> * @returns true si un conflit est détecté, false sinon</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * @example</span></div>
+<div class="line"><span class="comment"> * const hasConflict = await checkProfessorConflict(client, {</span></div>
+<div class="line"><span class="comment"> *   professorId: 1,</span></div>
+<div class="line"><span class="comment"> *   timeSlot: { date: &#39;2026-03-24&#39;, startTime: &#39;09:00&#39;, endTime: &#39;11:00&#39; }</span></div>
+<div class="line"><span class="comment"> * });</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * @see ConflictCheck</span></div>
+<div class="line"><span class="comment"> * @see TimeSlot</span></div>
+<div class="line"><span class="comment"> */</span></div>
+<div class="line">export async <span class="keyword">function</span> checkProfessorConflict(</div>
+<div class="line">  client: any,</div>
+<div class="line">  check: <a class="code hl_variable" href="conflictService_8ts.html#a5da262c0e8897fae3421a8944de3ea80">ConflictCheck</a></div>
+<div class="line">): Promise&lt;boolean&gt; {</div>
+<div class="line">  <span class="keyword">const</span> { professorId, planningId, assignmentId, timeSlot } = check;</div>
+<div class="line">  </div>
+<div class="line">  let whereClause = `a.professor_id = $1 </div>
+<div class="line">    AND p.day_date = $2 </div>
+<div class="line">    AND (</div>
+<div class="line">      (p.start_time &lt; $3 AND p.end_time &gt; $3) OR</div>
+<div class="line">      (p.start_time &lt; $4 AND p.end_time &gt; $4) OR</div>
+<div class="line">      (p.start_time &gt;= $3 AND p.start_time &lt; $4)</div>
+<div class="line">    )`;</div>
+<div class="line">  </div>
+<div class="line">  <span class="keyword">const</span> params: any[] = [</div>
+<div class="line">    professorId,</div>
+<div class="line">    timeSlot.date,</div>
+<div class="line">    timeSlot.startTime,</div>
+<div class="line">    timeSlot.endTime</div>
+<div class="line">  ];</div>
+<div class="line">  </div>
+<div class="line">  let paramIndex = 5;</div>
+<div class="line">  </div>
+<div class="line">  <span class="keywordflow">if</span> (planningId) {</div>
+<div class="line">    whereClause += ` AND p.id != $${paramIndex}`;</div>
+<div class="line">    params.push(planningId);</div>
+<div class="line">    paramIndex++;</div>
+<div class="line">  }</div>
+<div class="line">  </div>
+<div class="line">  <span class="keywordflow">if</span> (assignmentId) {</div>
+<div class="line">    whereClause += ` AND a.id != $${paramIndex}`;</div>
+<div class="line">    params.push(assignmentId);</div>
+<div class="line">  }</div>
+<div class="line"> </div>
+<div class="line">  <span class="keyword">const</span> conflict = await client.query(`</div>
+<div class="line">    SELECT 1</div>
+<div class="line">    FROM assignments a</div>
+<div class="line">    JOIN plannings p ON p.id = a.planning_id</div>
+<div class="line">    WHERE ${whereClause}</div>
+<div class="line">    LIMIT 1</div>
+<div class="line">  `, params);</div>
+<div class="line"> </div>
+<div class="line">  <span class="keywordflow">return</span> (conflict.rowCount ?? 0) &gt; 0;</div>
+<div class="line">}</div>
+<div class="line"><span class="comment"></span> </div>
+<div class="line"><span class="comment">/**</span></div>
+<div class="line"><span class="comment"> * @brief Vérifie si une salle est disponible pour un créneau donné</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Cette fonction interroge la base de données pour détecter si une salle</span></div>
+<div class="line"><span class="comment"> * est déjà réservée sur un créneau qui chevauche le créneau demandé.</span></div>
+<div class="line"><span class="comment"> * Les planifications annulées (CANCELLED) sont ignorées.</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * @param client Client de connexion PostgreSQL</span></div>
+<div class="line"><span class="comment"> * @param roomId Identifiant unique de la salle</span></div>
+<div class="line"><span class="comment"> * @param timeSlot Créneau horaire à vérifier (date, startTime, endTime)</span></div>
+<div class="line"><span class="comment"> * @param excludePlanningId ID de planification à exclure (pour modification)</span></div>
+<div class="line"><span class="comment"> * @returns true si un conflit est détecté, false sinon</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * @example</span></div>
+<div class="line"><span class="comment"> * const hasConflict = await checkRoomConflict(client, 1, {</span></div>
+<div class="line"><span class="comment"> *   date: &#39;2026-03-24&#39;,</span></div>
+<div class="line"><span class="comment"> *   startTime: &#39;09:00&#39;,</span></div>
+<div class="line"><span class="comment"> *   endTime: &#39;11:00&#39;</span></div>
+<div class="line"><span class="comment"> * });</span></div>
+<div class="line"><span class="comment"> * if (hasConflict) {</span></div>
+<div class="line"><span class="comment"> *   console.log(&#39;Salle déjà occupée&#39;);</span></div>
+<div class="line"><span class="comment"> * }</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * @see TimeSlot</span></div>
+<div class="line"><span class="comment"> */</span></div>
+<div class="line">export async <span class="keyword">function</span> checkRoomConflict(</div>
+<div class="line">  client: any,</div>
+<div class="line">  roomId: number,</div>
+<div class="line">  timeSlot: <a class="code hl_variable" href="conflictService_8ts.html#a2e7227eb647b7eec4af142ead2f6f6e6">TimeSlot</a>,</div>
+<div class="line">  excludePlanningId?: number</div>
+<div class="line">): Promise&lt;boolean&gt; {</div>
+<div class="line">  let whereClause = `room_id = $1 </div>
+<div class="line">    AND day_date = $2 </div>
+<div class="line">    AND status != <span class="stringliteral">&#39;CANCELLED&#39;</span></div>
+<div class="line">    AND (</div>
+<div class="line">      (start_time &lt; $3 AND end_time &gt; $3) OR</div>
+<div class="line">      (start_time &lt; $4 AND end_time &gt; $4) OR</div>
+<div class="line">      (start_time &gt;= $3 AND start_time &lt; $4)</div>
+<div class="line">    )`;</div>
+<div class="line">  </div>
+<div class="line">  <span class="keyword">const</span> params: any[] = [</div>
+<div class="line">    roomId,</div>
+<div class="line">    timeSlot.date,</div>
+<div class="line">    timeSlot.startTime,</div>
+<div class="line">    timeSlot.endTime</div>
+<div class="line">  ];</div>
+<div class="line">  </div>
+<div class="line">  <span class="keywordflow">if</span> (excludePlanningId) {</div>
+<div class="line">    whereClause += ` AND <span class="keywordtype">id</span> != $5`;</div>
+<div class="line">    params.push(excludePlanningId);</div>
+<div class="line">  }</div>
+<div class="line"> </div>
+<div class="line">  <span class="keyword">const</span> conflict = await client.query(`</div>
+<div class="line">    SELECT 1</div>
+<div class="line">    FROM plannings</div>
+<div class="line">    WHERE ${whereClause}</div>
+<div class="line">    LIMIT 1</div>
+<div class="line">  `, params);</div>
+<div class="line"> </div>
+<div class="line">  <span class="keywordflow">return</span> (conflict.rowCount ?? 0) &gt; 0;</div>
+<div class="line">}</div>
+<div class="line"><span class="comment"></span> </div>
+<div class="line"><span class="comment">/**</span></div>
+<div class="line"><span class="comment"> * @brief Vérifie si un professeur a des disponibilités définies</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Cette fonction vérifie si le professeur a au moins une disponibilité</span></div>
+<div class="line"><span class="comment"> * enregistrée dans le système. Si aucune disponibilité n&#39;est définie,</span></div>
+<div class="line"><span class="comment"> * le professeur est considéré comme disponible à tout moment.</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * @param client Client de connexion PostgreSQL</span></div>
+<div class="line"><span class="comment"> * @param professorId Identifiant unique du professeur</span></div>
+<div class="line"><span class="comment"> * @param date Date à vérifier (format YYYY-MM-DD)</span></div>
+<div class="line"><span class="comment"> * @returns true si le professeur a des disponibilités définies, false sinon</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * @example</span></div>
+<div class="line"><span class="comment"> * const hasAvailability = await hasProfessorAvailability(client, 1, &#39;2026-03-24&#39;);</span></div>
+<div class="line"><span class="comment"> * if (!hasAvailability) {</span></div>
+<div class="line"><span class="comment"> *   // Professeur disponible par défaut</span></div>
+<div class="line"><span class="comment"> * }</span></div>
+<div class="line"><span class="comment"> */</span></div>
+<div class="line">export async <span class="keyword">function</span> hasProfessorAvailability(</div>
+<div class="line">  client: any,</div>
+<div class="line">  professorId: number,</div>
+<div class="line">  date: <span class="keywordtype">string</span></div>
+<div class="line">): Promise&lt;boolean&gt; {</div>
+<div class="line">  <span class="keyword">const</span> availabilityEnabled = await client.query(`</div>
+<div class="line">    SELECT 1</div>
+<div class="line">    FROM professor_availability pa</div>
+<div class="line">    WHERE pa.professor_id = $1</div>
+<div class="line">    LIMIT 1</div>
+<div class="line">  `, [professorId]);</div>
+<div class="line"> </div>
+<div class="line">  <span class="keywordflow">return</span> (availabilityEnabled.rowCount ?? 0) &gt; 0;</div>
+<div class="line">}</div>
+<div class="line"><span class="comment"></span> </div>
+<div class="line"><span class="comment">/**</span></div>
+<div class="line"><span class="comment"> * @brief Vérifie si un professeur est disponible pour un créneau spécifique</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Cette fonction vérifie si le professeur a défini une disponibilité</span></div>
+<div class="line"><span class="comment"> * qui couvre le créneau horaire demandé. Le créneau de disponibilité</span></div>
+<div class="line"><span class="comment"> * doit englober complètement le créneau de la planification.</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * @param client Client de connexion PostgreSQL</span></div>
+<div class="line"><span class="comment"> * @param professorId Identifiant unique du professeur</span></div>
+<div class="line"><span class="comment"> * @param timeSlot Créneau horaire à vérifier (date, startTime, endTime)</span></div>
+<div class="line"><span class="comment"> * @returns true si le professeur est disponible, false sinon</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * @example</span></div>
+<div class="line"><span class="comment"> * const isAvailable = await checkProfessorAvailability(client, 1, {</span></div>
+<div class="line"><span class="comment"> *   date: &#39;2026-03-24&#39;,</span></div>
+<div class="line"><span class="comment"> *   startTime: &#39;09:00&#39;,</span></div>
+<div class="line"><span class="comment"> *   endTime: &#39;11:00&#39;</span></div>
+<div class="line"><span class="comment"> * });</span></div>
+<div class="line"><span class="comment"> * if (!isAvailable) {</span></div>
+<div class="line"><span class="comment"> *   return res.status(400).json({ message: &#39;Professeur non disponible&#39; });</span></div>
+<div class="line"><span class="comment"> * }</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * @see TimeSlot</span></div>
+<div class="line"><span class="comment"> * @see hasProfessorAvailability</span></div>
+<div class="line"><span class="comment"> */</span></div>
+<div class="line">export async <span class="keyword">function</span> checkProfessorAvailability(</div>
+<div class="line">  client: any,</div>
+<div class="line">  professorId: number,</div>
+<div class="line">  timeSlot: <a class="code hl_variable" href="conflictService_8ts.html#a2e7227eb647b7eec4af142ead2f6f6e6">TimeSlot</a></div>
+<div class="line">): Promise&lt;boolean&gt; {</div>
+<div class="line">  <span class="keyword">const</span> availability = await client.query(`</div>
+<div class="line">    SELECT 1</div>
+<div class="line">    FROM professor_availability pa</div>
+<div class="line">    WHERE pa.professor_id = $1</div>
+<div class="line">      AND pa.day_date = $2</div>
+<div class="line">      AND (</div>
+<div class="line">        (pa.start_time &lt; $3 AND pa.end_time &gt; $3) OR</div>
+<div class="line">        (pa.start_time &lt; $4 AND pa.end_time &gt; $4) OR</div>
+<div class="line">        (pa.start_time &gt;= $3 AND pa.start_time &lt; $4)</div>
+<div class="line">      )</div>
+<div class="line">    LIMIT 1</div>
+<div class="line">  `, [</div>
+<div class="line">    professorId,</div>
+<div class="line">    timeSlot.date,</div>
+<div class="line">    timeSlot.startTime,</div>
+<div class="line">    timeSlot.endTime</div>
+<div class="line">  ]);</div>
+<div class="line"> </div>
+<div class="line">  <span class="keywordflow">return</span> (availability.rowCount ?? 0) &gt; 0;</div>
+<div class="line">}</div>
+<div class="ttc" id="aconflictService_8ts_html_a2e7227eb647b7eec4af142ead2f6f6e6"><div class="ttname"><a href="conflictService_8ts.html#a2e7227eb647b7eec4af142ead2f6f6e6">TimeSlot</a></div><div class="ttdeci">export interface TimeSlot</div><div class="ttdef"><b>Definition</b> <a href="conflictService_8ts_source.html#l00037">conflictService.ts:37</a></div></div>
+<div class="ttc" id="aconflictService_8ts_html_a5da262c0e8897fae3421a8944de3ea80"><div class="ttname"><a href="conflictService_8ts.html#a5da262c0e8897fae3421a8944de3ea80">ConflictCheck</a></div><div class="ttdeci">export interface ConflictCheck</div><div class="ttdef"><b>Definition</b> <a href="conflictService_8ts_source.html#l00043">conflictService.ts:43</a></div></div>
+</div><!-- fragment --> </div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">Généré le <span class="timestamp"></span> pour Gestion Horaires - Backend API par <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.1 </li>
+  </ul>
+</div>
+</body>
+</html>

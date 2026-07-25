@@ -1,0 +1,734 @@
+\documentclass[12pt,a4paper,twoside]{report}
+
+%═══════════════════════════════════════════════════════════════════════════
+% PACKAGES ET CONFIGURATION (identique à la partie 1)
+%═══════════════════════════════════════════════════════════════════════════
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage[top=2.5cm, bottom=2.5cm, left=3cm, right=2.5cm]{geometry}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tocloft}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{float}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{bookmark}
+\usepackage{listings}
+\usepackage{courier}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usepackage{csquotes}
+
+\definecolor{primaryBlue}{RGB}{37, 99, 235}
+\definecolor{secondaryGray}{RGB}{107, 114, 128}
+\definecolor{successGreen}{RGB}{34, 197, 94}
+\definecolor{warningOrange}{RGB}{249, 115, 22}
+\definecolor{dangerRed}{RGB}{239, 68, 68}
+\definecolor{lightGray}{RGB}{243, 244, 246}
+\definecolor{darkGray}{RGB}{31, 41, 55}
+
+\newtcolorbox{infobox}[1][]{
+  colback=blue!5!white,
+  colframe=primaryBlue,
+  fonttitle=\bfseries,
+  title=ℹ️ Information,
+  breakable,
+  #1
+}
+
+\newtcolorbox{warningbox}[1][]{
+  colback=orange!5!white,
+  colframe=warningOrange,
+  fonttitle=\bfseries,
+  title=⚠️ Avertissement,
+  breakable,
+  #1
+}
+
+\newtcolorbox{dangerbox}[1][]{
+  colback=red!5!white,
+  colframe=dangerRed,
+  fonttitle=\bfseries,
+  title=Attention,
+  breakable,
+  #1
+}
+
+\newtcolorbox{successbox}[1][]{
+  colback=green!5!white,
+  colframe=successGreen,
+  fonttitle=\bfseries,
+  title=✅ Succès,
+  breakable,
+  #1
+}
+
+\newtcolorbox{tipbox}[1][]{
+  colback=yellow!5!white,
+  colframe=yellow!75!black,
+  fonttitle=\bfseries,
+  title=Conseil,
+  breakable,
+  #1
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\thepage}
+\fancyhead[LO]{\nouppercase{\rightmark}}
+\fancyhead[RE]{\nouppercase{\leftmark}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\titleformat{\chapter}[display]
+  {\normalfont\huge\bfseries\color{primaryBlue}}
+  {\chaptertitlename\ \thechapter}{20pt}{\Huge}
+\titlespacing*{\chapter}{0pt}{0pt}{40pt}
+
+\titleformat{\section}
+  {\normalfont\Large\bfseries\color{primaryBlue}}
+  {\thesection}{1em}{}
+  
+\titleformat{\subsection}
+  {\normalfont\large\bfseries\color{secondaryGray}}
+  {\thesubsection}{1em}{}
+
+\lstset{
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  frame=single,
+  backgroundcolor=\color{lightGray},
+  commentstyle=\color{secondaryGray},
+  keywordstyle=\color{primaryBlue}\bfseries,
+  stringstyle=\color{successGreen},
+  numbers=left,
+  numberstyle=\tiny\color{secondaryGray},
+  stepnumber=1,
+  numbersep=10pt,
+  showspaces=false,
+  showstringspaces=false,
+  showtabs=false,
+  tabsize=2,
+  captionpos=b
+}
+
+\begin{document}
+
+\setcounter{chapter}{3}
+
+%═══════════════════════════════════════════════════════════════════════════
+% CHAPITRE 4 : GESTION DES SALLES
+%═══════════════════════════════════════════════════════════════════════════
+
+\chapter{Gestion des salles}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{images/salles.png}
+\caption{Liste des salles}
+\end{figure}
+
+\section{Vue d'ensemble}
+
+Le module de gestion des salles permet de gérer toutes les salles de l'établissement. Chaque salle est caractérisée par :
+
+\begin{itemize}[leftmargin=2cm]
+  \item \textbf{Nom de la salle} : Identifiant unique (ex: A-101, LAB-B-205)
+  \item \textbf{Type de salle} : Type de la salle (Classe ou Labo)
+  \item \textbf{Capacité} : Nombre maximum d'étudiants (obligatoire)
+\end{itemize}
+
+\section{Types de salles}
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|l|X|c|}
+\hline
+\rowcolor{lightGray}
+\textbf{Type} & \textbf{Description} & \textbf{Usage typique} \\
+\hline
+Classe & Salle de classe standard & Cours généraux, théoriques \\
+\hline
+Labo & Salle équipée pour travaux pratiques & Cours d'informatique, sciences, TP \\
+\hline
+\end{tabularx}
+\caption{Types de salles disponibles}
+\label{tab:types-salles}
+\end{table}
+
+\section{Créer une nouvelle salle}
+
+\subsection{Procédure de création}
+
+\begin{enumerate}[leftmargin=2cm]
+  \item Cliquez sur \textbf{Salles} dans le menu de navigation
+  \item Cliquez sur le bouton \textcolor{primaryBlue}{\textbf{+ Nouvelle salle}}
+  \item Remplissez le formulaire de création
+  \item Cliquez sur \textcolor{primaryBlue}{\textbf{Créer}}
+\end{enumerate}
+
+\subsection{Champs du formulaire}
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|l|c|X|}
+\hline
+\rowcolor{lightGray}
+\textbf{Champ} & \textbf{Obligatoire} & \textbf{Description} \\
+\hline
+Nom de la salle & ✅ & Identifiant unique (ex: A-101). Maximum 100 caractères. \\
+\hline
+Type de salle & ✅ & Type de salle (Classe ou Labo). \\
+\hline
+Capacité & ✅ & Nombre maximum d'étudiants (minimum 1, maximum 1000). \\
+\hline
+\end{tabularx}
+\caption{Champs du formulaire de création de salle}
+\label{tab:form-salle}
+\end{table}
+
+\begin{infobox}
+Le nom de la salle doit être unique dans tout l'établissement. Utilisez une convention de nommage cohérente (ex: Bâtiment-Étage-Numéro).
+\end{infobox}
+
+\section{Modifier une salle}
+
+\subsection{Procédure de modification}
+
+\begin{enumerate}[leftmargin=2cm]
+  \item Dans la liste des salles, cliquez sur \textbf{Modifier} pour la salle souhaitée
+  \item Modifiez les champs nécessaires
+  \item Cliquez sur \textcolor{primaryBlue}{\textbf{Enregistrer}}
+\end{enumerate}
+
+\begin{warningbox}[title=⚠️ Attention - Modification du type de salle]
+Si vous modifiez le type d'une salle qui a des planifications actives, le système vérifiera la compatibilité avec les cours assignés. Si un cours nécessite un type de salle différent, la modification sera refusée.
+
+\textbf{Exemple :} Si la salle A-101 (type Labo) est utilisée pour un cours nécessitant un Labo, vous ne pourrez pas la changer en Classe tant que cette planification est active.
+\end{warningbox}
+
+\section{Archiver une salle}
+
+\subsection{Procédure d'archivage}
+
+\begin{enumerate}[leftmargin=2cm]
+  \item Dans la liste des salles, cliquez sur \textbf{Archiver} pour la salle souhaitée
+  \item Confirmez l'archivage dans la boîte de dialogue
+  \item La salle passe au statut "Archivé"
+\end{enumerate}
+
+\begin{dangerbox}[title=Restriction importante]
+Vous ne pouvez pas archiver une salle qui a des \textbf{planifications actives} (statut PLANNED). Vous devez d'abord annuler ou réassigner toutes les planifications actives utilisant cette salle.
+\end{dangerbox}
+
+\section{Supprimer une salle}
+
+\begin{dangerbox}[title=Suppression désactivée]
+La suppression définitive des salles est \textbf{désactivée} pour préserver l'intégrité des données historiques. Utilisez l'archivage à la place.
+\end{dangerbox}
+
+%═══════════════════════════════════════════════════════════════════════════
+% CHAPITRE 5 : GESTION DES PROFESSEURS
+%═══════════════════════════════════════════════════════════════════════════
+
+\chapter{Gestion des professeurs}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{images/professeurs.png}
+\caption{Liste des professeurs}
+\end{figure}
+
+\section{Vue d'ensemble}
+
+Le module de gestion des professeurs permet de gérer les enseignants de l'établissement. Chaque professeur est caractérisé par :
+
+\begin{itemize}[leftmargin=2cm]
+  \item \textbf{Prénom et Nom} : Identité du professeur
+  \item \textbf{Email} : Adresse email professionnelle (optionnel)
+  \item \textbf{Spécialité} : Domaine d'expertise du professeur
+  \item \textbf{Disponibilités} : Créneaux horaires où le professeur est disponible
+\end{itemize}
+
+\section{Créer un nouveau professeur}
+
+\subsection{Procédure de création}
+
+\begin{enumerate}[leftmargin=2cm]
+  \item Cliquez sur \textbf{Professeurs} dans le menu de navigation
+  \item Cliquez sur le bouton \textcolor{primaryBlue}{\textbf{+ Nouveau professeur}}
+  \item Remplissez le formulaire de création
+  \item Cliquez sur \textcolor{primaryBlue}{\textbf{Créer}}
+\end{enumerate}
+
+\subsection{Champs du formulaire}
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|l|c|X|}
+\hline
+\rowcolor{lightGray}
+\textbf{Champ} & \textbf{Obligatoire} & \textbf{Description} \\
+\hline
+Prénom & ✅ & Prénom du professeur. Maximum 100 caractères. \\
+\hline
+Nom & ✅ & Nom de famille du professeur. Maximum 100 caractères. \\
+\hline
+Email & ❌ & Adresse email professionnelle (optionnel). \\
+\hline
+Spécialité & ✅ & Domaine d'expertise du professeur. \\
+\hline
+\end{tabularx}
+\caption{Champs du formulaire de création de professeur}
+\label{tab:form-professeur}
+\end{table}
+
+\section{Gestion des spécialités}
+
+\subsection{Importance des spécialités}
+
+Les spécialités sont cruciales pour le système car elles permettent :
+
+\begin{itemize}[leftmargin=2cm]
+  \item \textbf{Matching automatique} : Le système suggère les professeurs compatibles avec chaque cours
+  \item \textbf{Validation des affectations} : Vérification de la compatibilité professeur-cours
+  \item \textbf{Optimisation} : Meilleure répartition des charges d'enseignement
+\end{itemize}
+
+\subsection{Format des spécialités}
+
+Les spécialités doivent être saisies sous forme de \textbf{mots-clés séparés par des virgules} :
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|X|X|}
+\hline
+\rowcolor{lightGray}
+\textbf{Exemple correct} & \textbf{Exemple incorrect} \\
+\hline
+\texttt{Informatique, Programmation, Java, Python} & \texttt{Informatique et Programmation} \\
+\hline
+\texttt{Mathématiques, Algèbre, Statistiques} & \texttt{Math (Algèbre + Stats)} \\
+\hline
+\end{tabularx}
+\caption{Format des spécialités}
+\label{tab:format-specialites}
+\end{table}
+
+\begin{tipbox}[title=Conseil - Spécialités efficaces]
+Pour un matching optimal :
+\begin{itemize}
+  \item Utilisez des termes \textbf{spécifiques} (ex: "Java" plutôt que "Programmation")
+  \item Incluez les \textbf{synonymes} courants (ex: "IA, Intelligence Artificielle")
+  \item Ajoutez les \textbf{technologies} maîtrisées (ex: "React, Node.js")
+  \item Séparez bien les termes par des \textbf{virgules}
+\end{itemize}
+\end{tipbox}
+
+\section{Gestion des disponibilités}
+
+\subsection{Qu'est-ce qu'une disponibilité ?}
+
+Une disponibilité représente un \textbf{créneau horaire} pendant lequel le professeur est disponible pour enseigner. Elle est définie par :
+
+\begin{itemize}[leftmargin=2cm]
+  \item \textbf{Date complète} : Date spécifique du créneau (format YYYY-MM-DD)
+  \item \textbf{Heure de début} : Heure de début du créneau (format HH:MM)
+  \item \textbf{Heure de fin} : Heure de fin du créneau (format HH:MM)
+\end{itemize}
+
+\begin{infobox}
+Les disponibilités sont définies par \textbf{date complète} et non par jour de la semaine. Cela permet une gestion plus précise des disponibilités ponctuelles ou exceptionnelles.
+\end{infobox}
+
+\subsection{Ajouter une disponibilité}
+
+\begin{enumerate}[leftmargin=2cm]
+  \item Dans la fiche du professeur, cliquez sur \textbf{Ajouter une disponibilité}
+  \item Sélectionnez la \textbf{date} (ex: 2026-04-17)
+  \item Saisissez l'\textbf{heure de début} (ex: 09:00)
+  \item Saisissez l'\textbf{heure de fin} (ex: 12:00)
+  \item Cliquez sur \textcolor{primaryBlue}{\textbf{Ajouter}}
+\end{enumerate}
+
+\begin{infobox}
+Les disponibilités sont utilisées lors de l'affectation des professeurs pour détecter les conflits d'horaires. Un professeur ne peut pas être affecté à deux cours en même temps.
+\end{infobox}
+
+\subsection{Supprimer une disponibilité}
+
+\begin{enumerate}[leftmargin=2cm]
+  \item Dans la liste des disponibilités du professeur, cliquez sur \textbf{Supprimer}
+  \item Confirmez la suppression dans la boîte de dialogue
+  \item La disponibilité est supprimée
+\end{enumerate}
+
+\begin{warningbox}
+La suppression d'une disponibilité peut rendre certaines affectations existantes invalides si elles tombent en dehors des nouveaux créneaux disponibles.
+\end{warningbox}
+
+\subsection{Validation des disponibilités}
+
+Le système effectue les validations suivantes :
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|X|X|}
+\hline
+\rowcolor{lightGray}
+\textbf{Validation} & \textbf{Message d'erreur} \\
+\hline
+Heure de fin > Heure de début & "L'heure de fin doit être après l'heure de début" \\
+\hline
+Pas de chevauchement avec d'autres disponibilités & "Ce créneau chevauche une disponibilité existante" \\
+\hline
+Format d'heure valide (HH:MM) & "Format d'heure invalide" \\
+\hline
+\end{tabularx}
+\caption{Validations des disponibilités}
+\label{tab:validations-disponibilites}
+\end{table}
+
+\section{Archiver un professeur}
+
+\subsection{Procédure d'archivage}
+
+\begin{enumerate}[leftmargin=2cm]
+  \item Dans la liste des professeurs, cliquez sur \textbf{Archiver}
+  \item Confirmez l'archivage dans la boîte de dialogue
+  \item Le professeur passe au statut "Archivé"
+\end{enumerate}
+
+\begin{dangerbox}[title=Restriction importante]
+Vous ne pouvez pas archiver un professeur qui a des \textbf{affectations actives}. Vous devez d'abord désaffecter le professeur de tous les cours actifs.
+\end{dangerbox}
+
+%═══════════════════════════════════════════════════════════════════════════
+% CHAPITRE 6 : GESTION DES PLANIFICATIONS
+%═══════════════════════════════════════════════════════════════════════════
+
+\chapter{Gestion des planifications}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{images/planifications.png}
+\caption{Liste des planifications}
+\end{figure}
+
+\section{Vue d'ensemble}
+
+Le module de planification permet de créer et gérer les séances de cours. Chaque planification représente une \textbf{séance unique} d'un cours à une date et heure précises.
+
+\subsection{Caractéristiques d'une planification}
+
+\begin{itemize}[leftmargin=2cm]
+  \item \textbf{Cours} : Le cours enseigné
+  \item \textbf{Salle} : La salle réservée
+  \item \textbf{Date} : Date de la séance (format YYYY-MM-DD)
+  \item \textbf{Heure de début} : Heure de début (format HH:MM)
+  \item \textbf{Heure de fin} : Heure de fin (format HH:MM)
+  \item \textbf{Statut} : État de la planification (PLANNED, CANCELLED, TO\_FIX)
+\end{itemize}
+
+\section{Statuts des planifications}
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|l|X|c|}
+\hline
+\rowcolor{lightGray}
+\textbf{Statut} & \textbf{Description} & \textbf{Couleur} \\
+\hline
+PLANNED & Planification active et confirmée & \textcolor{successGreen}{Vert} \\
+\hline
+CANCELLED & Planification annulée & \textcolor{secondaryGray}{Gris} \\
+\hline
+TO\_FIX & Planification nécessitant une correction & \textcolor{warningOrange}{Orange} \\
+\hline
+\end{tabularx}
+\caption{Statuts des planifications}
+\label{tab:statuts-planifications}
+\end{table}
+
+\section{Créer une nouvelle planification}
+
+\subsection{Procédure de création}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{images/form-planification.png}
+\caption{Création d'une planification}
+\end{figure}
+
+\begin{enumerate}[leftmargin=2cm]
+  \item Cliquez sur \textbf{Planifications} dans le menu de navigation
+  \item Cliquez sur le bouton \textcolor{primaryBlue}{\textbf{+ Nouvelle planification}}
+  \item Remplissez le formulaire de création
+  \item Cliquez sur \textcolor{primaryBlue}{\textbf{Créer}}
+\end{enumerate}
+
+\subsection{Champs du formulaire}
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|l|c|X|}
+\hline
+\rowcolor{lightGray}
+\textbf{Champ} & \textbf{Obligatoire} & \textbf{Description} \\
+\hline
+Cours & ✅ & Sélectionnez le cours à planifier \\
+\hline
+Salle & ✅ & Sélectionnez la salle (doit être compatible avec le type requis) \\
+\hline
+Date & ✅ & Date de la séance (format YYYY-MM-DD) \\
+\hline
+Heure de début & ✅ & Heure de début (format HH:MM) \\
+\hline
+Heure de fin & ✅ & Heure de fin (format HH:MM) \\
+\hline
+\end{tabularx}
+\caption{Champs du formulaire de création de planification}
+\label{tab:form-planification}
+\end{table}
+
+\subsection{Détection automatique de conflits}
+
+Le système détecte automatiquement les conflits suivants :
+
+\begin{enumerate}[leftmargin=2cm]
+  \item \textbf{Conflit de salle} : La salle est déjà réservée pour une autre séance au même moment
+  \item \textbf{Incompatibilité de type} : La salle sélectionnée n'est pas du bon type pour le cours
+  \item \textbf{Date passée} : La date de la séance est dans le passé
+  \item \textbf{Heure invalide} : L'heure de fin est avant l'heure de début
+\end{enumerate}
+
+\begin{warningbox}[title=⚠️ Gestion des conflits]
+Si un conflit est détecté, le système affichera un message d'erreur détaillé et refusera la création de la planification. Vous devrez :
+\begin{itemize}
+  \item Choisir une autre salle
+  \item Modifier l'horaire
+  \item Ou annuler la planification conflictuelle existante
+\end{itemize}
+\end{warningbox}
+
+\section{Modifier une planification}
+
+\subsection{Procédure de modification}
+
+\begin{enumerate}[leftmargin=2cm]
+  \item Dans la liste des planifications, cliquez sur \textbf{Modifier}
+  \item Modifiez les champs nécessaires
+  \item Cliquez sur \textcolor{primaryBlue}{\textbf{Enregistrer}}
+\end{enumerate}
+
+\begin{dangerbox}[title=Restrictions de modification]
+Vous ne pouvez modifier une planification que si :
+\begin{itemize}
+  \item Son statut est \textbf{PLANNED}
+  \item Sa date n'est \textbf{pas passée}
+  \item Elle n'a \textbf{pas d'affectation de professeur} (désaffectez d'abord)
+\end{itemize}
+\end{dangerbox}
+
+\section{Annuler une planification}
+
+\subsection{Procédure d'annulation}
+
+\begin{enumerate}[leftmargin=2cm]
+  \item Dans la liste des planifications, cliquez sur \textbf{Annuler}
+  \item Confirmez l'annulation dans la boîte de dialogue
+  \item Le statut passe à \textbf{CANCELLED}
+\end{enumerate}
+
+\subsection{Effets de l'annulation}
+
+Lorsqu'une planification est annulée :
+
+\begin{itemize}[leftmargin=2cm]
+  \item Le statut passe à \textbf{CANCELLED}
+  \item La salle est \textbf{libérée} pour d'autres réservations
+  \item L'affectation du professeur est \textbf{conservée} (historique)
+  \item La planification n'apparaît plus dans le calendrier actif
+\end{itemize}
+
+\section{Réactiver une planification}
+
+\subsection{Procédure de réactivation}
+
+\begin{enumerate}[leftmargin=2cm]
+  \item Affichez les planifications annulées (filtre "CANCELLED")
+  \item Cliquez sur \textbf{Réactiver}
+  \item Le système vérifie les conflits de salle
+  \item Si aucun conflit, le statut repasse à \textbf{PLANNED}
+\end{enumerate}
+
+\begin{infobox}
+La réactivation n'est possible que si la salle est toujours disponible au même créneau horaire. Si un conflit est détecté, la réactivation sera refusée.
+\end{infobox}
+
+\section{Supprimer une planification}
+
+\subsection{Procédure de suppression}
+
+\begin{enumerate}[leftmargin=2cm]
+  \item Dans la liste des planifications, cliquez sur \textbf{Supprimer}
+  \item Confirmez la suppression dans la boîte de dialogue
+  \item La planification est supprimée définitivement
+\end{enumerate}
+
+\begin{dangerbox}[title=Suppression définitive]
+La suppression est \textbf{irréversible}. Toutes les données associées (affectations, historique) seront perdues. Privilégiez l'annulation si vous souhaitez conserver l'historique.
+\end{dangerbox}
+
+%═══════════════════════════════════════════════════════════════════════════
+% CHAPITRE 7 : GESTION DES AFFECTATIONS
+%═══════════════════════════════════════════════════════════════════════════
+
+\chapter{Gestion des affectations}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{images/affectations.png}
+\caption{Gestion des affectations}
+\end{figure}
+
+\section{Vue d'ensemble}
+
+Le module d'affectation permet d'assigner des professeurs aux planifications. Une affectation représente le lien entre :
+
+\begin{itemize}[leftmargin=2cm]
+  \item Une \textbf{planification} (séance de cours)
+  \item Un \textbf{professeur} (enseignant)
+\end{itemize}
+
+\section{Règles métier des affectations}
+
+\subsection{Règles de validation}
+
+Le système applique les règles suivantes lors de la création d'une affectation :
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|c|X|X|}
+\hline
+\rowcolor{lightGray}
+\textbf{\#} & \textbf{Règle} & \textbf{Raison} \\
+\hline
+1 & Planification active (PLANNED) & Seules les planifications actives peuvent avoir un professeur \\
+\hline
+2 & Date future ou présente & Impossible d'affecter un professeur à une séance passée \\
+\hline
+3 & Professeur non archivé & Les professeurs archivés ne peuvent plus enseigner \\
+\hline
+4 & Pas de conflit horaire & Le professeur ne peut pas être à deux endroits en même temps \\
+\hline
+5 & Compatibilité de spécialité & Le professeur doit avoir les compétences pour le cours \\
+\hline
+6 & Une seule affectation par planification & Chaque séance ne peut avoir qu'un seul professeur \\
+\hline
+7 & Disponibilité du professeur & Le créneau doit correspondre aux disponibilités déclarées \\
+\hline
+\end{tabularx}
+\caption{Règles métier des affectations}
+\label{tab:regles-affectations}
+\end{table}
+
+\section{Créer une nouvelle affectation}
+
+\subsection{Procédure de création}
+
+\begin{enumerate}[leftmargin=2cm]
+  \item Cliquez sur \textbf{Affectations} dans le menu de navigation
+  \item Cliquez sur le bouton \textcolor{primaryBlue}{\textbf{+ Nouvelle affectation}}
+  \item Sélectionnez la \textbf{planification} (séance de cours)
+  \item Sélectionnez le \textbf{professeur}
+  \item Cliquez sur \textcolor{primaryBlue}{\textbf{Créer}}
+\end{enumerate}
+
+\subsection{Suggestions intelligentes}
+
+Le système propose automatiquement les professeurs les plus compatibles en fonction de :
+
+\begin{enumerate}[leftmargin=2cm]
+  \item \textbf{Spécialité} : Correspondance entre la spécialité du professeur et le cours
+  \item \textbf{Disponibilité} : Le professeur est disponible au créneau horaire
+\end{enumerate}
+
+\begin{infobox}
+Le système analyse les mots-clés de la spécialité du professeur et les compare au code, nom et programme du cours pour calculer un score de compatibilité.
+\end{infobox}
+
+\begin{tipbox}[title=Conseil - Utiliser les suggestions]
+Les professeurs suggérés en premier sont ceux qui ont le meilleur score de compatibilité. Privilégiez-les pour optimiser la qualité de l'enseignement.
+\end{tipbox}
+
+\subsection{Détection de conflits}
+
+Le système détecte automatiquement :
+
+\begin{itemize}[leftmargin=2cm]
+  \item \textbf{Conflit horaire} : Le professeur a déjà une affectation au même moment
+  \item \textbf{Incompatibilité de spécialité} : Le professeur n'a pas les compétences requises
+  \item \textbf{Professeur archivé} : Le professeur n'est plus actif
+  \item \textbf{Planification déjà affectée} : La séance a déjà un professeur assigné
+\end{itemize}
+
+\section{Modifier une affectation}
+
+\subsection{Procédure de modification}
+
+\begin{enumerate}[leftmargin=2cm]
+  \item Dans la liste des affectations, cliquez sur \textbf{Modifier}
+  \item Sélectionnez un \textbf{nouveau professeur}
+  \item Cliquez sur \textcolor{primaryBlue}{\textbf{Enregistrer}}
+\end{enumerate}
+
+\begin{infobox}
+La modification d'une affectation permet de changer le professeur assigné sans supprimer et recréer l'affectation. L'historique est conservé.
+\end{infobox}
+
+\section{Supprimer une affectation (Désaffectation)}
+
+\subsection{Procédure de désaffectation}
+
+\begin{enumerate}[leftmargin=2cm]
+  \item Dans la liste des affectations, cliquez sur \textbf{Supprimer}
+  \item Confirmez la suppression dans la boîte de dialogue
+  \item L'affectation est supprimée
+\end{enumerate}
+
+\begin{dangerbox}[title=Restrictions de suppression]
+Vous ne pouvez supprimer une affectation que si :
+\begin{itemize}
+  \item La planification est \textbf{active} (statut PLANNED)
+  \item La date de la séance n'est \textbf{pas passée}
+\end{itemize}
+\end{dangerbox}
+
+\subsection{Effets de la désaffectation}
+
+Lorsqu'une affectation est supprimée :
+
+\begin{itemize}[leftmargin=2cm]
+  \item Le professeur est \textbf{libéré} pour ce créneau
+  \item La planification redevient \textbf{sans professeur}
+  \item L'historique de l'affectation est \textbf{perdu}
+\end{itemize}
+
+%═══════════════════════════════════════════════════════════════════════════
+% FIN DE LA PARTIE 2
+%═══════════════════════════════════════════════════════════════════════════
+
+\end{document}

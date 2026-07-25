@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Démonstration vidéo - Gestion d'Horaires</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2196F3;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 8px;
+        }
+        .info-box {
+            background-color: #e8f4fd;
+            border: 2px solid #2196F3;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        .timestamps {
+            background-color: #f0f8ff;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        .timestamps h3 {
+            color: #1976D2;
+            margin-top: 0;
+        }
+        .timestamps ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        .timestamps li {
+            margin: 10px 0;
+            padding: 8px;
+            background-color: white;
+            border-radius: 4px;
+            border-left: 4px solid #2196F3;
+        }
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #2196F3;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        .back-link:hover {
+            background-color: #1976D2;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1> Gestion d'Horaires - Démonstration vidéo complète</h1>
+        
+        <div class="info-box">
+            <h2>Informations</h2>
+            <p><strong>Durée :</strong> 12 minutes</p>
+            <p><strong>Lien direct :</strong> <a href="https://www.youtube.com/watch?v=QZh_xIUQR1M" target="_blank">https://www.youtube.com/watch?v=QZh_xIUQR1M</a></p>
+            <p><strong>Couvre :</strong> Authentification, détection de conflits, Swagger, tests CI/CD</p>
+        </div>
+
+        <div class="video-container">
+            <iframe 
+                src="https://www.youtube.com/embed/QZh_xIUQR1M" 
+                title="Démonstration vidéo Gestion d'Horaires"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                allowfullscreen>
+            </iframe>
+        </div>
+
+        <div class="timestamps">
+            <h3>Points clés de la démonstration</h3>
+            <ul>
+                <li><strong>[00:30]</strong> Interface principale et présentation du projet</li>
+                <li><strong>[01:45]</strong> Système d'authentification JWT en action</li>
+                <li><strong>[03:20]</strong> Détection automatique des conflits d'horaires</li>
+                <li><strong>[05:00]</strong> Documentation Swagger API interactive</li>
+                <li><strong>[07:30]</strong> Tests automatisés (15/15 tests passent)</li>
+                <li><strong>[09:15]</strong> GitHub Actions CI/CD fonctionnel</li>
+                <li><strong>[11:00]</strong> Documentation complète (25+ documents)</li>
+            </ul>
+        </div>
+
+        <div class="info-box">
+            <h2>Fonctionnalités démontrées</h2>
+            <ul>
+                <li><strong>Authentification et Sécurité</strong> : Login JWT, rôles Admin/RA</li>
+                <li><strong>Détection de Conflits</strong> : Salles et professeurs automatiquement</li>
+                <li><strong>Documentation API</strong> : Swagger UI avec 35+ endpoints</li>
+                <li><strong>Tests Automatisés</strong> : 15/15 tests backend passent</li>
+                <li><strong>CI/CD</strong> : GitHub Actions fonctionnel</li>
+                <li><strong>Documentation</strong> : 25+ documents professionnels</li>
+            </ul>
+        </div>
+
+        <a href="index.html" class="back-link"> Retour à la documentation Doxygen</a>
+    </div>
+</body>
+</html>

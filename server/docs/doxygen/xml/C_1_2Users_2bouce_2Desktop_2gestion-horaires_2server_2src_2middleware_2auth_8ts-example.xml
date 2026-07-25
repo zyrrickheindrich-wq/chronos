@@ -1,0 +1,154 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.1" xml:lang="fr">
+  <compounddef id="C_1_2Users_2bouce_2Desktop_2gestion-horaires_2server_2src_2middleware_2auth_8ts-example" kind="example">
+    <compoundname>C:/Users/bouce/Desktop/gestion-horaires/server/src/middleware/auth.ts</compoundname>
+    <briefdescription>
+<para>Normalise un rôle en format standard. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>Normalise un rôle en format standardConvertit un rôle de n&apos;importe quel format (ADMIN, admin, Admin) en format normalisé (&apos;admin&apos; ou &apos;ra&apos;).</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>role</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Rôle à normaliser (peut être undefined, string, etc.) </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Rôle normalisé (&apos;admin&apos; ou &apos;ra&apos;)</para>
+</simplesect>
+normalizeRole(&apos;ADMIN&apos;); // retourne &apos;admin&apos; normalizeRole(&apos;ra&apos;); // retourne &apos;ra&apos; normalizeRole(undefined); // retourne &apos;ra&apos; <programlisting filename="C:/Users/bouce/Desktop/gestion-horaires/server/src/middleware/auth.ts"><codeline><highlight class="comment">/**</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@file<sp/>auth.ts</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@brief<sp/>Middleware<sp/>d&apos;authentification<sp/>JWT</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Ce<sp/>module<sp/>gère<sp/>l&apos;authentification<sp/>des<sp/>utilisateurs<sp/>via<sp/>JSON<sp/>Web<sp/>Tokens<sp/>(JWT).</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Il<sp/>fournit<sp/>des<sp/>fonctions<sp/>pour<sp/>générer<sp/>des<sp/>tokens,<sp/>vérifier<sp/>leur<sp/>validité,</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>et<sp/>protéger<sp/>les<sp/>routes<sp/>nécessitant<sp/>une<sp/>authentification.</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@module<sp/>middleware/auth</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>jwt<sp/>from<sp/></highlight><highlight class="stringliteral">&apos;jsonwebtoken&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>{<sp/>env<sp/>}<sp/>from<sp/></highlight><highlight class="stringliteral">&apos;../env.js&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>{<sp/><ref refid="db_8ts_1a7a91d53315374ba3e2598eec34225352" kindref="member">pool</ref><sp/>}<sp/>from<sp/></highlight><highlight class="stringliteral">&apos;../db.js&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/><ref refid="middleware_2auth_8ts_1a0fc6c254ef91d3c8d5918bba369d35b6" kindref="member">type</ref><sp/>{<sp/>NextFunction,<sp/>Request,<sp/>Response<sp/>}<sp/>from<sp/></highlight><highlight class="stringliteral">&apos;express&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline><highlight class="comment">/**</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@brief<sp/>Rôles<sp/>d&apos;authentification<sp/>supportés</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@see<sp/>Types.AuthRole<sp/>pour<sp/>la<sp/>définition<sp/>complète</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal">export<sp/><ref refid="middleware_2auth_8ts_1a0fc6c254ef91d3c8d5918bba369d35b6" kindref="member">type</ref><sp/><ref refid="middleware_2auth_8ts_1ab79226d509f0c8f33655770351ff4946" kindref="member">AuthRole</ref><sp/>=<sp/></highlight><highlight class="stringliteral">&apos;admin&apos;</highlight><highlight class="normal"><sp/>|<sp/></highlight><highlight class="stringliteral">&apos;ra&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline><highlight class="comment">/**</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@brief<sp/>Rôles<sp/>stockés<sp/>en<sp/>base<sp/>de<sp/>données</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@see<sp/>Types.DbRole<sp/>pour<sp/>la<sp/>définition<sp/>complète</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><ref refid="middleware_2auth_8ts_1a0fc6c254ef91d3c8d5918bba369d35b6" kindref="member">type</ref><sp/><ref refid="middleware_2auth_8ts_1a90d2aa433f61b267be2558edd1bc5692" kindref="member">DbRole</ref><sp/>=<sp/></highlight><highlight class="stringliteral">&apos;ADMIN&apos;</highlight><highlight class="normal"><sp/>|<sp/></highlight><highlight class="stringliteral">&apos;RA&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline><highlight class="comment">/**</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@brief<sp/>Structure<sp/>d&apos;un<sp/>utilisateur<sp/>authentifié</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@see<sp/>Types.AuthUser<sp/>pour<sp/>la<sp/>définition<sp/>complète</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal">export<sp/><ref refid="middleware_2auth_8ts_1a0fc6c254ef91d3c8d5918bba369d35b6" kindref="member">type</ref><sp/><ref refid="middleware_2auth_8ts_1a31559aefd3b117493c3f6fbd8adc3c4b" kindref="member">AuthUser</ref><sp/>=<sp/>{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>id:<sp/>number;</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>role:<sp/><ref refid="middleware_2auth_8ts_1ab79226d509f0c8f33655770351ff4946" kindref="member">AuthRole</ref><sp/>|<sp/><ref refid="middleware_2auth_8ts_1a90d2aa433f61b267be2558edd1bc5692" kindref="member">DbRole</ref>;</highlight></codeline>
+<codeline><highlight class="normal">};</highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline><highlight class="comment">/**</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@brief<sp/>Normalise<sp/>un<sp/>rôle<sp/>en<sp/>format<sp/>standard</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Convertit<sp/>un<sp/>rôle<sp/>de<sp/>n&apos;importe<sp/>quel<sp/>format<sp/>(ADMIN,<sp/>admin,<sp/>Admin)</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>en<sp/>format<sp/>normalisé<sp/>(&apos;admin&apos;<sp/>ou<sp/>&apos;ra&apos;).</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@param<sp/>role<sp/>Rôle<sp/>à<sp/>normaliser<sp/>(peut<sp/>être<sp/>undefined,<sp/>string,<sp/>etc.)</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@returns<sp/>Rôle<sp/>normalisé<sp/>(&apos;admin&apos;<sp/>ou<sp/>&apos;ra&apos;)</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@example</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>normalizeRole(&apos;ADMIN&apos;);<sp/>//<sp/>retourne<sp/>&apos;admin&apos;</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>normalizeRole(&apos;ra&apos;);<sp/>//<sp/>retourne<sp/>&apos;ra&apos;</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>normalizeRole(undefined);<sp/>//<sp/>retourne<sp/>&apos;ra&apos;</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="keyword">function</highlight><highlight class="normal"><sp/><ref refid="middleware_2auth_8ts_1adb3018ed5842153664fe018cb16423c8" kindref="member">normalizeRole</ref>(role:<sp/>unknown):<sp/><ref refid="middleware_2auth_8ts_1ab79226d509f0c8f33655770351ff4946" kindref="member">AuthRole</ref><sp/>{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><ref refid="db_8ts_1a92b303b76a3f942ea819498907d5e83c" kindref="member">const</ref><sp/>r<sp/>=<sp/>String(role<sp/>||<sp/></highlight><highlight class="stringliteral">&apos;&apos;</highlight><highlight class="normal">).toLowerCase();</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(r<sp/>===<sp/></highlight><highlight class="stringliteral">&apos;admin&apos;</highlight><highlight class="normal">)<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="stringliteral">&apos;admin&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="stringliteral">&apos;ra&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline><highlight class="normal">}</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal">declare<sp/>global<sp/>{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>eslint-disable-next-line<sp/>no-var</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>var<sp/>__auth_user:<sp/><ref refid="middleware_2auth_8ts_1a31559aefd3b117493c3f6fbd8adc3c4b" kindref="member">AuthUser</ref><sp/>|<sp/>undefined;</highlight></codeline>
+<codeline><highlight class="normal">}</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal">declare<sp/>module<sp/></highlight><highlight class="stringliteral">&apos;express-serve-static-core&apos;</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">interface<sp/></highlight><highlight class="normal">Request<sp/>{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/>user?:<sp/><ref refid="middleware_2auth_8ts_1a31559aefd3b117493c3f6fbd8adc3c4b" kindref="member">AuthUser</ref>;</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline><highlight class="normal">}</highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline><highlight class="comment">/**</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@brief<sp/>Génère<sp/>un<sp/>token<sp/>JWT<sp/>pour<sp/>un<sp/>utilisateur</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Crée<sp/>un<sp/>JSON<sp/>Web<sp/>Token<sp/>signé<sp/>contenant<sp/>les<sp/>informations<sp/>de<sp/>l&apos;utilisateur.</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Le<sp/>token<sp/>expire<sp/>après<sp/>la<sp/>durée<sp/>configurée<sp/>dans<sp/>JWT_EXPIRES_IN.</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@param<sp/>user<sp/>Utilisateur<sp/>pour<sp/>lequel<sp/>générer<sp/>le<sp/>token</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@returns<sp/>Token<sp/>JWT<sp/>signé<sp/>sous<sp/>forme<sp/>de<sp/>string</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@example</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>const<sp/>token<sp/>=<sp/>signToken({<sp/>id:<sp/>1,<sp/>role:<sp/>&apos;admin&apos;<sp/>});</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>//<sp/>Retourne:<sp/>&quot;eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...&quot;</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@see<sp/>requireAuth</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal">export<sp/></highlight><highlight class="keyword">function</highlight><highlight class="normal"><sp/><ref refid="middleware_2auth_8ts_1a7b945f277f9d55a2e186ae8a73a3e2fb" kindref="member">signToken</ref>(user:<sp/><ref refid="middleware_2auth_8ts_1a31559aefd3b117493c3f6fbd8adc3c4b" kindref="member">AuthUser</ref>)<sp/>{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>secret:<sp/>jwt.Secret<sp/>=<sp/>env.JWT_SECRET;</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="swagger_8ts_1a6b1285222f4ef73d43bbdf47f521d189" kindref="member">options</ref>:<sp/>jwt.SignOptions<sp/>=<sp/>{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/>expiresIn:<sp/>env.JWT_EXPIRES_IN<sp/>as<sp/>jwt.SignOptions[</highlight><highlight class="stringliteral">&apos;expiresIn&apos;</highlight><highlight class="normal">],</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>};</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>jwt.sign(user,<sp/>secret,<sp/><ref refid="swagger_8ts_1a6b1285222f4ef73d43bbdf47f521d189" kindref="member">options</ref>);</highlight></codeline>
+<codeline><highlight class="normal">}</highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline><highlight class="comment">/**</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@brief<sp/>Middleware<sp/>de<sp/>vérification<sp/>d&apos;authentification</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Vérifie<sp/>la<sp/>présence<sp/>et<sp/>la<sp/>validité<sp/>d&apos;un<sp/>token<sp/>JWT<sp/>dans<sp/>le<sp/>header<sp/>Authorization.</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Si<sp/>le<sp/>token<sp/>est<sp/>valide,<sp/>ajoute<sp/>l&apos;utilisateur<sp/>à<sp/>req.user<sp/>et<sp/>passe<sp/>au<sp/>middleware<sp/>suivant.</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Sinon,<sp/>retourne<sp/>une<sp/>erreur<sp/>401<sp/>Unauthorized.</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@param<sp/>req<sp/>Requête<sp/>Express</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@param<sp/>res<sp/>Réponse<sp/>Express</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@param<sp/>next<sp/>Fonction<sp/>next<sp/>pour<sp/>passer<sp/>au<sp/>middleware<sp/>suivant</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@returns<sp/>Réponse<sp/>401<sp/>si<sp/>non<sp/>authentifié,<sp/>sinon<sp/>appelle<sp/>next()</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@example</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>//<sp/>Utilisation<sp/>dans<sp/>une<sp/>route</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>router.get(&apos;/protected&apos;,<sp/>requireAuth,<sp/>(req,<sp/>res)<sp/>=&gt;<sp/>{</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/><sp/><sp/>console.log(req.user);<sp/>//<sp/>{<sp/>id:<sp/>1,<sp/>role:<sp/>&apos;admin&apos;<sp/>}</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>});</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@see<sp/>signToken</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@see<sp/>requireRole</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal">export<sp/></highlight><highlight class="keyword">function</highlight><highlight class="normal"><sp/><ref refid="middleware_2auth_8ts_1a11b90aff58d1271277cc8e979cafe62b" kindref="member">requireAuth</ref>(req:<sp/>Request,<sp/>res:<sp/>Response,<sp/>next:<sp/>NextFunction)<sp/>{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>header<sp/>=<sp/>req.headers.authorization;</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!header<sp/>||<sp/>!header.toLowerCase().startsWith(</highlight><highlight class="stringliteral">&apos;bearer<sp/>&apos;</highlight><highlight class="normal">))<sp/>{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.status(401).json({<sp/>message:<sp/></highlight><highlight class="stringliteral">&apos;Unauthorized&apos;</highlight><highlight class="normal"><sp/>});</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>token<sp/>=<sp/>header.slice(</highlight><highlight class="stringliteral">&apos;bearer<sp/>&apos;</highlight><highlight class="normal">.length);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">try</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>decoded<sp/>=<sp/>jwt.verify(token,<sp/>env.JWT_SECRET<sp/>as<sp/>jwt.Secret)<sp/>as<sp/><ref refid="middleware_2auth_8ts_1a31559aefd3b117493c3f6fbd8adc3c4b" kindref="member">AuthUser</ref>;</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/>req.user<sp/>=<sp/>{<sp/>...decoded,<sp/>role:<sp/><ref refid="middleware_2auth_8ts_1adb3018ed5842153664fe018cb16423c8" kindref="member">normalizeRole</ref>((decoded<sp/>as<sp/>any)?.role)<sp/>};</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>next();</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">catch</highlight><highlight class="normal"><sp/>(err:<sp/>any)<sp/>{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.status(401).json({<sp/>message:<sp/></highlight><highlight class="stringliteral">&apos;Invalid<sp/>token&apos;</highlight><highlight class="normal"><sp/>});</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline><highlight class="normal">}</highlight></codeline>
+</programlisting> </para>
+    </detaileddescription>
+    <location file="src/middleware/auth.ts"/>
+  </compounddef>
+</doxygen>

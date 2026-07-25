@@ -1,0 +1,665 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.16.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Gestion Horaires - Backend API: C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/courses.ts</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Gestion Horaires - Backend API<span id="projectnumber">&#160;1.0.0</span>
+   </div>
+   <div id="projectbrief">API REST pour la gestion des horaires et planifications - La Cité</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.16.1 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Recherche',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('C_1_2Users_2bouce_2Desktop_2gestion-horaires_2server_2src_2routes_2courses_8ts-example.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/courses.ts</div></div>
+</div><!--header-->
+<div class="contents">
+<p>Convertit une valeur inconnue en entier.</p>
+<p>Convertit une valeur inconnue en entierUtilisée pour valider les paramètres d'URL (ex: /courses/:id) Retourne null si la conversion échoue pour faciliter la validation</p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">{unknown}</td><td>v - Valeur à convertir (généralement req.params.id) </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Renvoie</dt><dd>{number|null} Entier valide ou null si conversion impossible</dd></dl>
+<p>toInt("123") // retourne 123 toInt("abc") // retourne null toInt(123) // retourne 123</p>
+<div class="fragment"><div class="line"><span class="comment">/**</span></div>
+<div class="line"><span class="comment"> * @file courses.ts</span></div>
+<div class="line"><span class="comment"> * @description Routes de gestion des cours - CRUD complet avec archivage et validation métier</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Ce module gère toutes les opérations liées aux cours du système.</span></div>
+<div class="line"><span class="comment"> * Les cours sont utilisés dans les planifications et doivent respecter des contraintes métier strictes.</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Fonctionnalités :</span></div>
+<div class="line"><span class="comment"> * - Liste des cours (incluant archivés)</span></div>
+<div class="line"><span class="comment"> * - Création de cours avec validation du code unique</span></div>
+<div class="line"><span class="comment"> * - Modification avec vérification de compatibilité des planifications</span></div>
+<div class="line"><span class="comment"> * - Archivage avec vérification d&#39;utilisation</span></div>
+<div class="line"><span class="comment"> * - Désarchivage</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Sécurité :</span></div>
+<div class="line"><span class="comment"> * - Toutes les routes nécessitent authentification JWT (requireAuth)</span></div>
+<div class="line"><span class="comment"> * - Toutes les routes nécessitent le rôle &#39;ra&#39; (requireRole)</span></div>
+<div class="line"><span class="comment"> * - Validation stricte avec Zod</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Règles métier :</span></div>
+<div class="line"><span class="comment"> * - Code de cours unique (contrainte DB)</span></div>
+<div class="line"><span class="comment"> * - Type de salle requis : &#39;classe&#39; ou &#39;labo&#39;</span></div>
+<div class="line"><span class="comment"> * - Impossible d&#39;archiver un cours utilisé dans une planification active</span></div>
+<div class="line"><span class="comment"> * - Impossible de changer le type de salle si des planifications actives utilisent l&#39;ancien type</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Archivage :</span></div>
+<div class="line"><span class="comment"> * - Soft delete : is_archived = true</span></div>
+<div class="line"><span class="comment"> * - Traçabilité : archived_at (timestamp), archived_by (user_id)</span></div>
+<div class="line"><span class="comment"> * - Vérification d&#39;utilisation avant archivage</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Endpoints :</span></div>
+<div class="line"><span class="comment"> * - GET /api/courses : Liste tous les cours</span></div>
+<div class="line"><span class="comment"> * - POST /api/courses : Crée un nouveau cours</span></div>
+<div class="line"><span class="comment"> * - PUT /api/courses/:id : Modifie un cours</span></div>
+<div class="line"><span class="comment"> * - PATCH /api/courses/:id/archive : Archive un cours</span></div>
+<div class="line"><span class="comment"> * - PATCH /api/courses/:id/unarchive : Désarchive un cours</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * @module routes/courses</span></div>
+<div class="line"><span class="comment"> * @requires express</span></div>
+<div class="line"><span class="comment"> * @requires zod</span></div>
+<div class="line"><span class="comment"> * @requires ../db</span></div>
+<div class="line"><span class="comment"> * @requires ../middleware/auth</span></div>
+<div class="line"><span class="comment"> * @requires ../middleware/rbac</span></div>
+<div class="line"><span class="comment"> */</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">import</span> { Router } from <span class="stringliteral">&#39;express&#39;</span>;</div>
+<div class="line"><span class="keyword">import</span> { z } from <span class="stringliteral">&#39;zod&#39;</span>;</div>
+<div class="line"><span class="keyword">import</span> { <a id="_a0" name="_a0"></a><a class="code hl_variable" href="db_8ts.html#a7a91d53315374ba3e2598eec34225352">pool</a> } from <span class="stringliteral">&#39;../db.js&#39;</span>;</div>
+<div class="line"><span class="keyword">import</span> { <a id="_a1" name="_a1"></a><a class="code hl_function" href="middleware_2auth_8ts.html#a11b90aff58d1271277cc8e979cafe62b">requireAuth</a> } from <span class="stringliteral">&#39;../middleware/auth.js&#39;</span>;</div>
+<div class="line"><span class="keyword">import</span> { <a id="_a2" name="_a2"></a><a class="code hl_function" href="rbac_8ts.html#af339746d649c69549c0799c24da36f2f">requireRole</a> } from <span class="stringliteral">&#39;../middleware/rbac.js&#39;</span>;</div>
+<div class="line"><span class="comment"></span> </div>
+<div class="line"><span class="comment">/**</span></div>
+<div class="line"><span class="comment"> * Router Express pour les routes cours</span></div>
+<div class="line"><span class="comment"> * Toutes les routes nécessitent authentification et rôle ra</span></div>
+<div class="line"><span class="comment"> * @type {express.Router}</span></div>
+<div class="line"><span class="comment"> */</span></div>
+<div class="line">export <span class="keyword">const</span> <a id="_a3" name="_a3"></a><a class="code hl_variable" href="courses_8ts.html#a88f853b0a50badde3e6258f6150dab2b">coursesRouter</a> = Router();</div>
+<div class="line"><span class="comment"></span> </div>
+<div class="line"><span class="comment">/**</span></div>
+<div class="line"><span class="comment"> * Convertit une valeur inconnue en entier</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Utilisée pour valider les paramètres d&#39;URL (ex: /courses/:id)</span></div>
+<div class="line"><span class="comment"> * Retourne null si la conversion échoue pour faciliter la validation</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * @param {unknown} v - Valeur à convertir (généralement req.params.id)</span></div>
+<div class="line"><span class="comment"> * @returns {number|null} Entier valide ou null si conversion impossible</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * @example</span></div>
+<div class="line"><span class="comment"> * toInt(&quot;123&quot;) // retourne 123</span></div>
+<div class="line"><span class="comment"> * toInt(&quot;abc&quot;) // retourne null</span></div>
+<div class="line"><span class="comment"> * toInt(123) // retourne 123</span></div>
+<div class="line"><span class="comment"> */</span></div>
+<div class="line"><span class="keyword">function</span> <a id="a4" name="a4"></a><a class="code hl_function" href="assignments_8ts.html#ae73c0e8a9f8dc21e25ab1af25aedccbc">toInt</a>(v: unknown) {</div>
+<div class="line">  <span class="keyword">const</span> n = typeof v === <span class="stringliteral">&#39;string&#39;</span> ? Number(v) : (v as number);</div>
+<div class="line">  <span class="keywordflow">return</span> Number.isInteger(n) ? n : <span class="keyword">null</span>;</div>
+<div class="line">}</div>
+<div class="line"><span class="comment"></span> </div>
+<div class="line"><span class="comment">/**</span></div>
+<div class="line"><span class="comment"> * Route GET /api/courses - Récupère la liste de tous les cours</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Retourne tous les cours du système, incluant les cours archivés.</span></div>
+<div class="line"><span class="comment"> * Les cours sont triés par code alphabétique croissant.</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Sécurité :</span></div>
+<div class="line"><span class="comment"> * - Nécessite authentification JWT (requireAuth)</span></div>
+<div class="line"><span class="comment"> * - Nécessite rôle &#39;ra&#39; (requireRole)</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Champs retournés :</span></div>
+<div class="line"><span class="comment"> * - id : Identifiant unique</span></div>
+<div class="line"><span class="comment"> * - name : Nom du cours</span></div>
+<div class="line"><span class="comment"> * - code : Code unique du cours (ex: &quot;INF1234&quot;)</span></div>
+<div class="line"><span class="comment"> * - duration_minutes : Durée en minutes</span></div>
+<div class="line"><span class="comment"> * - program : Programme d&#39;études (optionnel)</span></div>
+<div class="line"><span class="comment"> * - study_level : Niveau d&#39;études (optionnel)</span></div>
+<div class="line"><span class="comment"> * - required_room_type : Type de salle requis (&#39;classe&#39; ou &#39;labo&#39;)</span></div>
+<div class="line"><span class="comment"> * - is_archived : Statut d&#39;archivage (boolean)</span></div>
+<div class="line"><span class="comment"> * - archived_at : Date d&#39;archivage (null si non archivé)</span></div>
+<div class="line"><span class="comment"> * - archived_by : ID de l&#39;utilisateur qui a archivé (null si non archivé)</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * @route GET /api/courses</span></div>
+<div class="line"><span class="comment"> * @access RA uniquement</span></div>
+<div class="line"><span class="comment"> * @returns {Array&lt;Object&gt;} 200 - Liste des cours</span></div>
+<div class="line"><span class="comment"> * @returns {Object} 500 - Erreur serveur</span></div>
+<div class="line"><span class="comment"> */</span></div>
+<div class="line"><a class="code hl_variable" href="courses_8ts.html#a88f853b0a50badde3e6258f6150dab2b">coursesRouter</a>.get(<span class="charliteral">&#39;/&#39;</span>, <a class="code hl_function" href="middleware_2auth_8ts.html#a11b90aff58d1271277cc8e979cafe62b">requireAuth</a>, <a class="code hl_function" href="rbac_8ts.html#af339746d649c69549c0799c24da36f2f">requireRole</a>([<span class="stringliteral">&#39;ra&#39;</span>]), async (_req, res) =&gt; {</div>
+<div class="line">  <span class="keywordflow">try</span> {</div>
+<div class="line">    <span class="keyword">const</span> r = await <a class="code hl_variable" href="db_8ts.html#a7a91d53315374ba3e2598eec34225352">pool</a>.query(</div>
+<div class="line">      `select <span class="keywordtype">id</span>,</div>
+<div class="line">              name,</div>
+<div class="line">              code,</div>
+<div class="line">              duration_minutes,</div>
+<div class="line">              program,</div>
+<div class="line">              study_level,</div>
+<div class="line">              required_room_type,</div>
+<div class="line">              is_archived,</div>
+<div class="line">              archived_at,</div>
+<div class="line">              archived_by</div>
+<div class="line">       from courses</div>
+<div class="line">       order by code asc`</div>
+<div class="line">    );</div>
+<div class="line"> </div>
+<div class="line">    <span class="keywordflow">return</span> res.json(r.rows);</div>
+<div class="line">  } <span class="keywordflow">catch</span> (err: any) {</div>
+<div class="line">    <span class="comment">// eslint-disable-next-line no-console</span></div>
+<div class="line">    console.error(err);</div>
+<div class="line">    <span class="keywordflow">return</span> res.status(500).json({ message: <span class="stringliteral">&#39;Erreur serveur.&#39;</span> });</div>
+<div class="line">  }</div>
+<div class="line">});</div>
+<div class="line"><span class="comment"></span> </div>
+<div class="line"><span class="comment">/**</span></div>
+<div class="line"><span class="comment"> * Schéma de validation Zod pour la création de cours</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Contraintes :</span></div>
+<div class="line"><span class="comment"> * - name : 1 à 200 caractères</span></div>
+<div class="line"><span class="comment"> * - code : 1 à 20 caractères, automatiquement converti en majuscules</span></div>
+<div class="line"><span class="comment"> * - duration : Nombre entier positif (minutes)</span></div>
+<div class="line"><span class="comment"> * - program : Maximum 100 caractères, optionnel (défaut: &#39;&#39;)</span></div>
+<div class="line"><span class="comment"> * - studyLevel : Maximum 100 caractères, optionnel (défaut: &#39;&#39;)</span></div>
+<div class="line"><span class="comment"> * - requiredRoomType : &#39;classe&#39; ou &#39;labo&#39;, automatiquement converti en minuscules</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Transformations automatiques :</span></div>
+<div class="line"><span class="comment"> * - code : Converti en majuscules (ex: &quot;inf1234&quot; → &quot;INF1234&quot;)</span></div>
+<div class="line"><span class="comment"> * - requiredRoomType : Converti en minuscules (ex: &quot;Classe&quot; → &quot;classe&quot;)</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * @type {z.ZodObject}</span></div>
+<div class="line"><span class="comment"> */</span></div>
+<div class="line"><span class="keyword">const</span> <a id="_a5" name="_a5"></a><a class="code hl_variable" href="courses_8ts.html#ad4864e576aadab053762ae95a0b8cf68">CreateCourseSchema</a> = z.object({</div>
+<div class="line">  name: z.string().min(1).max(200),</div>
+<div class="line">  code: z.string().min(1).max(20).transform(val =&gt; val.toUpperCase()),</div>
+<div class="line">  duration: z.coerce.number().int().positive(),</div>
+<div class="line">  program: z.string().max(100).optional().default(<span class="stringliteral">&#39;&#39;</span>),</div>
+<div class="line">  studyLevel: z.string().max(100).optional().default(<span class="stringliteral">&#39;&#39;</span>),</div>
+<div class="line">  requiredRoomType: z.enum([<span class="stringliteral">&#39;classe&#39;</span>, <span class="stringliteral">&#39;labo&#39;</span>]).transform(val =&gt; val.toLowerCase()),</div>
+<div class="line">});</div>
+<div class="line"><span class="comment"></span> </div>
+<div class="line"><span class="comment">/**</span></div>
+<div class="line"><span class="comment"> * Route POST /api/courses - Crée un nouveau cours</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Crée un cours avec validation stricte du payload.</span></div>
+<div class="line"><span class="comment"> * Le code doit être unique dans le système (contrainte DB).</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Sécurité :</span></div>
+<div class="line"><span class="comment"> * - Nécessite authentification JWT (requireAuth)</span></div>
+<div class="line"><span class="comment"> * - Nécessite rôle &#39;ra&#39; (requireRole)</span></div>
+<div class="line"><span class="comment"> * - Validation stricte du payload avec Zod</span></div>
+<div class="line"><span class="comment"> * - Trimming des champs texte</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Flux :</span></div>
+<div class="line"><span class="comment"> * 1. Validation du payload avec CreateCourseSchema</span></div>
+<div class="line"><span class="comment"> * 2. Insertion en base de données</span></div>
+<div class="line"><span class="comment"> * 3. Retour du cours créé</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Body attendu :</span></div>
+<div class="line"><span class="comment"> * ```json</span></div>
+<div class="line"><span class="comment"> * {</span></div>
+<div class="line"><span class="comment"> *   &quot;name&quot;: &quot;Programmation Web&quot;,</span></div>
+<div class="line"><span class="comment"> *   &quot;code&quot;: &quot;INF1234&quot;,</span></div>
+<div class="line"><span class="comment"> *   &quot;duration&quot;: 180,</span></div>
+<div class="line"><span class="comment"> *   &quot;program&quot;: &quot;Informatique&quot;,</span></div>
+<div class="line"><span class="comment"> *   &quot;studyLevel&quot;: &quot;Bac 2&quot;,</span></div>
+<div class="line"><span class="comment"> *   &quot;requiredRoomType&quot;: &quot;labo&quot;</span></div>
+<div class="line"><span class="comment"> * }</span></div>
+<div class="line"><span class="comment"> * ```</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * @route POST /api/courses</span></div>
+<div class="line"><span class="comment"> * @access RA uniquement</span></div>
+<div class="line"><span class="comment"> * @param {Object} req.body - Données du cours à créer</span></div>
+<div class="line"><span class="comment"> * @returns {Object} 201 - Cours créé</span></div>
+<div class="line"><span class="comment"> * @returns {Object} 400 - Payload invalide</span></div>
+<div class="line"><span class="comment"> * @returns {Object} 409 - Code déjà utilisé (contrainte unique)</span></div>
+<div class="line"><span class="comment"> * @returns {Object} 500 - Erreur serveur</span></div>
+<div class="line"><span class="comment"> */</span></div>
+<div class="line"><a class="code hl_variable" href="courses_8ts.html#a88f853b0a50badde3e6258f6150dab2b">coursesRouter</a>.post(<span class="charliteral">&#39;/&#39;</span>, <a class="code hl_function" href="middleware_2auth_8ts.html#a11b90aff58d1271277cc8e979cafe62b">requireAuth</a>, <a class="code hl_function" href="rbac_8ts.html#af339746d649c69549c0799c24da36f2f">requireRole</a>([<span class="stringliteral">&#39;ra&#39;</span>]), async (req, res) =&gt; {</div>
+<div class="line">  <span class="keyword">const</span> parsed = <a class="code hl_variable" href="courses_8ts.html#ad4864e576aadab053762ae95a0b8cf68">CreateCourseSchema</a>.safeParse(req.body);</div>
+<div class="line">  <span class="keywordflow">if</span> (!parsed.success) <span class="keywordflow">return</span> res.status(400).json({ message: <span class="stringliteral">&#39;Payload invalide.&#39;</span> });</div>
+<div class="line"> </div>
+<div class="line">  <span class="keyword">const</span> { name, code, duration, program, studyLevel, requiredRoomType } = parsed.data;</div>
+<div class="line"> </div>
+<div class="line">  <span class="keywordflow">try</span> {</div>
+<div class="line">    <span class="keyword">const</span> insert = await <a class="code hl_variable" href="db_8ts.html#a7a91d53315374ba3e2598eec34225352">pool</a>.query(</div>
+<div class="line">      `insert into courses (name, code, duration_minutes, program, study_level, required_room_type)</div>
+<div class="line">       values ($1, $2, $3, $4, $5, $6)</div>
+<div class="line">       returning <span class="keywordtype">id</span>,</div>
+<div class="line">                 name,</div>
+<div class="line">                 code,</div>
+<div class="line">                 duration_minutes,</div>
+<div class="line">                 program,</div>
+<div class="line">                 study_level,</div>
+<div class="line">                 required_room_type,</div>
+<div class="line">                 is_archived,</div>
+<div class="line">                 archived_at,</div>
+<div class="line">                 archived_by`,</div>
+<div class="line">      [name.trim(), code.trim(), duration, program?.trim() ?? <span class="stringliteral">&#39;&#39;</span>, studyLevel?.trim() ?? <span class="stringliteral">&#39;&#39;</span>, requiredRoomType.trim()]</div>
+<div class="line">    );</div>
+<div class="line"> </div>
+<div class="line">    <span class="keywordflow">return</span> res.status(201).json(insert.rows[0]);</div>
+<div class="line">  } <span class="keywordflow">catch</span> (err: any) {</div>
+<div class="line">    <span class="comment">// Code PostgreSQL 23505 : violation de contrainte unique (code déjà utilisé)</span></div>
+<div class="line">    <span class="keywordflow">if</span> (err?.code === <span class="stringliteral">&#39;23505&#39;</span>) {</div>
+<div class="line">      <span class="keywordflow">return</span> res.status(409).json({ message: <span class="stringliteral">&#39;Code déjà utilisé.&#39;</span> });</div>
+<div class="line">    }</div>
+<div class="line">    <span class="comment">// eslint-disable-next-line no-console</span></div>
+<div class="line">    console.error(err);</div>
+<div class="line">    <span class="keywordflow">return</span> res.status(500).json({ message: <span class="stringliteral">&#39;Erreur serveur.&#39;</span> });</div>
+<div class="line">  }</div>
+<div class="line">});</div>
+<div class="line"><span class="comment"></span> </div>
+<div class="line"><span class="comment">/**</span></div>
+<div class="line"><span class="comment"> * Route PATCH /api/courses/:id/unarchive - Désarchive un cours</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Restaure un cours archivé en réinitialisant les champs d&#39;archivage.</span></div>
+<div class="line"><span class="comment"> * Le cours pourra à nouveau être utilisé dans les planifications.</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Sécurité :</span></div>
+<div class="line"><span class="comment"> * - Nécessite authentification JWT (requireAuth)</span></div>
+<div class="line"><span class="comment"> * - Nécessite rôle &#39;ra&#39; (requireRole)</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Réinitialisation :</span></div>
+<div class="line"><span class="comment"> * - is_archived : Passé à false</span></div>
+<div class="line"><span class="comment"> * - archived_at : Remis à null</span></div>
+<div class="line"><span class="comment"> * - archived_by : Remis à null</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Flux :</span></div>
+<div class="line"><span class="comment"> * 1. Validation de l&#39;ID (doit être un entier)</span></div>
+<div class="line"><span class="comment"> * 2. Réinitialisation des champs d&#39;archivage (uniquement si is_archived = true)</span></div>
+<div class="line"><span class="comment"> * 3. Retour du cours désarchivé</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Règles métier :</span></div>
+<div class="line"><span class="comment"> * - Seuls les cours archivés peuvent être désarchivés</span></div>
+<div class="line"><span class="comment"> * - Toutes les métadonnées d&#39;archivage sont effacées</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * @route PATCH /api/courses/:id/unarchive</span></div>
+<div class="line"><span class="comment"> * @access RA uniquement</span></div>
+<div class="line"><span class="comment"> * @param {number} req.params.id - ID du cours à désarchiver</span></div>
+<div class="line"><span class="comment"> * @returns {Object} 200 - Cours désarchivé</span></div>
+<div class="line"><span class="comment"> * @returns {Object} 400 - ID invalide</span></div>
+<div class="line"><span class="comment"> * @returns {Object} 404 - Cours introuvable ou non archivé</span></div>
+<div class="line"><span class="comment"> * @returns {Object} 500 - Erreur serveur</span></div>
+<div class="line"><span class="comment"> */</span></div>
+<div class="line"><a class="code hl_variable" href="courses_8ts.html#a88f853b0a50badde3e6258f6150dab2b">coursesRouter</a>.patch(<span class="stringliteral">&#39;/:id/unarchive&#39;</span>, <a class="code hl_function" href="middleware_2auth_8ts.html#a11b90aff58d1271277cc8e979cafe62b">requireAuth</a>, <a class="code hl_function" href="rbac_8ts.html#af339746d649c69549c0799c24da36f2f">requireRole</a>([<span class="stringliteral">&#39;ra&#39;</span>]), async (req, res) =&gt; {</div>
+<div class="line">  <span class="keyword">const</span> <span class="keywordtype">id</span> = <a class="code hl_function" href="assignments_8ts.html#ae73c0e8a9f8dc21e25ab1af25aedccbc">toInt</a>(req.params.id);</div>
+<div class="line">  <span class="keywordflow">if</span> (<span class="keywordtype">id</span> === <span class="keyword">null</span>) <span class="keywordflow">return</span> res.status(400).json({ message: <span class="stringliteral">&#39;Identifiant invalide.&#39;</span> });</div>
+<div class="line"> </div>
+<div class="line">  <span class="keywordflow">try</span> {</div>
+<div class="line">    <span class="keyword">const</span> r = await <a class="code hl_variable" href="db_8ts.html#a7a91d53315374ba3e2598eec34225352">pool</a>.query(</div>
+<div class="line">      `update courses</div>
+<div class="line">       <span class="keyword">set</span> is_archived = <span class="keyword">false</span>,</div>
+<div class="line">           archived_at = <span class="keyword">null</span>,</div>
+<div class="line">           archived_by = <span class="keyword">null</span></div>
+<div class="line">       where <span class="keywordtype">id</span> = $1</div>
+<div class="line">         and is_archived = <span class="keyword">true</span></div>
+<div class="line">       returning <span class="keywordtype">id</span>,</div>
+<div class="line">                 name,</div>
+<div class="line">                 code,</div>
+<div class="line">                 duration_minutes,</div>
+<div class="line">                 program,</div>
+<div class="line">                 study_level,</div>
+<div class="line">                 required_room_type,</div>
+<div class="line">                 is_archived,</div>
+<div class="line">                 archived_at,</div>
+<div class="line">                 archived_by`,</div>
+<div class="line">      [<span class="keywordtype">id</span>]</div>
+<div class="line">    );</div>
+<div class="line"> </div>
+<div class="line">    <span class="keywordflow">if</span> (r.rowCount === 0) <span class="keywordflow">return</span> res.status(404).json({ message: <span class="stringliteral">&#39;Cours introuvable ou non archivé.&#39;</span> });</div>
+<div class="line"> </div>
+<div class="line">    <span class="keywordflow">return</span> res.json(r.rows[0]);</div>
+<div class="line">  } <span class="keywordflow">catch</span> (err: any) {</div>
+<div class="line">    <span class="comment">// eslint-disable-next-line no-console</span></div>
+<div class="line">    console.error(err);</div>
+<div class="line">    <span class="keywordflow">return</span> res.status(500).json({ message: <span class="stringliteral">&#39;Erreur serveur.&#39;</span> });</div>
+<div class="line">  }</div>
+<div class="line">});</div>
+<div class="line"><span class="comment"></span> </div>
+<div class="line"><span class="comment">/**</span></div>
+<div class="line"><span class="comment"> * Schéma de validation Zod pour la modification de cours</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Identique au schéma de création (CreateCourseSchema)</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Contraintes :</span></div>
+<div class="line"><span class="comment"> * - name : 1 à 200 caractères</span></div>
+<div class="line"><span class="comment"> * - code : 1 à 20 caractères, automatiquement converti en majuscules</span></div>
+<div class="line"><span class="comment"> * - duration : Nombre entier positif (minutes)</span></div>
+<div class="line"><span class="comment"> * - program : Maximum 100 caractères, optionnel (défaut: &#39;&#39;)</span></div>
+<div class="line"><span class="comment"> * - studyLevel : Maximum 100 caractères, optionnel (défaut: &#39;&#39;)</span></div>
+<div class="line"><span class="comment"> * - requiredRoomType : &#39;classe&#39; ou &#39;labo&#39;, automatiquement converti en minuscules</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * @type {z.ZodObject}</span></div>
+<div class="line"><span class="comment"> */</span></div>
+<div class="line"><span class="keyword">const</span> <a id="_a6" name="_a6"></a><a class="code hl_variable" href="courses_8ts.html#ad21c2afe15b214652108bf74a1488c22">UpdateCourseSchema</a> = z.object({</div>
+<div class="line">  name: z.string().min(1).max(200),</div>
+<div class="line">  code: z.string().min(1).max(20).transform((val) =&gt; val.toUpperCase()),</div>
+<div class="line">  duration: z.coerce.number().int().positive(),</div>
+<div class="line">  program: z.string().max(100).optional().default(<span class="stringliteral">&#39;&#39;</span>),</div>
+<div class="line">  studyLevel: z.string().max(100).optional().default(<span class="stringliteral">&#39;&#39;</span>),</div>
+<div class="line">  requiredRoomType: z.enum([<span class="stringliteral">&#39;classe&#39;</span>, <span class="stringliteral">&#39;labo&#39;</span>]).transform((val) =&gt; val.toLowerCase()),</div>
+<div class="line">});</div>
+<div class="line"><span class="comment"></span> </div>
+<div class="line"><span class="comment">/**</span></div>
+<div class="line"><span class="comment"> * Route PUT /api/courses/:id - Modifie un cours existant</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Met à jour les informations d&#39;un cours avec validation métier stricte.</span></div>
+<div class="line"><span class="comment"> * Si le type de salle requis change, vérifie qu&#39;aucune planification active</span></div>
+<div class="line"><span class="comment"> * n&#39;utilise une salle de l&#39;ancien type (règle métier critique).</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Sécurité :</span></div>
+<div class="line"><span class="comment"> * - Nécessite authentification JWT (requireAuth)</span></div>
+<div class="line"><span class="comment"> * - Nécessite rôle &#39;ra&#39; (requireRole)</span></div>
+<div class="line"><span class="comment"> * - Validation stricte du payload avec Zod</span></div>
+<div class="line"><span class="comment"> * - Trimming des champs texte</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Règles métier :</span></div>
+<div class="line"><span class="comment"> * - Si required_room_type change, vérifier qu&#39;aucune planification active</span></div>
+<div class="line"><span class="comment"> *   n&#39;utilise une salle de l&#39;ancien type</span></div>
+<div class="line"><span class="comment"> * - Exemple : Si un cours passe de &#39;labo&#39; à &#39;classe&#39;, vérifier qu&#39;aucune</span></div>
+<div class="line"><span class="comment"> *   planification active n&#39;utilise un labo pour ce cours</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Flux :</span></div>
+<div class="line"><span class="comment"> * 1. Validation de l&#39;ID (doit être un entier)</span></div>
+<div class="line"><span class="comment"> * 2. Validation du payload avec UpdateCourseSchema</span></div>
+<div class="line"><span class="comment"> * 3. Récupération du type de salle actuel</span></div>
+<div class="line"><span class="comment"> * 4. Si le type change : vérification des planifications actives</span></div>
+<div class="line"><span class="comment"> * 5. Si conflit : retour erreur 409</span></div>
+<div class="line"><span class="comment"> * 6. Sinon : mise à jour en base de données</span></div>
+<div class="line"><span class="comment"> * 7. Retour du cours modifié</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Body attendu :</span></div>
+<div class="line"><span class="comment"> * ```json</span></div>
+<div class="line"><span class="comment"> * {</span></div>
+<div class="line"><span class="comment"> *   &quot;name&quot;: &quot;Programmation Web Avancée&quot;,</span></div>
+<div class="line"><span class="comment"> *   &quot;code&quot;: &quot;INF1234&quot;,</span></div>
+<div class="line"><span class="comment"> *   &quot;duration&quot;: 180,</span></div>
+<div class="line"><span class="comment"> *   &quot;program&quot;: &quot;Informatique&quot;,</span></div>
+<div class="line"><span class="comment"> *   &quot;studyLevel&quot;: &quot;Bac 3&quot;,</span></div>
+<div class="line"><span class="comment"> *   &quot;requiredRoomType&quot;: &quot;classe&quot;</span></div>
+<div class="line"><span class="comment"> * }</span></div>
+<div class="line"><span class="comment"> * ```</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * @route PUT /api/courses/:id</span></div>
+<div class="line"><span class="comment"> * @access RA uniquement</span></div>
+<div class="line"><span class="comment"> * @param {number} req.params.id - ID du cours à modifier</span></div>
+<div class="line"><span class="comment"> * @param {Object} req.body - Nouvelles données du cours</span></div>
+<div class="line"><span class="comment"> * @returns {Object} 200 - Cours modifié</span></div>
+<div class="line"><span class="comment"> * @returns {Object} 400 - ID ou payload invalide</span></div>
+<div class="line"><span class="comment"> * @returns {Object} 404 - Cours introuvable ou archivé</span></div>
+<div class="line"><span class="comment"> * @returns {Object} 409 - Code déjà utilisé OU conflit de type de salle</span></div>
+<div class="line"><span class="comment"> * @returns {Object} 500 - Erreur serveur</span></div>
+<div class="line"><span class="comment"> */</span></div>
+<div class="line"><a class="code hl_variable" href="courses_8ts.html#a88f853b0a50badde3e6258f6150dab2b">coursesRouter</a>.put(<span class="stringliteral">&#39;/:id&#39;</span>, <a class="code hl_function" href="middleware_2auth_8ts.html#a11b90aff58d1271277cc8e979cafe62b">requireAuth</a>, <a class="code hl_function" href="rbac_8ts.html#af339746d649c69549c0799c24da36f2f">requireRole</a>([<span class="stringliteral">&#39;ra&#39;</span>]), async (req, res) =&gt; {</div>
+<div class="line">  <span class="keyword">const</span> <span class="keywordtype">id</span> = <a class="code hl_function" href="assignments_8ts.html#ae73c0e8a9f8dc21e25ab1af25aedccbc">toInt</a>(req.params.id);</div>
+<div class="line">  <span class="keywordflow">if</span> (<span class="keywordtype">id</span> === <span class="keyword">null</span>) <span class="keywordflow">return</span> res.status(400).json({ message: <span class="stringliteral">&#39;Identifiant invalide.&#39;</span> });</div>
+<div class="line"> </div>
+<div class="line">  <span class="keyword">const</span> parsed = <a class="code hl_variable" href="courses_8ts.html#ad21c2afe15b214652108bf74a1488c22">UpdateCourseSchema</a>.safeParse(req.body);</div>
+<div class="line">  <span class="keywordflow">if</span> (!parsed.success) <span class="keywordflow">return</span> res.status(400).json({ message: <span class="stringliteral">&#39;Payload invalide.&#39;</span> });</div>
+<div class="line"> </div>
+<div class="line">  <span class="keyword">const</span> { name, code, duration, program, studyLevel, requiredRoomType } = parsed.data;</div>
+<div class="line"> </div>
+<div class="line">  <span class="keywordflow">try</span> {</div>
+<div class="line">    <span class="comment">// Récupérer le type actuel pour vérifier le changement</span></div>
+<div class="line">    <span class="keyword">const</span> currentCourse = await <a class="code hl_variable" href="db_8ts.html#a7a91d53315374ba3e2598eec34225352">pool</a>.query(</div>
+<div class="line">      `select required_room_type from courses where <span class="keywordtype">id</span> = $1 and is_archived = <span class="keyword">false</span>`,</div>
+<div class="line">      [<span class="keywordtype">id</span>]</div>
+<div class="line">    );</div>
+<div class="line"> </div>
+<div class="line">    <span class="keywordflow">if</span> (currentCourse.rowCount === 0) <span class="keywordflow">return</span> res.status(404).json({ message: <span class="stringliteral">&#39;Cours introuvable.&#39;</span> });</div>
+<div class="line"> </div>
+<div class="line">    <span class="keyword">const</span> currentType = currentCourse.rows[0]?.required_room_type;</div>
+<div class="line">    </div>
+<div class="line">    <span class="comment">// Vérification métier : si le type de salle change, vérifier les planifications actives</span></div>
+<div class="line">    <span class="keywordflow">if</span> (currentType &amp;&amp; requiredRoomType.trim().toLowerCase() !== currentType.trim().toLowerCase()) {</div>
+<div class="line">      <span class="comment">// Le type requis change — vérifier qu&#39;aucune planification active n&#39;utilise une salle de l&#39;ancien type</span></div>
+<div class="line">      <span class="keyword">const</span> typeConflict = await <a class="code hl_variable" href="db_8ts.html#a7a91d53315374ba3e2598eec34225352">pool</a>.query(</div>
+<div class="line">        `SELECT 1</div>
+<div class="line">         FROM plannings p</div>
+<div class="line">         JOIN rooms r ON r.id = p.room_id</div>
+<div class="line">         WHERE p.course_id = $1</div>
+<div class="line">           AND p.status &lt;&gt; <span class="stringliteral">&#39;CANCELLED&#39;</span></div>
+<div class="line">           AND LOWER(r.type) = LOWER($2)</div>
+<div class="line">         LIMIT 1`,</div>
+<div class="line">        [<span class="keywordtype">id</span>, currentType]</div>
+<div class="line">      );</div>
+<div class="line"> </div>
+<div class="line">      <span class="keywordflow">if</span> ((typeConflict.rowCount ?? 0) &gt; 0) {</div>
+<div class="line">        <span class="keywordflow">return</span> res.status(409).json({</div>
+<div class="line">          message: `Impossible de changer le <a id="_a7" name="_a7"></a><a class="code hl_variable" href="middleware_2auth_8ts.html#a0fc6c254ef91d3c8d5918bba369d35b6">type</a> requis : des planifications actives utilisent une salle de <a class="code hl_variable" href="middleware_2auth_8ts.html#a0fc6c254ef91d3c8d5918bba369d35b6">type</a> <span class="stringliteral">&quot;${currentType}&quot;</span>.`</div>
+<div class="line">        });</div>
+<div class="line">      }</div>
+<div class="line">    }</div>
+<div class="line"> </div>
+<div class="line">    <span class="keyword">const</span> r = await <a class="code hl_variable" href="db_8ts.html#a7a91d53315374ba3e2598eec34225352">pool</a>.query(</div>
+<div class="line">      `update courses</div>
+<div class="line">       <span class="keyword">set</span> name = $2,</div>
+<div class="line">           code = $3,</div>
+<div class="line">           duration_minutes = $4,</div>
+<div class="line">           program = $5,</div>
+<div class="line">           study_level = $6,</div>
+<div class="line">           required_room_type = $7</div>
+<div class="line">       where <span class="keywordtype">id</span> = $1</div>
+<div class="line">         and is_archived = <span class="keyword">false</span></div>
+<div class="line">       returning <span class="keywordtype">id</span>,</div>
+<div class="line">                 name,</div>
+<div class="line">                 code,</div>
+<div class="line">                 duration_minutes,</div>
+<div class="line">                 program,</div>
+<div class="line">                 study_level,</div>
+<div class="line">                 required_room_type,</div>
+<div class="line">                 is_archived,</div>
+<div class="line">                 archived_at,</div>
+<div class="line">                 archived_by`,</div>
+<div class="line">      [</div>
+<div class="line">        <span class="keywordtype">id</span>,</div>
+<div class="line">        name.trim(),</div>
+<div class="line">        code.trim(),</div>
+<div class="line">        duration,</div>
+<div class="line">        program?.trim() ?? <span class="stringliteral">&#39;&#39;</span>,</div>
+<div class="line">        studyLevel?.trim() ?? <span class="stringliteral">&#39;&#39;</span>,</div>
+<div class="line">        requiredRoomType.trim(),</div>
+<div class="line">      ]</div>
+<div class="line">    );</div>
+<div class="line"> </div>
+<div class="line">    <span class="keywordflow">if</span> (r.rowCount === 0) <span class="keywordflow">return</span> res.status(404).json({ message: <span class="stringliteral">&#39;Cours introuvable.&#39;</span> });</div>
+<div class="line"> </div>
+<div class="line">    <span class="keywordflow">return</span> res.json(r.rows[0]);</div>
+<div class="line">  } <span class="keywordflow">catch</span> (err: any) {</div>
+<div class="line">    <span class="comment">// Code PostgreSQL 23505 : violation de contrainte unique (code déjà utilisé)</span></div>
+<div class="line">    <span class="keywordflow">if</span> (err?.code === <span class="stringliteral">&#39;23505&#39;</span>) {</div>
+<div class="line">      <span class="keywordflow">return</span> res.status(409).json({ message: <span class="stringliteral">&#39;Code déjà utilisé.&#39;</span> });</div>
+<div class="line">    }</div>
+<div class="line">    <span class="comment">// eslint-disable-next-line no-console</span></div>
+<div class="line">    console.error(err);</div>
+<div class="line">    <span class="keywordflow">return</span> res.status(500).json({ message: <span class="stringliteral">&#39;Erreur serveur.&#39;</span> });</div>
+<div class="line">  }</div>
+<div class="line">});</div>
+<div class="line"><span class="comment"></span> </div>
+<div class="line"><span class="comment">/**</span></div>
+<div class="line"><span class="comment"> * Route PATCH /api/courses/:id/archive - Archive un cours (soft delete)</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Archive un cours en mettant à jour les champs d&#39;archivage.</span></div>
+<div class="line"><span class="comment"> * Le cours ne pourra plus être utilisé dans de nouvelles planifications.</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Règle métier critique :</span></div>
+<div class="line"><span class="comment"> * - Un cours ne peut être archivé que s&#39;il n&#39;est utilisé dans aucune planification active</span></div>
+<div class="line"><span class="comment"> * - Les planifications annulées (status = &#39;CANCELLED&#39;) ne bloquent pas l&#39;archivage</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Sécurité :</span></div>
+<div class="line"><span class="comment"> * - Nécessite authentification JWT (requireAuth)</span></div>
+<div class="line"><span class="comment"> * - Nécessite rôle &#39;ra&#39; (requireRole)</span></div>
+<div class="line"><span class="comment"> * - Vérification d&#39;utilisation avant archivage</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Traçabilité :</span></div>
+<div class="line"><span class="comment"> * - is_archived : Passé à true</span></div>
+<div class="line"><span class="comment"> * - archived_at : Timestamp actuel (now())</span></div>
+<div class="line"><span class="comment"> * - archived_by : ID de l&#39;utilisateur qui effectue l&#39;archivage</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Flux :</span></div>
+<div class="line"><span class="comment"> * 1. Validation de l&#39;ID (doit être un entier)</span></div>
+<div class="line"><span class="comment"> * 2. Vérification que le cours n&#39;est pas utilisé dans une planification active</span></div>
+<div class="line"><span class="comment"> * 3. Si utilisé : retour erreur 409</span></div>
+<div class="line"><span class="comment"> * 4. Sinon : mise à jour des champs d&#39;archivage</span></div>
+<div class="line"><span class="comment"> * 5. Retour du cours archivé avec métadonnées</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * @route PATCH /api/courses/:id/archive</span></div>
+<div class="line"><span class="comment"> * @access RA uniquement</span></div>
+<div class="line"><span class="comment"> * @param {number} req.params.id - ID du cours à archiver</span></div>
+<div class="line"><span class="comment"> * @returns {Object} 200 - Cours archivé avec métadonnées</span></div>
+<div class="line"><span class="comment"> * @returns {Object} 400 - ID invalide</span></div>
+<div class="line"><span class="comment"> * @returns {Object} 404 - Cours introuvable ou déjà archivé</span></div>
+<div class="line"><span class="comment"> * @returns {Object} 409 - Cours utilisé dans une planification active</span></div>
+<div class="line"><span class="comment"> * @returns {Object} 500 - Erreur serveur</span></div>
+<div class="line"><span class="comment"> */</span></div>
+<div class="line"><a class="code hl_variable" href="courses_8ts.html#a88f853b0a50badde3e6258f6150dab2b">coursesRouter</a>.patch(<span class="stringliteral">&#39;/:id/archive&#39;</span>, <a class="code hl_function" href="middleware_2auth_8ts.html#a11b90aff58d1271277cc8e979cafe62b">requireAuth</a>, <a class="code hl_function" href="rbac_8ts.html#af339746d649c69549c0799c24da36f2f">requireRole</a>([<span class="stringliteral">&#39;ra&#39;</span>]), async (req, res) =&gt; {</div>
+<div class="line">  <span class="keyword">const</span> <span class="keywordtype">id</span> = <a class="code hl_function" href="assignments_8ts.html#ae73c0e8a9f8dc21e25ab1af25aedccbc">toInt</a>(req.params.id);</div>
+<div class="line">  <span class="keywordflow">if</span> (<span class="keywordtype">id</span> === <span class="keyword">null</span>) <span class="keywordflow">return</span> res.status(400).json({ message: <span class="stringliteral">&#39;Identifiant invalide.&#39;</span> });</div>
+<div class="line"> </div>
+<div class="line">  <span class="keyword">const</span> archivedBy = req.user?.id ?? <span class="keyword">null</span>;</div>
+<div class="line"> </div>
+<div class="line">  <span class="keywordflow">try</span> {</div>
+<div class="line">    <span class="comment">// Vérifier si le cours est utilisé dans une planification non annulée</span></div>
+<div class="line">    <span class="keyword">const</span> usageCheck = await <a class="code hl_variable" href="db_8ts.html#a7a91d53315374ba3e2598eec34225352">pool</a>.query(</div>
+<div class="line">      `SELECT 1 </div>
+<div class="line">       FROM plannings </div>
+<div class="line">       WHERE course_id = $1 </div>
+<div class="line">         AND status &lt;&gt; <span class="stringliteral">&#39;CANCELLED&#39;</span></div>
+<div class="line">       LIMIT 1`,</div>
+<div class="line">      [<span class="keywordtype">id</span>]</div>
+<div class="line">    );</div>
+<div class="line"> </div>
+<div class="line">    <span class="keywordflow">if</span> ((usageCheck.rowCount ?? 0) &gt; 0) {</div>
+<div class="line">      <span class="keywordflow">return</span> res.status(409).json({ </div>
+<div class="line">        message: <span class="stringliteral">&#39;Impossible : ce cours est utilisé dans une planification active.&#39;</span> </div>
+<div class="line">      });</div>
+<div class="line">    }</div>
+<div class="line"> </div>
+<div class="line">    <span class="keyword">const</span> r = await <a class="code hl_variable" href="db_8ts.html#a7a91d53315374ba3e2598eec34225352">pool</a>.query(</div>
+<div class="line">      `update courses</div>
+<div class="line">       <span class="keyword">set</span> is_archived = <span class="keyword">true</span>,</div>
+<div class="line">           archived_at = now(),</div>
+<div class="line">           archived_by = $2</div>
+<div class="line">       where <span class="keywordtype">id</span> = $1</div>
+<div class="line">         and is_archived = <span class="keyword">false</span></div>
+<div class="line">       returning <span class="keywordtype">id</span>,</div>
+<div class="line">                 name,</div>
+<div class="line">                 code,</div>
+<div class="line">                 duration_minutes,</div>
+<div class="line">                 program,</div>
+<div class="line">                 study_level,</div>
+<div class="line">                 required_room_type,</div>
+<div class="line">                 is_archived,</div>
+<div class="line">                 archived_at,</div>
+<div class="line">                 archived_by`,</div>
+<div class="line">      [<span class="keywordtype">id</span>, archivedBy]</div>
+<div class="line">    );</div>
+<div class="line"> </div>
+<div class="line">    <span class="keywordflow">if</span> (r.rowCount === 0) <span class="keywordflow">return</span> res.status(404).json({ message: <span class="stringliteral">&#39;Cours introuvable.&#39;</span> });</div>
+<div class="line"> </div>
+<div class="line">    <span class="keywordflow">return</span> res.json(r.rows[0]);</div>
+<div class="line">  } <span class="keywordflow">catch</span> (err: any) {</div>
+<div class="line">    <span class="comment">// eslint-disable-next-line no-console</span></div>
+<div class="line">    console.error(err);</div>
+<div class="line">    <span class="keywordflow">return</span> res.status(500).json({ message: <span class="stringliteral">&#39;Erreur serveur.&#39;</span> });</div>
+<div class="line">  }</div>
+<div class="line">});</div>
+<div class="ttc" id="aassignments_8ts_html_ae73c0e8a9f8dc21e25ab1af25aedccbc"><div class="ttname"><a href="assignments_8ts.html#ae73c0e8a9f8dc21e25ab1af25aedccbc">toInt</a></div><div class="ttdeci">function toInt(v:unknown)</div><div class="ttdef"><b>Definition</b> <a href="assignments_8ts_source.html#l00063">assignments.ts:63</a></div></div>
+<div class="ttc" id="acourses_8ts_html_a88f853b0a50badde3e6258f6150dab2b"><div class="ttname"><a href="courses_8ts.html#a88f853b0a50badde3e6258f6150dab2b">coursesRouter</a></div><div class="ttdeci">export const coursesRouter</div><div class="ttdoc">Router Express pour les routes cours Toutes les routes nécessitent authentification et rôle ra @type ...</div><div class="ttdef"><b>Definition</b> <a href="courses_8ts_source.html#l00057">courses.ts:57</a></div></div>
+<div class="ttc" id="acourses_8ts_html_ad21c2afe15b214652108bf74a1488c22"><div class="ttname"><a href="courses_8ts.html#ad21c2afe15b214652108bf74a1488c22">UpdateCourseSchema</a></div><div class="ttdeci">const UpdateCourseSchema</div><div class="ttdoc">Schéma de validation Zod pour la modification de cours.</div><div class="ttdef"><b>Definition</b> <a href="courses_8ts_source.html#l00310">courses.ts:310</a></div></div>
+<div class="ttc" id="acourses_8ts_html_ad4864e576aadab053762ae95a0b8cf68"><div class="ttname"><a href="courses_8ts.html#ad4864e576aadab053762ae95a0b8cf68">CreateCourseSchema</a></div><div class="ttdeci">const CreateCourseSchema</div><div class="ttdoc">Schéma de validation Zod pour la création de cours.</div><div class="ttdef"><b>Definition</b> <a href="courses_8ts_source.html#l00147">courses.ts:147</a></div></div>
+<div class="ttc" id="adb_8ts_html_a7a91d53315374ba3e2598eec34225352"><div class="ttname"><a href="db_8ts.html#a7a91d53315374ba3e2598eec34225352">pool</a></div><div class="ttdeci">export const pool</div><div class="ttdef"><b>Definition</b> <a href="db_8ts_source.html#l00086">db.ts:86</a></div></div>
+<div class="ttc" id="amiddleware_2auth_8ts_html_a0fc6c254ef91d3c8d5918bba369d35b6"><div class="ttname"><a href="middleware_2auth_8ts.html#a0fc6c254ef91d3c8d5918bba369d35b6">type</a></div><div class="ttdeci">import type</div><div class="ttdef"><b>Definition</b> <a href="middleware_2auth_8ts_source.html#l00005">auth.ts:5</a></div></div>
+<div class="ttc" id="amiddleware_2auth_8ts_html_a11b90aff58d1271277cc8e979cafe62b"><div class="ttname"><a href="middleware_2auth_8ts.html#a11b90aff58d1271277cc8e979cafe62b">requireAuth</a></div><div class="ttdeci">function export requireAuth(req:Request, res:Response, next:NextFunction)</div><div class="ttdef"><b>Definition</b> <a href="middleware_2auth_8ts_source.html#l00041">auth.ts:41</a></div></div>
+<div class="ttc" id="arbac_8ts_html_af339746d649c69549c0799c24da36f2f"><div class="ttname"><a href="rbac_8ts.html#af339746d649c69549c0799c24da36f2f">requireRole</a></div><div class="ttdeci">function export requireRole(roles:AuthRole[])</div><div class="ttdef"><b>Definition</b> <a href="rbac_8ts_source.html#l00033">rbac.ts:33</a></div></div>
+</div><!-- fragment --> </div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">Généré le <span class="timestamp"></span> pour Gestion Horaires - Backend API par <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.1 </li>
+  </ul>
+</div>
+</body>
+</html>

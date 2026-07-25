@@ -1,0 +1,1053 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.16.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Gestion Horaires - Backend API: C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/assignments.ts</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Gestion Horaires - Backend API<span id="projectnumber">&#160;1.0.0</span>
+   </div>
+   <div id="projectbrief">API REST pour la gestion des horaires et planifications - La Cité</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.16.1 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Recherche',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('C_1_2Users_2bouce_2Desktop_2gestion-horaires_2server_2src_2routes_2assignments_8ts-example.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/assignments.ts</div></div>
+</div><!--header-->
+<div class="contents">
+<p>Fonction utilitaire pour convertir une valeur en entier Utilisée pour valider les paramètres d'URL et les IDs.</p>
+<p>Fonction utilitaire pour convertir une valeur en entier Utilisée pour valider les paramètres d'URL et les IDs</p><dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">{unknown}</td><td>v - Valeur à convertir (string ou number) </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Renvoie</dt><dd>{number|null} - Entier si valide, null sinon</dd></dl>
+<p>toInt("123") // 123 toInt("abc") // null toInt(123.45) // null (pas un entier)</p>
+<div class="fragment"><div class="line"><span class="comment">/**</span></div>
+<div class="line"><span class="comment"> * @file assignments.ts</span></div>
+<div class="line"><span class="comment"> * @description Route de gestion des affectations professeur-planification</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Fonctionnalités principales :</span></div>
+<div class="line"><span class="comment"> * - GET /api/assignments : Liste des affectations avec détails</span></div>
+<div class="line"><span class="comment"> * - DELETE /api/assignments/:id : Suppression d&#39;une affectation (désaffectation)</span></div>
+<div class="line"><span class="comment"> * - POST /api/assignments : Création d&#39;une nouvelle affectation professeur</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Règles métier critiques implémentées :</span></div>
+<div class="line"><span class="comment"> * - Anti-conflit professeur : Un professeur ne peut être affecté à 2 séances simultanées</span></div>
+<div class="line"><span class="comment"> * - Compatibilité spécialité : La spécialité du professeur doit être compatible avec le cours</span></div>
+<div class="line"><span class="comment"> * - Disponibilités professeur : Vérifie les créneaux de disponibilité définis</span></div>
+<div class="line"><span class="comment"> * - Statut planification : Seules les planifications actives peuvent recevoir une affectation</span></div>
+<div class="line"><span class="comment"> * - Unicité : Une planification ne peut avoir qu&#39;un seul professeur affecté</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Sécurité :</span></div>
+<div class="line"><span class="comment"> * - Middleware d&#39;authentification et RBAC requis</span></div>
+<div class="line"><span class="comment"> * - Rôle &#39;ra&#39; ou &#39;admin&#39; obligatoire</span></div>
+<div class="line"><span class="comment"> * - Validation complète avec transactions PostgreSQL</span></div>
+<div class="line"><span class="comment"> * - Vérification atomique pour éviter les race conditions</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Services utilisés :</span></div>
+<div class="line"><span class="comment"> * - assignmentCompatibilityService : Vérifie compatibilité spécialité/cours</span></div>
+<div class="line"><span class="comment"> * - conflictService : Gère les détections de conflits horaires</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * @module assignments</span></div>
+<div class="line"><span class="comment"> * @requires express</span></div>
+<div class="line"><span class="comment"> * @requires zod</span></div>
+<div class="line"><span class="comment"> * @requires ../db.js</span></div>
+<div class="line"><span class="comment"> * @requires ../middleware/auth.js</span></div>
+<div class="line"><span class="comment"> * @requires ../middleware/rbac.js</span></div>
+<div class="line"><span class="comment"> * @requires ../services/assignmentCompatibilityService.js</span></div>
+<div class="line"><span class="comment"> * @requires ../services/conflictService.js</span></div>
+<div class="line"><span class="comment"> */</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">import</span> { Router } from <span class="stringliteral">&#39;express&#39;</span>;</div>
+<div class="line"><span class="keyword">import</span> { z } from <span class="stringliteral">&#39;zod&#39;</span>;</div>
+<div class="line"><span class="keyword">import</span> { <a id="_a0" name="_a0"></a><a class="code hl_variable" href="db_8ts.html#a7a91d53315374ba3e2598eec34225352">pool</a> } from <span class="stringliteral">&#39;../db.js&#39;</span>;</div>
+<div class="line"><span class="keyword">import</span> { <a id="_a1" name="_a1"></a><a class="code hl_function" href="middleware_2auth_8ts.html#a11b90aff58d1271277cc8e979cafe62b">requireAuth</a> } from <span class="stringliteral">&#39;../middleware/auth.js&#39;</span>;</div>
+<div class="line"><span class="keyword">import</span> { <a id="_a2" name="_a2"></a><a class="code hl_function" href="rbac_8ts.html#af339746d649c69549c0799c24da36f2f">requireRole</a> } from <span class="stringliteral">&#39;../middleware/rbac.js&#39;</span>;</div>
+<div class="line"><span class="keyword">import</span> { isProfessorCompatibleWithCourse } from <span class="stringliteral">&#39;../services/assignmentCompatibilityService.js&#39;</span>;</div>
+<div class="line"><span class="keyword">import</span> { checkProfessorConflict, hasProfessorAvailability, checkProfessorAvailability as checkAvailability } from <span class="stringliteral">&#39;../services/conflictService.js&#39;</span>;</div>
+<div class="line"><span class="comment"></span> </div>
+<div class="line"><span class="comment">/**</span></div>
+<div class="line"><span class="comment"> * Router Express pour les endpoints d&#39;affectations</span></div>
+<div class="line"><span class="comment"> * @type {Router}</span></div>
+<div class="line"><span class="comment"> */</span></div>
+<div class="line">export <span class="keyword">const</span> <a id="_a3" name="_a3"></a><a class="code hl_variable" href="assignments_8ts.html#a6990d80e3bcfce4e3dafc77a6dafb1a8">assignmentsRouter</a> = Router();</div>
+<div class="line"><span class="comment"></span> </div>
+<div class="line"><span class="comment">/**</span></div>
+<div class="line"><span class="comment"> * Fonction utilitaire pour convertir une valeur en entier</span></div>
+<div class="line"><span class="comment"> * Utilisée pour valider les paramètres d&#39;URL et les IDs</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * @param {unknown} v - Valeur à convertir (string ou number)</span></div>
+<div class="line"><span class="comment"> * @returns {number|null} - Entier si valide, null sinon</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * @example</span></div>
+<div class="line"><span class="comment"> * toInt(&quot;123&quot;) // 123</span></div>
+<div class="line"><span class="comment"> * toInt(&quot;abc&quot;) // null</span></div>
+<div class="line"><span class="comment"> * toInt(123.45) // null (pas un entier)</span></div>
+<div class="line"><span class="comment"> */</span></div>
+<div class="line"><span class="keyword">function</span> <a id="a4" name="a4"></a><a class="code hl_function" href="assignments_8ts.html#ae73c0e8a9f8dc21e25ab1af25aedccbc">toInt</a>(v: unknown) {</div>
+<div class="line">  <span class="comment">// Convertir string en number si nécessaire</span></div>
+<div class="line">  <span class="keyword">const</span> n = typeof v === <span class="stringliteral">&#39;string&#39;</span> ? Number(v) : (v as number);</div>
+<div class="line">  <span class="comment">// Vérifier que c&#39;est un entier valide</span></div>
+<div class="line">  <span class="keywordflow">return</span> Number.isInteger(n) ? n : <span class="keyword">null</span>;</div>
+<div class="line">}</div>
+<div class="line"><span class="comment"></span> </div>
+<div class="line"><span class="comment">/**</span></div>
+<div class="line"><span class="comment"> * Route GET /api/assignments - Récupère toutes les affectations avec détails</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * @route GET /api/assignments</span></div>
+<div class="line"><span class="comment"> * @access RA uniquement</span></div>
+<div class="line"><span class="comment"> * @returns {Array&lt;Object&gt;} 200 - Liste des affectations avec planning et professeur</span></div>
+<div class="line"><span class="comment"> * @returns {Object} 500 - Erreur serveur</span></div>
+<div class="line"><span class="comment"> */</span></div>
+<div class="line"><a class="code hl_variable" href="assignments_8ts.html#a6990d80e3bcfce4e3dafc77a6dafb1a8">assignmentsRouter</a>.get(<span class="charliteral">&#39;/&#39;</span>, <a class="code hl_function" href="middleware_2auth_8ts.html#a11b90aff58d1271277cc8e979cafe62b">requireAuth</a>, <a class="code hl_function" href="rbac_8ts.html#af339746d649c69549c0799c24da36f2f">requireRole</a>([<span class="stringliteral">&#39;ra&#39;</span>]), async (_req, res) =&gt; {</div>
+<div class="line">  <span class="comment">// Bloc try-catch pour gérer toutes les erreurs potentielles</span></div>
+<div class="line">  <span class="comment">// Permet de capturer les erreurs SQL, réseau, ou autres exceptions</span></div>
+<div class="line">  <span class="keywordflow">try</span> {</div>
+<div class="line">    <span class="comment">// ═══════════════════════════════════════════════════════════════════════════</span></div>
+<div class="line">    <span class="comment">// REQUÊTE SQL PRINCIPALE - Récupération des affectations avec détails complets</span></div>
+<div class="line">    <span class="comment">// ═══════════════════════════════════════════════════════════════════════════</span></div>
+<div class="line">    <span class="comment">// </span></div>
+<div class="line">    <span class="comment">// Cette requête effectue 2 jointures (INNER JOIN) pour enrichir les données :</span></div>
+<div class="line">    <span class="comment">// 1. JOIN assignments -&gt; plannings : Récupère les détails de la séance planifiée</span></div>
+<div class="line">    <span class="comment">// 2. JOIN assignments -&gt; professors : Récupère les informations du professeur</span></div>
+<div class="line">    <span class="comment">// </span></div>
+<div class="line">    <span class="comment">// PERFORMANCE :</span></div>
+<div class="line">    <span class="comment">// - Index sur assignments.planning_id pour jointure rapide</span></div>
+<div class="line">    <span class="comment">// - Index sur assignments.professor_id pour jointure rapide</span></div>
+<div class="line">    <span class="comment">// - Tri final par date puis heure pour ordre chronologique</span></div>
+<div class="line">    <span class="comment">// </span></div>
+<div class="line">    <span class="comment">// SÉCURITÉ :</span></div>
+<div class="line">    <span class="comment">// - Pas de paramètres utilisateur dans cette requête (pas d&#39;injection SQL possible)</span></div>
+<div class="line">    <span class="comment">// - Authentification vérifiée par requireAuth</span></div>
+<div class="line">    <span class="comment">// - Autorisation vérifiée par requireRole([&#39;ra&#39;])</span></div>
+<div class="line">    <span class="keyword">const</span> r = await <a class="code hl_variable" href="db_8ts.html#a7a91d53315374ba3e2598eec34225352">pool</a>.query(</div>
+<div class="line">      `select </div>
+<div class="line">         -- ─────────────────────────────────────────────────────────────</div>
+<div class="line">         -- COLONNES DE LA TABLE ASSIGNMENTS (table principale)</div>
+<div class="line">         -- ─────────────────────────────────────────────────────────────</div>
+<div class="line">         a.id,                    -- ID unique de l<span class="stringliteral">&#39;affectation (clé primaire)</span></div>
+<div class="line"><span class="stringliteral">         a.planning_id,           -- ID de la planification associée (foreign key vers plannings)</span></div>
+<div class="line"><span class="stringliteral">         a.professor_id,          -- ID du professeur affecté (foreign key vers professors)</span></div>
+<div class="line"><span class="stringliteral">         a.created_at,            -- Timestamp de création de l&#39;</span>affectation (pour audit)</div>
+<div class="line">         </div>
+<div class="line">         -- ─────────────────────────────────────────────────────────────</div>
+<div class="line">         -- COLONNES DE LA TABLE PLANNINGS (via JOIN)</div>
+<div class="line">         -- ─────────────────────────────────────────────────────────────</div>
+<div class="line">         p.course_id,             -- ID du cours planifié (foreign key vers courses)</div>
+<div class="line">         p.room_id,               -- ID de la salle réservée (foreign key vers rooms)</div>
+<div class="line">         p.day_date,              -- Date de la séance (format DATE : YYYY-MM-DD)</div>
+<div class="line">         p.start_time,            -- Heure de début de la séance (format TIME : HH:MM:SS)</div>
+<div class="line">         p.end_time,              -- Heure de fin de la séance (format TIME : HH:MM:SS)</div>
+<div class="line">         p.status,                -- Statut de la planification (ENUM : PLANNED, CANCELLED, TO_FIX)</div>
+<div class="line">         </div>
+<div class="line">         -- ─────────────────────────────────────────────────────────────</div>
+<div class="line">         -- COLONNES DE LA TABLE PROFESSORS (via JOIN)</div>
+<div class="line">         -- ─────────────────────────────────────────────────────────────</div>
+<div class="line">         prof.first_name,         -- Prénom du professeur (VARCHAR)</div>
+<div class="line">         prof.last_name           -- Nom du professeur (VARCHAR)</div>
+<div class="line">         </div>
+<div class="line">       -- ═══════════════════════════════════════════════════════════════</div>
+<div class="line">       -- CLAUSE FROM - Table principale</div>
+<div class="line">       -- ═══════════════════════════════════════════════════════════════</div>
+<div class="line">       from assignments a</div>
+<div class="line">       </div>
+<div class="line">       -- ═══════════════════════════════════════════════════════════════</div>
+<div class="line">       -- JOINTURE 1 : assignments -&gt; plannings</div>
+<div class="line">       -- ═══════════════════════════════════════════════════════════════</div>
+<div class="line">       -- Type : INNER JOIN (exclut les affectations sans planification)</div>
+<div class="line">       -- Condition : p.id = a.planning_id</div>
+<div class="line">       -- Index utilisé : idx_assignments_planning_id (si existe)</div>
+<div class="line">       join plannings p on p.id = a.planning_id</div>
+<div class="line">       </div>
+<div class="line">       -- ═══════════════════════════════════════════════════════════════</div>
+<div class="line">       -- JOINTURE 2 : assignments -&gt; professors</div>
+<div class="line">       -- ═══════════════════════════════════════════════════════════════</div>
+<div class="line">       -- Type : INNER JOIN (exclut les affectations sans professeur)</div>
+<div class="line">       -- Condition : prof.id = a.professor_id</div>
+<div class="line">       -- Index utilisé : idx_assignments_professor_id (si existe)</div>
+<div class="line">       join professors prof on prof.id = a.professor_id</div>
+<div class="line">       </div>
+<div class="line">       -- ═══════════════════════════════════════════════════════════════</div>
+<div class="line">       -- CLAUSE ORDER BY - Tri chronologique</div>
+<div class="line">       -- ═══════════════════════════════════════════════════════════════</div>
+<div class="line">       -- Tri primaire : Date de la séance (du plus ancien au plus récent)</div>
+<div class="line">       -- Tri secondaire : Heure de début (du plus tôt au plus tard)</div>
+<div class="line">       -- Résultat : Affectations triées dans l<span class="stringliteral">&#39;ordre chronologique d&#39;</span>exécution</div>
+<div class="line">       order by p.day_date asc, p.start_time asc`</div>
+<div class="line">    );</div>
+<div class="line"> </div>
+<div class="line">    <span class="comment">// ═══════════════════════════════════════════════════════════════════════════</span></div>
+<div class="line">    <span class="comment">// TRANSFORMATION DES DONNÉES - Mapping SQL -&gt; JSON</span></div>
+<div class="line">    <span class="comment">// ═══════════════════════════════════════════════════════════════════════════</span></div>
+<div class="line">    <span class="comment">// </span></div>
+<div class="line">    <span class="comment">// OBJECTIF :</span></div>
+<div class="line">    <span class="comment">// Transformer les lignes SQL plates (flat) en objets JSON structurés (nested)</span></div>
+<div class="line">    <span class="comment">// </span></div>
+<div class="line">    <span class="comment">// STRUCTURE CIBLE :</span></div>
+<div class="line">    <span class="comment">// {</span></div>
+<div class="line">    <span class="comment">//   id: number,</span></div>
+<div class="line">    <span class="comment">//   created_at: timestamp,</span></div>
+<div class="line">    <span class="comment">//   planning: { id, course_id, room_id, day_date, start_time, end_time, status },</span></div>
+<div class="line">    <span class="comment">//   professor: { id, first_name, last_name }</span></div>
+<div class="line">    <span class="comment">// }</span></div>
+<div class="line">    <span class="comment">// </span></div>
+<div class="line">    <span class="comment">// AVANTAGES :</span></div>
+<div class="line">    <span class="comment">// - Meilleure organisation des données (séparation des concerns)</span></div>
+<div class="line">    <span class="comment">// - Plus facile à consommer côté frontend</span></div>
+<div class="line">    <span class="comment">// - Respect du principe de composition d&#39;objets</span></div>
+<div class="line">    <span class="comment">// - Évite la duplication de préfixes (planning_*, professor_*)</span></div>
+<div class="line">    <span class="comment">// </span></div>
+<div class="line">    <span class="comment">// PERFORMANCE :</span></div>
+<div class="line">    <span class="comment">// - Opération O(n) où n = nombre d&#39;affectations</span></div>
+<div class="line">    <span class="comment">// - Pas de requêtes SQL supplémentaires (tout est dans r.rows)</span></div>
+<div class="line">    <span class="comment">// - Transformation en mémoire (rapide)</span></div>
+<div class="line">    <span class="keywordflow">return</span> res.json(</div>
+<div class="line">      r.rows.map((row: any) =&gt; ({</div>
+<div class="line">        <span class="comment">// ─────────────────────────────────────────────────────────────</span></div>
+<div class="line">        <span class="comment">// NIVEAU 1 : Propriétés de l&#39;affectation elle-même</span></div>
+<div class="line">        <span class="comment">// ─────────────────────────────────────────────────────────────</span></div>
+<div class="line">        id: row.id,                           <span class="comment">// ID unique de l&#39;affectation (number)</span></div>
+<div class="line">                                              <span class="comment">// Utilisé pour identifier l&#39;affectation dans les opérations CRUD</span></div>
+<div class="line">                                              </div>
+<div class="line">        created_at: row.created_at,           <span class="comment">// Timestamp de création (ISO 8601 string)</span></div>
+<div class="line">                                              <span class="comment">// Format : &quot;2026-04-13T14:30:00.000Z&quot;</span></div>
+<div class="line">                                              <span class="comment">// Utilisé pour l&#39;audit et le tri chronologique</span></div>
+<div class="line">        </div>
+<div class="line">        <span class="comment">// ─────────────────────────────────────────────────────────────</span></div>
+<div class="line">        <span class="comment">// NIVEAU 2 : Objet imbriqué PLANNING (détails de la séance)</span></div>
+<div class="line">        <span class="comment">// ─────────────────────────────────────────────────────────────</span></div>
+<div class="line">        planning: {                           </div>
+<div class="line">          id: row.planning_id,                <span class="comment">// ID de la planification (number)</span></div>
+<div class="line">                                              <span class="comment">// Référence vers la table plannings</span></div>
+<div class="line">                                              </div>
+<div class="line">          course_id: row.course_id,           <span class="comment">// ID du cours (number)</span></div>
+<div class="line">                                              <span class="comment">// Référence vers la table courses</span></div>
+<div class="line">                                              <span class="comment">// Utilisé pour afficher le nom du cours côté frontend</span></div>
+<div class="line">                                              </div>
+<div class="line">          room_id: row.room_id,               <span class="comment">// ID de la salle (number)</span></div>
+<div class="line">                                              <span class="comment">// Référence vers la table rooms</span></div>
+<div class="line">                                              <span class="comment">// Utilisé pour afficher le nom de la salle côté frontend</span></div>
+<div class="line">                                              </div>
+<div class="line">          day_date: row.day_date,             <span class="comment">// Date de la séance (string format YYYY-MM-DD)</span></div>
+<div class="line">                                              <span class="comment">// Exemple : &quot;2026-04-13&quot;</span></div>
+<div class="line">                                              <span class="comment">// Utilisé pour le calendrier et le tri</span></div>
+<div class="line">                                              </div>
+<div class="line">          start_time: row.start_time,         <span class="comment">// Heure de début (string format HH:MM ou HH:MM:SS)</span></div>
+<div class="line">                                              <span class="comment">// Exemple : &quot;09:00&quot; ou &quot;09:00:00&quot;</span></div>
+<div class="line">                                              <span class="comment">// Utilisé pour l&#39;affichage et la détection de conflits</span></div>
+<div class="line">                                              </div>
+<div class="line">          end_time: row.end_time,             <span class="comment">// Heure de fin (string format HH:MM ou HH:MM:SS)</span></div>
+<div class="line">                                              <span class="comment">// Exemple : &quot;11:00&quot; ou &quot;11:00:00&quot;</span></div>
+<div class="line">                                              <span class="comment">// Utilisé pour calculer la durée et détecter les conflits</span></div>
+<div class="line">                                              </div>
+<div class="line">          status: row.status,                 <span class="comment">// Statut actuel de la planification (string ENUM)</span></div>
+<div class="line">                                              <span class="comment">// Valeurs possibles : &quot;PLANNED&quot;, &quot;CANCELLED&quot;, &quot;TO_FIX&quot;</span></div>
+<div class="line">                                              <span class="comment">// Utilisé pour le filtrage et l&#39;affichage conditionnel</span></div>
+<div class="line">        },</div>
+<div class="line">        </div>
+<div class="line">        <span class="comment">// ─────────────────────────────────────────────────────────────</span></div>
+<div class="line">        <span class="comment">// NIVEAU 2 : Objet imbriqué PROFESSOR (détails du professeur)</span></div>
+<div class="line">        <span class="comment">// ─────────────────────────────────────────────────────────────</span></div>
+<div class="line">        professor: {                          </div>
+<div class="line">          id: row.professor_id,               <span class="comment">// ID du professeur (number)</span></div>
+<div class="line">                                              <span class="comment">// Référence vers la table professors</span></div>
+<div class="line">                                              <span class="comment">// Utilisé pour les opérations de modification d&#39;affectation</span></div>
+<div class="line">                                              </div>
+<div class="line">          first_name: row.first_name,         <span class="comment">// Prénom du professeur (string)</span></div>
+<div class="line">                                              <span class="comment">// Exemple : &quot;Jean&quot;</span></div>
+<div class="line">                                              <span class="comment">// Utilisé pour l&#39;affichage du nom complet</span></div>
+<div class="line">                                              </div>
+<div class="line">          last_name: row.last_name,           <span class="comment">// Nom du professeur (string)</span></div>
+<div class="line">                                              <span class="comment">// Exemple : &quot;Dupont&quot;</span></div>
+<div class="line">                                              <span class="comment">// Utilisé pour l&#39;affichage du nom complet et le tri</span></div>
+<div class="line">        },</div>
+<div class="line">      }))</div>
+<div class="line">    );</div>
+<div class="line">  } <span class="keywordflow">catch</span> (err: any) {</div>
+<div class="line">    <span class="comment">// ═══════════════════════════════════════════════════════════════════════════</span></div>
+<div class="line">    <span class="comment">// GESTION DES ERREURS - Bloc catch pour toutes les exceptions</span></div>
+<div class="line">    <span class="comment">// ═══════════════════════════════════════════════════════════════════════════</span></div>
+<div class="line">    <span class="comment">// </span></div>
+<div class="line">    <span class="comment">// TYPES D&#39;ERREURS POSSIBLES :</span></div>
+<div class="line">    <span class="comment">// 1. Erreurs SQL (connexion perdue, timeout, syntaxe SQL invalide)</span></div>
+<div class="line">    <span class="comment">// 2. Erreurs de pool de connexions (pool épuisé, connexion fermée)</span></div>
+<div class="line">    <span class="comment">// 3. Erreurs de transformation de données (row.xxx undefined)</span></div>
+<div class="line">    <span class="comment">// 4. Erreurs mémoire (trop de résultats)</span></div>
+<div class="line">    <span class="comment">// </span></div>
+<div class="line">    <span class="comment">// STRATÉGIE DE GESTION :</span></div>
+<div class="line">    <span class="comment">// - Log de l&#39;erreur complète pour le débogage serveur</span></div>
+<div class="line">    <span class="comment">// - Retour d&#39;un message générique au client (sécurité)</span></div>
+<div class="line">    <span class="comment">// - Code HTTP 500 (Internal Server Error)</span></div>
+<div class="line">    <span class="comment">// </span></div>
+<div class="line">    <span class="comment">// SÉCURITÉ :</span></div>
+<div class="line">    <span class="comment">// - Ne jamais exposer les détails de l&#39;erreur au client</span></div>
+<div class="line">    <span class="comment">// - Évite la fuite d&#39;informations sur la structure de la base de données</span></div>
+<div class="line">    <span class="comment">// - Protège contre les attaques par analyse d&#39;erreurs</span></div>
+<div class="line">    </div>
+<div class="line">    <span class="comment">// eslint-disable-next-line no-console</span></div>
+<div class="line">    console.error(err);  <span class="comment">// Log complet de l&#39;erreur dans les logs serveur</span></div>
+<div class="line">                         <span class="comment">// Inclut : message, stack trace, code d&#39;erreur SQL</span></div>
+<div class="line">                         <span class="comment">// Utilisé pour le débogage et le monitoring</span></div>
+<div class="line">    </div>
+<div class="line">    <span class="comment">// Retour d&#39;une réponse HTTP 500 avec message générique</span></div>
+<div class="line">    <span class="comment">// Ne révèle AUCUN détail technique au client pour des raisons de sécurité</span></div>
+<div class="line">    <span class="keywordflow">return</span> res.status(500).json({ message: <span class="stringliteral">&#39;Erreur serveur.&#39;</span> });</div>
+<div class="line">  }</div>
+<div class="line">});</div>
+<div class="line"><span class="comment"></span> </div>
+<div class="line"><span class="comment">/**</span></div>
+<div class="line"><span class="comment"> * Route DELETE /api/assignments/:id - Supprime une affectation (désaffectation d&#39;un professeur)</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * ═══════════════════════════════════════════════════════════════════════════</span></div>
+<div class="line"><span class="comment"> * DESCRIPTION DÉTAILLÉE</span></div>
+<div class="line"><span class="comment"> * ═══════════════════════════════════════════════════════════════════════════</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Cette route permet de désaffecter un professeur d&#39;une planification.</span></div>
+<div class="line"><span class="comment"> * Elle implémente des règles métier strictes pour garantir la cohérence des données.</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * FLUX DE TRAITEMENT :</span></div>
+<div class="line"><span class="comment"> * 1. Validation de l&#39;ID (doit être un entier positif)</span></div>
+<div class="line"><span class="comment"> * 2. Démarrage d&#39;une transaction PostgreSQL</span></div>
+<div class="line"><span class="comment"> * 3. Vérification de l&#39;existence de l&#39;affectation</span></div>
+<div class="line"><span class="comment"> * 4. Vérification du statut de la planification (doit être PLANNED)</span></div>
+<div class="line"><span class="comment"> * 5. Vérification de la date (ne doit pas être passée)</span></div>
+<div class="line"><span class="comment"> * 6. Suppression de l&#39;affectation</span></div>
+<div class="line"><span class="comment"> * 7. Commit de la transaction</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * RÈGLES MÉTIER IMPLÉMENTÉES :</span></div>
+<div class="line"><span class="comment"> * - RÈGLE 1 : Seules les planifications actives (status = &#39;PLANNED&#39;) peuvent être désaffectées</span></div>
+<div class="line"><span class="comment"> *   Raison : Les planifications CANCELLED ou TO_FIX sont figées et ne doivent pas être modifiées</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * - RÈGLE 2 : Les planifications passées ne peuvent pas être désaffectées</span></div>
+<div class="line"><span class="comment"> *   Raison : Protection de l&#39;historique, intégrité des données passées</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * SÉCURITÉ :</span></div>
+<div class="line"><span class="comment"> * - Authentification JWT requise (middleware requireAuth)</span></div>
+<div class="line"><span class="comment"> * - Autorisation RBAC : seul le rôle &#39;ra&#39; peut désaffecter</span></div>
+<div class="line"><span class="comment"> * - Transaction SQL pour garantir l&#39;atomicité</span></div>
+<div class="line"><span class="comment"> * - Validation stricte de l&#39;ID pour éviter l&#39;injection SQL</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * CODES DE RETOUR HTTP :</span></div>
+<div class="line"><span class="comment"> * - 204 No Content : Suppression réussie (pas de corps de réponse)</span></div>
+<div class="line"><span class="comment"> * - 400 Bad Request : ID invalide (pas un entier)</span></div>
+<div class="line"><span class="comment"> * - 404 Not Found : Affectation introuvable</span></div>
+<div class="line"><span class="comment"> * - 409 Conflict : Règle métier violée (planification non active ou passée)</span></div>
+<div class="line"><span class="comment"> * - 500 Internal Server Error : Erreur serveur (SQL, connexion, etc.)</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * @route DELETE /api/assignments/:id</span></div>
+<div class="line"><span class="comment"> * @access RA uniquement (vérifié par requireRole([&#39;ra&#39;]))</span></div>
+<div class="line"><span class="comment"> * @param {number} req.params.id - ID de l&#39;affectation à supprimer</span></div>
+<div class="line"><span class="comment"> * @returns {void} 204 - Affectation supprimée avec succès</span></div>
+<div class="line"><span class="comment"> * @returns {Object} 400 - ID invalide (pas un entier)</span></div>
+<div class="line"><span class="comment"> * @returns {Object} 404 - Affectation introuvable dans la base de données</span></div>
+<div class="line"><span class="comment"> * @returns {Object} 409 - Planification non active (status ≠ PLANNED) ou passée (date &lt; aujourd&#39;hui)</span></div>
+<div class="line"><span class="comment"> * @returns {Object} 500 - Erreur serveur (SQL, connexion, transaction)</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * @example</span></div>
+<div class="line"><span class="comment"> * // Requête HTTP</span></div>
+<div class="line"><span class="comment"> * DELETE /api/assignments/123</span></div>
+<div class="line"><span class="comment"> * Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * // Réponse succès (204)</span></div>
+<div class="line"><span class="comment"> * (pas de corps de réponse)</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * // Réponse erreur (409)</span></div>
+<div class="line"><span class="comment"> * {</span></div>
+<div class="line"><span class="comment"> *   &quot;message&quot;: &quot;Suppression impossible : planification non active.&quot;</span></div>
+<div class="line"><span class="comment"> * }</span></div>
+<div class="line"><span class="comment"> */</span></div>
+<div class="line"><a class="code hl_variable" href="assignments_8ts.html#a6990d80e3bcfce4e3dafc77a6dafb1a8">assignmentsRouter</a>.delete(<span class="stringliteral">&#39;/:id&#39;</span>, <a class="code hl_function" href="middleware_2auth_8ts.html#a11b90aff58d1271277cc8e979cafe62b">requireAuth</a>, <a class="code hl_function" href="rbac_8ts.html#af339746d649c69549c0799c24da36f2f">requireRole</a>([<span class="stringliteral">&#39;ra&#39;</span>]), async (req, res) =&gt; {</div>
+<div class="line">  <span class="comment">// ═══════════════════════════════════════════════════════════════════════════</span></div>
+<div class="line">  <span class="comment">// ÉTAPE 1 : VALIDATION DE L&#39;ID</span></div>
+<div class="line">  <span class="comment">// ═══════════════════════════════════════════════════════════════════════════</span></div>
+<div class="line">  <span class="comment">// </span></div>
+<div class="line">  <span class="comment">// OBJECTIF : S&#39;assurer que l&#39;ID fourni dans l&#39;URL est un entier valide</span></div>
+<div class="line">  <span class="comment">// </span></div>
+<div class="line">  <span class="comment">// PROCESSUS :</span></div>
+<div class="line">  <span class="comment">// 1. Extraction de req.params.id (string provenant de l&#39;URL)</span></div>
+<div class="line">  <span class="comment">// 2. Conversion en number via la fonction toInt()</span></div>
+<div class="line">  <span class="comment">// 3. Validation que c&#39;est un entier (pas un float, pas NaN, pas null)</span></div>
+<div class="line">  <span class="comment">// </span></div>
+<div class="line">  <span class="comment">// SÉCURITÉ :</span></div>
+<div class="line">  <span class="comment">// - Prévient l&#39;injection SQL (seuls les entiers sont acceptés)</span></div>
+<div class="line">  <span class="comment">// - Évite les erreurs de type dans les requêtes SQL</span></div>
+<div class="line">  <span class="comment">// - Retour rapide si l&#39;ID est invalide (fail-fast)</span></div>
+<div class="line">  <span class="comment">// </span></div>
+<div class="line">  <span class="comment">// EXEMPLES :</span></div>
+<div class="line">  <span class="comment">// - toInt(&quot;123&quot;) → 123 ✓ (valide)</span></div>
+<div class="line">  <span class="comment">// - toInt(&quot;abc&quot;) → null ✗ (invalide)</span></div>
+<div class="line">  <span class="comment">// - toInt(&quot;12.5&quot;) → null ✗ (invalide, pas un entier)</span></div>
+<div class="line">  <span class="comment">// - toInt(&quot;&quot;) → null ✗ (invalide)</span></div>
+<div class="line">  <span class="keyword">const</span> <span class="keywordtype">id</span> = <a class="code hl_function" href="assignments_8ts.html#ae73c0e8a9f8dc21e25ab1af25aedccbc">toInt</a>(req.params.id);</div>
+<div class="line">  </div>
+<div class="line">  <span class="comment">// Vérification du résultat de la conversion</span></div>
+<div class="line">  <span class="comment">// Si toInt() retourne null, l&#39;ID est invalide</span></div>
+<div class="line">  <span class="keywordflow">if</span> (<span class="keywordtype">id</span> === <span class="keyword">null</span>) <span class="keywordflow">return</span> res.status(400).json({ message: <span class="stringliteral">&#39;Identifiant invalide.&#39;</span> });</div>
+<div class="line"> </div>
+<div class="line">  <span class="comment">// ═══════════════════════════════════════════════════════════════════════════</span></div>
+<div class="line">  <span class="comment">// ÉTAPE 2 : OBTENTION D&#39;UNE CONNEXION DÉDIÉE</span></div>
+<div class="line">  <span class="comment">// ═══════════════════════════════════════════════════════════════════════════</span></div>
+<div class="line">  <span class="comment">// </span></div>
+<div class="line">  <span class="comment">// OBJECTIF : Obtenir une connexion PostgreSQL dédiée du pool de connexions</span></div>
+<div class="line">  <span class="comment">// </span></div>
+<div class="line">  <span class="comment">// POURQUOI UNE CONNEXION DÉDIÉE ?</span></div>
+<div class="line">  <span class="comment">// - Nécessaire pour les transactions (BEGIN, COMMIT, ROLLBACK)</span></div>
+<div class="line">  <span class="comment">// - Garantit que toutes les requêtes de cette transaction utilisent la même connexion</span></div>
+<div class="line">  <span class="comment">// - Évite les problèmes de concurrence entre requêtes</span></div>
+<div class="line">  <span class="comment">// </span></div>
+<div class="line">  <span class="comment">// POOL DE CONNEXIONS :</span></div>
+<div class="line">  <span class="comment">// - Le pool maintient plusieurs connexions ouvertes à PostgreSQL</span></div>
+<div class="line">  <span class="comment">// - pool.connect() emprunte une connexion disponible</span></div>
+<div class="line">  <span class="comment">// - client.release() retourne la connexion au pool (dans le bloc finally)</span></div>
+<div class="line">  <span class="comment">// </span></div>
+<div class="line">  <span class="comment">// PERFORMANCE :</span></div>
+<div class="line">  <span class="comment">// - Réutilisation des connexions (pas de reconnexion à chaque requête)</span></div>
+<div class="line">  <span class="comment">// - Limitation du nombre de connexions simultanées</span></div>
+<div class="line">  <span class="comment">// - Timeout si aucune connexion disponible</span></div>
+<div class="line">  <span class="keyword">const</span> client = await <a class="code hl_variable" href="db_8ts.html#a7a91d53315374ba3e2598eec34225352">pool</a>.connect();</div>
+<div class="line">  </div>
+<div class="line">  <span class="comment">// Bloc try-catch-finally pour garantir la libération de la connexion</span></div>
+<div class="line">  <span class="keywordflow">try</span> {</div>
+<div class="line">    <span class="comment">// ═══════════════════════════════════════════════════════════════════════════</span></div>
+<div class="line">    <span class="comment">// ÉTAPE 3 : DÉMARRAGE DE LA TRANSACTION</span></div>
+<div class="line">    <span class="comment">// ═══════════════════════════════════════════════════════════════════════════</span></div>
+<div class="line">    <span class="comment">// </span></div>
+<div class="line">    <span class="comment">// OBJECTIF : Démarrer une transaction PostgreSQL pour garantir l&#39;atomicité</span></div>
+<div class="line">    <span class="comment">// </span></div>
+<div class="line">    <span class="comment">// TRANSACTION SQL :</span></div>
+<div class="line">    <span class="comment">// - BEGIN : Démarre la transaction</span></div>
+<div class="line">    <span class="comment">// - COMMIT : Valide toutes les modifications si tout réussit</span></div>
+<div class="line">    <span class="comment">// - ROLLBACK : Annule toutes les modifications si une erreur survient</span></div>
+<div class="line">    <span class="comment">// </span></div>
+<div class="line">    <span class="comment">// PROPRIÉTÉS ACID :</span></div>
+<div class="line">    <span class="comment">// - Atomicité : Tout ou rien (soit toutes les requêtes réussissent, soit aucune)</span></div>
+<div class="line">    <span class="comment">// - Cohérence : La base reste dans un état cohérent</span></div>
+<div class="line">    <span class="comment">// - Isolation : Les autres transactions ne voient pas les modifications en cours</span></div>
+<div class="line">    <span class="comment">// - Durabilité : Une fois COMMIT, les modifications sont permanentes</span></div>
+<div class="line">    <span class="comment">// </span></div>
+<div class="line">    <span class="comment">// POURQUOI UNE TRANSACTION ICI ?</span></div>
+<div class="line">    <span class="comment">// - Garantit que la vérification et la suppression sont atomiques</span></div>
+<div class="line">    <span class="comment">// - Évite les race conditions (deux requêtes simultanées)</span></div>
+<div class="line">    <span class="comment">// - Permet de ROLLBACK si une règle métier est violée</span></div>
+<div class="line">    await client.query(<span class="stringliteral">&#39;BEGIN&#39;</span>);</div>
+<div class="line"> </div>
+<div class="line">    <span class="comment">// ═══════════════════════════════════════════════════════════════════════════</span></div>
+<div class="line">    <span class="comment">// ÉTAPE 4 : VÉRIFICATION DE L&#39;EXISTENCE DE L&#39;AFFECTATION</span></div>
+<div class="line">    <span class="comment">// ═══════════════════════════════════════════════════════════════════════════</span></div>
+<div class="line">    <span class="comment">// </span></div>
+<div class="line">    <span class="comment">// OBJECTIF : Vérifier que l&#39;affectation existe et récupérer les infos de la planification</span></div>
+<div class="line">    <span class="comment">// </span></div>
+<div class="line">    <span class="comment">// REQUÊTE SQL :</span></div>
+<div class="line">    <span class="comment">// - SELECT : Récupère l&#39;ID de l&#39;affectation, la date et le statut de la planification</span></div>
+<div class="line">    <span class="comment">// - JOIN : Jointure avec la table plannings pour obtenir les infos nécessaires</span></div>
+<div class="line">    <span class="comment">// - WHERE : Filtre sur l&#39;ID de l&#39;affectation fourni en paramètre</span></div>
+<div class="line">    <span class="comment">// </span></div>
+<div class="line">    <span class="comment">// COLONNES RÉCUPÉRÉES :</span></div>
+<div class="line">    <span class="comment">// - a.id : ID de l&#39;affectation (pour confirmer l&#39;existence)</span></div>
+<div class="line">    <span class="comment">// - p.day_date : Date de la séance (pour vérifier si elle est passée)</span></div>
+<div class="line">    <span class="comment">// - p.status : Statut de la planification (pour vérifier si elle est active)</span></div>
+<div class="line">    <span class="comment">// </span></div>
+<div class="line">    <span class="comment">// POURQUOI UN JOIN ?</span></div>
+<div class="line">    <span class="comment">// - Permet de récupérer les infos de la planification en une seule requête</span></div>
+<div class="line">    <span class="comment">// - Évite une deuxième requête SQL (optimisation)</span></div>
+<div class="line">    <span class="comment">// - Garantit la cohérence des données (transaction en cours)</span></div>
+<div class="line">    <span class="keyword">const</span> existing = await client.query(</div>
+<div class="line">      `select a.id, a.planning_id, p.day_date, p.status</div>
+<div class="line">       from assignments a</div>
+<div class="line">       join plannings p on p.id = a.planning_id</div>
+<div class="line">       where a.id = $1`,</div>
+<div class="line">      [<span class="keywordtype">id</span>]</div>
+<div class="line">    );</div>
+<div class="line"> </div>
+<div class="line">    <span class="comment">// Vérification du résultat de la requête</span></div>
+<div class="line">    <span class="comment">// rowCount = 0 signifie qu&#39;aucune ligne n&#39;a été trouvée</span></div>
+<div class="line">    <span class="keywordflow">if</span> (existing.rowCount === 0) {</div>
+<div class="line">      <span class="comment">// ROLLBACK : Annule la transaction (aucune modification n&#39;a été faite de toute façon)</span></div>
+<div class="line">      await client.query(<span class="stringliteral">&#39;ROLLBACK&#39;</span>);</div>
+<div class="line">      <span class="comment">// Retour HTTP 404 Not Found : L&#39;affectation demandée n&#39;existe pas dans la base</span></div>
+<div class="line">      <span class="keywordflow">return</span> res.status(404).json({ message: <span class="stringliteral">&#39;Affectation introuvable.&#39;</span> });</div>
+<div class="line">    }</div>
+<div class="line"> </div>
+<div class="line">    <span class="comment">// ═══════════════════════════════════════════════════════════════════════════</span></div>
+<div class="line">    <span class="comment">// ÉTAPE 5 : EXTRACTION ET PRÉPARATION DES DONNÉES</span></div>
+<div class="line">    <span class="comment">// ═══════════════════════════════════════════════════════════════════════════</span></div>
+<div class="line">    <span class="comment">// </span></div>
+<div class="line">    <span class="comment">// Extraction de la première (et unique) ligne du résultat</span></div>
+<div class="line">    <span class="comment">// Typage strict pour garantir la présence des champs day_date, status et planning_id</span></div>
+<div class="line">    <span class="keyword">const</span> row = existing.rows[0] as { planning_id: number; day_date: string; status: <span class="keywordtype">string</span> };</div>
+<div class="line">    </div>
+<div class="line">    <span class="comment">// ───────────────────────────────────────────────────────────────────────────</span></div>
+<div class="line">    <span class="comment">// CALCUL DE LA DATE DU JOUR (pour comparaison avec la date de planification)</span></div>
+<div class="line">    <span class="comment">// ───────────────────────────────────────────────────────────────────────────</span></div>
+<div class="line">    <span class="comment">// </span></div>
+<div class="line">    <span class="comment">// OBJECTIF : Obtenir la date du jour à minuit (00:00:00) pour comparaison</span></div>
+<div class="line">    <span class="comment">// </span></div>
+<div class="line">    <span class="comment">// POURQUOI MINUIT ?</span></div>
+<div class="line">    <span class="comment">// - Permet de comparer uniquement les dates, sans tenir compte de l&#39;heure</span></div>
+<div class="line">    <span class="comment">// - Évite les problèmes de fuseau horaire</span></div>
+<div class="line">    <span class="comment">// - Garantit une comparaison cohérente (jour entier vs jour entier)</span></div>
+<div class="line">    <span class="comment">// </span></div>
+<div class="line">    <span class="comment">// EXEMPLE :</span></div>
+<div class="line">    <span class="comment">// - Si aujourd&#39;hui est le 13/04/2026 à 15:30</span></div>
+<div class="line">    <span class="comment">// - today sera le 13/04/2026 à 00:00:00</span></div>
+<div class="line">    <span class="comment">// - Permet de comparer avec la date de planification (ex: 12/04/2026)</span></div>
+<div class="line">    <span class="keyword">const</span> today = <span class="keyword">new</span> Date();</div>
+<div class="line">    today.setHours(0, 0, 0, 0);  <span class="comment">// Réinitialise heures, minutes, secondes, millisecondes à 0</span></div>
+<div class="line">    </div>
+<div class="line">    <span class="comment">// ───────────────────────────────────────────────────────────────────────────</span></div>
+<div class="line">    <span class="comment">// CONVERSION DE LA DATE DE PLANIFICATION EN OBJET DATE</span></div>
+<div class="line">    <span class="comment">// ───────────────────────────────────────────────────────────────────────────</span></div>
+<div class="line">    <span class="comment">// </span></div>
+<div class="line">    <span class="comment">// OBJECTIF : Convertir la date SQL (string) en objet Date JavaScript</span></div>
+<div class="line">    <span class="comment">// </span></div>
+<div class="line">    <span class="comment">// FORMAT D&#39;ENTRÉE :</span></div>
+<div class="line">    <span class="comment">// - row.day_date est une string au format &quot;YYYY-MM-DD&quot; (ex: &quot;2026-04-13&quot;)</span></div>
+<div class="line">    <span class="comment">// </span></div>
+<div class="line">    <span class="comment">// PROCESSUS :</span></div>
+<div class="line">    <span class="comment">// - Ajout de &quot;T00:00:00&quot; pour créer un timestamp ISO 8601 complet</span></div>
+<div class="line">    <span class="comment">// - Conversion en objet Date pour permettre la comparaison</span></div>
+<div class="line">    <span class="comment">// </span></div>
+<div class="line">    <span class="comment">// EXEMPLE :</span></div>
+<div class="line">    <span class="comment">// - row.day_date = &quot;2026-04-13&quot;</span></div>
+<div class="line">    <span class="comment">// - row.day_date + &#39;T00:00:00&#39; = &quot;2026-04-13T00:00:00&quot;</span></div>
+<div class="line">    <span class="comment">// - new Date(...) = Date object représentant le 13/04/2026 à minuit</span></div>
+<div class="line">    <span class="keyword">const</span> d = <span class="keyword">new</span> Date(row.day_date + <span class="stringliteral">&#39;T00:00:00&#39;</span>);</div>
+<div class="line"> </div>
+<div class="line">    <span class="comment">// ═══════════════════════════════════════════════════════════════════════════</span></div>
+<div class="line">    <span class="comment">// ÉTAPE 6 : VÉRIFICATION DES RÈGLES MÉTIER</span></div>
+<div class="line">    <span class="comment">// ═══════════════════════════════════════════════════════════════════════════</span></div>
+<div class="line">    </div>
+<div class="line">    <span class="comment">// ───────────────────────────────────────────────────────────────────────────</span></div>
+<div class="line">    <span class="comment">// RÈGLE MÉTIER 1 : STATUT DE LA PLANIFICATION</span></div>
+<div class="line">    <span class="comment">// ───────────────────────────────────────────────────────────────────────────</span></div>
+<div class="line">    <span class="comment">// </span></div>
+<div class="line">    <span class="comment">// RÈGLE : Seules les planifications avec status = &#39;PLANNED&#39; peuvent être désaffectées</span></div>
+<div class="line">    <span class="comment">// </span></div>
+<div class="line">    <span class="comment">// RAISONS :</span></div>
+<div class="line">    <span class="comment">// - PLANNED : Planification active, peut être modifiée</span></div>
+<div class="line">    <span class="comment">// - CANCELLED : Planification annulée, figée, ne doit plus être modifiée</span></div>
+<div class="line">    <span class="comment">// - TO_FIX : Planification en attente de correction, figée temporairement</span></div>
+<div class="line">    <span class="comment">// </span></div>
+<div class="line">    <span class="comment">// IMPACT :</span></div>
+<div class="line">    <span class="comment">// - Protège l&#39;intégrité des planifications annulées ou en correction</span></div>
+<div class="line">    <span class="comment">// - Évite les modifications accidentelles de planifications non actives</span></div>
+<div class="line">    <span class="comment">// - Garantit la cohérence de l&#39;historique</span></div>
+<div class="line">    <span class="comment">// </span></div>
+<div class="line">    <span class="comment">// EXEMPLE DE SCÉNARIO BLOQUÉ :</span></div>
+<div class="line">    <span class="comment">// - Une planification est annulée (status = CANCELLED)</span></div>
+<div class="line">    <span class="comment">// - Un utilisateur tente de désaffecter le professeur</span></div>
+<div class="line">    <span class="comment">// - La requête est rejetée avec un code 409 Conflict</span></div>
+<div class="line">    <span class="keywordflow">if</span> (row.status !== <span class="stringliteral">&#39;PLANNED&#39;</span>) {</div>
+<div class="line">      <span class="comment">// ROLLBACK : Annule la transaction car la règle métier est violée</span></div>
+<div class="line">      await client.query(<span class="stringliteral">&#39;ROLLBACK&#39;</span>);</div>
+<div class="line">      <span class="comment">// Retour HTTP 409 Conflict : La ressource existe mais ne peut pas être modifiée</span></div>
+<div class="line">      <span class="comment">// Message explicite pour aider l&#39;utilisateur à comprendre pourquoi</span></div>
+<div class="line">      <span class="keywordflow">return</span> res.status(409).json({ message: <span class="stringliteral">&#39;Suppression impossible : planification non active.&#39;</span> });</div>
+<div class="line">    }</div>
+<div class="line"> </div>
+<div class="line">    <span class="comment">// ───────────────────────────────────────────────────────────────────────────</span></div>
+<div class="line">    <span class="comment">// RÈGLE MÉTIER 2 : DATE DE LA PLANIFICATION</span></div>
+<div class="line">    <span class="comment">// ───────────────────────────────────────────────────────────────────────────</span></div>
+<div class="line">    <span class="comment">// </span></div>
+<div class="line">    <span class="comment">// RÈGLE : Impossible de désaffecter une planification dont la date est passée</span></div>
+<div class="line">    <span class="comment">// </span></div>
+<div class="line">    <span class="comment">// RAISONS :</span></div>
+<div class="line">    <span class="comment">// - Protection de l&#39;historique : Les données passées ne doivent pas être modifiées</span></div>
+<div class="line">    <span class="comment">// - Intégrité des données : Les séances passées sont considérées comme figées</span></div>
+<div class="line">    <span class="comment">// - Audit : Permet de conserver un historique fiable des affectations</span></div>
+<div class="line">    <span class="comment">// </span></div>
+<div class="line">    <span class="comment">// COMPARAISON :</span></div>
+<div class="line">    <span class="comment">// - d &lt; today : La date de planification est strictement antérieure à aujourd&#39;hui</span></div>
+<div class="line">    <span class="comment">// - Exemple : Si aujourd&#39;hui = 13/04/2026 et d = 12/04/2026, alors d &lt; today = true</span></div>
+<div class="line">    <span class="comment">// </span></div>
+<div class="line">    <span class="comment">// CAS LIMITES :</span></div>
+<div class="line">    <span class="comment">// - Si d = today (même jour), la désaffectation est AUTORISÉE</span></div>
+<div class="line">    <span class="comment">// - Seules les dates strictement passées sont bloquées</span></div>
+<div class="line">    <span class="comment">// </span></div>
+<div class="line">    <span class="comment">// IMPACT :</span></div>
+<div class="line">    <span class="comment">// - Empêche la modification de l&#39;historique des affectations</span></div>
+<div class="line">    <span class="comment">// - Garantit la fiabilité des rapports et statistiques</span></div>
+<div class="line">    <span class="comment">// - Protège contre les erreurs de manipulation</span></div>
+<div class="line">    <span class="comment">// </span></div>
+<div class="line">    <span class="comment">// EXEMPLE DE SCÉNARIO BLOQUÉ :</span></div>
+<div class="line">    <span class="comment">// - Aujourd&#39;hui : 13/04/2026</span></div>
+<div class="line">    <span class="comment">// - Date de planification : 10/04/2026 (passée)</span></div>
+<div class="line">    <span class="comment">// - Tentative de désaffectation : REJETÉE avec code 409</span></div>
+<div class="line">    <span class="keywordflow">if</span> (d &lt; today) {</div>
+<div class="line">      <span class="comment">// ROLLBACK : Annule la transaction car la règle métier est violée</span></div>
+<div class="line">      await client.query(<span class="stringliteral">&#39;ROLLBACK&#39;</span>);</div>
+<div class="line">      <span class="comment">// Retour HTTP 409 Conflict : La ressource existe mais ne peut pas être modifiée</span></div>
+<div class="line">      <span class="comment">// Message explicite indiquant que la planification est passée</span></div>
+<div class="line">      <span class="keywordflow">return</span> res.status(409).json({ message: <span class="stringliteral">&#39;Suppression impossible : planification passée.&#39;</span> });</div>
+<div class="line">    }</div>
+<div class="line"> </div>
+<div class="line">    <span class="comment">// ═══════════════════════════════════════════════════════════════════════════</span></div>
+<div class="line">    <span class="comment">// ÉTAPE 7 : SUPPRESSION DE L&#39;AFFECTATION</span></div>
+<div class="line">    <span class="comment">// ═══════════════════════════════════════════════════════════════════════════</span></div>
+<div class="line">    <span class="comment">// </span></div>
+<div class="line">    <span class="comment">// OBJECTIF : Supprimer définitivement l&#39;affectation de la base de données</span></div>
+<div class="line">    <span class="comment">// </span></div>
+<div class="line">    <span class="comment">// REQUÊTE SQL :</span></div>
+<div class="line">    <span class="comment">// - DELETE FROM assignments : Supprime une ou plusieurs lignes de la table</span></div>
+<div class="line">    <span class="comment">// - WHERE id = $1 : Filtre sur l&#39;ID spécifique (suppression ciblée)</span></div>
+<div class="line">    <span class="comment">// </span></div>
+<div class="line">    <span class="comment">// SÉCURITÉ :</span></div>
+<div class="line">    <span class="comment">// - Paramètre $1 pour éviter l&#39;injection SQL</span></div>
+<div class="line">    <span class="comment">// - WHERE obligatoire pour éviter la suppression de toutes les lignes</span></div>
+<div class="line">    <span class="comment">// - Transaction en cours : permet un ROLLBACK en cas d&#39;erreur</span></div>
+<div class="line">    <span class="comment">// </span></div>
+<div class="line">    <span class="comment">// EFFET :</span></div>
+<div class="line">    <span class="comment">// - La ligne est supprimée de la table assignments</span></div>
+<div class="line">    <span class="comment">// - Le professeur n&#39;est plus affecté à cette planification</span></div>
+<div class="line">    <span class="comment">// - La planification redevient &quot;sans professeur&quot;</span></div>
+<div class="line">    <span class="comment">// </span></div>
+<div class="line">    <span class="comment">// CASCADE :</span></div>
+<div class="line">    <span class="comment">// - Aucune cascade définie sur cette table</span></div>
+<div class="line">    <span class="comment">// - Seule l&#39;affectation est supprimée, pas la planification ni le professeur</span></div>
+<div class="line">    await client.query(<span class="stringliteral">&#39;delete from assignments where id = $1&#39;</span>, [<span class="keywordtype">id</span>]);</div>
+<div class="line">    </div>
+<div class="line">    <span class="comment">// ═══════════════════════════════════════════════════════════════════════════</span></div>
+<div class="line">    <span class="comment">// ÉTAPE 7.5 : MISE À JOUR DU STATUT DE LA PLANIFICATION</span></div>
+<div class="line">    <span class="comment">// ═══════════════════════════════════════════════════════════════════════════</span></div>
+<div class="line">    <span class="comment">// </span></div>
+<div class="line">    <span class="comment">// OBJECTIF : Passer automatiquement la planification en TO_FIX quand le professeur est retiré</span></div>
+<div class="line">    <span class="comment">// </span></div>
+<div class="line">    <span class="comment">// RÈGLE MÉTIER :</span></div>
+<div class="line">    <span class="comment">// - Une planification sans professeur affecté doit être marquée &quot;À corriger&quot;</span></div>
+<div class="line">    <span class="comment">// - Cela permet de signaler qu&#39;il faut affecter un nouveau professeur</span></div>
+<div class="line">    <span class="comment">// </span></div>
+<div class="line">    <span class="comment">// REQUÊTE SQL :</span></div>
+<div class="line">    <span class="comment">// - UPDATE plannings : Met à jour le statut de la planification</span></div>
+<div class="line">    <span class="comment">// - SET status = &#39;TO_FIX&#39; : Change le statut pour indiquer qu&#39;une correction est nécessaire</span></div>
+<div class="line">    <span class="comment">// - WHERE id = $1 : Utilise le planning_id récupéré plus tôt</span></div>
+<div class="line">    <span class="comment">// </span></div>
+<div class="line">    <span class="comment">// Note : On utilise row.planning_id qu&#39;on a récupéré avant de supprimer l&#39;affectation</span></div>
+<div class="line">    await client.query(</div>
+<div class="line">      `update plannings </div>
+<div class="line">       <span class="keyword">set</span> status = <span class="stringliteral">&#39;TO_FIX&#39;</span> </div>
+<div class="line">       where <span class="keywordtype">id</span> = $1`,</div>
+<div class="line">      [row.planning_id]</div>
+<div class="line">    );</div>
+<div class="line">    </div>
+<div class="line">    <span class="comment">// ═══════════════════════════════════════════════════════════════════════════</span></div>
+<div class="line">    <span class="comment">// ÉTAPE 8 : VALIDATION DE LA TRANSACTION</span></div>
+<div class="line">    <span class="comment">// ═══════════════════════════════════════════════════════════════════════════</span></div>
+<div class="line">    <span class="comment">// </span></div>
+<div class="line">    <span class="comment">// OBJECTIF : Valider définitivement toutes les modifications de la transaction</span></div>
+<div class="line">    <span class="comment">// </span></div>
+<div class="line">    <span class="comment">// COMMIT :</span></div>
+<div class="line">    <span class="comment">// - Rend la suppression permanente dans la base de données</span></div>
+<div class="line">    <span class="comment">// - Libère les verrous acquis pendant la transaction</span></div>
+<div class="line">    <span class="comment">// - Rend les modifications visibles aux autres connexions</span></div>
+<div class="line">    <span class="comment">// </span></div>
+<div class="line">    <span class="comment">// PROPRIÉTÉS ACID :</span></div>
+<div class="line">    <span class="comment">// - Atomicité : Toutes les requêtes de la transaction sont validées ensemble</span></div>
+<div class="line">    <span class="comment">// - Cohérence : La base reste dans un état cohérent</span></div>
+<div class="line">    <span class="comment">// - Isolation : Les autres transactions voient maintenant les modifications</span></div>
+<div class="line">    <span class="comment">// - Durabilité : Les modifications sont écrites sur disque (permanentes)</span></div>
+<div class="line">    await client.query(<span class="stringliteral">&#39;COMMIT&#39;</span>);</div>
+<div class="line">    </div>
+<div class="line">    <span class="comment">// ═══════════════════════════════════════════════════════════════════════════</span></div>
+<div class="line">    <span class="comment">// ÉTAPE 9 : RETOUR DE LA RÉPONSE DE SUCCÈS</span></div>
+<div class="line">    <span class="comment">// ═══════════════════════════════════════════════════════════════════════════</span></div>
+<div class="line">    <span class="comment">// </span></div>
+<div class="line">    <span class="comment">// CODE HTTP 204 No Content :</span></div>
+<div class="line">    <span class="comment">// - Indique que la requête a réussi</span></div>
+<div class="line">    <span class="comment">// - Pas de corps de réponse (la suppression ne retourne rien)</span></div>
+<div class="line">    <span class="comment">// - Standard REST pour les opérations DELETE réussies</span></div>
+<div class="line">    <span class="comment">// </span></div>
+<div class="line">    <span class="comment">// POURQUOI 204 ET PAS 200 ?</span></div>
+<div class="line">    <span class="comment">// - 200 OK : Implique généralement un corps de réponse</span></div>
+<div class="line">    <span class="comment">// - 204 No Content : Succès sans corps de réponse (plus approprié pour DELETE)</span></div>
+<div class="line">    <span class="comment">// </span></div>
+<div class="line">    <span class="comment">// CLIENT :</span></div>
+<div class="line">    <span class="comment">// - Le client sait que la suppression a réussi</span></div>
+<div class="line">    <span class="comment">// - Peut mettre à jour son interface (retirer l&#39;affectation de la liste)</span></div>
+<div class="line">    <span class="comment">// - Pas besoin de parser un corps de réponse</span></div>
+<div class="line">    <span class="keywordflow">return</span> res.status(204).send();</div>
+<div class="line">  } <span class="keywordflow">catch</span> (err: any) {</div>
+<div class="line">    <span class="comment">// ═══════════════════════════════════════════════════════════════════════════</span></div>
+<div class="line">    <span class="comment">// GESTION DES ERREURS - Bloc catch pour toutes les exceptions</span></div>
+<div class="line">    <span class="comment">// ═══════════════════════════════════════════════════════════════════════════</span></div>
+<div class="line">    <span class="comment">// </span></div>
+<div class="line">    <span class="comment">// TYPES D&#39;ERREURS POSSIBLES :</span></div>
+<div class="line">    <span class="comment">// 1. Erreurs SQL (syntaxe, contraintes, timeout)</span></div>
+<div class="line">    <span class="comment">// 2. Erreurs de connexion (perte de connexion, pool épuisé)</span></div>
+<div class="line">    <span class="comment">// 3. Erreurs de transaction (deadlock, conflit de verrous)</span></div>
+<div class="line">    <span class="comment">// 4. Erreurs inattendues (mémoire, système)</span></div>
+<div class="line">    <span class="comment">// </span></div>
+<div class="line">    <span class="comment">// STRATÉGIE :</span></div>
+<div class="line">    <span class="comment">// - ROLLBACK : Annule toutes les modifications de la transaction</span></div>
+<div class="line">    <span class="comment">// - LOG : Enregistre l&#39;erreur complète pour le débogage</span></div>
+<div class="line">    <span class="comment">// - RETOUR : Message générique au client (sécurité)</span></div>
+<div class="line">    </div>
+<div class="line">    <span class="comment">// ROLLBACK : Annule toutes les modifications effectuées depuis BEGIN</span></div>
+<div class="line">    <span class="comment">// Garantit que la base reste dans un état cohérent</span></div>
+<div class="line">    await client.query(<span class="stringliteral">&#39;ROLLBACK&#39;</span>);</div>
+<div class="line">    </div>
+<div class="line">    <span class="comment">// eslint-disable-next-line no-console</span></div>
+<div class="line">    console.error(err);  <span class="comment">// Log complet de l&#39;erreur dans les logs serveur</span></div>
+<div class="line">                         <span class="comment">// Inclut : message, stack trace, code d&#39;erreur SQL</span></div>
+<div class="line">                         <span class="comment">// Utilisé pour le débogage et le monitoring</span></div>
+<div class="line">    </div>
+<div class="line">    <span class="comment">// Retour HTTP 500 Internal Server Error</span></div>
+<div class="line">    <span class="comment">// Message générique pour ne pas révéler de détails techniques (sécurité)</span></div>
+<div class="line">    <span class="keywordflow">return</span> res.status(500).json({ message: <span class="stringliteral">&#39;Erreur serveur.&#39;</span> });</div>
+<div class="line">  } <span class="keywordflow">finally</span> {</div>
+<div class="line">    <span class="comment">// ═══════════════════════════════════════════════════════════════════════════</span></div>
+<div class="line">    <span class="comment">// BLOC FINALLY - Toujours exécuté, même en cas d&#39;erreur</span></div>
+<div class="line">    <span class="comment">// ═══════════════════════════════════════════════════════════════════════════</span></div>
+<div class="line">    <span class="comment">// </span></div>
+<div class="line">    <span class="comment">// OBJECTIF : Garantir la libération de la connexion au pool</span></div>
+<div class="line">    <span class="comment">// </span></div>
+<div class="line">    <span class="comment">// IMPORTANCE CRITIQUE :</span></div>
+<div class="line">    <span class="comment">// - Si la connexion n&#39;est pas libérée, elle reste bloquée</span></div>
+<div class="line">    <span class="comment">// - Le pool de connexions peut s&#39;épuiser (fuite de connexions)</span></div>
+<div class="line">    <span class="comment">// - Les nouvelles requêtes seront bloquées en attente d&#39;une connexion</span></div>
+<div class="line">    <span class="comment">// - Peut causer un blocage complet du serveur</span></div>
+<div class="line">    <span class="comment">// </span></div>
+<div class="line">    <span class="comment">// FONCTIONNEMENT :</span></div>
+<div class="line">    <span class="comment">// - client.release() retourne la connexion au pool</span></div>
+<div class="line">    <span class="comment">// - La connexion devient disponible pour d&#39;autres requêtes</span></div>
+<div class="line">    <span class="comment">// - Exécuté même si une erreur s&#39;est produite (finally)</span></div>
+<div class="line">    <span class="comment">// </span></div>
+<div class="line">    <span class="comment">// BONNES PRATIQUES :</span></div>
+<div class="line">    <span class="comment">// - Toujours utiliser try-finally avec pool.connect()</span></div>
+<div class="line">    <span class="comment">// - Ne jamais oublier client.release()</span></div>
+<div class="line">    <span class="comment">// - Placer dans finally pour garantir l&#39;exécution</span></div>
+<div class="line">    client.release();</div>
+<div class="line">  }</div>
+<div class="line">});</div>
+<div class="line"><span class="comment"></span> </div>
+<div class="line"><span class="comment">/**</span></div>
+<div class="line"><span class="comment"> * Schéma de validation Zod pour création d&#39;affectation</span></div>
+<div class="line"><span class="comment"> * Valide les données envoyées par le client pour créer une nouvelle affectation</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * @type {z.ZodObject}</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Contraintes :</span></div>
+<div class="line"><span class="comment"> * - planningId : Nombre entier positif (converti automatiquement si string)</span></div>
+<div class="line"><span class="comment"> * - professorId : Nombre entier positif (converti automatiquement si string)</span></div>
+<div class="line"><span class="comment"> */</span></div>
+<div class="line"><span class="keyword">const</span> <a id="_a5" name="_a5"></a><a class="code hl_variable" href="assignments_8ts.html#a226d49bf981b0967e52f71f5275df377">CreateAssignmentSchema</a> = z.object({</div>
+<div class="line">  planningId: z.coerce.number().int().positive(),    <span class="comment">// ID de la planification (auto-conversion string-&gt;number)</span></div>
+<div class="line">  professorId: z.coerce.number().int().positive(),   <span class="comment">// ID du professeur (auto-conversion string-&gt;number)</span></div>
+<div class="line">});</div>
+<div class="line"><span class="comment"></span> </div>
+<div class="line"><span class="comment">/**</span></div>
+<div class="line"><span class="comment"> * Route POST /api/assignments - Crée une nouvelle affectation professeur-planification</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Règles métier critiques :</span></div>
+<div class="line"><span class="comment"> * - Planification doit être active (status = &#39;PLANNED&#39;)</span></div>
+<div class="line"><span class="comment"> * - Professeur ne doit pas être archivé</span></div>
+<div class="line"><span class="comment"> * - Une planification ne peut avoir qu&#39;un seul professeur</span></div>
+<div class="line"><span class="comment"> * - Vérification des disponibilités professeur (si définies)</span></div>
+<div class="line"><span class="comment"> * - Pas de conflit horaire professeur</span></div>
+<div class="line"><span class="comment"> * - Compatibilité spécialité/cours (suggestion, non bloquant)</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * @route POST /api/assignments</span></div>
+<div class="line"><span class="comment"> * @access RA uniquement</span></div>
+<div class="line"><span class="comment"> * @param {Object} req.body - Données de l&#39;affectation</span></div>
+<div class="line"><span class="comment"> * @param {number} req.body.planningId - ID de la planification</span></div>
+<div class="line"><span class="comment"> * @param {number} req.body.professorId - ID du professeur</span></div>
+<div class="line"><span class="comment"> * @returns {Object} 201 - Affectation créée</span></div>
+<div class="line"><span class="comment"> * @returns {Object} 400 - Payload invalide</span></div>
+<div class="line"><span class="comment"> * @returns {Object} 404 - Planification ou professeur introuvable</span></div>
+<div class="line"><span class="comment"> * @returns {Object} 409 - Planification annulée, professeur archivé, déjà assigné, non disponible ou conflit horaire</span></div>
+<div class="line"><span class="comment"> * @returns {Object} 500 - Erreur serveur</span></div>
+<div class="line"><span class="comment"> */</span></div>
+<div class="line"><a class="code hl_variable" href="assignments_8ts.html#a6990d80e3bcfce4e3dafc77a6dafb1a8">assignmentsRouter</a>.post(<span class="charliteral">&#39;/&#39;</span>, <a class="code hl_function" href="middleware_2auth_8ts.html#a11b90aff58d1271277cc8e979cafe62b">requireAuth</a>, <a class="code hl_function" href="rbac_8ts.html#af339746d649c69549c0799c24da36f2f">requireRole</a>([<span class="stringliteral">&#39;ra&#39;</span>]), async (req, res) =&gt; {</div>
+<div class="line">  <span class="comment">// ÉTAPE 1 : Validation du payload avec Zod</span></div>
+<div class="line">  <span class="keyword">const</span> parsed = <a class="code hl_variable" href="assignments_8ts.html#a226d49bf981b0967e52f71f5275df377">CreateAssignmentSchema</a>.safeParse(req.body);</div>
+<div class="line">  <span class="comment">// Si la validation échoue, retourner une erreur 400 avec message explicite</span></div>
+<div class="line">  <span class="keywordflow">if</span> (!parsed.success) <span class="keywordflow">return</span> res.status(400).json({ message: <span class="stringliteral">&#39;Payload invalide.&#39;</span> });</div>
+<div class="line"> </div>
+<div class="line">  <span class="comment">// Extraction des données validées</span></div>
+<div class="line">  <span class="keyword">const</span> { planningId, professorId } = parsed.data;</div>
+<div class="line">  <span class="comment">// Obtenir une connexion dédiée pour la transaction</span></div>
+<div class="line">  <span class="keyword">const</span> client = await <a class="code hl_variable" href="db_8ts.html#a7a91d53315374ba3e2598eec34225352">pool</a>.connect();</div>
+<div class="line"> </div>
+<div class="line">  <span class="keywordflow">try</span> {</div>
+<div class="line">    <span class="comment">// ÉTAPE 2 : Démarrer une transaction PostgreSQL</span></div>
+<div class="line">    <span class="comment">// Garantit l&#39;atomicité : soit tout réussit, soit tout est annulé</span></div>
+<div class="line">    await client.query(<span class="stringliteral">&#39;BEGIN&#39;</span>);</div>
+<div class="line"> </div>
+<div class="line">    <span class="comment">// ÉTAPE 3 : Vérifier l&#39;existence de la planification</span></div>
+<div class="line">    <span class="comment">// Récupérer les informations essentielles pour les validations ultérieures</span></div>
+<div class="line">    <span class="keyword">const</span> planningResult = await client.query(</div>
+<div class="line">      `select <span class="keywordtype">id</span>, day_date, start_time, end_time, status</div>
+<div class="line">       from plannings</div>
+<div class="line">       where <span class="keywordtype">id</span> = $1`,</div>
+<div class="line">      [planningId]</div>
+<div class="line">    );</div>
+<div class="line"> </div>
+<div class="line">    <span class="comment">// Si la planification n&#39;existe pas, annuler et retourner 404</span></div>
+<div class="line">    <span class="keywordflow">if</span> (planningResult.rowCount === 0) {</div>
+<div class="line">      await client.query(<span class="stringliteral">&#39;ROLLBACK&#39;</span>);</div>
+<div class="line">      <span class="keywordflow">return</span> res.status(404).json({ message: <span class="stringliteral">&#39;Planification introuvable.&#39;</span> });</div>
+<div class="line">    }</div>
+<div class="line"> </div>
+<div class="line">    <span class="comment">// Extraction des données de la planification avec typage strict</span></div>
+<div class="line">    <span class="keyword">const</span> planning = planningResult.rows[0] as { </div>
+<div class="line">      status: string;       <span class="comment">// Statut de la planification (PLANNED, CANCELLED, TO_FIX)</span></div>
+<div class="line">      day_date: string;     <span class="comment">// Date de la séance (format YYYY-MM-DD)</span></div>
+<div class="line">      start_time: string;   <span class="comment">// Heure de début (format HH:MM)</span></div>
+<div class="line">      end_time: string;     <span class="comment">// Heure de fin (format HH:MM)</span></div>
+<div class="line">    };</div>
+<div class="line">    </div>
+<div class="line">    <span class="comment">// RÈGLE MÉTIER 1 : Seules les planifications actives (PLANNED) ou à corriger (TO_FIX) peuvent recevoir une affectation</span></div>
+<div class="line">    <span class="comment">// Les planifications CANCELLED ne peuvent pas être affectées</span></div>
+<div class="line">    <span class="keywordflow">if</span> (planning.status !== <span class="stringliteral">&#39;PLANNED&#39;</span> &amp;&amp; planning.status !== <span class="stringliteral">&#39;TO_FIX&#39;</span>) {</div>
+<div class="line">      await client.query(<span class="stringliteral">&#39;ROLLBACK&#39;</span>);</div>
+<div class="line">      <span class="keywordflow">return</span> res.status(409).json({ message: <span class="stringliteral">&quot;Impossible d&#39;affecter : planification annulée.&quot;</span> });</div>
+<div class="line">    }</div>
+<div class="line"> </div>
+<div class="line">    <span class="comment">// ÉTAPE 4 : Validation complète avec jointures multiples</span></div>
+<div class="line">    <span class="comment">// Récupère toutes les données nécessaires pour les vérifications métier</span></div>
+<div class="line">    <span class="comment">// CROSS JOIN utilisé pour combiner planification et professeur</span></div>
+<div class="line">    <span class="keyword">const</span> validation = await client.query(</div>
+<div class="line">      `SELECT </div>
+<div class="line">         p.id as planning_id,                  -- ID de la planification</div>
+<div class="line">         p.day_date,                            -- Date de la séance</div>
+<div class="line">         p.start_time,                          -- Heure de début</div>
+<div class="line">         p.end_time,                            -- Heure de fin</div>
+<div class="line">         p.status as planning_status,           -- Statut de la planification</div>
+<div class="line">         c.code as course_code,                 -- Code du cours (ex: INF101)</div>
+<div class="line">         c.name as course_name,                 -- Nom du cours</div>
+<div class="line">         c.program as course_program,           -- Programme du cours</div>
+<div class="line">         pr.id as professor_id,                 -- ID du professeur</div>
+<div class="line">         pr.is_archived as professor_archived,  -- Statut d<span class="stringliteral">&#39;archivage du professeur</span></div>
+<div class="line"><span class="stringliteral">         pr.specialty as professor_specialty    -- Spécialité du professeur</span></div>
+<div class="line"><span class="stringliteral">       FROM plannings p</span></div>
+<div class="line"><span class="stringliteral">       JOIN courses c ON c.id = p.course_id    -- Jointure pour récupérer les infos du cours</span></div>
+<div class="line"><span class="stringliteral">       CROSS JOIN professors pr                 -- Produit cartésien pour combiner avec le professeur</span></div>
+<div class="line"><span class="stringliteral">       WHERE p.id = $1 AND pr.id = $2`,</span></div>
+<div class="line"><span class="stringliteral">      [planningId, professorId]</span></div>
+<div class="line"><span class="stringliteral">    );</span></div>
+<div class="line"><span class="stringliteral"></span> </div>
+<div class="line"><span class="stringliteral">    // Si aucune ligne retournée, soit la planification soit le professeur n&#39;</span>existe pas</div>
+<div class="line">    if (validation.rowCount === 0) {</div>
+<div class="line">      await client.query(<span class="stringliteral">&#39;ROLLBACK&#39;</span>);</div>
+<div class="line">      return res.status(404).json({ message: <span class="stringliteral">&#39;Planification ou professeur introuvable.&#39;</span> });</div>
+<div class="line">    }</div>
+<div class="line"> </div>
+<div class="line">    <span class="comment">// Extraction des données de validation avec destructuration</span></div>
+<div class="line">    <span class="keyword">const</span> { planning_status, professor_archived, professor_specialty, course_code, course_name, course_program } = validation.rows[0];</div>
+<div class="line">    </div>
+<div class="line">    <span class="comment">// RÈGLE MÉTIER 2 : Double vérification du statut de la planification</span></div>
+<div class="line">    <span class="comment">// Protection supplémentaire contre les planifications annulées</span></div>
+<div class="line">    <span class="keywordflow">if</span> (planning_status === <span class="stringliteral">&#39;CANCELLED&#39;</span>) {</div>
+<div class="line">      await client.query(<span class="stringliteral">&#39;ROLLBACK&#39;</span>);</div>
+<div class="line">      <span class="keywordflow">return</span> res.status(409).json({ message: <span class="stringliteral">&#39;Impossible d\&#39;affecter : planification annulée.&#39;</span> });</div>
+<div class="line">    }</div>
+<div class="line"> </div>
+<div class="line">    <span class="comment">// RÈGLE MÉTIER 3 : Les professeurs archivés ne peuvent pas recevoir d&#39;affectation</span></div>
+<div class="line">    <span class="comment">// Protection de l&#39;intégrité des données historiques</span></div>
+<div class="line">    <span class="keywordflow">if</span> (professor_archived) {</div>
+<div class="line">      await client.query(<span class="stringliteral">&#39;ROLLBACK&#39;</span>);</div>
+<div class="line">      <span class="keywordflow">return</span> res.status(409).json({ message: <span class="stringliteral">&#39;Professeur archivé : affectation impossible.&#39;</span> });</div>
+<div class="line">    }</div>
+<div class="line"> </div>
+<div class="line">    <span class="comment">// RÈGLE MÉTIER 4 : Compatibilité spécialité professeur/cours</span></div>
+<div class="line">    <span class="comment">// Note: la compatibilité professeur-cours est gérée côté frontend comme suggestion (scoring).</span></div>
+<div class="line">    <span class="comment">// Le backend ne bloque pas sur la spécialité pour laisser le RA décider.</span></div>
+<div class="line">    <span class="comment">// Cela permet une flexibilité dans les affectations exceptionnelles.</span></div>
+<div class="line"> </div>
+<div class="line">    <span class="comment">// ÉTAPE 5 : Vérifier l&#39;unicité de l&#39;affectation</span></div>
+<div class="line">    <span class="comment">// SELECT FOR UPDATE : Verrouille la ligne pour éviter les race conditions</span></div>
+<div class="line">    <span class="comment">// Garantit qu&#39;une seule affectation peut être créée même en cas de requêtes simultanées</span></div>
+<div class="line">    <span class="keyword">const</span> alreadyAssigned = await client.query(<span class="stringliteral">&#39;select 1 from assignments where planning_id = $1 FOR UPDATE&#39;</span>, [planningId]);</div>
+<div class="line">    </div>
+<div class="line">    <span class="comment">// RÈGLE MÉTIER 5 : Une planification ne peut avoir qu&#39;un seul professeur affecté</span></div>
+<div class="line">    <span class="keywordflow">if</span> ((alreadyAssigned.rowCount ?? 0) &gt; 0) {</div>
+<div class="line">      await client.query(<span class="stringliteral">&#39;ROLLBACK&#39;</span>);</div>
+<div class="line">      <span class="keywordflow">return</span> res.status(409).json({ message: <span class="stringliteral">&#39;Cette planification a déjà un professeur.&#39;</span> });</div>
+<div class="line">    }</div>
+<div class="line"> </div>
+<div class="line">    <span class="comment">// ÉTAPE 6 : Vérification des disponibilités du professeur</span></div>
+<div class="line">    <span class="comment">// Vérifier si le professeur a défini des créneaux de disponibilité pour cette date</span></div>
+<div class="line">    <span class="comment">// Si aucune disponibilité n&#39;est définie, on considère le professeur disponible par défaut</span></div>
+<div class="line">    <span class="keyword">const</span> hasAvailability = await hasProfessorAvailability(client, professorId, planning.day_date);</div>
+<div class="line">    </div>
+<div class="line">    <span class="comment">// RÈGLE MÉTIER 6 : Respect des créneaux de disponibilité définis par le professeur</span></div>
+<div class="line">    <span class="keywordflow">if</span> (hasAvailability) {</div>
+<div class="line">      <span class="comment">// Vérifier que le créneau de la planification correspond aux disponibilités</span></div>
+<div class="line">      <span class="keyword">const</span> isAvailable = await checkAvailability(client, professorId, {</div>
+<div class="line">        date: planning.day_date,      <span class="comment">// Date de la séance</span></div>
+<div class="line">        startTime: planning.start_time,  <span class="comment">// Heure de début</span></div>
+<div class="line">        endTime: planning.end_time       <span class="comment">// Heure de fin</span></div>
+<div class="line">      });</div>
+<div class="line">      </div>
+<div class="line">      <span class="comment">// Si le professeur n&#39;est pas disponible sur ce créneau, bloquer l&#39;affectation</span></div>
+<div class="line">      <span class="keywordflow">if</span> (!isAvailable) {</div>
+<div class="line">        await client.query(<span class="stringliteral">&#39;ROLLBACK&#39;</span>);</div>
+<div class="line">        <span class="keywordflow">return</span> res.status(409).json({ message: <span class="stringliteral">&#39;Professeur non disponible pour cette date/plage.&#39;</span> });</div>
+<div class="line">      }</div>
+<div class="line">    }</div>
+<div class="line"> </div>
+<div class="line">    <span class="comment">// ÉTAPE 7 : Détection de conflits horaires</span></div>
+<div class="line">    <span class="comment">// Vérifier que le professeur n&#39;est pas déjà affecté à une autre séance au même moment</span></div>
+<div class="line">    <span class="comment">// Utilise le service conflictService pour la logique de détection</span></div>
+<div class="line">    <span class="keyword">const</span> hasConflict = await checkProfessorConflict(client, {</div>
+<div class="line">      professorId,           <span class="comment">// ID du professeur à vérifier</span></div>
+<div class="line">      planningId,            <span class="comment">// ID de la planification actuelle (pour exclure de la recherche)</span></div>
+<div class="line">      timeSlot: {            <span class="comment">// Créneau horaire à vérifier</span></div>
+<div class="line">        date: planning.day_date,        <span class="comment">// Date de la séance</span></div>
+<div class="line">        startTime: planning.start_time,  <span class="comment">// Heure de début</span></div>
+<div class="line">        endTime: planning.end_time       <span class="comment">// Heure de fin</span></div>
+<div class="line">      }</div>
+<div class="line">    });</div>
+<div class="line"> </div>
+<div class="line">    <span class="comment">// RÈGLE MÉTIER 7 : Un professeur ne peut pas être affecté à 2 séances simultanées</span></div>
+<div class="line">    <span class="comment">// Protection contre les doubles affectations</span></div>
+<div class="line">    <span class="keywordflow">if</span> (hasConflict) {</div>
+<div class="line">      await client.query(<span class="stringliteral">&#39;ROLLBACK&#39;</span>);</div>
+<div class="line">      <span class="keywordflow">return</span> res.status(409).json({ message: <span class="stringliteral">&#39;Professeur indisponible (conflit horaire).&#39;</span> });</div>
+<div class="line">    }</div>
+<div class="line"> </div>
+<div class="line">    <span class="comment">// ÉTAPE 8 : Création de l&#39;affectation</span></div>
+<div class="line">    <span class="comment">// Récupérer l&#39;ID de l&#39;utilisateur qui crée l&#39;affectation (pour audit)</span></div>
+<div class="line">    <span class="keyword">const</span> createdBy = req.user?.id ?? <span class="keyword">null</span>;</div>
+<div class="line"> </div>
+<div class="line">    <span class="comment">// Insertion dans la table assignments avec retour des données créées</span></div>
+<div class="line">    <span class="keyword">const</span> insert = await client.query(</div>
+<div class="line">      `insert into assignments (planning_id, professor_id, created_by)</div>
+<div class="line">       values ($1, $2, $3)</div>
+<div class="line">       returning <span class="keywordtype">id</span>, planning_id, professor_id, created_at`,</div>
+<div class="line">      [planningId, professorId, createdBy]</div>
+<div class="line">    );</div>
+<div class="line"> </div>
+<div class="line">    <span class="comment">// ÉTAPE 8.5 : Repasser automatiquement le statut à PLANNED si la planification était TO_FIX</span></div>
+<div class="line">    <span class="comment">// RÈGLE MÉTIER : Quand on affecte un professeur à une planification TO_FIX, elle redevient PLANNED</span></div>
+<div class="line">    <span class="keywordflow">if</span> (planning.status === <span class="stringliteral">&#39;TO_FIX&#39;</span>) {</div>
+<div class="line">      await client.query(</div>
+<div class="line">        `update plannings </div>
+<div class="line">         <span class="keyword">set</span> status = <span class="stringliteral">&#39;PLANNED&#39;</span> </div>
+<div class="line">         where <span class="keywordtype">id</span> = $1`,</div>
+<div class="line">        [planningId]</div>
+<div class="line">      );</div>
+<div class="line">    }</div>
+<div class="line"> </div>
+<div class="line">    <span class="comment">// ÉTAPE 9 : Validation de la transaction</span></div>
+<div class="line">    <span class="comment">// Toutes les vérifications ont réussi, on valide définitivement</span></div>
+<div class="line">    await client.query(<span class="stringliteral">&#39;COMMIT&#39;</span>);</div>
+<div class="line">    <span class="comment">// Retourner 201 Created avec les données de l&#39;affectation créée</span></div>
+<div class="line">    <span class="keywordflow">return</span> res.status(201).json(insert.rows[0]);</div>
+<div class="line">  } <span class="keywordflow">catch</span> (err: any) {</div>
+<div class="line">    <span class="comment">// En cas d&#39;erreur, annuler toutes les modifications de la transaction</span></div>
+<div class="line">    await client.query(<span class="stringliteral">&#39;ROLLBACK&#39;</span>);</div>
+<div class="line"> </div>
+<div class="line">    <span class="comment">// Gestion spécifique de l&#39;erreur de contrainte d&#39;unicité PostgreSQL</span></div>
+<div class="line">    <span class="comment">// Code 23505 : Violation de contrainte UNIQUE</span></div>
+<div class="line">    <span class="comment">// Cas où deux requêtes simultanées tentent d&#39;affecter la même planification</span></div>
+<div class="line">    <span class="keywordflow">if</span> (err?.code === <span class="stringliteral">&#39;23505&#39;</span>) {</div>
+<div class="line">      <span class="keywordflow">return</span> res.status(409).json({ message: <span class="stringliteral">&#39;Cette planification a déjà un professeur.&#39;</span> });</div>
+<div class="line">    }</div>
+<div class="line"> </div>
+<div class="line">    <span class="comment">// Log de l&#39;erreur pour le débogage et le monitoring</span></div>
+<div class="line">    <span class="comment">// eslint-disable-next-line no-console</span></div>
+<div class="line">    console.error(err);</div>
+<div class="line">    <span class="comment">// Retourner une erreur 500 générique au client</span></div>
+<div class="line">    <span class="keywordflow">return</span> res.status(500).json({ message: <span class="stringliteral">&#39;Erreur serveur.&#39;</span> });</div>
+<div class="line">  } <span class="keywordflow">finally</span> {</div>
+<div class="line">    <span class="comment">// Toujours libérer la connexion au pool, même en cas d&#39;erreur</span></div>
+<div class="line">    <span class="comment">// Évite les fuites de connexions qui bloqueraient le serveur</span></div>
+<div class="line">    client.release();</div>
+<div class="line">  }</div>
+<div class="line">});</div>
+<div class="ttc" id="aassignments_8ts_html_a226d49bf981b0967e52f71f5275df377"><div class="ttname"><a href="assignments_8ts.html#a226d49bf981b0967e52f71f5275df377">CreateAssignmentSchema</a></div><div class="ttdeci">const CreateAssignmentSchema</div><div class="ttdoc">Schéma de validation Zod pour création d&#39;affectation Valide les données envoyées par le client pour c...</div><div class="ttdef"><b>Definition</b> <a href="assignments_8ts_source.html#l00708">assignments.ts:708</a></div></div>
+<div class="ttc" id="aassignments_8ts_html_a6990d80e3bcfce4e3dafc77a6dafb1a8"><div class="ttname"><a href="assignments_8ts.html#a6990d80e3bcfce4e3dafc77a6dafb1a8">assignmentsRouter</a></div><div class="ttdeci">export const assignmentsRouter</div><div class="ttdoc">Router Express pour les endpoints d&#39;affectations @type {Router}.</div><div class="ttdef"><b>Definition</b> <a href="assignments_8ts_source.html#l00049">assignments.ts:49</a></div></div>
+<div class="ttc" id="aassignments_8ts_html_ae73c0e8a9f8dc21e25ab1af25aedccbc"><div class="ttname"><a href="assignments_8ts.html#ae73c0e8a9f8dc21e25ab1af25aedccbc">toInt</a></div><div class="ttdeci">function toInt(v:unknown)</div><div class="ttdef"><b>Definition</b> <a href="assignments_8ts_source.html#l00063">assignments.ts:63</a></div></div>
+<div class="ttc" id="adb_8ts_html_a7a91d53315374ba3e2598eec34225352"><div class="ttname"><a href="db_8ts.html#a7a91d53315374ba3e2598eec34225352">pool</a></div><div class="ttdeci">export const pool</div><div class="ttdef"><b>Definition</b> <a href="db_8ts_source.html#l00086">db.ts:86</a></div></div>
+<div class="ttc" id="amiddleware_2auth_8ts_html_a11b90aff58d1271277cc8e979cafe62b"><div class="ttname"><a href="middleware_2auth_8ts.html#a11b90aff58d1271277cc8e979cafe62b">requireAuth</a></div><div class="ttdeci">function export requireAuth(req:Request, res:Response, next:NextFunction)</div><div class="ttdef"><b>Definition</b> <a href="middleware_2auth_8ts_source.html#l00041">auth.ts:41</a></div></div>
+<div class="ttc" id="arbac_8ts_html_af339746d649c69549c0799c24da36f2f"><div class="ttname"><a href="rbac_8ts.html#af339746d649c69549c0799c24da36f2f">requireRole</a></div><div class="ttdeci">function export requireRole(roles:AuthRole[])</div><div class="ttdef"><b>Definition</b> <a href="rbac_8ts_source.html#l00033">rbac.ts:33</a></div></div>
+</div><!-- fragment --> </div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">Généré le <span class="timestamp"></span> pour Gestion Horaires - Backend API par <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.1 </li>
+  </ul>
+</div>
+</body>
+</html>

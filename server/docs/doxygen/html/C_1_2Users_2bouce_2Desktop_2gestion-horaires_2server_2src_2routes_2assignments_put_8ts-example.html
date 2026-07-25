@@ -1,0 +1,348 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.16.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Gestion Horaires - Backend API: C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/assignments_put.ts</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Gestion Horaires - Backend API<span id="projectnumber">&#160;1.0.0</span>
+   </div>
+   <div id="projectbrief">API REST pour la gestion des horaires et planifications - La Cité</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.16.1 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Recherche',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('C_1_2Users_2bouce_2Desktop_2gestion-horaires_2server_2src_2routes_2assignments_put_8ts-example.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/assignments_put.ts</div></div>
+</div><!--header-->
+<div class="contents">
+<p>Fonction utilitaire pour convertir une valeur en entier Utilisée pour valider les paramètres d'URL et les IDs.</p>
+<p>Fonction utilitaire pour convertir une valeur en entier Utilisée pour valider les paramètres d'URL et les IDs</p><dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">{unknown}</td><td>v - Valeur à convertir (string ou number) </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Renvoie</dt><dd>{number|null} - Entier si valide, null sinon</dd></dl>
+<p>toInt("123") // 123 toInt("abc") // null toInt(123.45) // null (pas un entier)</p>
+<div class="fragment"><div class="line"><span class="comment">/**</span></div>
+<div class="line"><span class="comment"> * @file assignments_put.ts</span></div>
+<div class="line"><span class="comment"> * @description Extension du routeur assignments pour la modification d&#39;affectations existantes</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Fonctionnalité principale :</span></div>
+<div class="line"><span class="comment"> * - PUT /api/assignments/:id : Modification du professeur affecté à une planification</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Règles métier implémentées :</span></div>
+<div class="line"><span class="comment"> * - Validation de l&#39;existence de l&#39;affectation</span></div>
+<div class="line"><span class="comment"> * - Vérification que la planification est active (status = &#39;PLANNED&#39;)</span></div>
+<div class="line"><span class="comment"> * - Vérification que le nouveau professeur n&#39;est pas archivé</span></div>
+<div class="line"><span class="comment"> * - Compatibilité spécialité professeur/cours (bloquant)</span></div>
+<div class="line"><span class="comment"> * - Détection de conflits horaires pour le nouveau professeur</span></div>
+<div class="line"><span class="comment"> * - Optimisation : Si même professeur, pas de modification</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Sécurité :</span></div>
+<div class="line"><span class="comment"> * - Middleware d&#39;authentification JWT requis</span></div>
+<div class="line"><span class="comment"> * - Rôle &#39;ra&#39; obligatoire</span></div>
+<div class="line"><span class="comment"> * - Transaction PostgreSQL pour garantir l&#39;atomicité</span></div>
+<div class="line"><span class="comment"> * - Vérification complète avant modification</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * @module assignments_put</span></div>
+<div class="line"><span class="comment"> * @requires express</span></div>
+<div class="line"><span class="comment"> * @requires ../db.js</span></div>
+<div class="line"><span class="comment"> * @requires ../middleware/auth.js</span></div>
+<div class="line"><span class="comment"> * @requires ../middleware/rbac.js</span></div>
+<div class="line"><span class="comment"> * @requires ./assignments.js</span></div>
+<div class="line"><span class="comment"> * @requires ../services/assignmentCompatibilityService.js</span></div>
+<div class="line"><span class="comment"> * @requires ../services/conflictService.js</span></div>
+<div class="line"><span class="comment"> */</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">import</span> { Router } from <span class="stringliteral">&#39;express&#39;</span>;</div>
+<div class="line"><span class="keyword">import</span> { <a id="_a0" name="_a0"></a><a class="code hl_variable" href="db_8ts.html#a7a91d53315374ba3e2598eec34225352">pool</a> } from <span class="stringliteral">&#39;../db.js&#39;</span>;</div>
+<div class="line"><span class="keyword">import</span> { <a id="_a1" name="_a1"></a><a class="code hl_function" href="middleware_2auth_8ts.html#a11b90aff58d1271277cc8e979cafe62b">requireAuth</a> } from <span class="stringliteral">&#39;../middleware/auth.js&#39;</span>;</div>
+<div class="line"><span class="keyword">import</span> { <a id="_a2" name="_a2"></a><a class="code hl_function" href="rbac_8ts.html#af339746d649c69549c0799c24da36f2f">requireRole</a> } from <span class="stringliteral">&#39;../middleware/rbac.js&#39;</span>;</div>
+<div class="line"><span class="keyword">import</span> { <a id="_a3" name="_a3"></a><a class="code hl_variable" href="assignments_8ts.html#a6990d80e3bcfce4e3dafc77a6dafb1a8">assignmentsRouter</a> } from <span class="stringliteral">&#39;./assignments.js&#39;</span>;</div>
+<div class="line"><span class="keyword">import</span> { isProfessorCompatibleWithCourse } from <span class="stringliteral">&#39;../services/assignmentCompatibilityService.js&#39;</span>;</div>
+<div class="line"><span class="keyword">import</span> { checkProfessorConflict } from <span class="stringliteral">&#39;../services/conflictService.js&#39;</span>;</div>
+<div class="line"><span class="comment"></span> </div>
+<div class="line"><span class="comment">/**</span></div>
+<div class="line"><span class="comment"> * Fonction utilitaire pour convertir une valeur en entier</span></div>
+<div class="line"><span class="comment"> * Utilisée pour valider les paramètres d&#39;URL et les IDs</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * @param {unknown} v - Valeur à convertir (string ou number)</span></div>
+<div class="line"><span class="comment"> * @returns {number|null} - Entier si valide, null sinon</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * @example</span></div>
+<div class="line"><span class="comment"> * toInt(&quot;123&quot;) // 123</span></div>
+<div class="line"><span class="comment"> * toInt(&quot;abc&quot;) // null</span></div>
+<div class="line"><span class="comment"> * toInt(123.45) // null (pas un entier)</span></div>
+<div class="line"><span class="comment"> */</span></div>
+<div class="line"><span class="keyword">function</span> <a id="a4" name="a4"></a><a class="code hl_function" href="assignments_8ts.html#ae73c0e8a9f8dc21e25ab1af25aedccbc">toInt</a>(v: unknown) {</div>
+<div class="line">  <span class="comment">// Convertir string en number si nécessaire</span></div>
+<div class="line">  <span class="keyword">const</span> n = typeof v === <span class="stringliteral">&#39;string&#39;</span> ? Number(v) : (v as number);</div>
+<div class="line">  <span class="comment">// Vérifier que c&#39;est un entier valide</span></div>
+<div class="line">  <span class="keywordflow">return</span> Number.isInteger(n) ? n : <span class="keyword">null</span>;</div>
+<div class="line">}</div>
+<div class="line"><span class="comment"></span> </div>
+<div class="line"><span class="comment">/**</span></div>
+<div class="line"><span class="comment"> * Route PUT /api/assignments/:id - Modifie le professeur affecté à une planification</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Permet de changer le professeur assigné à une planification existante.</span></div>
+<div class="line"><span class="comment"> * Toutes les règles métier sont vérifiées avant la modification.</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Règles métier :</span></div>
+<div class="line"><span class="comment"> * - Affectation doit exister</span></div>
+<div class="line"><span class="comment"> * - Planification doit être active (status = &#39;PLANNED&#39;)</span></div>
+<div class="line"><span class="comment"> * - Nouveau professeur ne doit pas être archivé</span></div>
+<div class="line"><span class="comment"> * - Compatibilité spécialité professeur/cours (bloquant)</span></div>
+<div class="line"><span class="comment"> * - Pas de conflit horaire pour le nouveau professeur</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * @route PUT /api/assignments/:id</span></div>
+<div class="line"><span class="comment"> * @access RA uniquement</span></div>
+<div class="line"><span class="comment"> * @param {number} req.params.id - ID de l&#39;affectation à modifier</span></div>
+<div class="line"><span class="comment"> * @param {number} req.body.professorId - ID du nouveau professeur</span></div>
+<div class="line"><span class="comment"> * @returns {Object} 200 - Affectation modifiée</span></div>
+<div class="line"><span class="comment"> * @returns {Object} 400 - ID invalide</span></div>
+<div class="line"><span class="comment"> * @returns {Object} 404 - Affectation, planification ou professeur introuvable</span></div>
+<div class="line"><span class="comment"> * @returns {Object} 409 - Planification annulée, professeur archivé, incompatible ou conflit horaire</span></div>
+<div class="line"><span class="comment"> * @returns {Object} 500 - Erreur serveur</span></div>
+<div class="line"><span class="comment"> */</span></div>
+<div class="line"><a class="code hl_variable" href="assignments_8ts.html#a6990d80e3bcfce4e3dafc77a6dafb1a8">assignmentsRouter</a>.put(<span class="stringliteral">&#39;/:id&#39;</span>, <a class="code hl_function" href="middleware_2auth_8ts.html#a11b90aff58d1271277cc8e979cafe62b">requireAuth</a>, <a class="code hl_function" href="rbac_8ts.html#af339746d649c69549c0799c24da36f2f">requireRole</a>([<span class="stringliteral">&#39;ra&#39;</span>]), async (req: any, res: any) =&gt; {</div>
+<div class="line">  <span class="comment">// ÉTAPE 1 : Validation de l&#39;ID de l&#39;affectation</span></div>
+<div class="line">  <span class="keyword">const</span> <span class="keywordtype">id</span> = <a class="code hl_function" href="assignments_8ts.html#ae73c0e8a9f8dc21e25ab1af25aedccbc">toInt</a>(req.params.id);</div>
+<div class="line">  <span class="comment">// Si l&#39;ID n&#39;est pas un entier valide, retourner une erreur 400</span></div>
+<div class="line">  <span class="keywordflow">if</span> (<span class="keywordtype">id</span> === <span class="keyword">null</span>) <span class="keywordflow">return</span> res.status(400).json({ message: <span class="stringliteral">&#39;Identifiant invalide.&#39;</span> });</div>
+<div class="line"> </div>
+<div class="line">  <span class="comment">// ÉTAPE 2 : Validation de l&#39;ID du nouveau professeur</span></div>
+<div class="line">  <span class="keyword">const</span> { professorId } = req.body;</div>
+<div class="line">  <span class="keyword">const</span> parsedProfessorId = <a class="code hl_function" href="assignments_8ts.html#ae73c0e8a9f8dc21e25ab1af25aedccbc">toInt</a>(professorId);</div>
+<div class="line">  <span class="comment">// Si l&#39;ID du professeur n&#39;est pas valide, retourner une erreur 400</span></div>
+<div class="line">  <span class="keywordflow">if</span> (parsedProfessorId === <span class="keyword">null</span>) <span class="keywordflow">return</span> res.status(400).json({ message: <span class="stringliteral">&#39;Identifiant professeur invalide.&#39;</span> });</div>
+<div class="line"> </div>
+<div class="line">  <span class="comment">// Obtenir une connexion dédiée pour la transaction</span></div>
+<div class="line">  <span class="keyword">const</span> client = await <a class="code hl_variable" href="db_8ts.html#a7a91d53315374ba3e2598eec34225352">pool</a>.connect();</div>
+<div class="line">  <span class="keywordflow">try</span> {</div>
+<div class="line">    <span class="comment">// ÉTAPE 3 : Démarrer une transaction PostgreSQL</span></div>
+<div class="line">    <span class="comment">// Garantit l&#39;atomicité : soit tout réussit, soit tout est annulé</span></div>
+<div class="line">    await client.query(<span class="stringliteral">&#39;BEGIN&#39;</span>);</div>
+<div class="line"> </div>
+<div class="line">    <span class="comment">// ÉTAPE 4 : Récupérer l&#39;affectation existante</span></div>
+<div class="line">    <span class="comment">// Vérifier que l&#39;affectation existe et récupérer ses données actuelles</span></div>
+<div class="line">    <span class="keyword">const</span> existingAssignment = await client.query(</div>
+<div class="line">      `SELECT a.id, a.planning_id, a.professor_id</div>
+<div class="line">       FROM assignments a</div>
+<div class="line">       WHERE a.id = $1`,</div>
+<div class="line">      [<span class="keywordtype">id</span>]</div>
+<div class="line">    );</div>
+<div class="line"> </div>
+<div class="line">    <span class="comment">// Si l&#39;affectation n&#39;existe pas, annuler et retourner 404</span></div>
+<div class="line">    <span class="keywordflow">if</span> (existingAssignment.rowCount === 0) {</div>
+<div class="line">      await client.query(<span class="stringliteral">&#39;ROLLBACK&#39;</span>);</div>
+<div class="line">      <span class="keywordflow">return</span> res.status(404).json({ message: <span class="stringliteral">&#39;Affectation introuvable.&#39;</span> });</div>
+<div class="line">    }</div>
+<div class="line"> </div>
+<div class="line">    <span class="comment">// Extraction des données de l&#39;affectation existante</span></div>
+<div class="line">    <span class="keyword">const</span> { planning_id: planningId, professor_id: currentProfessorId } = existingAssignment.rows[0];</div>
+<div class="line"> </div>
+<div class="line">    <span class="comment">// OPTIMISATION : Si le nouveau professeur est le même que l&#39;actuel, rien à faire</span></div>
+<div class="line">    <span class="comment">// Évite les vérifications inutiles et retourne directement l&#39;affectation</span></div>
+<div class="line">    <span class="keywordflow">if</span> (currentProfessorId === parsedProfessorId) {</div>
+<div class="line">      await client.query(<span class="stringliteral">&#39;COMMIT&#39;</span>);</div>
+<div class="line">      <span class="keywordflow">return</span> res.json(existingAssignment.rows[0]);</div>
+<div class="line">    }</div>
+<div class="line"> </div>
+<div class="line">    <span class="comment">// ÉTAPE 5 : Validation complète avec jointures multiples</span></div>
+<div class="line">    <span class="comment">// Récupère toutes les données nécessaires pour les vérifications métier</span></div>
+<div class="line">    <span class="comment">// CROSS JOIN utilisé pour combiner planification et nouveau professeur</span></div>
+<div class="line">    <span class="keyword">const</span> validation = await client.query(</div>
+<div class="line">      `SELECT </div>
+<div class="line">         p.id as planning_id,                  -- ID de la planification</div>
+<div class="line">         p.day_date,                            -- Date de la séance</div>
+<div class="line">         p.start_time,                          -- Heure de début</div>
+<div class="line">         p.end_time,                            -- Heure de fin</div>
+<div class="line">         p.status as planning_status,           -- Statut de la planification</div>
+<div class="line">         c.code as course_code,                 -- Code du cours (ex: INF101)</div>
+<div class="line">         c.name as course_name,                 -- Nom du cours</div>
+<div class="line">         c.program as course_program,           -- Programme du cours</div>
+<div class="line">         pr.id as professor_id,                 -- ID du nouveau professeur</div>
+<div class="line">         pr.is_archived as professor_archived,  -- Statut d<span class="stringliteral">&#39;archivage du professeur</span></div>
+<div class="line"><span class="stringliteral">         pr.specialty as professor_specialty    -- Spécialité du professeur</span></div>
+<div class="line"><span class="stringliteral">       FROM plannings p</span></div>
+<div class="line"><span class="stringliteral">       JOIN courses c ON c.id = p.course_id    -- Jointure pour récupérer les infos du cours</span></div>
+<div class="line"><span class="stringliteral">       CROSS JOIN professors pr                 -- Produit cartésien pour combiner avec le professeur</span></div>
+<div class="line"><span class="stringliteral">       WHERE p.id = $1 AND pr.id = $2`,        -- Filtrage sur les IDs spécifiques</span></div>
+<div class="line"><span class="stringliteral">      [planningId, parsedProfessorId]</span></div>
+<div class="line"><span class="stringliteral">    );</span></div>
+<div class="line"><span class="stringliteral"></span> </div>
+<div class="line"><span class="stringliteral">    // Si aucune ligne retournée, soit la planification soit le professeur n&#39;</span>existe pas</div>
+<div class="line">    if (validation.rowCount === 0) {</div>
+<div class="line">      await client.query(<span class="stringliteral">&#39;ROLLBACK&#39;</span>);</div>
+<div class="line">      return res.status(404).json({ message: <span class="stringliteral">&#39;Planification ou professeur introuvable.&#39;</span> });</div>
+<div class="line">    }</div>
+<div class="line"> </div>
+<div class="line">    <span class="comment">// Extraction des données de validation avec destructuration</span></div>
+<div class="line">    <span class="keyword">const</span> { planning_status, professor_archived, professor_specialty, course_code, course_name, course_program } = validation.rows[0];</div>
+<div class="line">    </div>
+<div class="line">    <span class="comment">// RÈGLE MÉTIER 1 : Vérification du statut de la planification</span></div>
+<div class="line">    <span class="comment">// Seules les planifications actives (PLANNED) peuvent être modifiées</span></div>
+<div class="line">    <span class="keywordflow">if</span> (planning_status === <span class="stringliteral">&#39;CANCELLED&#39;</span>) {</div>
+<div class="line">      await client.query(<span class="stringliteral">&#39;ROLLBACK&#39;</span>);</div>
+<div class="line">      <span class="keywordflow">return</span> res.status(409).json({ message: <span class="stringliteral">&#39;Impossible d\&#39;affecter : planification annulée.&#39;</span> });</div>
+<div class="line">    }</div>
+<div class="line"> </div>
+<div class="line">    <span class="comment">// RÈGLE MÉTIER 2 : Les professeurs archivés ne peuvent pas recevoir d&#39;affectation</span></div>
+<div class="line">    <span class="comment">// Protection de l&#39;intégrité des données historiques</span></div>
+<div class="line">    <span class="keywordflow">if</span> (professor_archived) {</div>
+<div class="line">      await client.query(<span class="stringliteral">&#39;ROLLBACK&#39;</span>);</div>
+<div class="line">      <span class="keywordflow">return</span> res.status(409).json({ message: <span class="stringliteral">&#39;Professeur archivé : affectation impossible.&#39;</span> });</div>
+<div class="line">    }</div>
+<div class="line"> </div>
+<div class="line">    <span class="comment">// RÈGLE MÉTIER 3 : Compatibilité spécialité professeur/cours (BLOQUANT)</span></div>
+<div class="line">    <span class="comment">// Contrairement à POST, PUT bloque si la spécialité n&#39;est pas compatible</span></div>
+<div class="line">    <span class="comment">// Utilise le service assignmentCompatibilityService pour vérifier la compatibilité</span></div>
+<div class="line">    <span class="keywordflow">if</span> (!isProfessorCompatibleWithCourse(professor_specialty, { code: course_code, name: course_name, program: course_program })) {</div>
+<div class="line">      await client.query(<span class="stringliteral">&#39;ROLLBACK&#39;</span>);</div>
+<div class="line">      <span class="keywordflow">return</span> res.status(409).json({ message: <span class="stringliteral">&#39;Professeur incompatible avec la spécialité du cours.&#39;</span> });</div>
+<div class="line">    }</div>
+<div class="line"> </div>
+<div class="line">    <span class="comment">// ÉTAPE 6 : Détection de conflits horaires pour le nouveau professeur</span></div>
+<div class="line">    <span class="comment">// Vérifier que le nouveau professeur n&#39;est pas déjà affecté à une autre séance au même moment</span></div>
+<div class="line">    <span class="comment">// assignmentId passé pour exclure l&#39;affectation actuelle de la recherche</span></div>
+<div class="line">    <span class="keyword">const</span> hasConflict = await checkProfessorConflict(client, {</div>
+<div class="line">      professorId: parsedProfessorId,  <span class="comment">// ID du nouveau professeur à vérifier</span></div>
+<div class="line">      planningId,                       <span class="comment">// ID de la planification</span></div>
+<div class="line">      assignmentId: id,                 <span class="comment">// ID de l&#39;affectation actuelle (à exclure)</span></div>
+<div class="line">      timeSlot: {                       <span class="comment">// Créneau horaire à vérifier</span></div>
+<div class="line">        date: validation.rows[0].day_date,        <span class="comment">// Date de la séance</span></div>
+<div class="line">        startTime: validation.rows[0].start_time,  <span class="comment">// Heure de début</span></div>
+<div class="line">        endTime: validation.rows[0].end_time       <span class="comment">// Heure de fin</span></div>
+<div class="line">      }</div>
+<div class="line">    });</div>
+<div class="line"> </div>
+<div class="line">    <span class="comment">// RÈGLE MÉTIER 4 : Un professeur ne peut pas être affecté à 2 séances simultanées</span></div>
+<div class="line">    <span class="comment">// Protection contre les doubles affectations</span></div>
+<div class="line">    <span class="keywordflow">if</span> (hasConflict) {</div>
+<div class="line">      await client.query(<span class="stringliteral">&#39;ROLLBACK&#39;</span>);</div>
+<div class="line">      <span class="keywordflow">return</span> res.status(409).json({ message: <span class="stringliteral">&#39;Professeur indisponible (conflit horaire).&#39;</span> });</div>
+<div class="line">    }</div>
+<div class="line"> </div>
+<div class="line">    <span class="comment">// ÉTAPE 7 : Mise à jour de l&#39;affectation</span></div>
+<div class="line">    <span class="comment">// Remplacer l&#39;ancien professeur par le nouveau</span></div>
+<div class="line">    <span class="keyword">const</span> updated = await client.query(</div>
+<div class="line">      `UPDATE assignments </div>
+<div class="line">       SET professor_id = $1    -- Nouveau professeur</div>
+<div class="line">       WHERE <span class="keywordtype">id</span> = $2             -- ID de l<span class="stringliteral">&#39;affectation à modifier</span></div>
+<div class="line"><span class="stringliteral">       RETURNING id, planning_id, professor_id, created_at`,  // Retourner les données mises à jour</span></div>
+<div class="line"><span class="stringliteral">      [parsedProfessorId, id]</span></div>
+<div class="line"><span class="stringliteral">    );</span></div>
+<div class="line"><span class="stringliteral"></span> </div>
+<div class="line"><span class="stringliteral">    // ÉTAPE 8 : Validation de la transaction</span></div>
+<div class="line"><span class="stringliteral">    // Toutes les vérifications ont réussi, on valide définitivement</span></div>
+<div class="line"><span class="stringliteral">    await client.query(&#39;</span>COMMIT<span class="stringliteral">&#39;);</span></div>
+<div class="line"><span class="stringliteral">    // Retourner 200 OK avec les données de l&#39;</span>affectation modifiée</div>
+<div class="line">    <span class="keywordflow">return</span> res.json(updated.rows[0]);</div>
+<div class="line">  } <span class="keywordflow">catch</span> (err: any) {</div>
+<div class="line">    <span class="comment">// En cas d&#39;erreur, annuler toutes les modifications de la transaction</span></div>
+<div class="line">    await client.query(<span class="stringliteral">&#39;ROLLBACK&#39;</span>);</div>
+<div class="line">    <span class="comment">// Log de l&#39;erreur pour le débogage et le monitoring</span></div>
+<div class="line">    <span class="comment">// eslint-disable-next-line no-console</span></div>
+<div class="line">    console.error(err);</div>
+<div class="line">    <span class="comment">// Retourner une erreur 500 générique au client</span></div>
+<div class="line">    <span class="keywordflow">return</span> res.status(500).json({ message: <span class="stringliteral">&#39;Erreur serveur.&#39;</span> });</div>
+<div class="line">  } <span class="keywordflow">finally</span> {</div>
+<div class="line">    <span class="comment">// Toujours libérer la connexion au pool, même en cas d&#39;erreur</span></div>
+<div class="line">    <span class="comment">// Évite les fuites de connexions qui bloqueraient le serveur</span></div>
+<div class="line">    client.release();</div>
+<div class="line">  }</div>
+<div class="line">});</div>
+<div class="ttc" id="aassignments_8ts_html_a6990d80e3bcfce4e3dafc77a6dafb1a8"><div class="ttname"><a href="assignments_8ts.html#a6990d80e3bcfce4e3dafc77a6dafb1a8">assignmentsRouter</a></div><div class="ttdeci">export const assignmentsRouter</div><div class="ttdoc">Router Express pour les endpoints d&#39;affectations @type {Router}.</div><div class="ttdef"><b>Definition</b> <a href="assignments_8ts_source.html#l00049">assignments.ts:49</a></div></div>
+<div class="ttc" id="aassignments_8ts_html_ae73c0e8a9f8dc21e25ab1af25aedccbc"><div class="ttname"><a href="assignments_8ts.html#ae73c0e8a9f8dc21e25ab1af25aedccbc">toInt</a></div><div class="ttdeci">function toInt(v:unknown)</div><div class="ttdef"><b>Definition</b> <a href="assignments_8ts_source.html#l00063">assignments.ts:63</a></div></div>
+<div class="ttc" id="adb_8ts_html_a7a91d53315374ba3e2598eec34225352"><div class="ttname"><a href="db_8ts.html#a7a91d53315374ba3e2598eec34225352">pool</a></div><div class="ttdeci">export const pool</div><div class="ttdef"><b>Definition</b> <a href="db_8ts_source.html#l00086">db.ts:86</a></div></div>
+<div class="ttc" id="amiddleware_2auth_8ts_html_a11b90aff58d1271277cc8e979cafe62b"><div class="ttname"><a href="middleware_2auth_8ts.html#a11b90aff58d1271277cc8e979cafe62b">requireAuth</a></div><div class="ttdeci">function export requireAuth(req:Request, res:Response, next:NextFunction)</div><div class="ttdef"><b>Definition</b> <a href="middleware_2auth_8ts_source.html#l00041">auth.ts:41</a></div></div>
+<div class="ttc" id="arbac_8ts_html_af339746d649c69549c0799c24da36f2f"><div class="ttname"><a href="rbac_8ts.html#af339746d649c69549c0799c24da36f2f">requireRole</a></div><div class="ttdeci">function export requireRole(roles:AuthRole[])</div><div class="ttdef"><b>Definition</b> <a href="rbac_8ts_source.html#l00033">rbac.ts:33</a></div></div>
+</div><!-- fragment --> </div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">Généré le <span class="timestamp"></span> pour Gestion Horaires - Backend API par <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.1 </li>
+  </ul>
+</div>
+</body>
+</html>

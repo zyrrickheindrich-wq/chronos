@@ -1,0 +1,252 @@
+warning: Specified markdown mainpage 'README.md' does not exist
+C:/Users/bouce/Desktop/gestion-horaires/server/src/services/conflictService_documented.ts:319: warning: end of file while inside a group
+C:/Users/bouce/Desktop/gestion-horaires/server/src/utils/statusMapping.ts:39: warning: Found ';' while parsing initializer list! (doxygen could be confused by a macro call without semicolon)
+C:/Users/bouce/Desktop/gestion-horaires/server/src/utils/statusMapping.ts:61: warning: Found ';' while parsing initializer list! (doxygen could be confused by a macro call without semicolon)
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/mainpage.h:8: warning: multiple use of section label 'demo' while adding section, (first occurrence: C:/Users/bouce/Desktop/gestion-horaires/server/docs/app_main.h, line 32)
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/middleware_auth.h:16: warning: multiple use of section label 'security' while adding section, (first occurrence: C:/Users/bouce/Desktop/gestion-horaires/server/docs/app_main.h, line 26)
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/modules.h:4: warning: multiple use of section label 'intro' while adding section, (first occurrence: C:/Users/bouce/Desktop/gestion-horaires/server/docs/mainpage.h, line 4)
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/modules.h:8: warning: multiple use of section label 'features' while adding section, (first occurrence: C:/Users/bouce/Desktop/gestion-horaires/server/docs/mainpage.h, line 27)
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/modules.h:15: warning: multiple use of section label 'tech' while adding section, (first occurrence: C:/Users/bouce/Desktop/gestion-horaires/server/docs/mainpage.h, line 36)
+C:/Users/bouce/Desktop/gestion-horaires/server/src/middleware/auth.ts:8: warning: Refusing to add group auth_functions to itself
+C:/Users/bouce/Desktop/gestion-horaires/server/src/middleware/rbac_documented.ts:21: warning: Refusing to add group rbac_functions to itself
+C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/auth.ts:19: warning: Refusing to add group auth_routes to itself
+C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/courses.ts:38: warning: Refusing to add group course_routes to itself
+C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/professors.ts:42: warning: Refusing to add group professor_routes to itself
+C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/rooms.ts:42: warning: Refusing to add group room_routes to itself
+C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/users.ts:37: warning: Refusing to add group user_routes to itself
+C:/Users/bouce/Desktop/gestion-horaires/server/src/services/assignmentCompatibilityService.ts:29: warning: Refusing to add group compatibility_services to itself
+C:/Users/bouce/Desktop/gestion-horaires/server/src/services/conflictService.ts:28: warning: Refusing to add group conflict_services to itself
+C:/Users/bouce/Desktop/gestion-horaires/server/src/services/conflictService_documented.ts:68: warning: Refusing to add group conflict_services to itself
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/doxygen_groups.h:10: warning: Found non-existing group 'routes' for the command '@ingroup', ignoring command
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/doxygen_groups.h:28: warning: Found non-existing group 'routes' for the command '@ingroup', ignoring command
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/doxygen_groups.h:48: warning: Found non-existing group 'routes' for the command '@ingroup', ignoring command
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/doxygen_groups.h:70: warning: Found non-existing group 'routes' for the command '@ingroup', ignoring command
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/doxygen_groups.h:85: warning: Found non-existing group 'routes' for the command '@ingroup', ignoring command
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/doxygen_groups.h:101: warning: Found non-existing group 'routes' for the command '@ingroup', ignoring command
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/doxygen_groups.h:116: warning: Found non-existing group 'routes' for the command '@ingroup', ignoring command
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/doxygen_groups.h:132: warning: Found non-existing group 'middleware' for the command '@ingroup', ignoring command
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/doxygen_groups.h:145: warning: Found non-existing group 'middleware' for the command '@ingroup', ignoring command
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/doxygen_groups.h:157: warning: Found non-existing group 'services' for the command '@ingroup', ignoring command
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/doxygen_groups.h:176: warning: Found non-existing group 'services' for the command '@ingroup', ignoring command
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/doxygen_groups.h:190: warning: Found non-existing group 'core' for the command '@ingroup', ignoring command
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/doxygen_groups.h:204: warning: Found non-existing group 'core' for the command '@ingroup', ignoring command
+C:/Users/bouce/Desktop/gestion-horaires/server/src/env.ts:21: warning: Found documentation for unknown module env.
+C:/Users/bouce/Desktop/gestion-horaires/server/src/index.ts:23: warning: Found documentation for unknown module index.
+C:/Users/bouce/Desktop/gestion-horaires/server/src/main.ts:21: warning: Found documentation for unknown module main.
+C:/Users/bouce/Desktop/gestion-horaires/server/src/middleware/rbac.ts:7: warning: Found documentation for unknown module middleware.
+C:/Users/bouce/Desktop/gestion-horaires/server/src/middleware/rbac_documented.ts:20: warning: Found documentation for unknown module middleware.
+C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/assignments.ts:26: warning: Found documentation for unknown module assignments.
+C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/assignments_put.ts:21: warning: Found documentation for unknown module assignments_put.
+C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/courses.ts:37: warning: Found documentation for unknown module routes.
+C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/health.ts:19: warning: Found documentation for unknown module health.
+C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/plannings.ts:23: warning: Found documentation for unknown module plannings.
+C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/professors.ts:41: warning: Found documentation for unknown module routes.
+C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/rooms.ts:41: warning: Found documentation for unknown module routes.
+C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/users.ts:36: warning: Found documentation for unknown module routes.
+C:/Users/bouce/Desktop/gestion-horaires/server/src/utils/statusMapping.ts:8: warning: Found documentation for unknown module utils.
+C:/Users/bouce/Desktop/gestion-horaires/server/src/utils/statusMapping.ts:14: warning: member with no name found.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/app_main.h:60: warning: class 'app_functions' for related function 'setupSwagger' is not documented.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/app_main.h:75: warning: class 'app_functions' for related function 'createApp' is not documented.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/middleware_auth.h:51: warning: class 'auth_functions' for related function 'normalizeRole' is not documented.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/middleware_auth.h:68: warning: class 'auth_functions' for related function 'generateToken' is not documented.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/middleware_auth.h:84: warning: class 'auth_functions' for related function 'verifyToken' is not documented.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/middleware_auth.h:102: warning: class 'auth_functions' for related function 'requireAuth' is not documented.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/middleware_auth.h:120: warning: class 'auth_functions' for related function 'requireRole' is not documented.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/types_complete.h:33: warning: member with no name found.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/types_complete.h:55: warning: member with no name found.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/types_complete.h:71: warning: class 'Types' for related function 'AuthUser' is not documented.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/types_complete.h:78: warning: documented symbol 'number id Identifiant unique de l utilisateur en DB' was not declared or defined.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/types_complete.h:79: warning: documented symbol 'AuthRole DbRole role Rôle de l utilisateur' was not declared or defined.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/types_complete.h:91: warning: class 'Types' for related function 'JWTPayload' is not documented.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/types_complete.h:98: warning: documented symbol 'number id ID de l utilisateur' was not declared or defined.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/types_complete.h:99: warning: documented symbol 'AuthRole role Rôle de l utilisateur' was not declared or defined.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/types_complete.h:100: warning: documented symbol 'number iat Timestamp d émission' was not declared or defined.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/types_complete.h:101: warning: documented symbol 'number exp Timestamp d expiration' was not declared or defined.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/types_complete.h:110: warning: class 'Types' for related function 'TimeSlot' is not documented.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/types_complete.h:117: warning: documented symbol 'string date Date au format ISO YYYY MM DD' was not declared or defined.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/types_complete.h:118: warning: documented symbol 'string startTime Heure de début HH:MM' was not declared or defined.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/types_complete.h:119: warning: documented symbol 'string endTime Heure de fin HH:MM' was not declared or defined.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/types_complete.h:133: warning: member with no name found.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/types_complete.h:155: warning: class 'Types' for related function 'Planning' is not documented.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/types_complete.h:162: warning: documented symbol 'number id Identifiant unique auto incrémenté' was not declared or defined.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/types_complete.h:163: warning: documented symbol 'number course_id ID du cours' was not declared or defined.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/types_complete.h:164: warning: documented symbol 'number room_id ID de la salle' was not declared or defined.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/types_complete.h:165: warning: documented symbol 'string day_date Date YYYY MM DD' was not declared or defined.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/types_complete.h:166: warning: documented symbol 'string start_time Heure début HH:MM:SS' was not declared or defined.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/types_complete.h:167: warning: documented symbol 'string end_time Heure fin HH:MM:SS' was not declared or defined.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/types_complete.h:168: warning: documented symbol 'PlanningStatus status Statut actuel' was not declared or defined.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/types_complete.h:169: warning: documented symbol 'Date created_at Timestamp de création' was not declared or defined.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/types_complete.h:170: warning: documented symbol 'Date updated_at Timestamp dernière modification' was not declared or defined.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/types_complete.h:177: warning: class 'Types' for related function 'ConflictCheck' is not documented.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/types_complete.h:184: warning: documented symbol 'number professorId ID du professeur à vérifier' was not declared or defined.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/types_complete.h:185: warning: documented symbol 'TimeSlot timeSlot Créneau à tester' was not declared or defined.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/types_complete.h:186: warning: documented symbol 'number' was not declared or defined.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/types_complete.h:187: warning: documented symbol 'number' was not declared or defined.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/types_complete.h:196: warning: class 'Types' for related function 'Assignment' is not documented.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/types_complete.h:207: warning: documented symbol 'number id ID auto incrémenté' was not declared or defined.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/types_complete.h:208: warning: documented symbol 'number planning_id FK vers plannings id' was not declared or defined.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/types_complete.h:209: warning: documented symbol 'number professor_id FK vers professors id' was not declared or defined.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/types_complete.h:210: warning: documented symbol 'Date created_at Date de l affectation' was not declared or defined.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/types_complete.h:219: warning: class 'Types' for related function 'Professor' is not documented.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/types_complete.h:226: warning: documented symbol 'number id ID unique' was not declared or defined.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/types_complete.h:227: warning: documented symbol 'string first_name Prénom' was not declared or defined.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/types_complete.h:228: warning: documented symbol 'string last_name Nom de famille' was not declared or defined.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/types_complete.h:229: warning: documented symbol 'string email Email professionnel' was not declared or defined.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/types_complete.h:230: warning: documented symbol 'string specialty Spécialité d enseignement' was not declared or defined.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/types_complete.h:231: warning: documented symbol 'boolean is_archived Si archivé' was not declared or defined.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/types_complete.h:232: warning: documented symbol 'Date archived_at Date d archivage' was not declared or defined.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/types_complete.h:233: warning: documented symbol 'number archived_by User_id qui a archivé' was not declared or defined.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/types_complete.h:238: warning: class 'Types' for related function 'ProfessorAvailability' is not documented.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/types_complete.h:245: warning: documented symbol 'number id ID unique' was not declared or defined.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/types_complete.h:246: warning: documented symbol 'number professor_id FK vers professors id' was not declared or defined.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/types_complete.h:247: warning: documented symbol 'string day_of_week Jour' was not declared or defined.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/types_complete.h:248: warning: documented symbol 'string start_time Heure début disponibilité' was not declared or defined.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/types_complete.h:249: warning: documented symbol 'string end_time Heure fin disponibilité' was not declared or defined.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/types_complete.h:254: warning: member with no name found.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/types_complete.h:266: warning: class 'Types' for related function 'Room' is not documented.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/types_complete.h:272: warning: documented symbol 'number id ID unique' was not declared or defined.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/types_complete.h:273: warning: documented symbol 'string code Code de la salle' was not declared or defined.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/types_complete.h:274: warning: documented symbol 'number capacity Nombre de places' was not declared or defined.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/types_complete.h:275: warning: documented symbol 'RoomType type Type de salle' was not declared or defined.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/types_complete.h:276: warning: documented symbol 'boolean is_archived Si archivée' was not declared or defined.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/types_complete.h:281: warning: class 'Types' for related function 'Course' is not documented.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/types_complete.h:287: warning: documented symbol 'number id ID unique' was not declared or defined.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/types_complete.h:288: warning: documented symbol 'string code Code du cours' was not declared or defined.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/types_complete.h:289: warning: documented symbol 'string name Nom complet du cours' was not declared or defined.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/types_complete.h:290: warning: documented symbol 'string program Programme d étude' was not declared or defined.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/types_complete.h:291: warning: documented symbol 'RoomType required_room_type Type de salle requis' was not declared or defined.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/types_complete.h:292: warning: documented symbol 'boolean is_archived Si archivé' was not declared or defined.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/types_complete.h:297: warning: class 'Types' for related function 'CourseContext' is not documented.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/types_complete.h:304: warning: documented symbol 'string' was not declared or defined.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/types_complete.h:305: warning: documented symbol 'string' was not declared or defined.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/types_complete.h:306: warning: documented symbol 'string' was not declared or defined.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/types_complete.h:311: warning: class 'Types' for related function 'User' is not documented.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/types_complete.h:317: warning: documented symbol 'number id ID unique' was not declared or defined.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/types_complete.h:318: warning: documented symbol 'string email Email' was not declared or defined.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/types_complete.h:319: warning: documented symbol 'string password_hash Hash bcrypt du mot de passe' was not declared or defined.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/types_complete.h:320: warning: documented symbol 'DbRole role Rôle' was not declared or defined.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/types_complete.h:321: warning: documented symbol 'boolean is_archived Si compte archivé' was not declared or defined.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/types_complete.h:322: warning: documented symbol 'Date created_at Date de création' was not declared or defined.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/types_complete.h:331: warning: class 'Types' for related function 'ApiResponse' is not documented.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/types_complete.h:337: warning: documented symbol 'boolean success true si succès false si erreur' was not declared or defined.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/types_complete.h:338: warning: documented symbol 'string[message] - Message descriptif' was not declared or defined.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/types_complete.h:339: warning: member with no name found.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/types_complete.h:340: warning: documented symbol 'string' was not declared or defined.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/types_complete.h:345: warning: class 'Types' for related function 'ErrorResponse' is not documented.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/types_complete.h:351: warning: documented symbol 'string message Message d erreur' was not declared or defined.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/types_complete.h:352: warning: documented symbol 'number[code] - Code d 'erreur métier' was not declared or defined.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/types_complete.h:353: warning: documented symbol 'Object[details] - Détails additionnels' was not declared or defined.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/types_complete.h:358: warning: class 'Types' for related function 'LoginRequest' is not documented.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/types_complete.h:361: warning: documented symbol 'string email Email de connexion' was not declared or defined.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/types_complete.h:362: warning: documented symbol 'string password Mot de passe en clair' was not declared or defined.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/types_complete.h:367: warning: class 'Types' for related function 'LoginResponse' is not documented.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/types_complete.h:370: warning: documented symbol 'string token Token JWT à utiliser pour les requêtes suivantes' was not declared or defined.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/types_complete.h:371: warning: documented symbol 'Object user Informations utilisateur' was not declared or defined.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/types_complete.h:372: warning: documented symbol 'number user id ID' was not declared or defined.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/types_complete.h:373: warning: documented symbol 'string user email Email' was not declared or defined.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/types_complete.h:374: warning: documented symbol 'AuthRole user role Rôle' was not declared or defined.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/types_complete.h:383: warning: class 'Types' for related function 'HttpStatusCode' is not documented.
+C:/Users/bouce/Desktop/gestion-horaires/server/docs/modules.h:2: warning: found more than one \mainpage comment block! (first occurrence: C:/Users/bouce/Desktop/gestion-horaires/server/docs/mainpage.h, line 2), Skipping current block!
+C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/courses.ts:38: warning: Found unknown command '@requires'
+C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/courses.ts:39: warning: Found unknown command '@requires'
+C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/courses.ts:40: warning: Found unknown command '@requires'
+C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/courses.ts:41: warning: Found unknown command '@requires'
+C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/courses.ts:42: warning: Found unknown command '@requires'
+C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/rooms.ts:116: warning: Found unknown command '@type'
+C:/Users/bouce/Desktop/gestion-horaires/server/src/services/assignmentCompatibilityService.ts:29: warning: Found unknown command '@exports'
+C:/Users/bouce/Desktop/gestion-horaires/server/src/services/assignmentCompatibilityService.ts:30: warning: Found unknown command '@exports'
+C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/users.ts:37: warning: Found unknown command '@requires'
+C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/users.ts:38: warning: Found unknown command '@requires'
+C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/users.ts:39: warning: Found unknown command '@requires'
+C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/users.ts:40: warning: Found unknown command '@requires'
+C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/users.ts:41: warning: Found unknown command '@requires'
+C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/users.ts:42: warning: Found unknown command '@requires'
+C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/auth.ts:19: warning: Found unknown command '@requires'
+C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/auth.ts:20: warning: Found unknown command '@requires'
+C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/auth.ts:21: warning: Found unknown command '@requires'
+C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/auth.ts:22: warning: Found unknown command '@requires'
+C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/auth.ts:23: warning: Found unknown command '@requires'
+C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/professors.ts:42: warning: Found unknown command '@requires'
+C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/professors.ts:43: warning: Found unknown command '@requires'
+C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/professors.ts:44: warning: Found unknown command '@requires'
+C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/professors.ts:45: warning: Found unknown command '@requires'
+C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/professors.ts:46: warning: Found unknown command '@requires'
+C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/rooms.ts:42: warning: Found unknown command '@requires'
+C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/rooms.ts:43: warning: Found unknown command '@requires'
+C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/rooms.ts:44: warning: Found unknown command '@requires'
+C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/rooms.ts:45: warning: Found unknown command '@requires'
+C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/rooms.ts:46: warning: Found unknown command '@requires'
+C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/courses.ts:58: warning: Found unknown command '@type'
+C:/Users/bouce/Desktop/gestion-horaires/server/src/services/conflictService.ts:28: warning: Found unknown command '@exports'
+C:/Users/bouce/Desktop/gestion-horaires/server/src/services/conflictService.ts:29: warning: Found unknown command '@exports'
+C:/Users/bouce/Desktop/gestion-horaires/server/src/services/conflictService.ts:30: warning: Found unknown command '@exports'
+C:/Users/bouce/Desktop/gestion-horaires/server/src/services/conflictService.ts:31: warning: Found unknown command '@exports'
+C:/Users/bouce/Desktop/gestion-horaires/server/src/services/conflictService.ts:32: warning: Found unknown command '@exports'
+C:/Users/bouce/Desktop/gestion-horaires/server/src/services/conflictService.ts:33: warning: Found unknown command '@exports'
+C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/auth.ts:39: warning: Found unknown command '@type'
+C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/professors.ts:61: warning: Found unknown command '@type'
+C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/professors.ts:77: warning: Found unknown command '@type'
+C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/professors.ts:87: warning: Found unknown command '@type'
+C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/professors.ts:270: warning: Found unknown command '@type'
+C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/professors.ts:362: warning: Found unknown command '@type'
+C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/rooms.ts:62: warning: Found unknown command '@type'
+C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/rooms.ts:167: warning: Found unknown command '@type'
+C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/users.ts:59: warning: Found unknown command '@type'
+C:/Users/bouce/Desktop/gestion-horaires/server/src/middleware/rbac_documented.ts:35: warning: Found unknown command '@description'
+C:/Users/bouce/Desktop/gestion-horaires/server/src/middleware/rbac_documented.ts:35: warning: argument 'AuthRole' of command @param is not found in the argument list of requireRole(roles:AuthRole[])
+C:/Users/bouce/Desktop/gestion-horaires/server/src/middleware/rbac_documented.ts:66: warning: Illegal command '\n' found as part of a title section
+C:/Users/bouce/Desktop/gestion-horaires/server/src/middleware/rbac_documented.ts:67: warning: Illegal command '\n' found as part of a title section
+C:/Users/bouce/Desktop/gestion-horaires/server/src/middleware/rbac_documented.ts:69: warning: Found unknown command '@error'
+C:/Users/bouce/Desktop/gestion-horaires/server/src/middleware/rbac_documented.ts:72: warning: Found unknown command '@error'
+C:/Users/bouce/Desktop/gestion-horaires/server/src/middleware/rbac_documented.ts:75: warning: Illegal command '\n' found as part of a title section
+C:/Users/bouce/Desktop/gestion-horaires/server/src/middleware/rbac_documented.ts:89: warning: Illegal command '\n' found as part of a title section
+C:/Users/bouce/Desktop/gestion-horaires/server/src/middleware/rbac_documented.ts:99: warning: Illegal command '\n' found as part of a title section
+C:/Users/bouce/Desktop/gestion-horaires/server/src/middleware/rbac_documented.ts:35: warning: The following parameter of requireRole(roles:AuthRole[]) is not documented:
+  parameter 'roles:AuthRole'
+C:/Users/bouce/Desktop/gestion-horaires/server/src/middleware/auth.ts:72: warning: Found unknown command '@description'
+C:/Users/bouce/Desktop/gestion-horaires/server/src/middleware/auth.ts:72: warning: argument 'req' of command @param is not found in the argument list of requireAuth(req:Request, res:Response, next:NextFunction)
+C:/Users/bouce/Desktop/gestion-horaires/server/src/middleware/auth.ts:72: warning: argument 'res' of command @param is not found in the argument list of requireAuth(req:Request, res:Response, next:NextFunction)
+C:/Users/bouce/Desktop/gestion-horaires/server/src/middleware/auth.ts:72: warning: argument 'next' of command @param is not found in the argument list of requireAuth(req:Request, res:Response, next:NextFunction)
+C:/Users/bouce/Desktop/gestion-horaires/server/src/middleware/auth.ts:85: warning: Illegal command '\n' found as part of a title section
+C:/Users/bouce/Desktop/gestion-horaires/server/src/middleware/auth.ts:88: warning: Illegal command '\n' found as part of a title section
+C:/Users/bouce/Desktop/gestion-horaires/server/src/middleware/auth.ts:72: warning: The following parameters of requireAuth(req:Request, res:Response, next:NextFunction) are not documented:
+  parameter 'req:Request'
+  parameter 'res:Response'
+  parameter 'next:NextFunction'
+C:/Users/bouce/Desktop/gestion-horaires/server/src/middleware/auth.ts:47: warning: Found unknown command '@description'
+C:/Users/bouce/Desktop/gestion-horaires/server/src/middleware/auth.ts:47: warning: argument 'user' of command @param is not found in the argument list of signToken(user:AuthUser)
+C:/Users/bouce/Desktop/gestion-horaires/server/src/middleware/auth.ts:54: warning: Illegal command '\n' found as part of a title section
+C:/Users/bouce/Desktop/gestion-horaires/server/src/middleware/auth.ts:55: warning: Illegal command '\n' found as part of a title section
+C:/Users/bouce/Desktop/gestion-horaires/server/src/middleware/auth.ts:57: warning: Illegal command '\n' found as part of a title section
+C:/Users/bouce/Desktop/gestion-horaires/server/src/middleware/auth.ts:47: warning: The following parameter of signToken(user:AuthUser) is not documented:
+  parameter 'user:AuthUser'
+C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/auth.ts:47: warning: Found unknown command '@type'
+C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/auth.ts:50: warning: Illegal command '\n' found as part of a title section
+C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/users.ts:66: warning: argument 'unknown' of command @param is not found in the argument list of toInt(v:unknown)
+C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/users.ts:72: warning: Illegal command '\n' found as part of a title section
+C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/users.ts:66: warning: The following parameter of toInt(v:unknown) is not documented:
+  parameter 'v:unknown'
+C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/users.ts:140: warning: Found unknown command '@type'
+C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/users.ts:445: warning: Found unknown command '@type'
+C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/users.ts:348: warning: Found unknown command '@type'
+C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/courses.ts:65: warning: argument 'unknown' of command @param is not found in the argument list of toInt(v:unknown)
+C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/courses.ts:71: warning: Illegal command '\n' found as part of a title section
+C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/courses.ts:65: warning: The following parameter of toInt(v:unknown) is not documented:
+  parameter 'v:unknown'
+C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/courses.ts:148: warning: Found unknown command '@type'
+C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/courses.ts:311: warning: Found unknown command '@type'
+C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/professors.ts:67: warning: argument 'unknown' of command @param is not found in the argument list of toInt(v:unknown)
+C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/professors.ts:67: warning: The following parameter of toInt(v:unknown) is not documented:
+  parameter 'v:unknown'
+C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/rooms.ts:69: warning: argument 'unknown' of command @param is not found in the argument list of toInt(v:unknown)
+C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/rooms.ts:75: warning: Illegal command '\n' found as part of a title section
+C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/rooms.ts:69: warning: The following parameter of toInt(v:unknown) is not documented:
+  parameter 'v:unknown'
+C:/Users/bouce/Desktop/gestion-horaires/server/src/services/conflictService_documented.ts:115: warning: Found unknown command '@description'
+C:/Users/bouce/Desktop/gestion-horaires/server/src/services/conflictService_documented.ts:127: warning: Illegal command '\n' found as part of a title section
+C:/Users/bouce/Desktop/gestion-horaires/server/src/services/conflictService_documented.ts:134: warning: Illegal command '\n' found as part of a title section
+C:/Users/bouce/Desktop/gestion-horaires/server/src/services/conflictService_documented.ts:77: warning: Found unknown command '@description'
+C:/Users/bouce/Desktop/gestion-horaires/server/src/services/conflictService_documented.ts:86: warning: Illegal command '\n' found as part of a title section
+C:/Users/bouce/Desktop/gestion-horaires/server/src/services/conflictService_documented.ts:87: warning: Illegal command '\n' found as part of a title section
+C:/Users/bouce/Desktop/gestion-horaires/server/src/services/conflictService_documented.ts:89: warning: Illegal command '\n' found as part of a title section
+C:/Users/bouce/Desktop/gestion-horaires/server/src/services/conflictService_documented.ts:96: warning: Illegal command '\n' found as part of a title section

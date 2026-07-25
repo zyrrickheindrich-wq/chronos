@@ -1,0 +1,167 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.1" xml:lang="fr">
+  <compounddef id="env_8ts" kind="file" language="Javascript">
+    <compoundname>env.ts</compoundname>
+    <sectiondef kind="var">
+      <memberdef kind="variable" id="env_8ts_1a7915d01bec9411e95ebf62e18d424d06" prot="public" static="no" mutable="no">
+        <type><ref refid="env_8ts_1a59be084da8908b7d77ff34b25cd84488" kindref="member">import</ref> dotenv from</type>
+        <definition>import dotenv from dotenv</definition>
+        <argsstring></argsstring>
+        <name>dotenv</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/env.ts" line="27" column="20" bodyfile="src/env.ts" bodystart="27" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="env_8ts_1a59be084da8908b7d77ff34b25cd84488" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>import</definition>
+        <argsstring></argsstring>
+        <name>import</name>
+        <initializer>{ z } from &apos;zod&apos;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/env.ts" line="28" column="1" bodyfile="src/env.ts" bodystart="28" bodyend="28"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>@description Validation et chargement des variables d&apos;environnement avec Zod </para>
+    </briefdescription>
+    <detaileddescription>
+<para>Ce fichier charge les variables d&apos;environnement depuis le fichier .env et les valide avec un schéma Zod strict. Si une variable est manquante ou invalide, l&apos;application s&apos;arrête immédiatement avec un message d&apos;erreur clair.</para>
+<para>Variables d&apos;environnement requises :<itemizedlist>
+<listitem><para>PORT : Port d&apos;écoute du serveur HTTP (par défaut 4000)</para>
+</listitem><listitem><para>CORS_ORIGIN : Origine autorisée pour CORS (par défaut <ulink url="http://localhost:3000">http://localhost:3000</ulink>)</para>
+</listitem><listitem><para>JWT_SECRET : Clé secrète pour signer les tokens JWT (minimum 16 caractères)</para>
+</listitem><listitem><para>JWT_EXPIRES_IN : Durée de validité des tokens JWT (par défaut 24h)</para>
+</listitem><listitem><para>DATABASE_URL : URL de connexion PostgreSQL (format: postgresql://user:password@host:port/database)</para>
+</listitem></itemizedlist>
+</para>
+<para>Sécurité :<itemizedlist>
+<listitem><para>JWT_SECRET doit faire au moins 16 caractères</para>
+</listitem><listitem><para>DATABASE_URL est obligatoire et ne peut pas être vide</para>
+</listitem><listitem><para>Validation stricte avec Zod avant le démarrage de l&apos;application</para>
+</listitem><listitem><para>Arrêt immédiat si une variable est invalide </para>
+</listitem></itemizedlist>
+</para>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="comment">/**</highlight></codeline>
+<codeline lineno="2"><highlight class="comment"><sp/>*<sp/>@file<sp/>env.ts</highlight></codeline>
+<codeline lineno="3"><highlight class="comment"><sp/>*<sp/>@description<sp/>Validation<sp/>et<sp/>chargement<sp/>des<sp/>variables<sp/>d&apos;environnement<sp/>avec<sp/>Zod</highlight></codeline>
+<codeline lineno="4"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="5"><highlight class="comment"><sp/>*<sp/>Ce<sp/>fichier<sp/>charge<sp/>les<sp/>variables<sp/>d&apos;environnement<sp/>depuis<sp/>le<sp/>fichier<sp/>.env</highlight></codeline>
+<codeline lineno="6"><highlight class="comment"><sp/>*<sp/>et<sp/>les<sp/>valide<sp/>avec<sp/>un<sp/>schéma<sp/>Zod<sp/>strict.<sp/>Si<sp/>une<sp/>variable<sp/>est<sp/>manquante</highlight></codeline>
+<codeline lineno="7"><highlight class="comment"><sp/>*<sp/>ou<sp/>invalide,<sp/>l&apos;application<sp/>s&apos;arrête<sp/>immédiatement<sp/>avec<sp/>un<sp/>message<sp/>d&apos;erreur<sp/>clair.</highlight></codeline>
+<codeline lineno="8"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="9"><highlight class="comment"><sp/>*<sp/>Variables<sp/>d&apos;environnement<sp/>requises<sp/>:</highlight></codeline>
+<codeline lineno="10"><highlight class="comment"><sp/>*<sp/>-<sp/>PORT<sp/>:<sp/>Port<sp/>d&apos;écoute<sp/>du<sp/>serveur<sp/>HTTP<sp/>(par<sp/>défaut<sp/>4000)</highlight></codeline>
+<codeline lineno="11"><highlight class="comment"><sp/>*<sp/>-<sp/>CORS_ORIGIN<sp/>:<sp/>Origine<sp/>autorisée<sp/>pour<sp/>CORS<sp/>(par<sp/>défaut<sp/>http://localhost:3000)</highlight></codeline>
+<codeline lineno="12"><highlight class="comment"><sp/>*<sp/>-<sp/>JWT_SECRET<sp/>:<sp/>Clé<sp/>secrète<sp/>pour<sp/>signer<sp/>les<sp/>tokens<sp/>JWT<sp/>(minimum<sp/>16<sp/>caractères)</highlight></codeline>
+<codeline lineno="13"><highlight class="comment"><sp/>*<sp/>-<sp/>JWT_EXPIRES_IN<sp/>:<sp/>Durée<sp/>de<sp/>validité<sp/>des<sp/>tokens<sp/>JWT<sp/>(par<sp/>défaut<sp/>24h)</highlight></codeline>
+<codeline lineno="14"><highlight class="comment"><sp/>*<sp/>-<sp/>DATABASE_URL<sp/>:<sp/>URL<sp/>de<sp/>connexion<sp/>PostgreSQL<sp/>(format:<sp/>postgresql://user:password@host:port/database)</highlight></codeline>
+<codeline lineno="15"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="16"><highlight class="comment"><sp/>*<sp/>Sécurité<sp/>:</highlight></codeline>
+<codeline lineno="17"><highlight class="comment"><sp/>*<sp/>-<sp/>JWT_SECRET<sp/>doit<sp/>faire<sp/>au<sp/>moins<sp/>16<sp/>caractères</highlight></codeline>
+<codeline lineno="18"><highlight class="comment"><sp/>*<sp/>-<sp/>DATABASE_URL<sp/>est<sp/>obligatoire<sp/>et<sp/>ne<sp/>peut<sp/>pas<sp/>être<sp/>vide</highlight></codeline>
+<codeline lineno="19"><highlight class="comment"><sp/>*<sp/>-<sp/>Validation<sp/>stricte<sp/>avec<sp/>Zod<sp/>avant<sp/>le<sp/>démarrage<sp/>de<sp/>l&apos;application</highlight></codeline>
+<codeline lineno="20"><highlight class="comment"><sp/>*<sp/>-<sp/>Arrêt<sp/>immédiat<sp/>si<sp/>une<sp/>variable<sp/>est<sp/>invalide</highlight></codeline>
+<codeline lineno="21"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="22"><highlight class="comment"><sp/>*<sp/>@module<sp/>env</highlight></codeline>
+<codeline lineno="23"><highlight class="comment"><sp/>*<sp/>@requires<sp/>dotenv</highlight></codeline>
+<codeline lineno="24"><highlight class="comment"><sp/>*<sp/>@requires<sp/>zod</highlight></codeline>
+<codeline lineno="25"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="26"><highlight class="normal"></highlight></codeline>
+<codeline lineno="27" refid="env_8ts_1a7915d01bec9411e95ebf62e18d424d06" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/><ref refid="env_8ts_1a7915d01bec9411e95ebf62e18d424d06" kindref="member">dotenv</ref><sp/>from<sp/></highlight><highlight class="stringliteral">&apos;dotenv&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="28" refid="env_8ts_1a59be084da8908b7d77ff34b25cd84488" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>{<sp/>z<sp/>}<sp/>from<sp/></highlight><highlight class="stringliteral">&apos;zod&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="29"><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline lineno="30"><highlight class="comment">/**</highlight></codeline>
+<codeline lineno="31"><highlight class="comment"><sp/>*<sp/>Chargement<sp/>des<sp/>variables<sp/>d&apos;environnement<sp/>depuis<sp/>le<sp/>fichier<sp/>.env</highlight></codeline>
+<codeline lineno="32"><highlight class="comment"><sp/>*<sp/>dotenv.config()<sp/>lit<sp/>le<sp/>fichier<sp/>.env<sp/>à<sp/>la<sp/>racine<sp/>du<sp/>projet<sp/>et<sp/>charge</highlight></codeline>
+<codeline lineno="33"><highlight class="comment"><sp/>*<sp/>les<sp/>variables<sp/>dans<sp/>process.env</highlight></codeline>
+<codeline lineno="34"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="35"><highlight class="normal"><ref refid="env_8ts_1a7915d01bec9411e95ebf62e18d424d06" kindref="member">dotenv</ref>.config();</highlight></codeline>
+<codeline lineno="36"><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline lineno="37"><highlight class="comment">/**</highlight></codeline>
+<codeline lineno="38"><highlight class="comment"><sp/>*<sp/>Schéma<sp/>de<sp/>validation<sp/>Zod<sp/>pour<sp/>les<sp/>variables<sp/>d&apos;environnement</highlight></codeline>
+<codeline lineno="39"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="40"><highlight class="comment"><sp/>*<sp/>Définit<sp/>les<sp/>types,<sp/>contraintes<sp/>et<sp/>valeurs<sp/>par<sp/>défaut<sp/>pour<sp/>chaque<sp/>variable.</highlight></codeline>
+<codeline lineno="41"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="42"><highlight class="comment"><sp/>*<sp/>Champs<sp/>:</highlight></codeline>
+<codeline lineno="43"><highlight class="comment"><sp/>*<sp/>-<sp/>PORT<sp/>:<sp/>Numéro<sp/>de<sp/>port<sp/>(converti<sp/>en<sp/>nombre,<sp/>défaut<sp/>4000)</highlight></codeline>
+<codeline lineno="44"><highlight class="comment"><sp/>*<sp/>-<sp/>CORS_ORIGIN<sp/>:<sp/>URL<sp/>d&apos;origine<sp/>CORS<sp/>(défaut<sp/>http://localhost:3000)</highlight></codeline>
+<codeline lineno="45"><highlight class="comment"><sp/>*<sp/>-<sp/>JWT_SECRET<sp/>:<sp/>Clé<sp/>secrète<sp/>JWT<sp/>(minimum<sp/>16<sp/>caractères,<sp/>OBLIGATOIRE)</highlight></codeline>
+<codeline lineno="46"><highlight class="comment"><sp/>*<sp/>-<sp/>JWT_EXPIRES_IN<sp/>:<sp/>Durée<sp/>de<sp/>validité<sp/>JWT<sp/>(défaut<sp/>24h)</highlight></codeline>
+<codeline lineno="47"><highlight class="comment"><sp/>*<sp/>-<sp/>DATABASE_URL<sp/>:<sp/>URL<sp/>PostgreSQL<sp/>(minimum<sp/>1<sp/>caractère,<sp/>OBLIGATOIRE)</highlight></codeline>
+<codeline lineno="48"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="49"><highlight class="comment"><sp/>*<sp/>@type<sp/>{z.ZodObject}</highlight></codeline>
+<codeline lineno="50"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="51"><highlight class="normal"></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>EnvSchema<sp/>=<sp/>z.object({</highlight></codeline>
+<codeline lineno="52"><highlight class="normal"><sp/><sp/>PORT:<sp/>z.coerce.number().default(4000),</highlight></codeline>
+<codeline lineno="53"><highlight class="normal"><sp/><sp/>CORS_ORIGIN:<sp/>z.string().default(</highlight><highlight class="stringliteral">&apos;http://localhost:3000&apos;</highlight><highlight class="normal">),</highlight></codeline>
+<codeline lineno="54"><highlight class="normal"><sp/><sp/>JWT_SECRET:<sp/>z.string().min(16),</highlight></codeline>
+<codeline lineno="55"><highlight class="normal"><sp/><sp/>JWT_EXPIRES_IN:<sp/>z.string().default(</highlight><highlight class="stringliteral">&apos;24h&apos;</highlight><highlight class="normal">),</highlight></codeline>
+<codeline lineno="56"><highlight class="normal"><sp/><sp/>DATABASE_URL:<sp/>z.string().min(1),</highlight></codeline>
+<codeline lineno="57"><highlight class="normal">});</highlight></codeline>
+<codeline lineno="58"><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline lineno="59"><highlight class="comment">/**</highlight></codeline>
+<codeline lineno="60"><highlight class="comment"><sp/>*<sp/>Validation<sp/>des<sp/>variables<sp/>d&apos;environnement<sp/>avec<sp/>le<sp/>schéma<sp/>Zod</highlight></codeline>
+<codeline lineno="61"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="62"><highlight class="comment"><sp/>*<sp/>safeParse()<sp/>valide<sp/>les<sp/>variables<sp/>sans<sp/>lever<sp/>d&apos;exception.</highlight></codeline>
+<codeline lineno="63"><highlight class="comment"><sp/>*<sp/>Le<sp/>résultat<sp/>contient<sp/>soit<sp/>les<sp/>données<sp/>validées<sp/>(success:<sp/>true)</highlight></codeline>
+<codeline lineno="64"><highlight class="comment"><sp/>*<sp/>soit<sp/>les<sp/>erreurs<sp/>de<sp/>validation<sp/>(success:<sp/>false).</highlight></codeline>
+<codeline lineno="65"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="66"><highlight class="comment"><sp/>*<sp/>@type<sp/>{z.SafeParseReturnType}</highlight></codeline>
+<codeline lineno="67"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="68"><highlight class="normal"></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>parsed<sp/>=<sp/>EnvSchema.safeParse({</highlight></codeline>
+<codeline lineno="69"><highlight class="normal"><sp/><sp/>PORT:<sp/>process.env.PORT,</highlight></codeline>
+<codeline lineno="70"><highlight class="normal"><sp/><sp/>CORS_ORIGIN:<sp/>process.env.CORS_ORIGIN,</highlight></codeline>
+<codeline lineno="71"><highlight class="normal"><sp/><sp/>JWT_SECRET:<sp/>process.env.JWT_SECRET,</highlight></codeline>
+<codeline lineno="72"><highlight class="normal"><sp/><sp/>JWT_EXPIRES_IN:<sp/>process.env.JWT_EXPIRES_IN,</highlight></codeline>
+<codeline lineno="73"><highlight class="normal"><sp/><sp/>DATABASE_URL:<sp/>process.env.DATABASE_URL,</highlight></codeline>
+<codeline lineno="74"><highlight class="normal">});</highlight></codeline>
+<codeline lineno="75"><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline lineno="76"><highlight class="comment">/**</highlight></codeline>
+<codeline lineno="77"><highlight class="comment"><sp/>*<sp/>Vérification<sp/>du<sp/>résultat<sp/>de<sp/>la<sp/>validation</highlight></codeline>
+<codeline lineno="78"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="79"><highlight class="comment"><sp/>*<sp/>Si<sp/>la<sp/>validation<sp/>échoue<sp/>:</highlight></codeline>
+<codeline lineno="80"><highlight class="comment"><sp/>*<sp/>-<sp/>Affiche<sp/>les<sp/>erreurs<sp/>de<sp/>validation<sp/>par<sp/>champ</highlight></codeline>
+<codeline lineno="81"><highlight class="comment"><sp/>*<sp/>-<sp/>Arrête<sp/>le<sp/>processus<sp/>avec<sp/>exit<sp/>code<sp/>1</highlight></codeline>
+<codeline lineno="82"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="83"><highlight class="comment"><sp/>*<sp/>Cela<sp/>empêche<sp/>l&apos;application<sp/>de<sp/>démarrer<sp/>avec<sp/>une<sp/>configuration<sp/>invalide,</highlight></codeline>
+<codeline lineno="84"><highlight class="comment"><sp/>*<sp/>ce<sp/>qui<sp/>pourrait<sp/>causer<sp/>des<sp/>erreurs<sp/>difficiles<sp/>à<sp/>déboguer<sp/>plus<sp/>tard.</highlight></codeline>
+<codeline lineno="85"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="86"><highlight class="normal"></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!parsed.success)<sp/>{</highlight></codeline>
+<codeline lineno="87"><highlight class="normal"><sp/><sp/></highlight><highlight class="comment">//<sp/>eslint-disable-next-line<sp/>no-console</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="88"><highlight class="normal"><sp/><sp/>console.error(</highlight><highlight class="stringliteral">&apos;[env]<sp/>Invalid<sp/>environment<sp/>variables:&apos;</highlight><highlight class="normal">,<sp/>parsed.error.flatten().fieldErrors);</highlight></codeline>
+<codeline lineno="89"><highlight class="normal"><sp/><sp/>process.exit(1);</highlight></codeline>
+<codeline lineno="90"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="91"><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline lineno="92"><highlight class="comment">/**</highlight></codeline>
+<codeline lineno="93"><highlight class="comment"><sp/>*<sp/>Export<sp/>des<sp/>variables<sp/>d&apos;environnement<sp/>validées</highlight></codeline>
+<codeline lineno="94"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="95"><highlight class="comment"><sp/>*<sp/>Cet<sp/>objet<sp/>contient<sp/>toutes<sp/>les<sp/>variables<sp/>d&apos;environnement<sp/>validées</highlight></codeline>
+<codeline lineno="96"><highlight class="comment"><sp/>*<sp/>avec<sp/>leurs<sp/>types<sp/>corrects<sp/>(number<sp/>pour<sp/>PORT,<sp/>string<sp/>pour<sp/>les<sp/>autres).</highlight></codeline>
+<codeline lineno="97"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="98"><highlight class="comment"><sp/>*<sp/>Utilisation<sp/>dans<sp/>le<sp/>code<sp/>:</highlight></codeline>
+<codeline lineno="99"><highlight class="comment"><sp/>*<sp/>-<sp/>env.PORT<sp/>:<sp/>number</highlight></codeline>
+<codeline lineno="100"><highlight class="comment"><sp/>*<sp/>-<sp/>env.CORS_ORIGIN<sp/>:<sp/>string</highlight></codeline>
+<codeline lineno="101"><highlight class="comment"><sp/>*<sp/>-<sp/>env.JWT_SECRET<sp/>:<sp/>string<sp/>(minimum<sp/>16<sp/>caractères)</highlight></codeline>
+<codeline lineno="102"><highlight class="comment"><sp/>*<sp/>-<sp/>env.JWT_EXPIRES_IN<sp/>:<sp/>string</highlight></codeline>
+<codeline lineno="103"><highlight class="comment"><sp/>*<sp/>-<sp/>env.DATABASE_URL<sp/>:<sp/>string</highlight></codeline>
+<codeline lineno="104"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="105"><highlight class="comment"><sp/>*<sp/>@type<sp/>{z.infer&lt;typeof<sp/>EnvSchema&gt;}</highlight></codeline>
+<codeline lineno="106"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="107"><highlight class="normal">export<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>env<sp/>=<sp/>parsed.data;</highlight></codeline>
+<codeline lineno="108"><highlight class="normal"></highlight></codeline>
+    </programlisting>
+    <location file="src/env.ts"/>
+  </compounddef>
+</doxygen>

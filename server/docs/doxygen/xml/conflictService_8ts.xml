@@ -1,0 +1,391 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.1" xml:lang="fr">
+  <compounddef id="conflictService_8ts" kind="file" language="Javascript">
+    <compoundname>conflictService.ts</compoundname>
+    <sectiondef kind="var">
+      <memberdef kind="variable" id="conflictService_8ts_1a2e7227eb647b7eec4af142ead2f6f6e6" prot="public" static="no" mutable="no">
+        <type>export interface</type>
+        <definition>export interface TimeSlot</definition>
+        <argsstring></argsstring>
+        <name>TimeSlot</name>
+        <initializer>{
+  date: string</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/services/conflictService.ts" line="37" column="18" bodyfile="src/services/conflictService.ts" bodystart="37" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="conflictService_8ts_1ae5ff697dcec43230b56b6cbdad9564f8" prot="public" static="no" mutable="no">
+        <type>startTime</type>
+        <definition>startTime __pad0__</definition>
+        <argsstring></argsstring>
+        <name>__pad0__</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/services/conflictService.ts" line="39" column="3" bodyfile="src/services/conflictService.ts" bodystart="39" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="conflictService_8ts_1aba0d2c830b7713b486d099c3cc5e799f" prot="public" static="no" mutable="no">
+        <type>endTime</type>
+        <definition>endTime __pad1__</definition>
+        <argsstring></argsstring>
+        <name>__pad1__</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/services/conflictService.ts" line="40" column="3" bodyfile="src/services/conflictService.ts" bodystart="40" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="conflictService_8ts_1a5da262c0e8897fae3421a8944de3ea80" prot="public" static="no" mutable="no">
+        <type>export interface</type>
+        <definition>export interface ConflictCheck</definition>
+        <argsstring></argsstring>
+        <name>ConflictCheck</name>
+        <initializer>{
+  professorId: number</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/services/conflictService.ts" line="43" column="18" bodyfile="src/services/conflictService.ts" bodystart="43" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="conflictService_8ts_1af0507d40c81739a2668598cc64c19e98" prot="public" static="no" mutable="no">
+        <type>planningId</type>
+        <definition>planningId __pad2__</definition>
+        <argsstring></argsstring>
+        <name>__pad2__</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/services/conflictService.ts" line="45" column="3" bodyfile="src/services/conflictService.ts" bodystart="45" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="conflictService_8ts_1afb4840a6d698fa3cb804226ed95f02aa" prot="public" static="no" mutable="no">
+        <type>assignmentId</type>
+        <definition>assignmentId __pad3__</definition>
+        <argsstring></argsstring>
+        <name>__pad3__</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/services/conflictService.ts" line="46" column="3" bodyfile="src/services/conflictService.ts" bodystart="46" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="conflictService_8ts_1a5d80b3a601cac1501d9bbc7ec34a8441" prot="public" static="no" mutable="no">
+        <type>timeSlot</type>
+        <definition>timeSlot __pad4__</definition>
+        <argsstring></argsstring>
+        <name>__pad4__</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/services/conflictService.ts" line="47" column="3" bodyfile="src/services/conflictService.ts" bodystart="47" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>@description Service de gestion des conflits - Logique métier extraite des routes </para>
+    </briefdescription>
+    <detaileddescription>
+<para>Ce service centralise toute la logique de détection de conflits horaires pour garantir la cohérence du système de planification. Il est utilisé par les routes assignments et plannings.</para>
+<para>Fonctionnalités principales :<itemizedlist>
+<listitem><para>Détection des conflits horaires professeur (chevauchement de créneaux)</para>
+</listitem><listitem><para>Détection des conflits de salle (double réservation)</para>
+</listitem><listitem><para>Validation des disponibilités professeur</para>
+</listitem><listitem><para>Gestion des exclusions (modification d&apos;une planification existante)</para>
+</listitem></itemizedlist>
+</para>
+<para>Algorithme de détection de conflit : Deux créneaux [startA, endA] et [startB, endB] sont en conflit si : (startA &lt; endB) AND (startB &lt; endA)</para>
+<para>Cas d&apos;usage :<itemizedlist>
+<listitem><para>Création de planification : Vérifie disponibilité salle</para>
+</listitem><listitem><para>Affectation professeur : Vérifie disponibilité et compatibilité</para>
+</listitem><listitem><para>Modification planification : Exclut la planification actuelle de la vérification</para>
+</listitem></itemizedlist>
+</para>
+<para>Performance :<itemizedlist>
+<listitem><para>Requêtes SQL optimisées avec index appropriés</para>
+</listitem><listitem><para>Utilisation de LIMIT 1 pour arrêter la recherche au premier conflit</para>
+</listitem><listitem><para>Paramétrisation pour éviter l&apos;injection SQL </para>
+</listitem></itemizedlist>
+</para>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="comment">/**</highlight></codeline>
+<codeline lineno="2"><highlight class="comment"><sp/>*<sp/>@file<sp/>conflictService.ts</highlight></codeline>
+<codeline lineno="3"><highlight class="comment"><sp/>*<sp/>@description<sp/>Service<sp/>de<sp/>gestion<sp/>des<sp/>conflits<sp/>-<sp/>Logique<sp/>métier<sp/>extraite<sp/>des<sp/>routes</highlight></codeline>
+<codeline lineno="4"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="5"><highlight class="comment"><sp/>*<sp/>Ce<sp/>service<sp/>centralise<sp/>toute<sp/>la<sp/>logique<sp/>de<sp/>détection<sp/>de<sp/>conflits<sp/>horaires<sp/>pour<sp/>garantir</highlight></codeline>
+<codeline lineno="6"><highlight class="comment"><sp/>*<sp/>la<sp/>cohérence<sp/>du<sp/>système<sp/>de<sp/>planification.<sp/>Il<sp/>est<sp/>utilisé<sp/>par<sp/>les<sp/>routes<sp/>assignments<sp/>et<sp/>plannings.</highlight></codeline>
+<codeline lineno="7"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="8"><highlight class="comment"><sp/>*<sp/>Fonctionnalités<sp/>principales<sp/>:</highlight></codeline>
+<codeline lineno="9"><highlight class="comment"><sp/>*<sp/>-<sp/>Détection<sp/>des<sp/>conflits<sp/>horaires<sp/>professeur<sp/>(chevauchement<sp/>de<sp/>créneaux)</highlight></codeline>
+<codeline lineno="10"><highlight class="comment"><sp/>*<sp/>-<sp/>Détection<sp/>des<sp/>conflits<sp/>de<sp/>salle<sp/>(double<sp/>réservation)</highlight></codeline>
+<codeline lineno="11"><highlight class="comment"><sp/>*<sp/>-<sp/>Validation<sp/>des<sp/>disponibilités<sp/>professeur</highlight></codeline>
+<codeline lineno="12"><highlight class="comment"><sp/>*<sp/>-<sp/>Gestion<sp/>des<sp/>exclusions<sp/>(modification<sp/>d&apos;une<sp/>planification<sp/>existante)</highlight></codeline>
+<codeline lineno="13"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="14"><highlight class="comment"><sp/>*<sp/>Algorithme<sp/>de<sp/>détection<sp/>de<sp/>conflit<sp/>:</highlight></codeline>
+<codeline lineno="15"><highlight class="comment"><sp/>*<sp/>Deux<sp/>créneaux<sp/>[startA,<sp/>endA]<sp/>et<sp/>[startB,<sp/>endB]<sp/>sont<sp/>en<sp/>conflit<sp/>si<sp/>:</highlight></codeline>
+<codeline lineno="16"><highlight class="comment"><sp/>*<sp/>(startA<sp/>&lt;<sp/>endB)<sp/>AND<sp/>(startB<sp/>&lt;<sp/>endA)</highlight></codeline>
+<codeline lineno="17"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="18"><highlight class="comment"><sp/>*<sp/>Cas<sp/>d&apos;usage<sp/>:</highlight></codeline>
+<codeline lineno="19"><highlight class="comment"><sp/>*<sp/>-<sp/>Création<sp/>de<sp/>planification<sp/>:<sp/>Vérifie<sp/>disponibilité<sp/>salle</highlight></codeline>
+<codeline lineno="20"><highlight class="comment"><sp/>*<sp/>-<sp/>Affectation<sp/>professeur<sp/>:<sp/>Vérifie<sp/>disponibilité<sp/>et<sp/>compatibilité</highlight></codeline>
+<codeline lineno="21"><highlight class="comment"><sp/>*<sp/>-<sp/>Modification<sp/>planification<sp/>:<sp/>Exclut<sp/>la<sp/>planification<sp/>actuelle<sp/>de<sp/>la<sp/>vérification</highlight></codeline>
+<codeline lineno="22"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="23"><highlight class="comment"><sp/>*<sp/>Performance<sp/>:</highlight></codeline>
+<codeline lineno="24"><highlight class="comment"><sp/>*<sp/>-<sp/>Requêtes<sp/>SQL<sp/>optimisées<sp/>avec<sp/>index<sp/>appropriés</highlight></codeline>
+<codeline lineno="25"><highlight class="comment"><sp/>*<sp/>-<sp/>Utilisation<sp/>de<sp/>LIMIT<sp/>1<sp/>pour<sp/>arrêter<sp/>la<sp/>recherche<sp/>au<sp/>premier<sp/>conflit</highlight></codeline>
+<codeline lineno="26"><highlight class="comment"><sp/>*<sp/>-<sp/>Paramétrisation<sp/>pour<sp/>éviter<sp/>l&apos;injection<sp/>SQL</highlight></codeline>
+<codeline lineno="27"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="28"><highlight class="comment"><sp/>*<sp/>@module<sp/>conflictService</highlight></codeline>
+<codeline lineno="29"><highlight class="comment"><sp/>*<sp/>@exports<sp/>TimeSlot</highlight></codeline>
+<codeline lineno="30"><highlight class="comment"><sp/>*<sp/>@exports<sp/>ConflictCheck</highlight></codeline>
+<codeline lineno="31"><highlight class="comment"><sp/>*<sp/>@exports<sp/>checkProfessorConflict</highlight></codeline>
+<codeline lineno="32"><highlight class="comment"><sp/>*<sp/>@exports<sp/>checkRoomConflict</highlight></codeline>
+<codeline lineno="33"><highlight class="comment"><sp/>*<sp/>@exports<sp/>hasProfessorAvailability</highlight></codeline>
+<codeline lineno="34"><highlight class="comment"><sp/>*<sp/>@exports<sp/>checkProfessorAvailability</highlight></codeline>
+<codeline lineno="35"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="36"><highlight class="normal"></highlight></codeline>
+<codeline lineno="37" refid="conflictService_8ts_1a2e7227eb647b7eec4af142ead2f6f6e6" refkind="member"><highlight class="normal">export<sp/></highlight><highlight class="keyword">interface<sp/></highlight><highlight class="normal"><ref refid="conflictService_8ts_1a2e7227eb647b7eec4af142ead2f6f6e6" kindref="member">TimeSlot</ref><sp/>{</highlight></codeline>
+<codeline lineno="38"><highlight class="normal"><sp/><sp/>date:<sp/>string;</highlight></codeline>
+<codeline lineno="39" refid="conflictService_8ts_1ae5ff697dcec43230b56b6cbdad9564f8" refkind="member"><highlight class="normal"><sp/><sp/>startTime:<sp/>string;</highlight></codeline>
+<codeline lineno="40" refid="conflictService_8ts_1aba0d2c830b7713b486d099c3cc5e799f" refkind="member"><highlight class="normal"><sp/><sp/>endTime:<sp/>string;</highlight></codeline>
+<codeline lineno="41"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="42"><highlight class="normal"></highlight></codeline>
+<codeline lineno="43" refid="conflictService_8ts_1a5da262c0e8897fae3421a8944de3ea80" refkind="member"><highlight class="normal">export<sp/></highlight><highlight class="keyword">interface<sp/></highlight><highlight class="normal"><ref refid="conflictService_8ts_1a5da262c0e8897fae3421a8944de3ea80" kindref="member">ConflictCheck</ref><sp/>{</highlight></codeline>
+<codeline lineno="44"><highlight class="normal"><sp/><sp/>professorId:<sp/>number;</highlight></codeline>
+<codeline lineno="45" refid="conflictService_8ts_1af0507d40c81739a2668598cc64c19e98" refkind="member"><highlight class="normal"><sp/><sp/>planningId?:<sp/>number;</highlight></codeline>
+<codeline lineno="46" refid="conflictService_8ts_1afb4840a6d698fa3cb804226ed95f02aa" refkind="member"><highlight class="normal"><sp/><sp/>assignmentId?:<sp/>number;</highlight></codeline>
+<codeline lineno="47" refid="conflictService_8ts_1a5d80b3a601cac1501d9bbc7ec34a8441" refkind="member"><highlight class="normal"><sp/><sp/>timeSlot:<sp/><ref refid="conflictService_8ts_1a2e7227eb647b7eec4af142ead2f6f6e6" kindref="member">TimeSlot</ref>;</highlight></codeline>
+<codeline lineno="48"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="49"><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline lineno="50"><highlight class="comment">/**</highlight></codeline>
+<codeline lineno="51"><highlight class="comment"><sp/>*<sp/>@brief<sp/>Vérifie<sp/>si<sp/>un<sp/>professeur<sp/>a<sp/>un<sp/>conflit<sp/>d&apos;horaire<sp/>pour<sp/>un<sp/>créneau<sp/>donné</highlight></codeline>
+<codeline lineno="52"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="53"><highlight class="comment"><sp/>*<sp/>Cette<sp/>fonction<sp/>interroge<sp/>la<sp/>base<sp/>de<sp/>données<sp/>pour<sp/>détecter<sp/>si<sp/>un<sp/>professeur</highlight></codeline>
+<codeline lineno="54"><highlight class="comment"><sp/>*<sp/>est<sp/>déjà<sp/>affecté<sp/>à<sp/>un<sp/>autre<sp/>cours<sp/>sur<sp/>un<sp/>créneau<sp/>qui<sp/>chevauche<sp/>le<sp/>créneau<sp/>demandé.</highlight></codeline>
+<codeline lineno="55"><highlight class="comment"><sp/>*<sp/>Utilise<sp/>l&apos;algorithme<sp/>:<sp/>(startA<sp/>&lt;<sp/>endB)<sp/>AND<sp/>(startB<sp/>&lt;<sp/>endA)</highlight></codeline>
+<codeline lineno="56"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="57"><highlight class="comment"><sp/>*<sp/>@param<sp/>client<sp/>Client<sp/>de<sp/>connexion<sp/>PostgreSQL</highlight></codeline>
+<codeline lineno="58"><highlight class="comment"><sp/>*<sp/>@param<sp/>check<sp/>Objet<sp/>contenant<sp/>professorId,<sp/>timeSlot<sp/>et<sp/>IDs<sp/>optionnels<sp/>à<sp/>exclure</highlight></codeline>
+<codeline lineno="59"><highlight class="comment"><sp/>*<sp/>@returns<sp/>true<sp/>si<sp/>un<sp/>conflit<sp/>est<sp/>détecté,<sp/>false<sp/>sinon</highlight></codeline>
+<codeline lineno="60"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="61"><highlight class="comment"><sp/>*<sp/>@example</highlight></codeline>
+<codeline lineno="62"><highlight class="comment"><sp/>*<sp/>const<sp/>hasConflict<sp/>=<sp/>await<sp/>checkProfessorConflict(client,<sp/>{</highlight></codeline>
+<codeline lineno="63"><highlight class="comment"><sp/>*<sp/><sp/><sp/>professorId:<sp/>1,</highlight></codeline>
+<codeline lineno="64"><highlight class="comment"><sp/>*<sp/><sp/><sp/>timeSlot:<sp/>{<sp/>date:<sp/>&apos;2026-03-24&apos;,<sp/>startTime:<sp/>&apos;09:00&apos;,<sp/>endTime:<sp/>&apos;11:00&apos;<sp/>}</highlight></codeline>
+<codeline lineno="65"><highlight class="comment"><sp/>*<sp/>});</highlight></codeline>
+<codeline lineno="66"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="67"><highlight class="comment"><sp/>*<sp/>@see<sp/>ConflictCheck</highlight></codeline>
+<codeline lineno="68"><highlight class="comment"><sp/>*<sp/>@see<sp/>TimeSlot</highlight></codeline>
+<codeline lineno="69"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="70"><highlight class="normal">export<sp/>async<sp/></highlight><highlight class="keyword">function</highlight><highlight class="normal"><sp/>checkProfessorConflict(</highlight></codeline>
+<codeline lineno="71"><highlight class="normal"><sp/><sp/>client:<sp/>any,</highlight></codeline>
+<codeline lineno="72"><highlight class="normal"><sp/><sp/>check:<sp/><ref refid="conflictService_8ts_1a5da262c0e8897fae3421a8944de3ea80" kindref="member">ConflictCheck</ref></highlight></codeline>
+<codeline lineno="73"><highlight class="normal">):<sp/>Promise&lt;boolean&gt;<sp/>{</highlight></codeline>
+<codeline lineno="74"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>{<sp/>professorId,<sp/>planningId,<sp/>assignmentId,<sp/>timeSlot<sp/>}<sp/>=<sp/>check;</highlight></codeline>
+<codeline lineno="75"><highlight class="normal"><sp/><sp/></highlight></codeline>
+<codeline lineno="76"><highlight class="normal"><sp/><sp/>let<sp/>whereClause<sp/>=<sp/>`a.professor_id<sp/>=<sp/>$1<sp/></highlight></codeline>
+<codeline lineno="77"><highlight class="normal"><sp/><sp/><sp/><sp/>AND<sp/>p.day_date<sp/>=<sp/>$2<sp/></highlight></codeline>
+<codeline lineno="78"><highlight class="normal"><sp/><sp/><sp/><sp/>AND<sp/>(</highlight></codeline>
+<codeline lineno="79"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>(p.start_time<sp/>&lt;<sp/>$3<sp/>AND<sp/>p.end_time<sp/>&gt;<sp/>$3)<sp/>OR</highlight></codeline>
+<codeline lineno="80"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>(p.start_time<sp/>&lt;<sp/>$4<sp/>AND<sp/>p.end_time<sp/>&gt;<sp/>$4)<sp/>OR</highlight></codeline>
+<codeline lineno="81"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>(p.start_time<sp/>&gt;=<sp/>$3<sp/>AND<sp/>p.start_time<sp/>&lt;<sp/>$4)</highlight></codeline>
+<codeline lineno="82"><highlight class="normal"><sp/><sp/><sp/><sp/>)`;</highlight></codeline>
+<codeline lineno="83"><highlight class="normal"><sp/><sp/></highlight></codeline>
+<codeline lineno="84"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>params:<sp/>any[]<sp/>=<sp/>[</highlight></codeline>
+<codeline lineno="85"><highlight class="normal"><sp/><sp/><sp/><sp/>professorId,</highlight></codeline>
+<codeline lineno="86"><highlight class="normal"><sp/><sp/><sp/><sp/>timeSlot.date,</highlight></codeline>
+<codeline lineno="87"><highlight class="normal"><sp/><sp/><sp/><sp/>timeSlot.startTime,</highlight></codeline>
+<codeline lineno="88"><highlight class="normal"><sp/><sp/><sp/><sp/>timeSlot.endTime</highlight></codeline>
+<codeline lineno="89"><highlight class="normal"><sp/><sp/>];</highlight></codeline>
+<codeline lineno="90"><highlight class="normal"><sp/><sp/></highlight></codeline>
+<codeline lineno="91"><highlight class="normal"><sp/><sp/>let<sp/>paramIndex<sp/>=<sp/>5;</highlight></codeline>
+<codeline lineno="92"><highlight class="normal"><sp/><sp/></highlight></codeline>
+<codeline lineno="93"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(planningId)<sp/>{</highlight></codeline>
+<codeline lineno="94"><highlight class="normal"><sp/><sp/><sp/><sp/>whereClause<sp/>+=<sp/>`<sp/>AND<sp/>p.id<sp/>!=<sp/>$${paramIndex}`;</highlight></codeline>
+<codeline lineno="95"><highlight class="normal"><sp/><sp/><sp/><sp/>params.push(planningId);</highlight></codeline>
+<codeline lineno="96"><highlight class="normal"><sp/><sp/><sp/><sp/>paramIndex++;</highlight></codeline>
+<codeline lineno="97"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="98"><highlight class="normal"><sp/><sp/></highlight></codeline>
+<codeline lineno="99"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(assignmentId)<sp/>{</highlight></codeline>
+<codeline lineno="100"><highlight class="normal"><sp/><sp/><sp/><sp/>whereClause<sp/>+=<sp/>`<sp/>AND<sp/>a.id<sp/>!=<sp/>$${paramIndex}`;</highlight></codeline>
+<codeline lineno="101"><highlight class="normal"><sp/><sp/><sp/><sp/>params.push(assignmentId);</highlight></codeline>
+<codeline lineno="102"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="103"><highlight class="normal"></highlight></codeline>
+<codeline lineno="104"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>conflict<sp/>=<sp/>await<sp/>client.query(`</highlight></codeline>
+<codeline lineno="105"><highlight class="normal"><sp/><sp/><sp/><sp/>SELECT<sp/>1</highlight></codeline>
+<codeline lineno="106"><highlight class="normal"><sp/><sp/><sp/><sp/>FROM<sp/>assignments<sp/>a</highlight></codeline>
+<codeline lineno="107"><highlight class="normal"><sp/><sp/><sp/><sp/>JOIN<sp/>plannings<sp/>p<sp/>ON<sp/>p.id<sp/>=<sp/>a.planning_id</highlight></codeline>
+<codeline lineno="108"><highlight class="normal"><sp/><sp/><sp/><sp/>WHERE<sp/>${whereClause}</highlight></codeline>
+<codeline lineno="109"><highlight class="normal"><sp/><sp/><sp/><sp/>LIMIT<sp/>1</highlight></codeline>
+<codeline lineno="110"><highlight class="normal"><sp/><sp/>`,<sp/>params);</highlight></codeline>
+<codeline lineno="111"><highlight class="normal"></highlight></codeline>
+<codeline lineno="112"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>(conflict.rowCount<sp/>??<sp/>0)<sp/>&gt;<sp/>0;</highlight></codeline>
+<codeline lineno="113"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="114"><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline lineno="115"><highlight class="comment">/**</highlight></codeline>
+<codeline lineno="116"><highlight class="comment"><sp/>*<sp/>@brief<sp/>Vérifie<sp/>si<sp/>une<sp/>salle<sp/>est<sp/>disponible<sp/>pour<sp/>un<sp/>créneau<sp/>donné</highlight></codeline>
+<codeline lineno="117"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="118"><highlight class="comment"><sp/>*<sp/>Cette<sp/>fonction<sp/>interroge<sp/>la<sp/>base<sp/>de<sp/>données<sp/>pour<sp/>détecter<sp/>si<sp/>une<sp/>salle</highlight></codeline>
+<codeline lineno="119"><highlight class="comment"><sp/>*<sp/>est<sp/>déjà<sp/>réservée<sp/>sur<sp/>un<sp/>créneau<sp/>qui<sp/>chevauche<sp/>le<sp/>créneau<sp/>demandé.</highlight></codeline>
+<codeline lineno="120"><highlight class="comment"><sp/>*<sp/>Les<sp/>planifications<sp/>annulées<sp/>(CANCELLED)<sp/>sont<sp/>ignorées.</highlight></codeline>
+<codeline lineno="121"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="122"><highlight class="comment"><sp/>*<sp/>@param<sp/>client<sp/>Client<sp/>de<sp/>connexion<sp/>PostgreSQL</highlight></codeline>
+<codeline lineno="123"><highlight class="comment"><sp/>*<sp/>@param<sp/>roomId<sp/>Identifiant<sp/>unique<sp/>de<sp/>la<sp/>salle</highlight></codeline>
+<codeline lineno="124"><highlight class="comment"><sp/>*<sp/>@param<sp/>timeSlot<sp/>Créneau<sp/>horaire<sp/>à<sp/>vérifier<sp/>(date,<sp/>startTime,<sp/>endTime)</highlight></codeline>
+<codeline lineno="125"><highlight class="comment"><sp/>*<sp/>@param<sp/>excludePlanningId<sp/>ID<sp/>de<sp/>planification<sp/>à<sp/>exclure<sp/>(pour<sp/>modification)</highlight></codeline>
+<codeline lineno="126"><highlight class="comment"><sp/>*<sp/>@returns<sp/>true<sp/>si<sp/>un<sp/>conflit<sp/>est<sp/>détecté,<sp/>false<sp/>sinon</highlight></codeline>
+<codeline lineno="127"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="128"><highlight class="comment"><sp/>*<sp/>@example</highlight></codeline>
+<codeline lineno="129"><highlight class="comment"><sp/>*<sp/>const<sp/>hasConflict<sp/>=<sp/>await<sp/>checkRoomConflict(client,<sp/>1,<sp/>{</highlight></codeline>
+<codeline lineno="130"><highlight class="comment"><sp/>*<sp/><sp/><sp/>date:<sp/>&apos;2026-03-24&apos;,</highlight></codeline>
+<codeline lineno="131"><highlight class="comment"><sp/>*<sp/><sp/><sp/>startTime:<sp/>&apos;09:00&apos;,</highlight></codeline>
+<codeline lineno="132"><highlight class="comment"><sp/>*<sp/><sp/><sp/>endTime:<sp/>&apos;11:00&apos;</highlight></codeline>
+<codeline lineno="133"><highlight class="comment"><sp/>*<sp/>});</highlight></codeline>
+<codeline lineno="134"><highlight class="comment"><sp/>*<sp/>if<sp/>(hasConflict)<sp/>{</highlight></codeline>
+<codeline lineno="135"><highlight class="comment"><sp/>*<sp/><sp/><sp/>console.log(&apos;Salle<sp/>déjà<sp/>occupée&apos;);</highlight></codeline>
+<codeline lineno="136"><highlight class="comment"><sp/>*<sp/>}</highlight></codeline>
+<codeline lineno="137"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="138"><highlight class="comment"><sp/>*<sp/>@see<sp/>TimeSlot</highlight></codeline>
+<codeline lineno="139"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="140"><highlight class="normal">export<sp/>async<sp/></highlight><highlight class="keyword">function</highlight><highlight class="normal"><sp/>checkRoomConflict(</highlight></codeline>
+<codeline lineno="141"><highlight class="normal"><sp/><sp/>client:<sp/>any,</highlight></codeline>
+<codeline lineno="142"><highlight class="normal"><sp/><sp/>roomId:<sp/>number,</highlight></codeline>
+<codeline lineno="143"><highlight class="normal"><sp/><sp/>timeSlot:<sp/><ref refid="conflictService_8ts_1a2e7227eb647b7eec4af142ead2f6f6e6" kindref="member">TimeSlot</ref>,</highlight></codeline>
+<codeline lineno="144"><highlight class="normal"><sp/><sp/>excludePlanningId?:<sp/>number</highlight></codeline>
+<codeline lineno="145"><highlight class="normal">):<sp/>Promise&lt;boolean&gt;<sp/>{</highlight></codeline>
+<codeline lineno="146"><highlight class="normal"><sp/><sp/>let<sp/>whereClause<sp/>=<sp/>`room_id<sp/>=<sp/>$1<sp/></highlight></codeline>
+<codeline lineno="147"><highlight class="normal"><sp/><sp/><sp/><sp/>AND<sp/>day_date<sp/>=<sp/>$2<sp/></highlight></codeline>
+<codeline lineno="148"><highlight class="normal"><sp/><sp/><sp/><sp/>AND<sp/>status<sp/>!=<sp/></highlight><highlight class="stringliteral">&apos;CANCELLED&apos;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="149"><highlight class="normal"><sp/><sp/><sp/><sp/>AND<sp/>(</highlight></codeline>
+<codeline lineno="150"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>(start_time<sp/>&lt;<sp/>$3<sp/>AND<sp/>end_time<sp/>&gt;<sp/>$3)<sp/>OR</highlight></codeline>
+<codeline lineno="151"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>(start_time<sp/>&lt;<sp/>$4<sp/>AND<sp/>end_time<sp/>&gt;<sp/>$4)<sp/>OR</highlight></codeline>
+<codeline lineno="152"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>(start_time<sp/>&gt;=<sp/>$3<sp/>AND<sp/>start_time<sp/>&lt;<sp/>$4)</highlight></codeline>
+<codeline lineno="153"><highlight class="normal"><sp/><sp/><sp/><sp/>)`;</highlight></codeline>
+<codeline lineno="154"><highlight class="normal"><sp/><sp/></highlight></codeline>
+<codeline lineno="155"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>params:<sp/>any[]<sp/>=<sp/>[</highlight></codeline>
+<codeline lineno="156"><highlight class="normal"><sp/><sp/><sp/><sp/>roomId,</highlight></codeline>
+<codeline lineno="157"><highlight class="normal"><sp/><sp/><sp/><sp/>timeSlot.date,</highlight></codeline>
+<codeline lineno="158"><highlight class="normal"><sp/><sp/><sp/><sp/>timeSlot.startTime,</highlight></codeline>
+<codeline lineno="159"><highlight class="normal"><sp/><sp/><sp/><sp/>timeSlot.endTime</highlight></codeline>
+<codeline lineno="160"><highlight class="normal"><sp/><sp/>];</highlight></codeline>
+<codeline lineno="161"><highlight class="normal"><sp/><sp/></highlight></codeline>
+<codeline lineno="162"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(excludePlanningId)<sp/>{</highlight></codeline>
+<codeline lineno="163"><highlight class="normal"><sp/><sp/><sp/><sp/>whereClause<sp/>+=<sp/>`<sp/>AND<sp/></highlight><highlight class="keywordtype">id</highlight><highlight class="normal"><sp/>!=<sp/>$5`;</highlight></codeline>
+<codeline lineno="164"><highlight class="normal"><sp/><sp/><sp/><sp/>params.push(excludePlanningId);</highlight></codeline>
+<codeline lineno="165"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="166"><highlight class="normal"></highlight></codeline>
+<codeline lineno="167"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>conflict<sp/>=<sp/>await<sp/>client.query(`</highlight></codeline>
+<codeline lineno="168"><highlight class="normal"><sp/><sp/><sp/><sp/>SELECT<sp/>1</highlight></codeline>
+<codeline lineno="169"><highlight class="normal"><sp/><sp/><sp/><sp/>FROM<sp/>plannings</highlight></codeline>
+<codeline lineno="170"><highlight class="normal"><sp/><sp/><sp/><sp/>WHERE<sp/>${whereClause}</highlight></codeline>
+<codeline lineno="171"><highlight class="normal"><sp/><sp/><sp/><sp/>LIMIT<sp/>1</highlight></codeline>
+<codeline lineno="172"><highlight class="normal"><sp/><sp/>`,<sp/>params);</highlight></codeline>
+<codeline lineno="173"><highlight class="normal"></highlight></codeline>
+<codeline lineno="174"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>(conflict.rowCount<sp/>??<sp/>0)<sp/>&gt;<sp/>0;</highlight></codeline>
+<codeline lineno="175"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="176"><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline lineno="177"><highlight class="comment">/**</highlight></codeline>
+<codeline lineno="178"><highlight class="comment"><sp/>*<sp/>@brief<sp/>Vérifie<sp/>si<sp/>un<sp/>professeur<sp/>a<sp/>des<sp/>disponibilités<sp/>définies</highlight></codeline>
+<codeline lineno="179"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="180"><highlight class="comment"><sp/>*<sp/>Cette<sp/>fonction<sp/>vérifie<sp/>si<sp/>le<sp/>professeur<sp/>a<sp/>au<sp/>moins<sp/>une<sp/>disponibilité</highlight></codeline>
+<codeline lineno="181"><highlight class="comment"><sp/>*<sp/>enregistrée<sp/>dans<sp/>le<sp/>système.<sp/>Si<sp/>aucune<sp/>disponibilité<sp/>n&apos;est<sp/>définie,</highlight></codeline>
+<codeline lineno="182"><highlight class="comment"><sp/>*<sp/>le<sp/>professeur<sp/>est<sp/>considéré<sp/>comme<sp/>disponible<sp/>à<sp/>tout<sp/>moment.</highlight></codeline>
+<codeline lineno="183"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="184"><highlight class="comment"><sp/>*<sp/>@param<sp/>client<sp/>Client<sp/>de<sp/>connexion<sp/>PostgreSQL</highlight></codeline>
+<codeline lineno="185"><highlight class="comment"><sp/>*<sp/>@param<sp/>professorId<sp/>Identifiant<sp/>unique<sp/>du<sp/>professeur</highlight></codeline>
+<codeline lineno="186"><highlight class="comment"><sp/>*<sp/>@param<sp/>date<sp/>Date<sp/>à<sp/>vérifier<sp/>(format<sp/>YYYY-MM-DD)</highlight></codeline>
+<codeline lineno="187"><highlight class="comment"><sp/>*<sp/>@returns<sp/>true<sp/>si<sp/>le<sp/>professeur<sp/>a<sp/>des<sp/>disponibilités<sp/>définies,<sp/>false<sp/>sinon</highlight></codeline>
+<codeline lineno="188"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="189"><highlight class="comment"><sp/>*<sp/>@example</highlight></codeline>
+<codeline lineno="190"><highlight class="comment"><sp/>*<sp/>const<sp/>hasAvailability<sp/>=<sp/>await<sp/>hasProfessorAvailability(client,<sp/>1,<sp/>&apos;2026-03-24&apos;);</highlight></codeline>
+<codeline lineno="191"><highlight class="comment"><sp/>*<sp/>if<sp/>(!hasAvailability)<sp/>{</highlight></codeline>
+<codeline lineno="192"><highlight class="comment"><sp/>*<sp/><sp/><sp/>//<sp/>Professeur<sp/>disponible<sp/>par<sp/>défaut</highlight></codeline>
+<codeline lineno="193"><highlight class="comment"><sp/>*<sp/>}</highlight></codeline>
+<codeline lineno="194"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="195"><highlight class="normal">export<sp/>async<sp/></highlight><highlight class="keyword">function</highlight><highlight class="normal"><sp/>hasProfessorAvailability(</highlight></codeline>
+<codeline lineno="196"><highlight class="normal"><sp/><sp/>client:<sp/>any,</highlight></codeline>
+<codeline lineno="197"><highlight class="normal"><sp/><sp/>professorId:<sp/>number,</highlight></codeline>
+<codeline lineno="198"><highlight class="normal"><sp/><sp/>date:<sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="199"><highlight class="normal">):<sp/>Promise&lt;boolean&gt;<sp/>{</highlight></codeline>
+<codeline lineno="200"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>availabilityEnabled<sp/>=<sp/>await<sp/>client.query(`</highlight></codeline>
+<codeline lineno="201"><highlight class="normal"><sp/><sp/><sp/><sp/>SELECT<sp/>1</highlight></codeline>
+<codeline lineno="202"><highlight class="normal"><sp/><sp/><sp/><sp/>FROM<sp/>professor_availability<sp/>pa</highlight></codeline>
+<codeline lineno="203"><highlight class="normal"><sp/><sp/><sp/><sp/>WHERE<sp/>pa.professor_id<sp/>=<sp/>$1</highlight></codeline>
+<codeline lineno="204"><highlight class="normal"><sp/><sp/><sp/><sp/>LIMIT<sp/>1</highlight></codeline>
+<codeline lineno="205"><highlight class="normal"><sp/><sp/>`,<sp/>[professorId]);</highlight></codeline>
+<codeline lineno="206"><highlight class="normal"></highlight></codeline>
+<codeline lineno="207"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>(availabilityEnabled.rowCount<sp/>??<sp/>0)<sp/>&gt;<sp/>0;</highlight></codeline>
+<codeline lineno="208"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="209"><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline lineno="210"><highlight class="comment">/**</highlight></codeline>
+<codeline lineno="211"><highlight class="comment"><sp/>*<sp/>@brief<sp/>Vérifie<sp/>si<sp/>un<sp/>professeur<sp/>est<sp/>disponible<sp/>pour<sp/>un<sp/>créneau<sp/>spécifique</highlight></codeline>
+<codeline lineno="212"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="213"><highlight class="comment"><sp/>*<sp/>Cette<sp/>fonction<sp/>vérifie<sp/>si<sp/>le<sp/>professeur<sp/>a<sp/>défini<sp/>une<sp/>disponibilité</highlight></codeline>
+<codeline lineno="214"><highlight class="comment"><sp/>*<sp/>qui<sp/>couvre<sp/>le<sp/>créneau<sp/>horaire<sp/>demandé.<sp/>Le<sp/>créneau<sp/>de<sp/>disponibilité</highlight></codeline>
+<codeline lineno="215"><highlight class="comment"><sp/>*<sp/>doit<sp/>englober<sp/>complètement<sp/>le<sp/>créneau<sp/>de<sp/>la<sp/>planification.</highlight></codeline>
+<codeline lineno="216"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="217"><highlight class="comment"><sp/>*<sp/>@param<sp/>client<sp/>Client<sp/>de<sp/>connexion<sp/>PostgreSQL</highlight></codeline>
+<codeline lineno="218"><highlight class="comment"><sp/>*<sp/>@param<sp/>professorId<sp/>Identifiant<sp/>unique<sp/>du<sp/>professeur</highlight></codeline>
+<codeline lineno="219"><highlight class="comment"><sp/>*<sp/>@param<sp/>timeSlot<sp/>Créneau<sp/>horaire<sp/>à<sp/>vérifier<sp/>(date,<sp/>startTime,<sp/>endTime)</highlight></codeline>
+<codeline lineno="220"><highlight class="comment"><sp/>*<sp/>@returns<sp/>true<sp/>si<sp/>le<sp/>professeur<sp/>est<sp/>disponible,<sp/>false<sp/>sinon</highlight></codeline>
+<codeline lineno="221"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="222"><highlight class="comment"><sp/>*<sp/>@example</highlight></codeline>
+<codeline lineno="223"><highlight class="comment"><sp/>*<sp/>const<sp/>isAvailable<sp/>=<sp/>await<sp/>checkProfessorAvailability(client,<sp/>1,<sp/>{</highlight></codeline>
+<codeline lineno="224"><highlight class="comment"><sp/>*<sp/><sp/><sp/>date:<sp/>&apos;2026-03-24&apos;,</highlight></codeline>
+<codeline lineno="225"><highlight class="comment"><sp/>*<sp/><sp/><sp/>startTime:<sp/>&apos;09:00&apos;,</highlight></codeline>
+<codeline lineno="226"><highlight class="comment"><sp/>*<sp/><sp/><sp/>endTime:<sp/>&apos;11:00&apos;</highlight></codeline>
+<codeline lineno="227"><highlight class="comment"><sp/>*<sp/>});</highlight></codeline>
+<codeline lineno="228"><highlight class="comment"><sp/>*<sp/>if<sp/>(!isAvailable)<sp/>{</highlight></codeline>
+<codeline lineno="229"><highlight class="comment"><sp/>*<sp/><sp/><sp/>return<sp/>res.status(400).json({<sp/>message:<sp/>&apos;Professeur<sp/>non<sp/>disponible&apos;<sp/>});</highlight></codeline>
+<codeline lineno="230"><highlight class="comment"><sp/>*<sp/>}</highlight></codeline>
+<codeline lineno="231"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="232"><highlight class="comment"><sp/>*<sp/>@see<sp/>TimeSlot</highlight></codeline>
+<codeline lineno="233"><highlight class="comment"><sp/>*<sp/>@see<sp/>hasProfessorAvailability</highlight></codeline>
+<codeline lineno="234"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="235"><highlight class="normal">export<sp/>async<sp/></highlight><highlight class="keyword">function</highlight><highlight class="normal"><sp/>checkProfessorAvailability(</highlight></codeline>
+<codeline lineno="236"><highlight class="normal"><sp/><sp/>client:<sp/>any,</highlight></codeline>
+<codeline lineno="237"><highlight class="normal"><sp/><sp/>professorId:<sp/>number,</highlight></codeline>
+<codeline lineno="238"><highlight class="normal"><sp/><sp/>timeSlot:<sp/><ref refid="conflictService_8ts_1a2e7227eb647b7eec4af142ead2f6f6e6" kindref="member">TimeSlot</ref></highlight></codeline>
+<codeline lineno="239"><highlight class="normal">):<sp/>Promise&lt;boolean&gt;<sp/>{</highlight></codeline>
+<codeline lineno="240"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>availability<sp/>=<sp/>await<sp/>client.query(`</highlight></codeline>
+<codeline lineno="241"><highlight class="normal"><sp/><sp/><sp/><sp/>SELECT<sp/>1</highlight></codeline>
+<codeline lineno="242"><highlight class="normal"><sp/><sp/><sp/><sp/>FROM<sp/>professor_availability<sp/>pa</highlight></codeline>
+<codeline lineno="243"><highlight class="normal"><sp/><sp/><sp/><sp/>WHERE<sp/>pa.professor_id<sp/>=<sp/>$1</highlight></codeline>
+<codeline lineno="244"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>AND<sp/>pa.day_date<sp/>=<sp/>$2</highlight></codeline>
+<codeline lineno="245"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>AND<sp/>(</highlight></codeline>
+<codeline lineno="246"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>(pa.start_time<sp/>&lt;<sp/>$3<sp/>AND<sp/>pa.end_time<sp/>&gt;<sp/>$3)<sp/>OR</highlight></codeline>
+<codeline lineno="247"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>(pa.start_time<sp/>&lt;<sp/>$4<sp/>AND<sp/>pa.end_time<sp/>&gt;<sp/>$4)<sp/>OR</highlight></codeline>
+<codeline lineno="248"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>(pa.start_time<sp/>&gt;=<sp/>$3<sp/>AND<sp/>pa.start_time<sp/>&lt;<sp/>$4)</highlight></codeline>
+<codeline lineno="249"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>)</highlight></codeline>
+<codeline lineno="250"><highlight class="normal"><sp/><sp/><sp/><sp/>LIMIT<sp/>1</highlight></codeline>
+<codeline lineno="251"><highlight class="normal"><sp/><sp/>`,<sp/>[</highlight></codeline>
+<codeline lineno="252"><highlight class="normal"><sp/><sp/><sp/><sp/>professorId,</highlight></codeline>
+<codeline lineno="253"><highlight class="normal"><sp/><sp/><sp/><sp/>timeSlot.date,</highlight></codeline>
+<codeline lineno="254"><highlight class="normal"><sp/><sp/><sp/><sp/>timeSlot.startTime,</highlight></codeline>
+<codeline lineno="255"><highlight class="normal"><sp/><sp/><sp/><sp/>timeSlot.endTime</highlight></codeline>
+<codeline lineno="256"><highlight class="normal"><sp/><sp/>]);</highlight></codeline>
+<codeline lineno="257"><highlight class="normal"></highlight></codeline>
+<codeline lineno="258"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>(availability.rowCount<sp/>??<sp/>0)<sp/>&gt;<sp/>0;</highlight></codeline>
+<codeline lineno="259"><highlight class="normal">}</highlight></codeline>
+    </programlisting>
+    <location file="src/services/conflictService.ts"/>
+  </compounddef>
+</doxygen>

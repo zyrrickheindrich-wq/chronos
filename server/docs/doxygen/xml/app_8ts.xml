@@ -1,0 +1,275 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.1" xml:lang="fr">
+  <compounddef id="app_8ts" kind="file" language="Javascript">
+    <compoundname>app.ts</compoundname>
+    <sectiondef kind="var">
+      <memberdef kind="variable" id="app_8ts_1af0deccff0ccdd703412620ba83155b82" prot="public" static="no" mutable="no">
+        <type><ref refid="app_8ts_1a59be084da8908b7d77ff34b25cd84488" kindref="member">import</ref> express from</type>
+        <definition>import express from express</definition>
+        <argsstring></argsstring>
+        <name>express</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/app.ts" line="2" column="21" bodyfile="src/app.ts" bodystart="2" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="app_8ts_1af4ac9e8184c264c92c77d4619cb808be" prot="public" static="no" mutable="no">
+        <type><ref refid="app_8ts_1a59be084da8908b7d77ff34b25cd84488" kindref="member">import</ref> cors from</type>
+        <definition>import cors from cors</definition>
+        <argsstring></argsstring>
+        <name>cors</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/app.ts" line="3" column="18" bodyfile="src/app.ts" bodystart="3" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="app_8ts_1a59be084da8908b7d77ff34b25cd84488" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>import</definition>
+        <argsstring></argsstring>
+        <name>import</name>
+        <initializer>{ env } from &apos;./<ref refid="main_8ts_1a60c89747addd910da451340d1d1a54c2" kindref="member">env.js</ref>&apos;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/app.ts" line="4" column="1" bodyfile="src/app.ts" bodystart="4" bodyend="4"/>
+      </memberdef>
+      <memberdef kind="variable" id="app_8ts_1a979397bcd61476f20722e963203a16ed" prot="public" static="no" mutable="no">
+        <type><ref refid="db_8ts_1a92b303b76a3f942ea819498907d5e83c" kindref="member">const</ref></type>
+        <definition>export default app</definition>
+        <argsstring></argsstring>
+        <name>app</name>
+        <initializer>= <ref refid="app_8ts_1af0deccff0ccdd703412620ba83155b82" kindref="member">express</ref>()</initializer>
+        <briefdescription>
+<para>Instance principale de l&apos;application Express @type {express.Application}. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/app.ts" line="19" column="7" bodyfile="src/app.ts" bodystart="19" bodyend="-1"/>
+        <referencedby refid="main_8ts_1a9801699b25ccd0d281a2b3ff9cc2b1e0" compoundref="main_8ts" startline="101" endline="118">start</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="app_8ts_1a91be01a306ebc2a37302b3663eed3fbd" prot="public" static="no" mutable="no">
+        <type><ref refid="db_8ts_1a92b303b76a3f942ea819498907d5e83c" kindref="member">const</ref></type>
+        <definition>const corsOptions</definition>
+        <argsstring></argsstring>
+        <name>corsOptions</name>
+        <briefdescription>
+<para>Configuration CORS pour autoriser les requêtes cross-origin. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Origines autorisées :<itemizedlist>
+<listitem><para>localhost:3000 : Frontend React en développement</para>
+</listitem><listitem><para>localhost:5173 : Frontend Vite en développement</para>
+</listitem><listitem><para>localhost:3001 : Frontend alternatif</para>
+</listitem><listitem><para>localhost:3003 : Frontend alternatif</para>
+</listitem></itemizedlist>
+</para>
+<para>Options de sécurité :<itemizedlist>
+<listitem><para>credentials: true - Autorise l&apos;envoi de cookies et headers d&apos;authentification</para>
+</listitem><listitem><para>methods: Liste des méthodes HTTP autorisées</para>
+</listitem><listitem><para>allowedHeaders: Headers autorisés dans les requêtes</para>
+</listitem></itemizedlist>
+</para>
+<para>@type {cors.CorsOptions} </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/app.ts" line="37" column="7" bodyfile="src/app.ts" bodystart="49" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="app_8ts_1a377c94a47bffec8b8aa50942d46a3124" prot="public" static="no" mutable="no">
+        <type><ref refid="db_8ts_1a92b303b76a3f942ea819498907d5e83c" kindref="member">const</ref></type>
+        <definition>const credentials</definition>
+        <argsstring></argsstring>
+        <name>credentials</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/app.ts" line="50" column="3" bodyfile="src/app.ts" bodystart="50" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="app_8ts_1af4b301660d56e700f3be215fb58154d4" prot="public" static="no" mutable="no">
+        <type>allowedHeaders</type>
+        <definition>allowedHeaders __pad0__</definition>
+        <argsstring></argsstring>
+        <name>__pad0__</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/app.ts" line="52" column="3" bodyfile="src/app.ts" bodystart="51" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="app_8ts_1a8c49c9829fd7cfd848bf96c9b7b57aea" prot="public" static="no" mutable="no">
+        <type>allowedHeaders</type>
+        <definition>allowedHeaders Authorization</definition>
+        <argsstring></argsstring>
+        <name>Authorization</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/app.ts" line="52" column="18" bodyfile="src/app.ts" bodystart="52" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="normal"><sp/></highlight></codeline>
+<codeline lineno="2" refid="app_8ts_1af0deccff0ccdd703412620ba83155b82" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/><ref refid="app_8ts_1af0deccff0ccdd703412620ba83155b82" kindref="member">express</ref><sp/>from<sp/></highlight><highlight class="stringliteral">&apos;express&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="3" refid="app_8ts_1af4ac9e8184c264c92c77d4619cb808be" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/><ref refid="app_8ts_1af4ac9e8184c264c92c77d4619cb808be" kindref="member">cors</ref><sp/>from<sp/></highlight><highlight class="stringliteral">&apos;cors&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="4" refid="app_8ts_1a59be084da8908b7d77ff34b25cd84488" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>{<sp/>env<sp/>}<sp/>from<sp/></highlight><highlight class="stringliteral">&apos;./env.js&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>{<sp/><ref refid="health_8ts_1a64235117565fdba5a22378b02b3accad" kindref="member">healthRouter</ref><sp/>}<sp/>from<sp/></highlight><highlight class="stringliteral">&apos;./routes/health.js&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>{<sp/><ref refid="routes_2auth_8ts_1a026b9d1fccfbe47a5983158e82ef9b07" kindref="member">authRouter</ref><sp/>}<sp/>from<sp/></highlight><highlight class="stringliteral">&apos;./routes/auth.js&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>{<sp/><ref refid="users_8ts_1a1b0835ec08c6359b82f3211d5d716ae8" kindref="member">usersRouter</ref><sp/>}<sp/>from<sp/></highlight><highlight class="stringliteral">&apos;./routes/users.js&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>{<sp/><ref refid="courses_8ts_1a88f853b0a50badde3e6258f6150dab2b" kindref="member">coursesRouter</ref><sp/>}<sp/>from<sp/></highlight><highlight class="stringliteral">&apos;./routes/courses.js&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>{<sp/><ref refid="rooms_8ts_1af6e1d7cfb2e4636a5b3d041cb2f288d0" kindref="member">roomsRouter</ref><sp/>}<sp/>from<sp/></highlight><highlight class="stringliteral">&apos;./routes/rooms.js&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>{<sp/><ref refid="professors_8ts_1a066417a2e0cfdf05ab702af474b94d0b" kindref="member">professorsRouter</ref><sp/>}<sp/>from<sp/></highlight><highlight class="stringliteral">&apos;./routes/professors.js&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>{<sp/><ref refid="assignments_8ts_1a6990d80e3bcfce4e3dafc77a6dafb1a8" kindref="member">assignmentsRouter</ref><sp/>}<sp/>from<sp/></highlight><highlight class="stringliteral">&apos;./routes/assignments.js&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>{<sp/><ref refid="plannings_8ts_1a6eecde8ac79a5fa19d87304443514ef6" kindref="member">planningsRouter</ref><sp/>}<sp/>from<sp/></highlight><highlight class="stringliteral">&apos;./routes/plannings.js&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="13"><highlight class="normal"></highlight><highlight class="comment">//<sp/>import<sp/>{<sp/>setupSwagger<sp/>}<sp/>from<sp/>&apos;./swagger.js&apos;;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="14"><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline lineno="15"><highlight class="comment">/**</highlight></codeline>
+<codeline lineno="16"><highlight class="comment"><sp/>*<sp/>Instance<sp/>principale<sp/>de<sp/>l&apos;application<sp/>Express</highlight></codeline>
+<codeline lineno="17"><highlight class="comment"><sp/>*<sp/>@type<sp/>{express.Application}</highlight></codeline>
+<codeline lineno="18"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="19" refid="app_8ts_1a979397bcd61476f20722e963203a16ed" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="app_8ts_1a979397bcd61476f20722e963203a16ed" kindref="member">app</ref><sp/>=<sp/><ref refid="app_8ts_1af0deccff0ccdd703412620ba83155b82" kindref="member">express</ref>();</highlight></codeline>
+<codeline lineno="20"><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline lineno="21"><highlight class="comment">/**</highlight></codeline>
+<codeline lineno="22"><highlight class="comment"><sp/>*<sp/>Configuration<sp/>CORS<sp/>pour<sp/>autoriser<sp/>les<sp/>requêtes<sp/>cross-origin</highlight></codeline>
+<codeline lineno="23"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="24"><highlight class="comment"><sp/>*<sp/>Origines<sp/>autorisées<sp/>:</highlight></codeline>
+<codeline lineno="25"><highlight class="comment"><sp/>*<sp/>-<sp/>localhost:3000<sp/>:<sp/>Frontend<sp/>React<sp/>en<sp/>développement</highlight></codeline>
+<codeline lineno="26"><highlight class="comment"><sp/>*<sp/>-<sp/>localhost:5173<sp/>:<sp/>Frontend<sp/>Vite<sp/>en<sp/>développement</highlight></codeline>
+<codeline lineno="27"><highlight class="comment"><sp/>*<sp/>-<sp/>localhost:3001<sp/>:<sp/>Frontend<sp/>alternatif</highlight></codeline>
+<codeline lineno="28"><highlight class="comment"><sp/>*<sp/>-<sp/>localhost:3003<sp/>:<sp/>Frontend<sp/>alternatif</highlight></codeline>
+<codeline lineno="29"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="30"><highlight class="comment"><sp/>*<sp/>Options<sp/>de<sp/>sécurité<sp/>:</highlight></codeline>
+<codeline lineno="31"><highlight class="comment"><sp/>*<sp/>-<sp/>credentials:<sp/>true<sp/>-<sp/>Autorise<sp/>l&apos;envoi<sp/>de<sp/>cookies<sp/>et<sp/>headers<sp/>d&apos;authentification</highlight></codeline>
+<codeline lineno="32"><highlight class="comment"><sp/>*<sp/>-<sp/>methods:<sp/>Liste<sp/>des<sp/>méthodes<sp/>HTTP<sp/>autorisées</highlight></codeline>
+<codeline lineno="33"><highlight class="comment"><sp/>*<sp/>-<sp/>allowedHeaders:<sp/>Headers<sp/>autorisés<sp/>dans<sp/>les<sp/>requêtes</highlight></codeline>
+<codeline lineno="34"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="35"><highlight class="comment"><sp/>*<sp/>@type<sp/>{cors.CorsOptions}</highlight></codeline>
+<codeline lineno="36"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="37" refid="app_8ts_1a91be01a306ebc2a37302b3663eed3fbd" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="app_8ts_1a91be01a306ebc2a37302b3663eed3fbd" kindref="member">corsOptions</ref>:<sp/><ref refid="app_8ts_1af4ac9e8184c264c92c77d4619cb808be" kindref="member">cors</ref>.CorsOptions<sp/>=<sp/>{</highlight></codeline>
+<codeline lineno="38"><highlight class="normal"><sp/><sp/>origin:<sp/>[</highlight></codeline>
+<codeline lineno="39"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="stringliteral">&apos;http://localhost:3000&apos;</highlight><highlight class="normal">,</highlight></codeline>
+<codeline lineno="40"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="stringliteral">&apos;http://127.0.0.1:3000&apos;</highlight><highlight class="normal">,</highlight></codeline>
+<codeline lineno="41"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="stringliteral">&apos;http://localhost:5173&apos;</highlight><highlight class="normal">,</highlight></codeline>
+<codeline lineno="42"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="stringliteral">&apos;http://127.0.0.1:5173&apos;</highlight><highlight class="normal">,</highlight></codeline>
+<codeline lineno="43"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="stringliteral">&apos;http://localhost:3001&apos;</highlight><highlight class="normal">,</highlight></codeline>
+<codeline lineno="44"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="stringliteral">&apos;http://127.0.0.1:3001&apos;</highlight><highlight class="normal">,</highlight></codeline>
+<codeline lineno="45"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="stringliteral">&apos;http://localhost:3002&apos;</highlight><highlight class="normal">,</highlight></codeline>
+<codeline lineno="46"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="stringliteral">&apos;http://127.0.0.1:3002&apos;</highlight><highlight class="normal">,</highlight></codeline>
+<codeline lineno="47"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="stringliteral">&apos;http://localhost:3003&apos;</highlight><highlight class="normal">,</highlight></codeline>
+<codeline lineno="48"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="stringliteral">&apos;http://127.0.0.1:3003&apos;</highlight><highlight class="normal">,</highlight></codeline>
+<codeline lineno="49"><highlight class="normal"><sp/><sp/>],</highlight></codeline>
+<codeline lineno="50" refid="app_8ts_1a377c94a47bffec8b8aa50942d46a3124" refkind="member"><highlight class="normal"><sp/><sp/><ref refid="app_8ts_1a377c94a47bffec8b8aa50942d46a3124" kindref="member">credentials</ref>:<sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">,</highlight></codeline>
+<codeline lineno="51"><highlight class="normal"><sp/><sp/>methods:<sp/>[</highlight><highlight class="stringliteral">&apos;GET&apos;</highlight><highlight class="normal">,<sp/></highlight><highlight class="stringliteral">&apos;POST&apos;</highlight><highlight class="normal">,<sp/></highlight><highlight class="stringliteral">&apos;PUT&apos;</highlight><highlight class="normal">,<sp/></highlight><highlight class="stringliteral">&apos;PATCH&apos;</highlight><highlight class="normal">,<sp/></highlight><highlight class="stringliteral">&apos;DELETE&apos;</highlight><highlight class="normal">,<sp/></highlight><highlight class="stringliteral">&apos;OPTIONS&apos;</highlight><highlight class="normal">],</highlight></codeline>
+<codeline lineno="52" refid="app_8ts_1af4b301660d56e700f3be215fb58154d4" refkind="member"><highlight class="normal"><sp/><sp/>allowedHeaders:<sp/>[</highlight><highlight class="stringliteral">&apos;Content-Type&apos;</highlight><highlight class="normal">,<sp/></highlight><highlight class="stringliteral">&apos;Authorization&apos;</highlight><highlight class="normal">],</highlight></codeline>
+<codeline lineno="53"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="54"><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline lineno="55"><highlight class="comment">/**</highlight></codeline>
+<codeline lineno="56"><highlight class="comment"><sp/>*<sp/>Application<sp/>du<sp/>middleware<sp/>CORS<sp/>avec<sp/>les<sp/>options<sp/>configurées</highlight></codeline>
+<codeline lineno="57"><highlight class="comment"><sp/>*<sp/>Permet<sp/>les<sp/>requêtes<sp/>cross-origin<sp/>depuis<sp/>les<sp/>origines<sp/>autorisées</highlight></codeline>
+<codeline lineno="58"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="59"><highlight class="normal"><ref refid="app_8ts_1a979397bcd61476f20722e963203a16ed" kindref="member">app</ref>.use(<ref refid="app_8ts_1af4ac9e8184c264c92c77d4619cb808be" kindref="member">cors</ref>(<ref refid="app_8ts_1a91be01a306ebc2a37302b3663eed3fbd" kindref="member">corsOptions</ref>));</highlight></codeline>
+<codeline lineno="60"><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline lineno="61"><highlight class="comment">/**</highlight></codeline>
+<codeline lineno="62"><highlight class="comment"><sp/>*<sp/>Gestion<sp/>des<sp/>requêtes<sp/>OPTIONS<sp/>pour<sp/>le<sp/>preflight<sp/>CORS</highlight></codeline>
+<codeline lineno="63"><highlight class="comment"><sp/>*<sp/>Nécessaire<sp/>pour<sp/>les<sp/>requêtes<sp/>avec<sp/>headers<sp/>personnalisés<sp/>(Authorization)</highlight></codeline>
+<codeline lineno="64"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="65"><highlight class="normal"><ref refid="app_8ts_1a979397bcd61476f20722e963203a16ed" kindref="member">app</ref>.options(</highlight><highlight class="charliteral">&apos;*&apos;</highlight><highlight class="normal">,<sp/><ref refid="app_8ts_1af4ac9e8184c264c92c77d4619cb808be" kindref="member">cors</ref>(<ref refid="app_8ts_1a91be01a306ebc2a37302b3663eed3fbd" kindref="member">corsOptions</ref>));</highlight></codeline>
+<codeline lineno="66"><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline lineno="67"><highlight class="comment">/**</highlight></codeline>
+<codeline lineno="68"><highlight class="comment"><sp/>*<sp/>Middleware<sp/>pour<sp/>parser<sp/>les<sp/>requêtes<sp/>JSON</highlight></codeline>
+<codeline lineno="69"><highlight class="comment"><sp/>*<sp/>Limite<sp/>la<sp/>taille<sp/>du<sp/>payload<sp/>à<sp/>1MB<sp/>pour<sp/>éviter<sp/>les<sp/>attaques<sp/>par<sp/>saturation</highlight></codeline>
+<codeline lineno="70"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="71"><highlight class="normal"><ref refid="app_8ts_1a979397bcd61476f20722e963203a16ed" kindref="member">app</ref>.use(<ref refid="app_8ts_1af0deccff0ccdd703412620ba83155b82" kindref="member">express</ref>.json({<sp/>limit:<sp/></highlight><highlight class="stringliteral">&apos;1mb&apos;</highlight><highlight class="normal"><sp/>}));</highlight></codeline>
+<codeline lineno="72"><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline lineno="73"><highlight class="comment">/**</highlight></codeline>
+<codeline lineno="74"><highlight class="comment"><sp/>*<sp/>Route<sp/>de<sp/>vérification<sp/>de<sp/>santé<sp/>de<sp/>l&apos;application</highlight></codeline>
+<codeline lineno="75"><highlight class="comment"><sp/>*<sp/>GET<sp/>/api/health<sp/>-<sp/>Retourne<sp/>l&apos;état<sp/>de<sp/>l&apos;application<sp/>et<sp/>de<sp/>la<sp/>base<sp/>de<sp/>données</highlight></codeline>
+<codeline lineno="76"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="77"><highlight class="normal"><ref refid="app_8ts_1a979397bcd61476f20722e963203a16ed" kindref="member">app</ref>.use(</highlight><highlight class="stringliteral">&apos;/api&apos;</highlight><highlight class="normal">,<sp/><ref refid="health_8ts_1a64235117565fdba5a22378b02b3accad" kindref="member">healthRouter</ref>);</highlight></codeline>
+<codeline lineno="78"><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline lineno="79"><highlight class="comment">/**</highlight></codeline>
+<codeline lineno="80"><highlight class="comment"><sp/>*<sp/>Routes<sp/>d&apos;authentification</highlight></codeline>
+<codeline lineno="81"><highlight class="comment"><sp/>*<sp/>POST<sp/>/api/auth/login<sp/>-<sp/>Connexion<sp/>utilisateur</highlight></codeline>
+<codeline lineno="82"><highlight class="comment"><sp/>*<sp/>GET<sp/>/api/auth/me<sp/>-<sp/>Récupération<sp/>du<sp/>profil<sp/>utilisateur<sp/>connecté</highlight></codeline>
+<codeline lineno="83"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="84"><highlight class="normal"><ref refid="app_8ts_1a979397bcd61476f20722e963203a16ed" kindref="member">app</ref>.use(</highlight><highlight class="stringliteral">&apos;/api&apos;</highlight><highlight class="normal">,<sp/><ref refid="routes_2auth_8ts_1a026b9d1fccfbe47a5983158e82ef9b07" kindref="member">authRouter</ref>);</highlight></codeline>
+<codeline lineno="85"><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline lineno="86"><highlight class="comment">/**</highlight></codeline>
+<codeline lineno="87"><highlight class="comment"><sp/>*<sp/>Routes<sp/>de<sp/>gestion<sp/>des<sp/>utilisateurs</highlight></codeline>
+<codeline lineno="88"><highlight class="comment"><sp/>*<sp/>Nécessite<sp/>authentification<sp/>et<sp/>rôle<sp/>&apos;admin&apos;</highlight></codeline>
+<codeline lineno="89"><highlight class="comment"><sp/>*<sp/>GET<sp/>/api/users<sp/>-<sp/>Liste<sp/>des<sp/>utilisateurs</highlight></codeline>
+<codeline lineno="90"><highlight class="comment"><sp/>*<sp/>POST<sp/>/api/users<sp/>-<sp/>Création<sp/>d&apos;un<sp/>utilisateur</highlight></codeline>
+<codeline lineno="91"><highlight class="comment"><sp/>*<sp/>PUT<sp/>/api/users/:id<sp/>-<sp/>Modification<sp/>d&apos;un<sp/>utilisateur</highlight></codeline>
+<codeline lineno="92"><highlight class="comment"><sp/>*<sp/>PATCH<sp/>/api/users/:id/archive<sp/>-<sp/>Archivage<sp/>d&apos;un<sp/>utilisateur</highlight></codeline>
+<codeline lineno="93"><highlight class="comment"><sp/>*<sp/>PATCH<sp/>/api/users/:id/unarchive<sp/>-<sp/>Désarchivage<sp/>d&apos;un<sp/>utilisateur</highlight></codeline>
+<codeline lineno="94"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="95"><highlight class="normal"><ref refid="app_8ts_1a979397bcd61476f20722e963203a16ed" kindref="member">app</ref>.use(</highlight><highlight class="stringliteral">&apos;/api/users&apos;</highlight><highlight class="normal">,<sp/><ref refid="users_8ts_1a1b0835ec08c6359b82f3211d5d716ae8" kindref="member">usersRouter</ref>);</highlight></codeline>
+<codeline lineno="96"><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline lineno="97"><highlight class="comment">/**</highlight></codeline>
+<codeline lineno="98"><highlight class="comment"><sp/>*<sp/>Routes<sp/>de<sp/>gestion<sp/>des<sp/>cours</highlight></codeline>
+<codeline lineno="99"><highlight class="comment"><sp/>*<sp/>Nécessite<sp/>authentification<sp/>et<sp/>rôle<sp/>&apos;ra&apos;</highlight></codeline>
+<codeline lineno="100"><highlight class="comment"><sp/>*<sp/>GET<sp/>/api/courses<sp/>-<sp/>Liste<sp/>des<sp/>cours</highlight></codeline>
+<codeline lineno="101"><highlight class="comment"><sp/>*<sp/>POST<sp/>/api/courses<sp/>-<sp/>Création<sp/>d&apos;un<sp/>cours</highlight></codeline>
+<codeline lineno="102"><highlight class="comment"><sp/>*<sp/>PUT<sp/>/api/courses/:id<sp/>-<sp/>Modification<sp/>d&apos;un<sp/>cours</highlight></codeline>
+<codeline lineno="103"><highlight class="comment"><sp/>*<sp/>PATCH<sp/>/api/courses/:id/archive<sp/>-<sp/>Archivage<sp/>d&apos;un<sp/>cours</highlight></codeline>
+<codeline lineno="104"><highlight class="comment"><sp/>*<sp/>PATCH<sp/>/api/courses/:id/unarchive<sp/>-<sp/>Désarchivage<sp/>d&apos;un<sp/>cours</highlight></codeline>
+<codeline lineno="105"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="106"><highlight class="normal"><ref refid="app_8ts_1a979397bcd61476f20722e963203a16ed" kindref="member">app</ref>.use(</highlight><highlight class="stringliteral">&apos;/api/courses&apos;</highlight><highlight class="normal">,<sp/><ref refid="courses_8ts_1a88f853b0a50badde3e6258f6150dab2b" kindref="member">coursesRouter</ref>);</highlight></codeline>
+<codeline lineno="107"><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline lineno="108"><highlight class="comment">/**</highlight></codeline>
+<codeline lineno="109"><highlight class="comment"><sp/>*<sp/>Routes<sp/>de<sp/>gestion<sp/>des<sp/>salles</highlight></codeline>
+<codeline lineno="110"><highlight class="comment"><sp/>*<sp/>Nécessite<sp/>authentification<sp/>et<sp/>rôle<sp/>&apos;ra&apos;</highlight></codeline>
+<codeline lineno="111"><highlight class="comment"><sp/>*<sp/>GET<sp/>/api/rooms<sp/>-<sp/>Liste<sp/>des<sp/>salles</highlight></codeline>
+<codeline lineno="112"><highlight class="comment"><sp/>*<sp/>POST<sp/>/api/rooms<sp/>-<sp/>Création<sp/>d&apos;une<sp/>salle</highlight></codeline>
+<codeline lineno="113"><highlight class="comment"><sp/>*<sp/>PUT<sp/>/api/rooms/:id<sp/>-<sp/>Modification<sp/>d&apos;une<sp/>salle</highlight></codeline>
+<codeline lineno="114"><highlight class="comment"><sp/>*<sp/>PATCH<sp/>/api/rooms/:id/archive<sp/>-<sp/>Archivage<sp/>d&apos;une<sp/>salle</highlight></codeline>
+<codeline lineno="115"><highlight class="comment"><sp/>*<sp/>PATCH<sp/>/api/rooms/:id/unarchive<sp/>-<sp/>Désarchivage<sp/>d&apos;une<sp/>salle</highlight></codeline>
+<codeline lineno="116"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="117"><highlight class="normal"><ref refid="app_8ts_1a979397bcd61476f20722e963203a16ed" kindref="member">app</ref>.use(</highlight><highlight class="stringliteral">&apos;/api/rooms&apos;</highlight><highlight class="normal">,<sp/><ref refid="rooms_8ts_1af6e1d7cfb2e4636a5b3d041cb2f288d0" kindref="member">roomsRouter</ref>);</highlight></codeline>
+<codeline lineno="118"><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline lineno="119"><highlight class="comment">/**</highlight></codeline>
+<codeline lineno="120"><highlight class="comment"><sp/>*<sp/>Routes<sp/>de<sp/>gestion<sp/>des<sp/>professeurs<sp/>et<sp/>disponibilités</highlight></codeline>
+<codeline lineno="121"><highlight class="comment"><sp/>*<sp/>Nécessite<sp/>authentification<sp/>et<sp/>rôle<sp/>&apos;ra&apos;</highlight></codeline>
+<codeline lineno="122"><highlight class="comment"><sp/>*<sp/>GET<sp/>/api/professors<sp/>-<sp/>Liste<sp/>des<sp/>professeurs</highlight></codeline>
+<codeline lineno="123"><highlight class="comment"><sp/>*<sp/>POST<sp/>/api/professors<sp/>-<sp/>Création<sp/>d&apos;un<sp/>professeur</highlight></codeline>
+<codeline lineno="124"><highlight class="comment"><sp/>*<sp/>PUT<sp/>/api/professors/:id<sp/>-<sp/>Modification<sp/>d&apos;un<sp/>professeur</highlight></codeline>
+<codeline lineno="125"><highlight class="comment"><sp/>*<sp/>PATCH<sp/>/api/professors/:id/archive<sp/>-<sp/>Archivage<sp/>d&apos;un<sp/>professeur</highlight></codeline>
+<codeline lineno="126"><highlight class="comment"><sp/>*<sp/>PATCH<sp/>/api/professors/:id/unarchive<sp/>-<sp/>Désarchivage<sp/>d&apos;un<sp/>professeur</highlight></codeline>
+<codeline lineno="127"><highlight class="comment"><sp/>*<sp/>GET<sp/>/api/professors/:id/availability<sp/>-<sp/>Disponibilités<sp/>d&apos;un<sp/>professeur</highlight></codeline>
+<codeline lineno="128"><highlight class="comment"><sp/>*<sp/>POST<sp/>/api/professors/:id/availability<sp/>-<sp/>Ajout<sp/>d&apos;une<sp/>disponibilité</highlight></codeline>
+<codeline lineno="129"><highlight class="comment"><sp/>*<sp/>DELETE<sp/>/api/professors/:id/availability/:availabilityId<sp/>-<sp/>Suppression<sp/>d&apos;une<sp/>disponibilité</highlight></codeline>
+<codeline lineno="130"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="131"><highlight class="normal"><ref refid="app_8ts_1a979397bcd61476f20722e963203a16ed" kindref="member">app</ref>.use(</highlight><highlight class="stringliteral">&apos;/api/professors&apos;</highlight><highlight class="normal">,<sp/><ref refid="professors_8ts_1a066417a2e0cfdf05ab702af474b94d0b" kindref="member">professorsRouter</ref>);</highlight></codeline>
+<codeline lineno="132"><highlight class="normal"></highlight></codeline>
+<codeline lineno="133"><highlight class="normal"><ref refid="app_8ts_1a979397bcd61476f20722e963203a16ed" kindref="member">app</ref>.use(</highlight><highlight class="stringliteral">&apos;/api/assignments&apos;</highlight><highlight class="normal">,<sp/><ref refid="assignments_8ts_1a6990d80e3bcfce4e3dafc77a6dafb1a8" kindref="member">assignmentsRouter</ref>);</highlight></codeline>
+<codeline lineno="134"><highlight class="normal"></highlight></codeline>
+<codeline lineno="135"><highlight class="normal"><ref refid="app_8ts_1a979397bcd61476f20722e963203a16ed" kindref="member">app</ref>.use(</highlight><highlight class="stringliteral">&apos;/api/plannings&apos;</highlight><highlight class="normal">,<sp/><ref refid="plannings_8ts_1a6eecde8ac79a5fa19d87304443514ef6" kindref="member">planningsRouter</ref>);</highlight></codeline>
+<codeline lineno="136"><highlight class="normal"></highlight></codeline>
+<codeline lineno="137"><highlight class="normal">export<sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal"><sp/><ref refid="app_8ts_1a979397bcd61476f20722e963203a16ed" kindref="member">app</ref>;</highlight></codeline>
+    </programlisting>
+    <location file="src/app.ts"/>
+  </compounddef>
+</doxygen>

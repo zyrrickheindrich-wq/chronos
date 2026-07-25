@@ -1,0 +1,206 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.16.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Gestion Horaires - Backend API: Référence du fichier src/migrate.ts</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Gestion Horaires - Backend API<span id="projectnumber">&#160;1.0.0</span>
+   </div>
+   <div id="projectbrief">API REST pour la gestion des horaires et planifications - La Cité</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.16.1 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Recherche',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('migrate_8ts.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Référence du fichier migrate.ts</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p><a href="migrate_8ts_source.html">Aller au code source de ce fichier.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Fonctions</h2></td></tr>
+<tr class="memitem:ae2fff4f28f6b88627b3ab78ca0d90558" id="r_ae2fff4f28f6b88627b3ab78ca0d90558"><td class="memItemLeft">function async&#160;</td><td class="memItemRight"><a class="el" href="#ae2fff4f28f6b88627b3ab78ca0d90558">migrate</a> ()</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
+Variables</h2></td></tr>
+<tr class="memitem:a59be084da8908b7d77ff34b25cd84488" id="r_a59be084da8908b7d77ff34b25cd84488"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a59be084da8908b7d77ff34b25cd84488">import</a> { readFile, readdir } from 'node:fs/promises'</td></tr>
+<tr class="memitem:ab5631d3231d65c55fe92cda9f97da385" id="r_ab5631d3231d65c55fe92cda9f97da385"><td class="memItemLeft"><a class="el" href="#a59be084da8908b7d77ff34b25cd84488">import</a> bcrypt from&#160;</td><td class="memItemRight"><a class="el" href="#ab5631d3231d65c55fe92cda9f97da385">bcryptjs</a></td></tr>
+<tr class="memitem:a294b73e8f446f5f1c4c017b92f6d23b6" id="r_a294b73e8f446f5f1c4c017b92f6d23b6"><td class="memItemLeft"><a class="el" href="db_8ts.html#a92b303b76a3f942ea819498907d5e83c">const</a>&#160;</td><td class="memItemRight"><a class="el" href="#a294b73e8f446f5f1c4c017b92f6d23b6">SAFE_MIGRATIONS</a></td></tr>
+</table>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Documentation des fonctions</h2>
+<a id="ae2fff4f28f6b88627b3ab78ca0d90558" name="ae2fff4f28f6b88627b3ab78ca0d90558"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae2fff4f28f6b88627b3ab78ca0d90558">&#9670;&#160;</a></span>migrate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">function async migrate </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Définition à la ligne <a class="el" href="migrate_8ts_source.html#l00012">12</a> du fichier <a class="el" href="migrate_8ts_source.html">migrate.ts</a>.</p>
+
+<p class="reference">Références <a class="el" href="migrate_8ts_source.html#l00012">migrate()</a>, <a class="el" href="db_8ts_source.html#l00086">pool</a>, et <a class="el" href="migrate_8ts_source.html#l00006">SAFE_MIGRATIONS</a>.</p>
+
+<p class="reference">Référencé par <a class="el" href="migrate_8ts_source.html#l00012">migrate()</a>.</p>
+
+</div>
+</div>
+<a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Documentation des variables</h2>
+<a id="ab5631d3231d65c55fe92cda9f97da385" name="ab5631d3231d65c55fe92cda9f97da385"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab5631d3231d65c55fe92cda9f97da385">&#9670;&#160;</a></span>bcryptjs</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a59be084da8908b7d77ff34b25cd84488">import</a> bcrypt from bcryptjs</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Définition à la ligne <a class="el" href="migrate_8ts_source.html#l00004">4</a> du fichier <a class="el" href="migrate_8ts_source.html">migrate.ts</a>.</p>
+
+</div>
+</div>
+<a id="a59be084da8908b7d77ff34b25cd84488" name="a59be084da8908b7d77ff34b25cd84488"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a59be084da8908b7d77ff34b25cd84488">&#9670;&#160;</a></span>import</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">import { readFile, readdir } from 'node:fs/promises'</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Définition à la ligne <a class="el" href="migrate_8ts_source.html#l00001">1</a> du fichier <a class="el" href="migrate_8ts_source.html">migrate.ts</a>.</p>
+
+</div>
+</div>
+<a id="a294b73e8f446f5f1c4c017b92f6d23b6" name="a294b73e8f446f5f1c4c017b92f6d23b6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a294b73e8f446f5f1c4c017b92f6d23b6">&#9670;&#160;</a></span>SAFE_MIGRATIONS</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="db_8ts.html#a92b303b76a3f942ea819498907d5e83c">const</a> SAFE_MIGRATIONS</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Valeur initiale :</b><div class="fragment"><div class="line">                      = <span class="keyword">new</span> Set([</div>
+<div class="line">  <span class="stringliteral">&#39;001_init.sql&#39;</span>,</div>
+<div class="line">  <span class="stringliteral">&#39;003_add_created_by_column.sql&#39;</span>,</div>
+<div class="line">  <span class="stringliteral">&#39;005_professors_specialty_not_null.sql&#39;</span>,</div>
+<div class="line">])</div>
+</div><!-- fragment -->
+<p class="definition">Définition à la ligne <a class="el" href="migrate_8ts_source.html#l00006">6</a> du fichier <a class="el" href="migrate_8ts_source.html">migrate.ts</a>.</p>
+
+<p class="reference">Référencé par <a class="el" href="migrate_8ts_source.html#l00012">migrate()</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="migrate_8ts.html">migrate.ts</a></li>
+    <li class="footer">Généré le <span class="timestamp"></span> pour Gestion Horaires - Backend API par <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.1 </li>
+  </ul>
+</div>
+</body>
+</html>

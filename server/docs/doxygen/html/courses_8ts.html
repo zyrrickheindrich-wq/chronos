@@ -1,0 +1,304 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.16.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Gestion Horaires - Backend API: Référence du fichier src/routes/courses.ts</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Gestion Horaires - Backend API<span id="projectnumber">&#160;1.0.0</span>
+   </div>
+   <div id="projectbrief">API REST pour la gestion des horaires et planifications - La Cité</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.16.1 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Recherche',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('courses_8ts.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Référence du fichier courses.ts</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>@description Routes de gestion des cours - CRUD complet avec archivage et validation métier  
+<a href="#details">Plus de détails...</a></p>
+
+<p><a href="courses_8ts_source.html">Aller au code source de ce fichier.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Fonctions</h2></td></tr>
+<tr class="memitem:ae73c0e8a9f8dc21e25ab1af25aedccbc" id="r_ae73c0e8a9f8dc21e25ab1af25aedccbc"><td class="memItemLeft">function&#160;</td><td class="memItemRight"><a class="el" href="#ae73c0e8a9f8dc21e25ab1af25aedccbc">toInt</a> (v:unknown)</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
+Variables</h2></td></tr>
+<tr class="memitem:a59be084da8908b7d77ff34b25cd84488" id="r_a59be084da8908b7d77ff34b25cd84488"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a59be084da8908b7d77ff34b25cd84488">import</a> { Router } from '<a class="el" href="app_8ts.html#af0deccff0ccdd703412620ba83155b82">express</a>'</td></tr>
+<tr class="memitem:a88f853b0a50badde3e6258f6150dab2b" id="r_a88f853b0a50badde3e6258f6150dab2b"><td class="memItemLeft">export <a class="el" href="db_8ts.html#a92b303b76a3f942ea819498907d5e83c">const</a>&#160;</td><td class="memItemRight"><a class="el" href="#a88f853b0a50badde3e6258f6150dab2b">coursesRouter</a> = Router()</td></tr>
+<tr class="memdesc:a88f853b0a50badde3e6258f6150dab2b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Router Express pour les routes cours Toutes les routes nécessitent authentification et rôle ra @type {express.Router}.  <br /></td></tr>
+<tr class="memitem:ad4864e576aadab053762ae95a0b8cf68" id="r_ad4864e576aadab053762ae95a0b8cf68"><td class="memItemLeft"><a class="el" href="db_8ts.html#a92b303b76a3f942ea819498907d5e83c">const</a>&#160;</td><td class="memItemRight"><a class="el" href="#ad4864e576aadab053762ae95a0b8cf68">CreateCourseSchema</a></td></tr>
+<tr class="memdesc:ad4864e576aadab053762ae95a0b8cf68"><td class="mdescLeft">&#160;</td><td class="mdescRight">Schéma de validation Zod pour la création de cours.  <br /></td></tr>
+<tr class="memitem:ad21c2afe15b214652108bf74a1488c22" id="r_ad21c2afe15b214652108bf74a1488c22"><td class="memItemLeft"><a class="el" href="db_8ts.html#a92b303b76a3f942ea819498907d5e83c">const</a>&#160;</td><td class="memItemRight"><a class="el" href="#ad21c2afe15b214652108bf74a1488c22">UpdateCourseSchema</a></td></tr>
+<tr class="memdesc:ad21c2afe15b214652108bf74a1488c22"><td class="mdescLeft">&#160;</td><td class="mdescRight">Schéma de validation Zod pour la modification de cours.  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Description détaillée</h2>
+<div class="textblock"><p>@description Routes de gestion des cours - CRUD complet avec archivage et validation métier </p>
+<p>Ce module gère toutes les opérations liées aux cours du système. Les cours sont utilisés dans les planifications et doivent respecter des contraintes métier strictes.</p>
+<p>Fonctionnalités :</p><ul>
+<li>Liste des cours (incluant archivés)</li>
+<li>Création de cours avec validation du code unique</li>
+<li>Modification avec vérification de compatibilité des planifications</li>
+<li>Archivage avec vérification d'utilisation</li>
+<li>Désarchivage</li>
+</ul>
+<p>Sécurité :</p><ul>
+<li>Toutes les routes nécessitent authentification JWT (requireAuth)</li>
+<li>Toutes les routes nécessitent le rôle 'ra' (requireRole)</li>
+<li>Validation stricte avec Zod</li>
+</ul>
+<p>Règles métier :</p><ul>
+<li>Code de cours unique (contrainte DB)</li>
+<li>Type de salle requis : 'classe' ou 'labo'</li>
+<li>Impossible d'archiver un cours utilisé dans une planification active</li>
+<li>Impossible de changer le type de salle si des planifications actives utilisent l'ancien type</li>
+</ul>
+<p>Archivage :</p><ul>
+<li>Soft delete : is_archived = true</li>
+<li>Traçabilité : archived_at (timestamp), archived_by (user_id)</li>
+<li>Vérification d'utilisation avant archivage</li>
+</ul>
+<p>Endpoints :</p><ul>
+<li>GET /api/courses : Liste tous les cours</li>
+<li>POST /api/courses : Crée un nouveau cours</li>
+<li>PUT /api/courses/:id : Modifie un cours</li>
+<li>PATCH /api/courses/:id/archive : Archive un cours</li>
+<li>PATCH /api/courses/:id/unarchive : Désarchive un cours </li>
+</ul>
+
+<p class="definition">Définition dans le fichier <a class="el" href="courses_8ts_source.html">courses.ts</a>.</p>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Documentation des fonctions</h2>
+<a id="ae73c0e8a9f8dc21e25ab1af25aedccbc" name="ae73c0e8a9f8dc21e25ab1af25aedccbc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae73c0e8a9f8dc21e25ab1af25aedccbc">&#9670;&#160;</a></span>toInt()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">function toInt </td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>v:unknown</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Définition à la ligne <a class="el" href="courses_8ts_source.html#l00073">73</a> du fichier <a class="el" href="courses_8ts_source.html">courses.ts</a>.</p>
+
+</div>
+</div>
+<a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Documentation des variables</h2>
+<a id="a88f853b0a50badde3e6258f6150dab2b" name="a88f853b0a50badde3e6258f6150dab2b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a88f853b0a50badde3e6258f6150dab2b">&#9670;&#160;</a></span>coursesRouter</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">export <a class="el" href="db_8ts.html#a92b303b76a3f942ea819498907d5e83c">const</a> coursesRouter = Router()</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Router Express pour les routes cours Toutes les routes nécessitent authentification et rôle ra @type {express.Router}. </p>
+<dl class="section examples"><dt>Exemples</dt><dd><a class="el" href="C_1_2Users_2bouce_2Desktop_2gestion-horaires_2server_2src_2routes_2courses_8ts-example.html#_a3">C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/courses.ts</a>.</dd>
+</dl>
+
+<p class="definition">Définition à la ligne <a class="el" href="courses_8ts_source.html#l00057">57</a> du fichier <a class="el" href="courses_8ts_source.html">courses.ts</a>.</p>
+
+</div>
+</div>
+<a id="ad4864e576aadab053762ae95a0b8cf68" name="ad4864e576aadab053762ae95a0b8cf68"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad4864e576aadab053762ae95a0b8cf68">&#9670;&#160;</a></span>CreateCourseSchema</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="db_8ts.html#a92b303b76a3f942ea819498907d5e83c">const</a> CreateCourseSchema</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Valeur initiale :</b><div class="fragment"><div class="line">                         = z.object({</div>
+<div class="line">  name: z.string().min(1).max(200),</div>
+<div class="line">  code: z.string().min(1).max(20).transform(val =&gt; val.toUpperCase()),</div>
+<div class="line">  duration: z.coerce.number().int().positive(),</div>
+<div class="line">  program: z.string().max(100).optional().default(<span class="stringliteral">&#39;&#39;</span>),</div>
+<div class="line">  studyLevel: z.string().max(100).optional().default(<span class="stringliteral">&#39;&#39;</span>),</div>
+<div class="line">  requiredRoomType: z.enum([<span class="stringliteral">&#39;classe&#39;</span>, <span class="stringliteral">&#39;labo&#39;</span>]).transform(val =&gt; val.toLowerCase()),</div>
+<div class="line">})</div>
+</div><!-- fragment -->
+<p>Schéma de validation Zod pour la création de cours. </p>
+<p>Contraintes :</p><ul>
+<li>name : 1 à 200 caractères</li>
+<li>code : 1 à 20 caractères, automatiquement converti en majuscules</li>
+<li>duration : Nombre entier positif (minutes)</li>
+<li>program : Maximum 100 caractères, optionnel (défaut: '')</li>
+<li>studyLevel : Maximum 100 caractères, optionnel (défaut: '')</li>
+<li>requiredRoomType : 'classe' ou 'labo', automatiquement converti en minuscules</li>
+</ul>
+<p>Transformations automatiques :</p><ul>
+<li>code : Converti en majuscules (ex: "inf1234" → "INF1234")</li>
+<li>requiredRoomType : Converti en minuscules (ex: "Classe" → "classe")</li>
+</ul>
+<p>@type {z.ZodObject} </p>
+<dl class="section examples"><dt>Exemples</dt><dd><a class="el" href="C_1_2Users_2bouce_2Desktop_2gestion-horaires_2server_2src_2routes_2courses_8ts-example.html#_a5">C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/courses.ts</a>.</dd>
+</dl>
+
+<p class="definition">Définition à la ligne <a class="el" href="courses_8ts_source.html#l00147">147</a> du fichier <a class="el" href="courses_8ts_source.html">courses.ts</a>.</p>
+
+</div>
+</div>
+<a id="a59be084da8908b7d77ff34b25cd84488" name="a59be084da8908b7d77ff34b25cd84488"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a59be084da8908b7d77ff34b25cd84488">&#9670;&#160;</a></span>import</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">import { Router } from '<a class="el" href="app_8ts.html#af0deccff0ccdd703412620ba83155b82">express</a>'</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Définition à la ligne <a class="el" href="courses_8ts_source.html#l00046">46</a> du fichier <a class="el" href="courses_8ts_source.html">courses.ts</a>.</p>
+
+</div>
+</div>
+<a id="ad21c2afe15b214652108bf74a1488c22" name="ad21c2afe15b214652108bf74a1488c22"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad21c2afe15b214652108bf74a1488c22">&#9670;&#160;</a></span>UpdateCourseSchema</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="db_8ts.html#a92b303b76a3f942ea819498907d5e83c">const</a> UpdateCourseSchema</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Valeur initiale :</b><div class="fragment"><div class="line">                         = z.object({</div>
+<div class="line">  name: z.string().min(1).max(200),</div>
+<div class="line">  code: z.string().min(1).max(20).transform((val) =&gt; val.toUpperCase()),</div>
+<div class="line">  duration: z.coerce.number().int().positive(),</div>
+<div class="line">  program: z.string().max(100).optional().default(<span class="stringliteral">&#39;&#39;</span>),</div>
+<div class="line">  studyLevel: z.string().max(100).optional().default(<span class="stringliteral">&#39;&#39;</span>),</div>
+<div class="line">  requiredRoomType: z.enum([<span class="stringliteral">&#39;classe&#39;</span>, <span class="stringliteral">&#39;labo&#39;</span>]).transform((val) =&gt; val.toLowerCase()),</div>
+<div class="line">})</div>
+</div><!-- fragment -->
+<p>Schéma de validation Zod pour la modification de cours. </p>
+<p>Identique au schéma de création (CreateCourseSchema)</p>
+<p>Contraintes :</p><ul>
+<li>name : 1 à 200 caractères</li>
+<li>code : 1 à 20 caractères, automatiquement converti en majuscules</li>
+<li>duration : Nombre entier positif (minutes)</li>
+<li>program : Maximum 100 caractères, optionnel (défaut: '')</li>
+<li>studyLevel : Maximum 100 caractères, optionnel (défaut: '')</li>
+<li>requiredRoomType : 'classe' ou 'labo', automatiquement converti en minuscules</li>
+</ul>
+<p>@type {z.ZodObject} </p>
+<dl class="section examples"><dt>Exemples</dt><dd><a class="el" href="C_1_2Users_2bouce_2Desktop_2gestion-horaires_2server_2src_2routes_2courses_8ts-example.html#_a6">C:/Users/bouce/Desktop/gestion-horaires/server/src/routes/courses.ts</a>.</dd>
+</dl>
+
+<p class="definition">Définition à la ligne <a class="el" href="courses_8ts_source.html#l00310">310</a> du fichier <a class="el" href="courses_8ts_source.html">courses.ts</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="dir_29f5acfcb9774392b15237ff4f3488c0.html">routes</a></li><li class="navelem"><a href="courses_8ts.html">courses.ts</a></li>
+    <li class="footer">Généré le <span class="timestamp"></span> pour Gestion Horaires - Backend API par <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.1 </li>
+  </ul>
+</div>
+</body>
+</html>

@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.1" xml:lang="fr">
+  <compounddef id="dir_49e56c817e5e54854c35e136979f97ca" kind="dir">
+    <compoundname>docs</compoundname>
+    <innerfile refid="app__main_8h">app_main.h</innerfile>
+    <innerfile refid="mainpage_8h">mainpage.h</innerfile>
+    <innerfile refid="middleware__auth_8h">middleware_auth.h</innerfile>
+    <innerfile refid="type__definitions_8h">type_definitions.h</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="docs/"/>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,109 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.1" xml:lang="fr">
+  <compounddef id="C_1_2Users_2bouce_2Desktop_2gestion-horaires_2server_2src_2utils_2statusMapping_8ts-example" kind="example">
+    <compoundname>C:/Users/bouce/Desktop/gestion-horaires/server/src/utils/statusMapping.ts</compoundname>
+    <briefdescription>
+<para>Normalise un statut de planification. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>Normalise un statut de planificationConvertit un statut de n&apos;importe quel format en format standard. Si le statut est invalide, retourne &apos;planned&apos; par défaut.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>v</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Statut à normaliser (peut être undefined, string, etc.) </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Statut normalisé</para>
+</simplesect>
+normalizePlanningStatus(&apos;planned&apos;); // retourne &apos;planned&apos; normalizePlanningStatus(&apos;CANCELLED&apos;); // retourne &apos;cancelled&apos; normalizePlanningStatus(undefined); // retourne &apos;planned&apos; <programlisting filename="C:/Users/bouce/Desktop/gestion-horaires/server/src/utils/statusMapping.ts"><codeline><highlight class="comment">//<sp/>Mapping<sp/>unifié<sp/>des<sp/>statuts<sp/>entre<sp/>DB<sp/>et<sp/>API/Frontend</highlight><highlight class="comment"></highlight></codeline>
+<codeline><highlight class="comment">/**</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@file<sp/>statusMapping.ts</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@brief<sp/>Utilitaires<sp/>de<sp/>mapping<sp/>et<sp/>normalisation<sp/>des<sp/>statuts<sp/>de<sp/>planification</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Ce<sp/>module<sp/>fournit<sp/>des<sp/>fonctions<sp/>pour<sp/>convertir<sp/>entre<sp/>les<sp/>différents</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>formats<sp/>de<sp/>statuts<sp/>utilisés<sp/>dans<sp/>l&apos;API<sp/>et<sp/>la<sp/>base<sp/>de<sp/>données.</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@module<sp/>utils/statusMapping</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline><highlight class="comment">/**</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@brief<sp/>Statuts<sp/>de<sp/>planification<sp/>supportés</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@typedef<sp/>{(&apos;planned&apos;|&apos;cancelled&apos;|&apos;needs_correction&apos;)}<sp/>PlanningStatus</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal">export<sp/><ref refid="middleware_2auth_8ts_1a0fc6c254ef91d3c8d5918bba369d35b6" kindref="member">type</ref><sp/><ref refid="statusMapping_8ts_1a39105b79350de48db11ed4a6fda8b350" kindref="member">PlanningStatus</ref><sp/>=<sp/></highlight><highlight class="stringliteral">&apos;planned&apos;</highlight><highlight class="normal"><sp/>|<sp/></highlight><highlight class="stringliteral">&apos;cancelled&apos;</highlight><highlight class="normal"><sp/>|<sp/></highlight><highlight class="stringliteral">&apos;needs_correction&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline><highlight class="comment">/**</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@brief<sp/>Normalise<sp/>un<sp/>statut<sp/>de<sp/>planification</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Convertit<sp/>un<sp/>statut<sp/>de<sp/>n&apos;importe<sp/>quel<sp/>format<sp/>en<sp/>format<sp/>standard.</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Si<sp/>le<sp/>statut<sp/>est<sp/>invalide,<sp/>retourne<sp/>&apos;planned&apos;<sp/>par<sp/>défaut.</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@param<sp/>v<sp/>Statut<sp/>à<sp/>normaliser<sp/>(peut<sp/>être<sp/>undefined,<sp/>string,<sp/>etc.)</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@returns<sp/>Statut<sp/>normalisé</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@example</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>normalizePlanningStatus(&apos;planned&apos;);<sp/>//<sp/>retourne<sp/>&apos;planned&apos;</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>normalizePlanningStatus(&apos;CANCELLED&apos;);<sp/>//<sp/>retourne<sp/>&apos;cancelled&apos;</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>normalizePlanningStatus(undefined);<sp/>//<sp/>retourne<sp/>&apos;planned&apos;</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal">export<sp/></highlight><highlight class="keyword">function</highlight><highlight class="normal"><sp/>normalizePlanningStatus(v:<sp/>unknown):<sp/><ref refid="statusMapping_8ts_1a39105b79350de48db11ed4a6fda8b350" kindref="member">PlanningStatus</ref><sp/>{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>if<sp/>(!v)<sp/>return<sp/></highlight><highlight class="stringliteral">&apos;planned&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>s<sp/>=<sp/>String(v).trim().toLowerCase();</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(s<sp/>===<sp/></highlight><highlight class="stringliteral">&apos;planned&apos;</highlight><highlight class="normal">)<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="stringliteral">&apos;planned&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(s<sp/>===<sp/></highlight><highlight class="stringliteral">&apos;cancelled&apos;</highlight><highlight class="normal">)<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="stringliteral">&apos;cancelled&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(s<sp/>===<sp/></highlight><highlight class="stringliteral">&apos;needs_correction&apos;</highlight><highlight class="normal"><sp/>||<sp/>s<sp/>===<sp/></highlight><highlight class="stringliteral">&apos;to_fix&apos;</highlight><highlight class="normal">)<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="stringliteral">&apos;needs_correction&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="stringliteral">&apos;planned&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline><highlight class="normal">};</highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline><highlight class="comment">/**</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@brief<sp/>Convertit<sp/>un<sp/>statut<sp/>base<sp/>de<sp/>données<sp/>en<sp/>statut<sp/>API</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Transforme<sp/>les<sp/>statuts<sp/>stockés<sp/>dans<sp/>la<sp/>base<sp/>de<sp/>données<sp/>PostgreSQL</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>en<sp/>format<sp/>utilisé<sp/>par<sp/>l&apos;API<sp/>frontend.</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@param<sp/>dbStatus<sp/>Statut<sp/>provenant<sp/>de<sp/>la<sp/>base<sp/>de<sp/>données</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@returns<sp/>Statut<sp/>au<sp/>format<sp/>API</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@example</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>dbStatusToApiStatus(&apos;PLANNED&apos;);<sp/>//<sp/>retourne<sp/>&apos;planned&apos;</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>dbStatusToApiStatus(&apos;CANCELLED&apos;);<sp/>//<sp/>retourne<sp/>&apos;cancelled&apos;</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal">export<sp/></highlight><highlight class="keyword">function</highlight><highlight class="normal"><sp/>dbStatusToApiStatus(dbStatus:<sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal">):<sp/><ref refid="statusMapping_8ts_1a39105b79350de48db11ed4a6fda8b350" kindref="member">PlanningStatus</ref><sp/>{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>switch<sp/>(dbStatus.trim().toLowerCase())<sp/>{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">case</highlight><highlight class="normal"><sp/></highlight><highlight class="stringliteral">&apos;planned&apos;</highlight><highlight class="normal">:<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="stringliteral">&apos;planned&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">case</highlight><highlight class="normal"><sp/></highlight><highlight class="stringliteral">&apos;cancelled&apos;</highlight><highlight class="normal">:<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="stringliteral">&apos;cancelled&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">case</highlight><highlight class="normal"><sp/></highlight><highlight class="stringliteral">&apos;to_fix&apos;</highlight><highlight class="normal">:<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="stringliteral">&apos;needs_correction&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">:<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="stringliteral">&apos;planned&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline><highlight class="normal">};</highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline><highlight class="comment">/**</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@brief<sp/>Convertit<sp/>un<sp/>statut<sp/>API<sp/>en<sp/>statut<sp/>base<sp/>de<sp/>données</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>Transforme<sp/>les<sp/>statuts<sp/>reçus<sp/>de<sp/>l&apos;API<sp/>frontend<sp/>en<sp/>format</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>utilisé<sp/>par<sp/>la<sp/>base<sp/>de<sp/>données<sp/>PostgreSQL<sp/>(majuscules).</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@param<sp/>apiStatus<sp/>Statut<sp/>provenant<sp/>de<sp/>l&apos;API</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@returns<sp/>Statut<sp/>au<sp/>format<sp/>base<sp/>de<sp/>données<sp/>(PLANNED,<sp/>CANCELLED,<sp/>TO_FIX)</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>@example</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>apiStatusToDbStatus(&apos;planned&apos;);<sp/>//<sp/>retourne<sp/>&apos;PLANNED&apos;</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>apiStatusToDbStatus(&apos;cancelled&apos;);<sp/>//<sp/>retourne<sp/>&apos;CANCELLED&apos;</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*<sp/>apiStatusToDbStatus(&apos;needs_correction&apos;);<sp/>//<sp/>retourne<sp/>&apos;TO_FIX&apos;</highlight></codeline>
+<codeline><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal">export<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="statusMapping_8ts_1a1b650b5573931a421fb9d98ba1d77d9b" kindref="member">apiStatusToDbStatus</ref><sp/>=<sp/>(apiStatus:<sp/><ref refid="statusMapping_8ts_1a39105b79350de48db11ed4a6fda8b350" kindref="member">PlanningStatus</ref>):<sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal"><sp/>=&gt;<sp/>{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">switch</highlight><highlight class="normal"><sp/>(apiStatus)<sp/>{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">case</highlight><highlight class="normal"><sp/></highlight><highlight class="stringliteral">&apos;planned&apos;</highlight><highlight class="normal">:<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="stringliteral">&apos;PLANNED&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">case</highlight><highlight class="normal"><sp/></highlight><highlight class="stringliteral">&apos;cancelled&apos;</highlight><highlight class="normal">:<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="stringliteral">&apos;CANCELLED&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">case</highlight><highlight class="normal"><sp/></highlight><highlight class="stringliteral">&apos;needs_correction&apos;</highlight><highlight class="normal">:<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="stringliteral">&apos;TO_FIX&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">:<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="stringliteral">&apos;PLANNED&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline><highlight class="normal">};</highlight></codeline>
+</programlisting> </para>
+    </detaileddescription>
+    <location file="src/utils/statusMapping.ts"/>
+  </compounddef>
+</doxygen>

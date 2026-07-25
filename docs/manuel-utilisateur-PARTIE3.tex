@@ -1,0 +1,800 @@
+\documentclass[12pt,a4paper,twoside]{report}
+
+%═══════════════════════════════════════════════════════════════════════════
+% PACKAGES ET CONFIGURATION (identique aux parties précédentes)
+%═══════════════════════════════════════════════════════════════════════════
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage[top=2.5cm, bottom=2.5cm, left=3cm, right=2.5cm]{geometry}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tocloft}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{float}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{bookmark}
+\usepackage{listings}
+\usepackage{courier}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usepackage{csquotes}
+
+\definecolor{primaryBlue}{RGB}{37, 99, 235}
+\definecolor{secondaryGray}{RGB}{107, 114, 128}
+\definecolor{successGreen}{RGB}{34, 197, 94}
+\definecolor{warningOrange}{RGB}{249, 115, 22}
+\definecolor{dangerRed}{RGB}{239, 68, 68}
+\definecolor{lightGray}{RGB}{243, 244, 246}
+\definecolor{darkGray}{RGB}{31, 41, 55}
+
+\newtcolorbox{infobox}[1][]{
+  colback=blue!5!white,
+  colframe=primaryBlue,
+  fonttitle=\bfseries,
+  title=ℹ️ Information,
+  breakable,
+  #1
+}
+
+\newtcolorbox{warningbox}[1][]{
+  colback=orange!5!white,
+  colframe=warningOrange,
+  fonttitle=\bfseries,
+  title=⚠️ Avertissement,
+  breakable,
+  #1
+}
+
+\newtcolorbox{dangerbox}[1][]{
+  colback=red!5!white,
+  colframe=dangerRed,
+  fonttitle=\bfseries,
+  title=Attention,
+  breakable,
+  #1
+}
+
+\newtcolorbox{successbox}[1][]{
+  colback=green!5!white,
+  colframe=successGreen,
+  fonttitle=\bfseries,
+  title=✅ Succès,
+  breakable,
+  #1
+}
+
+\newtcolorbox{tipbox}[1][]{
+  colback=yellow!5!white,
+  colframe=yellow!75!black,
+  fonttitle=\bfseries,
+  title=Conseil,
+  breakable,
+  #1
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\thepage}
+\fancyhead[LO]{\nouppercase{\rightmark}}
+\fancyhead[RE]{\nouppercase{\leftmark}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\titleformat{\chapter}[display]
+  {\normalfont\huge\bfseries\color{primaryBlue}}
+  {\chaptertitlename\ \thechapter}{20pt}{\Huge}
+\titlespacing*{\chapter}{0pt}{0pt}{40pt}
+
+\titleformat{\section}
+  {\normalfont\Large\bfseries\color{primaryBlue}}
+  {\thesection}{1em}{}
+  
+\titleformat{\subsection}
+  {\normalfont\large\bfseries\color{secondaryGray}}
+  {\thesubsection}{1em}{}
+
+\lstset{
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  frame=single,
+  backgroundcolor=\color{lightGray},
+  commentstyle=\color{secondaryGray},
+  keywordstyle=\color{primaryBlue}\bfseries,
+  stringstyle=\color{successGreen},
+  numbers=left,
+  numberstyle=\tiny\color{secondaryGray},
+  stepnumber=1,
+  numbersep=10pt,
+  showspaces=false,
+  showstringspaces=false,
+  showtabs=false,
+  tabsize=2,
+  captionpos=b
+}
+
+\begin{document}
+
+\setcounter{chapter}{7}
+
+%═══════════════════════════════════════════════════════════════════════════
+% CHAPITRE 8 : CALENDRIER ET VISUALISATION
+%═══════════════════════════════════════════════════════════════════════════
+
+\chapter{Calendrier et visualisation}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{images/calendrier.png}
+\caption{Vue calendrier des planifications}
+\end{figure}
+
+\section{Vue d'ensemble}
+
+Le module Calendrier offre une visualisation interactive de toutes les planifications sous forme de calendrier. Il permet de :
+
+\begin{itemize}[leftmargin=2cm]
+  \item Visualiser les séances par jour, semaine ou mois
+  \item Filtrer les planifications par cours, salle ou professeur
+  \item Exporter les données en formats CSV et JSON
+  \item Identifier rapidement les conflits et les créneaux disponibles
+\end{itemize}
+
+\section{Navigation dans le calendrier}
+
+\subsection{Vues disponibles}
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|l|X|c|}
+\hline
+\rowcolor{lightGray}
+\textbf{Vue} & \textbf{Description} & \textbf{Usage} \\
+\hline
+Jour & Affiche les séances d'une journée & Planification détaillée quotidienne \\
+\hline
+Semaine & Affiche les séances d'une semaine & Vue d'ensemble hebdomadaire \\
+\hline
+Mois & Affiche les séances d'un mois & Planification à long terme \\
+\hline
+Liste & Affiche toutes les séances en liste & Export et recherche \\
+\hline
+\end{tabularx}
+\caption{Vues du calendrier}
+\label{tab:vues-calendrier}
+\end{table}
+
+\subsection{Navigation temporelle}
+
+\begin{itemize}[leftmargin=2cm]
+  \item \textbf{Boutons Précédent/Suivant} : Naviguez entre les périodes
+  \item \textbf{Bouton Aujourd'hui} : Retournez à la date actuelle
+  \item \textbf{Sélecteur de date} : Accédez directement à une date spécifique
+\end{itemize}
+
+\section{Filtrage des planifications}
+
+\subsection{Filtres disponibles}
+
+Le calendrier propose plusieurs filtres pour affiner l'affichage :
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|l|X|}
+\hline
+\rowcolor{lightGray}
+\textbf{Filtre} & \textbf{Description} \\
+\hline
+Par cours & Affiche uniquement les séances d'un cours spécifique \\
+\hline
+Par salle & Affiche uniquement les séances dans une salle spécifique \\
+\hline
+Par professeur & Affiche uniquement les séances d'un professeur spécifique \\
+\hline
+Par statut & Affiche uniquement les séances avec un statut donné (PLANNED, CANCELLED, TO\_FIX) \\
+\hline
+Par programme & Affiche uniquement les séances d'un programme académique \\
+\hline
+\end{tabularx}
+\caption{Filtres du calendrier}
+\label{tab:filtres-calendrier}
+\end{table}
+
+\subsection{Combinaison de filtres}
+
+Vous pouvez combiner plusieurs filtres pour affiner davantage la recherche :
+
+\begin{tipbox}[title=Exemple d'utilisation]
+Pour voir toutes les séances du professeur "Jean Dupont" dans la salle "LAB-A-101" :
+\begin{enumerate}
+  \item Sélectionnez le filtre "Par professeur" → "Jean Dupont"
+  \item Ajoutez le filtre "Par salle" → "LAB-A-101"
+  \item Le calendrier affiche uniquement les séances correspondantes
+\end{enumerate}
+\end{tipbox}
+
+\section{Codes couleur}
+
+\subsection{Statuts des planifications}
+
+Les séances sont colorées selon leur statut :
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|l|l|}
+\hline
+\rowcolor{lightGray}
+\textbf{Statut} & \textbf{Couleur} & \textbf{Signification} \\
+\hline
+PLANNED & \textcolor{successGreen}{■} Vert & Séance confirmée et active \\
+\hline
+CANCELLED & \textcolor{secondaryGray}{■} Gris & Séance annulée \\
+\hline
+TO\_FIX & \textcolor{warningOrange}{■} Orange & Séance nécessitant une correction \\
+\hline
+\end{tabular}
+\caption{Codes couleur des statuts}
+\label{tab:couleurs-statuts}
+\end{table}
+
+\subsection{Affectations de professeurs}
+
+\begin{itemize}[leftmargin=2cm]
+  \item \textbf{Bordure bleue} : Séance avec professeur affecté
+  \item \textbf{Bordure pointillée} : Séance sans professeur affecté
+\end{itemize}
+
+\section{Exportation des données}
+
+\subsection{Formats d'exportation}
+
+Le système permet d'exporter les planifications en deux formats :
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|l|X|X|}
+\hline
+\rowcolor{lightGray}
+\textbf{Format} & \textbf{Usage} & \textbf{Avantages} \\
+\hline
+CSV & Import dans Excel, Google Sheets & Facile à manipuler, compatible avec tous les tableurs \\
+\hline
+JSON & Intégration avec d'autres systèmes & Format structuré, idéal pour les développeurs \\
+\hline
+\end{tabularx}
+\caption{Formats d'exportation}
+\label{tab:formats-export}
+\end{table}
+
+\subsection{Procédure d'exportation}
+
+\begin{enumerate}[leftmargin=2cm]
+  \item Appliquez les filtres souhaités (optionnel)
+  \item Cliquez sur le bouton \textbf{Exporter}
+  \item Sélectionnez le format (CSV ou JSON)
+  \item Le fichier est téléchargé automatiquement
+\end{enumerate}
+
+\subsection{Contenu des exports}
+
+Les fichiers exportés contiennent les informations suivantes :
+
+\begin{itemize}[leftmargin=2cm]
+  \item ID de la planification
+  \item Code et nom du cours
+  \item Nom de la salle
+  \item Date et horaires (début, fin)
+  \item Statut de la planification
+  \item Professeur affecté (prénom, nom)
+  \item Programme académique
+\end{itemize}
+
+\begin{tipbox}[title=Conseil - Export CSV]
+Pour ouvrir correctement un fichier CSV dans Excel :
+\begin{enumerate}
+  \item Ouvrez Excel
+  \item Allez dans "Données" → "Importer des données"
+  \item Sélectionnez le fichier CSV
+  \item Choisissez l'encodage UTF-8
+  \item Définissez la virgule comme séparateur
+\end{enumerate}
+\end{tipbox}
+
+\section{Détails d'une séance}
+
+\subsection{Affichage des détails}
+
+Pour voir les détails complets d'une séance :
+
+\begin{enumerate}[leftmargin=2cm]
+  \item Cliquez sur une séance dans le calendrier
+  \item Une fenêtre modale s'ouvre avec tous les détails
+\end{enumerate}
+
+\subsection{Informations affichées}
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|l|X|}
+\hline
+\rowcolor{lightGray}
+\textbf{Information} & \textbf{Description} \\
+\hline
+Cours & Code et nom complet du cours \\
+\hline
+Salle & Nom de la salle et type \\
+\hline
+Date & Date complète de la séance \\
+\hline
+Horaires & Heure de début et heure de fin \\
+\hline
+Durée & Durée calculée de la séance \\
+\hline
+Professeur & Nom du professeur affecté (si applicable) \\
+\hline
+Statut & Statut actuel de la planification \\
+\hline
+Programme & Programme académique \\
+\hline
+\end{tabularx}
+\caption{Détails d'une séance}
+\label{tab:details-seance}
+\end{table}
+
+%═══════════════════════════════════════════════════════════════════════════
+% CHAPITRE 9 : ADMINISTRATION SYSTÈME
+%═══════════════════════════════════════════════════════════════════════════
+
+\chapter{Administration système}
+
+\begin{warningbox}
+Ce chapitre est réservé aux \textbf{administrateurs système}. Les fonctionnalités décrites nécessitent des privilèges d'administration.
+\end{warningbox}
+
+\section{Gestion des utilisateurs}
+
+\subsection{Rôles disponibles}
+
+Le système propose deux rôles principaux :
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|l|X|X|}
+\hline
+\rowcolor{lightGray}
+\textbf{Rôle} & \textbf{Permissions} & \textbf{Usage} \\
+\hline
+Admin & Accès complet à toutes les fonctionnalités & Administrateurs système \\
+\hline
+RA & Gestion des cours, salles, professeurs, planifications & Responsables académiques \\
+\hline
+\end{tabularx}
+\caption{Rôles utilisateurs}
+\label{tab:roles}
+\end{table}
+
+\subsection{Créer un nouvel utilisateur}
+
+\begin{enumerate}[leftmargin=2cm]
+  \item Cliquez sur \textbf{Utilisateurs} dans le menu de navigation
+  \item Cliquez sur le bouton \textcolor{primaryBlue}{\textbf{+ Nouvel utilisateur}}
+  \item Remplissez le formulaire de création
+  \item Cliquez sur \textcolor{primaryBlue}{\textbf{Créer}}
+\end{enumerate}
+
+\subsection{Champs du formulaire}
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|l|c|X|}
+\hline
+\rowcolor{lightGray}
+\textbf{Champ} & \textbf{Obligatoire} & \textbf{Description} \\
+\hline
+Prénom & ✅ & Prénom de l'utilisateur \\
+\hline
+Nom & ✅ & Nom de famille de l'utilisateur \\
+\hline
+Email & ✅ & Adresse email (doit être unique) \\
+\hline
+Mot de passe & ✅ & Mot de passe initial (minimum 8 caractères) \\
+\hline
+Rôle & ✅ & Rôle de l'utilisateur (Admin ou RA) \\
+\hline
+\end{tabularx}
+\caption{Champs du formulaire de création d'utilisateur}
+\label{tab:form-utilisateur}
+\end{table}
+
+\begin{infobox}
+Le mot de passe est automatiquement haché avec bcrypt avant d'être stocké dans la base de données. Il est recommandé de demander à l'utilisateur de changer son mot de passe lors de sa première connexion.
+\end{infobox}
+
+\subsection{Modifier un utilisateur}
+
+\begin{enumerate}[leftmargin=2cm]
+  \item Dans la liste des utilisateurs, cliquez sur \textbf{Modifier}
+  \item Modifiez les champs nécessaires
+  \item Cliquez sur \textcolor{primaryBlue}{\textbf{Enregistrer}}
+\end{enumerate}
+
+\begin{dangerbox}[title=Attention - Modification du rôle]
+La modification du rôle d'un utilisateur prend effet immédiatement. Si vous réduisez les privilèges d'un utilisateur actuellement connecté, il perdra l'accès aux fonctionnalités d'administration sans avertissement.
+\end{dangerbox}
+
+\subsection{Archiver un utilisateur}
+
+\begin{enumerate}[leftmargin=2cm]
+  \item Dans la liste des utilisateurs, cliquez sur \textbf{Archiver}
+  \item Confirmez l'archivage dans la boîte de dialogue
+  \item L'utilisateur passe au statut "Archivé"
+\end{enumerate}
+
+\subsection{Effets de l'archivage}
+
+Lorsqu'un utilisateur est archivé :
+
+\begin{itemize}[leftmargin=2cm]
+  \item Il ne peut \textbf{plus se connecter} au système
+  \item Ses sessions actives sont \textbf{invalidées}
+  \item Son historique est \textbf{conservé}
+  \item Il peut être \textbf{désarchivé} si nécessaire
+\end{itemize}
+
+\begin{warningbox}[title=⚠️ Auto-archivage interdit]
+Le système empêche un administrateur de s'archiver lui-même pour éviter de se bloquer l'accès au système.
+\end{warningbox}
+
+\section{Monitoring et santé du système}
+
+\subsection{Health Check}
+
+Le système propose un endpoint de vérification de santé accessible à :
+
+\begin{center}
+\texttt{GET /api/health}
+\end{center}
+
+\subsection{Informations retournées}
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|l|X|}
+\hline
+\rowcolor{lightGray}
+\textbf{Information} & \textbf{Description} \\
+\hline
+Status & État du serveur (OK ou ERROR) \\
+\hline
+Database & État de la connexion à la base de données \\
+\hline
+Timestamp & Horodatage de la vérification \\
+\hline
+Version & Version de l'application \\
+\hline
+\end{tabularx}
+\caption{Informations du health check}
+\label{tab:health-check}
+\end{table}
+
+\subsection{Utilisation}
+
+Le health check peut être utilisé pour :
+
+\begin{itemize}[leftmargin=2cm]
+  \item \textbf{Monitoring automatique} : Intégration avec des outils de surveillance
+  \item \textbf{Load balancing} : Vérification de la disponibilité des instances
+  \item \textbf{Diagnostic} : Identification rapide des problèmes de connexion
+\end{itemize}
+
+\section{Sécurité}
+
+\subsection{Authentification JWT}
+
+Le système utilise des tokens JWT (JSON Web Tokens) pour l'authentification :
+
+\begin{itemize}[leftmargin=2cm]
+  \item \textbf{Durée de vie} : 24 heures par défaut
+  \item \textbf{Algorithme} : HS256 (HMAC SHA-256)
+  \item \textbf{Stockage} : LocalStorage du navigateur
+  \item \textbf{Transmission} : Header Authorization (Bearer token)
+\end{itemize}
+
+\subsection{Bonnes pratiques de sécurité}
+
+\begin{enumerate}[leftmargin=2cm]
+  \item \textbf{Mots de passe forts} : Minimum 8 caractères, majuscules, minuscules, chiffres, caractères spéciaux
+  \item \textbf{Déconnexion régulière} : Déconnectez-vous après chaque session
+  \item \textbf{Pas de partage de comptes} : Chaque utilisateur doit avoir son propre compte
+  \item \textbf{Révision des accès} : Vérifiez régulièrement les utilisateurs actifs
+  \item \textbf{Archivage rapide} : Archivez immédiatement les comptes des utilisateurs qui quittent l'établissement
+\end{enumerate}
+
+\subsection{Gestion des sessions}
+
+\begin{itemize}[leftmargin=2cm]
+  \item Les tokens expirent automatiquement après 24 heures
+  \item Une déconnexion manuelle invalide immédiatement le token
+  \item Les tokens archivés ne peuvent plus être utilisés
+\end{itemize}
+
+%═══════════════════════════════════════════════════════════════════════════
+% CHAPITRE 10 : DÉPANNAGE ET FAQ
+%═══════════════════════════════════════════════════════════════════════════
+
+\chapter{Dépannage et FAQ}
+
+\section{Problèmes courants}
+
+\subsection{Connexion}
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|X|X|}
+\hline
+\rowcolor{lightGray}
+\textbf{Problème} & \textbf{Solution} \\
+\hline
+"Email ou mot de passe incorrect" & Vérifiez vos identifiants. Contactez l'administrateur si le problème persiste. \\
+\hline
+"Compte archivé" & Votre compte a été désactivé. Contactez l'administrateur. \\
+\hline
+Page blanche après connexion & Videz le cache de votre navigateur et réessayez. \\
+\hline
+Token expiré & Reconnectez-vous pour obtenir un nouveau token. \\
+\hline
+\end{tabularx}
+\caption{Problèmes de connexion}
+\label{tab:pb-connexion}
+\end{table}
+
+\subsection{Planifications}
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|X|X|}
+\hline
+\rowcolor{lightGray}
+\textbf{Problème} & \textbf{Solution} \\
+\hline
+"Conflit de salle détecté" & La salle est déjà réservée. Choisissez une autre salle ou modifiez l'horaire. \\
+\hline
+"Type de salle incompatible" & La salle sélectionnée n'est pas du bon type pour ce cours. \\
+\hline
+"Date passée" & Vous ne pouvez pas créer de planification dans le passé. \\
+\hline
+Impossible de modifier & Vérifiez que la planification est active (PLANNED) et non passée. \\
+\hline
+\end{tabularx}
+\caption{Problèmes de planifications}
+\label{tab:pb-planifications}
+\end{table}
+
+\subsection{Affectations}
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|X|X|}
+\hline
+\rowcolor{lightGray}
+\textbf{Problème} & \textbf{Solution} \\
+\hline
+"Conflit horaire professeur" & Le professeur a déjà une affectation au même moment. Choisissez un autre professeur ou modifiez l'horaire. \\
+\hline
+"Spécialité incompatible" & Le professeur n'a pas les compétences requises pour ce cours. Vérifiez les spécialités. \\
+\hline
+"Professeur archivé" & Le professeur sélectionné est archivé. Choisissez un professeur actif. \\
+\hline
+"Planification déjà affectée" & Cette séance a déjà un professeur. Modifiez l'affectation existante au lieu d'en créer une nouvelle. \\
+\hline
+\end{tabularx}
+\caption{Problèmes d'affectations}
+\label{tab:pb-affectations}
+\end{table}
+
+\section{Questions fréquentes (FAQ)}
+
+\subsection{Général}
+
+\begin{enumerate}[leftmargin=2cm]
+  \item \textbf{Q : Puis-je utiliser le système sur mobile ?}
+  
+  R : Oui, le système est responsive et s'adapte aux tablettes et smartphones. Cependant, l'expérience est optimale sur ordinateur.
+  
+  \item \textbf{Q : Mes données sont-elles sauvegardées automatiquement ?}
+  
+  R : Oui, toutes les modifications sont enregistrées immédiatement dans la base de données.
+  
+  \item \textbf{Q : Puis-je annuler une action ?}
+  
+  R : La plupart des actions peuvent être annulées (ex: annuler une planification, désarchiver un cours). Les suppressions définitives sont irréversibles.
+\end{enumerate}
+
+\subsection{Planifications}
+
+\begin{enumerate}[leftmargin=2cm]
+  \item \textbf{Q : Quelle est la différence entre annuler et supprimer une planification ?}
+  
+  R : L'annulation change le statut à CANCELLED et conserve l'historique. La suppression efface définitivement la planification.
+  
+  \item \textbf{Q : Puis-je créer plusieurs séances en une fois ?}
+  
+  R : Non, chaque séance doit être créée individuellement. Utilisez les filtres et l'export pour gérer efficacement de grandes quantités de données.
+  
+  \item \textbf{Q : Comment gérer les cours récurrents ?}
+  
+  R : Vous devez créer une planification pour chaque occurrence du cours. Il n'y a pas de fonction de récurrence automatique.
+\end{enumerate}
+
+\subsection{Affectations}
+
+\begin{enumerate}[leftmargin=2cm]
+  \item \textbf{Q : Comment fonctionne le système de suggestions de professeurs ?}
+  
+  R : Le système analyse les spécialités du professeur et les compare au cours. Un score de compatibilité est calculé et les professeurs sont classés par ordre décroissant.
+  
+  \item \textbf{Q : Puis-je affecter un professeur à un cours hors de sa spécialité ?}
+  
+  R : Oui, mais le système affichera un avertissement. C'est déconseillé sauf cas exceptionnel.
+  
+  \item \textbf{Q : Comment voir toutes les affectations d'un professeur ?}
+  
+  R : Utilisez le filtre "Par professeur" dans le calendrier pour voir toutes ses séances.
+\end{enumerate}
+
+\section{Messages d'erreur}
+
+\subsection{Erreurs serveur}
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|l|X|X|}
+\hline
+\rowcolor{lightGray}
+\textbf{Code} & \textbf{Message} & \textbf{Action} \\
+\hline
+400 & Bad Request & Vérifiez les données saisies \\
+\hline
+401 & Unauthorized & Reconnectez-vous \\
+\hline
+403 & Forbidden & Vous n'avez pas les permissions nécessaires \\
+\hline
+404 & Not Found & La ressource demandée n'existe pas \\
+\hline
+409 & Conflict & Conflit détecté (salle, horaire, etc.) \\
+\hline
+500 & Internal Server Error & Erreur serveur. Contactez le support \\
+\hline
+\end{tabularx}
+\caption{Codes d'erreur HTTP}
+\label{tab:codes-erreur}
+\end{table}
+
+\section{Optimisation des performances}
+
+\subsection{Conseils pour une utilisation optimale}
+
+\begin{enumerate}[leftmargin=2cm]
+  \item \textbf{Utilisez les filtres} : Réduisez la quantité de données affichées pour améliorer les performances
+  \item \textbf{Fermez les onglets inutilisés} : Libérez la mémoire de votre navigateur
+  \item \textbf{Videz le cache régulièrement} : Supprimez les données obsolètes
+  \item \textbf{Utilisez un navigateur moderne} : Chrome, Firefox ou Edge dans leurs dernières versions
+  \item \textbf{Évitez les exports massifs} : Limitez les exports à des périodes raisonnables
+\end{enumerate}
+
+%═══════════════════════════════════════════════════════════════════════════
+% ANNEXES
+%═══════════════════════════════════════════════════════════════════════════
+
+\appendix
+
+\chapter{Glossaire}
+
+\begin{description}[leftmargin=3cm, style=nextline]
+  \item[Affectation] Lien entre un professeur et une planification (séance de cours).
+  
+  \item[Archivage] Désactivation d'une ressource sans suppression définitive. Les ressources archivées sont conservées dans l'historique.
+  
+  \item[Conflit horaire] Situation où deux ressources (salle ou professeur) sont requises au même moment.
+  
+  \item[JWT (JSON Web Token)] Méthode d'authentification basée sur des tokens sécurisés.
+  
+  \item[Planification] Séance de cours unique à une date et heure précises.
+  
+  \item[RA (Responsable Académique)] Utilisateur avec des permissions de gestion des cours, salles, professeurs et planifications.
+  
+  \item[RBAC (Role-Based Access Control)] Système de contrôle d'accès basé sur les rôles.
+  
+  \item[Spécialité] Domaine d'expertise d'un professeur, utilisé pour le matching avec les cours.
+  
+  \item[Statut] État d'une planification (PLANNED, CANCELLED, TO\_FIX).
+  
+  \item[Type de salle] Catégorie de salle (Classe ou Labo).
+\end{description}
+
+\chapter{Raccourcis clavier}
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|l|X|}
+\hline
+\rowcolor{lightGray}
+\textbf{Raccourci} & \textbf{Action} \\
+\hline
+\texttt{Ctrl + S} & Enregistrer le formulaire actuel \\
+\hline
+\texttt{Échap} & Fermer la fenêtre modale \\
+\hline
+\texttt{Ctrl + F} & Rechercher dans la page \\
+\hline
+\texttt{F5} & Actualiser la page \\
+\hline
+\end{tabularx}
+\caption{Raccourcis clavier}
+\label{tab:raccourcis}
+\end{table}
+
+\chapter{Historique des versions}
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|l|l|X|}
+\hline
+\rowcolor{lightGray}
+\textbf{Version} & \textbf{Date} & \textbf{Modifications} \\
+\hline
+1.0.0 & 2026-04-13 & Version initiale du système \\
+\hline
+\end{tabularx}
+\caption{Historique des versions}
+\label{tab:versions}
+\end{table}
+
+\chapter{Contacts et support}
+
+\section{Équipe de support}
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|l|X|}
+\hline
+\rowcolor{lightGray}
+\textbf{Service} & \textbf{Contact} \\
+\hline
+Support technique & \texttt{support-horaires@lacite.ca} \\
+\hline
+Administrateur système & \texttt{admin-horaires@lacite.ca} \\
+\hline
+Service informatique & \texttt{it@lacite.ca} \\
+\hline
+Feedback & \texttt{feedback-horaires@lacite.ca} \\
+\hline
+\end{tabularx}
+\caption{Contacts de support}
+\label{tab:contacts-support}
+\end{table}
+
+\section{Ressources en ligne}
+
+\begin{itemize}[leftmargin=2cm]
+  \item \textbf{Documentation technique} : \texttt{https://docs.lacite.ca/horaires}
+  \item \textbf{Tutoriels vidéo} : \texttt{https://videos.lacite.ca/horaires}
+  \item \textbf{Forum d'entraide} : \texttt{https://forum.lacite.ca/horaires}
+\end{itemize}
+
+%═══════════════════════════════════════════════════════════════════════════
+% FIN DU DOCUMENT
+%═══════════════════════════════════════════════════════════════════════════
+
+\end{document}

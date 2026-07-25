@@ -1,0 +1,186 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.1" xml:lang="fr">
+  <compounddef id="validate_8js" kind="file" language="Javascript">
+    <compoundname>validate.js</compoundname>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="validate_8js_1a42601bbdc4e329fd1e3534a7e04d46b5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>function export</type>
+        <definition>function export isNonEmptyString</definition>
+        <argsstring>(v, min=1)</argsstring>
+        <name>isNonEmptyString</name>
+        <param>
+          <type>v</type>
+          <defname>v</defname>
+        </param>
+        <param>
+          <type>min</type>
+          <defname>min</defname>
+          <defval>1</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/utils/validate.js" line="1" column="17" bodyfile="src/utils/validate.js" bodystart="1" bodyend="3"/>
+      </memberdef>
+      <memberdef kind="function" id="validate_8js_1a56c068eb7eda6349ac72c858da6dabae" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>function export</type>
+        <definition>function export isInt</definition>
+        <argsstring>(v)</argsstring>
+        <name>isInt</name>
+        <param>
+          <type>v</type>
+          <defname>v</defname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/utils/validate.js" line="5" column="17" bodyfile="src/utils/validate.js" bodystart="5" bodyend="7"/>
+        <referencedby refid="validate_8js_1ae87fa53140b5ee2ed211cf35f28eb6b2" compoundref="validate_8js" startline="9" endline="11">isPositiveInt</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="validate_8js_1ae87fa53140b5ee2ed211cf35f28eb6b2" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>function export</type>
+        <definition>function export isPositiveInt</definition>
+        <argsstring>(v)</argsstring>
+        <name>isPositiveInt</name>
+        <param>
+          <type>v</type>
+          <defname>v</defname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/utils/validate.js" line="9" column="17" bodyfile="src/utils/validate.js" bodystart="9" bodyend="11"/>
+        <references refid="validate_8js_1a56c068eb7eda6349ac72c858da6dabae" compoundref="validate_8js" startline="5" endline="7">isInt</references>
+      </memberdef>
+      <memberdef kind="function" id="validate_8js_1a0e1d1f9978365e015d240dea16c75a6b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>function export</type>
+        <definition>function export isISODate</definition>
+        <argsstring>(v)</argsstring>
+        <name>isISODate</name>
+        <param>
+          <type>v</type>
+          <defname>v</defname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/utils/validate.js" line="13" column="17" bodyfile="src/utils/validate.js" bodystart="13" bodyend="15"/>
+      </memberdef>
+      <memberdef kind="function" id="validate_8js_1a22874b66142ca9fefa401f66f28149ad" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>function export</type>
+        <definition>function export isTimeHHMM</definition>
+        <argsstring>(v)</argsstring>
+        <name>isTimeHHMM</name>
+        <param>
+          <type>v</type>
+          <defname>v</defname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/utils/validate.js" line="17" column="17" bodyfile="src/utils/validate.js" bodystart="17" bodyend="19"/>
+      </memberdef>
+      <memberdef kind="function" id="validate_8js_1a1f8b657de1f2ed9fab736626338fcafe" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>function export</type>
+        <definition>function export timeToMinutes</definition>
+        <argsstring>(t)</argsstring>
+        <name>timeToMinutes</name>
+        <param>
+          <type>t</type>
+          <defname>t</defname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/utils/validate.js" line="21" column="17" bodyfile="src/utils/validate.js" bodystart="21" bodyend="24"/>
+      </memberdef>
+      <memberdef kind="function" id="validate_8js_1a43c2facbf82d3b1d2ea5b2ec2c70ade7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>function export</type>
+        <definition>function export assert</definition>
+        <argsstring>(cond, code, message, details)</argsstring>
+        <name>assert</name>
+        <param>
+          <type>cond</type>
+          <defname>cond</defname>
+        </param>
+        <param>
+          <type>code</type>
+          <defname>code</defname>
+        </param>
+        <param>
+          <type>message</type>
+          <defname>message</defname>
+        </param>
+        <param>
+          <type>details</type>
+          <defname>details</defname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/utils/validate.js" line="26" column="17" bodyfile="src/utils/validate.js" bodystart="26" bodyend="33"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1" refid="validate_8js_1a42601bbdc4e329fd1e3534a7e04d46b5" refkind="member"><highlight class="normal">export<sp/></highlight><highlight class="keyword">function</highlight><highlight class="normal"><sp/><ref refid="validate_8js_1a42601bbdc4e329fd1e3534a7e04d46b5" kindref="member">isNonEmptyString</ref>(v,<sp/>min<sp/>=<sp/>1)<sp/>{</highlight></codeline>
+<codeline lineno="2"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>typeof<sp/>v<sp/>===<sp/></highlight><highlight class="stringliteral">&quot;string&quot;</highlight><highlight class="normal"><sp/>&amp;&amp;<sp/>v.trim().length<sp/>&gt;=<sp/>min;</highlight></codeline>
+<codeline lineno="3"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight></codeline>
+<codeline lineno="5" refid="validate_8js_1a56c068eb7eda6349ac72c858da6dabae" refkind="member"><highlight class="normal">export<sp/></highlight><highlight class="keyword">function</highlight><highlight class="normal"><sp/><ref refid="validate_8js_1a56c068eb7eda6349ac72c858da6dabae" kindref="member">isInt</ref>(v)<sp/>{</highlight></codeline>
+<codeline lineno="6"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>Number.isInteger(v);</highlight></codeline>
+<codeline lineno="7"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight></codeline>
+<codeline lineno="9" refid="validate_8js_1ae87fa53140b5ee2ed211cf35f28eb6b2" refkind="member"><highlight class="normal">export<sp/></highlight><highlight class="keyword">function</highlight><highlight class="normal"><sp/><ref refid="validate_8js_1ae87fa53140b5ee2ed211cf35f28eb6b2" kindref="member">isPositiveInt</ref>(v)<sp/>{</highlight></codeline>
+<codeline lineno="10"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="validate_8js_1a56c068eb7eda6349ac72c858da6dabae" kindref="member">isInt</ref>(v)<sp/>&amp;&amp;<sp/>v<sp/>&gt;<sp/>0;</highlight></codeline>
+<codeline lineno="11"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight></codeline>
+<codeline lineno="13" refid="validate_8js_1a0e1d1f9978365e015d240dea16c75a6b" refkind="member"><highlight class="normal">export<sp/></highlight><highlight class="keyword">function</highlight><highlight class="normal"><sp/><ref refid="validate_8js_1a0e1d1f9978365e015d240dea16c75a6b" kindref="member">isISODate</ref>(v)<sp/>{</highlight></codeline>
+<codeline lineno="14"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>typeof<sp/>v<sp/>===<sp/></highlight><highlight class="stringliteral">&quot;string&quot;</highlight><highlight class="normal"><sp/>&amp;&amp;<sp/>/^\d{4}-\d{2}-\d{2}$/.test(v);</highlight></codeline>
+<codeline lineno="15"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="16"><highlight class="normal"></highlight></codeline>
+<codeline lineno="17" refid="validate_8js_1a22874b66142ca9fefa401f66f28149ad" refkind="member"><highlight class="normal">export<sp/></highlight><highlight class="keyword">function</highlight><highlight class="normal"><sp/><ref refid="validate_8js_1a22874b66142ca9fefa401f66f28149ad" kindref="member">isTimeHHMM</ref>(v)<sp/>{</highlight></codeline>
+<codeline lineno="18"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>typeof<sp/>v<sp/>===<sp/></highlight><highlight class="stringliteral">&quot;string&quot;</highlight><highlight class="normal"><sp/>&amp;&amp;<sp/>/^([01]\d|2[0-3]):([0-5]\d)$/.test(v);</highlight></codeline>
+<codeline lineno="19"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="20"><highlight class="normal"></highlight></codeline>
+<codeline lineno="21" refid="validate_8js_1a1f8b657de1f2ed9fab736626338fcafe" refkind="member"><highlight class="normal">export<sp/></highlight><highlight class="keyword">function</highlight><highlight class="normal"><sp/><ref refid="validate_8js_1a1f8b657de1f2ed9fab736626338fcafe" kindref="member">timeToMinutes</ref>(t)<sp/>{</highlight></codeline>
+<codeline lineno="22"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>[h,<sp/>m]<sp/>=<sp/>t.split(</highlight><highlight class="stringliteral">&quot;:&quot;</highlight><highlight class="normal">).map(Number);</highlight></codeline>
+<codeline lineno="23"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>h<sp/>*<sp/>60<sp/>+<sp/>m;</highlight></codeline>
+<codeline lineno="24"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="25"><highlight class="normal"></highlight></codeline>
+<codeline lineno="26" refid="validate_8js_1a43c2facbf82d3b1d2ea5b2ec2c70ade7" refkind="member"><highlight class="normal">export<sp/></highlight><highlight class="keyword">function</highlight><highlight class="normal"><sp/><ref refid="validate_8js_1a43c2facbf82d3b1d2ea5b2ec2c70ade7" kindref="member">assert</ref>(cond,<sp/>code,<sp/>message,<sp/>details)<sp/>{</highlight></codeline>
+<codeline lineno="27"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!cond)<sp/>{</highlight></codeline>
+<codeline lineno="28"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>err<sp/>=<sp/></highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>Error(message);</highlight></codeline>
+<codeline lineno="29"><highlight class="normal"><sp/><sp/><sp/><sp/>err.status<sp/>=<sp/>code;</highlight></codeline>
+<codeline lineno="30"><highlight class="normal"><sp/><sp/><sp/><sp/>err.details<sp/>=<sp/>details;</highlight></codeline>
+<codeline lineno="31"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">throw</highlight><highlight class="normal"><sp/>err;</highlight></codeline>
+<codeline lineno="32"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="33"><highlight class="normal">}</highlight></codeline>
+    </programlisting>
+    <location file="src/utils/validate.js"/>
+  </compounddef>
+</doxygen>

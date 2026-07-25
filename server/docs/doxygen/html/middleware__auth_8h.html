@@ -1,0 +1,154 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.16.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Gestion Horaires - Backend API: Référence du fichier docs/middleware_auth.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Gestion Horaires - Backend API<span id="projectnumber">&#160;1.0.0</span>
+   </div>
+   <div id="projectbrief">API REST pour la gestion des horaires et planifications - La Cité</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.16.1 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Recherche',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('middleware__auth_8h.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Référence du fichier middleware_auth.h</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Documentation du middleware d'authentification JWT.  
+<a href="#details">Plus de détails...</a></p>
+
+<p><a href="middleware__auth_8h_source.html">Aller au code source de ce fichier.</a></p>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Description détaillée</h2>
+<div class="textblock"><p>Documentation du middleware d'authentification JWT. </p>
+<p>Ce module gère l'authentification des utilisateurs via JSON Web Tokens (JWT). Il fournit des fonctions pour générer des tokens, vérifier leur validité, et protéger les routes nécessitant une authentification.</p>
+<h1 class="doxsection"><a class="anchor" id="overview"></a>
+Vue d'ensemble</h1>
+<p>Le middleware d'authentification est responsable de :</p><ul>
+<li>Générer des tokens JWT pour les utilisateurs authentifiés</li>
+<li>Vérifier la validité des tokens dans les requêtes entrantes</li>
+<li>Extraire et attacher les informations utilisateur aux objets Request</li>
+<li>Normaliser les rôles entre différents formats (ADMIN/admin, RA/ra)</li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="security"></a>
+Sécurité</h1>
+<ul>
+<li>Les tokens sont signés avec une clé secrète configurée dans JWT_SECRET</li>
+<li>La durée d'expiration est configurée via JWT_EXPIRES_IN</li>
+<li>Les tokens invalides ou expirés sont rejetés automatiquement</li>
+<li>Les informations utilisateur sont extraites de la base de données à chaque requête</li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="usage"></a>
+Utilisation</h1>
+<p>Pour protéger une route : </p><div class="fragment"><div class="line"><span class="keyword">import</span> { requireAuth } from &#39;./middleware/auth.js&#39;;</div>
+<div class="line"> </div>
+<div class="line"><a class="code hl_variable" href="app_8ts.html#a979397bcd61476f20722e963203a16ed">app</a>.get(<span class="stringliteral">&#39;/api/protected&#39;</span>, <a class="code hl_function" href="middleware_2auth_8ts.html#a11b90aff58d1271277cc8e979cafe62b">requireAuth</a>, (req, res) =&gt; {</div>
+<div class="line">  <span class="comment">// req.user contient les informations de l&#39;utilisateur authentifié</span></div>
+<div class="line">});</div>
+<div class="ttc" id="aapp_8ts_html_a979397bcd61476f20722e963203a16ed"><div class="ttname"><a href="app_8ts.html#a979397bcd61476f20722e963203a16ed">app</a></div><div class="ttdeci">const app</div><div class="ttdoc">Instance principale de l&#39;application Express @type {express.Application}.</div><div class="ttdef"><b>Definition</b> <a href="app_8ts_source.html#l00019">app.ts:19</a></div></div>
+<div class="ttc" id="amiddleware_2auth_8ts_html_a11b90aff58d1271277cc8e979cafe62b"><div class="ttname"><a href="middleware_2auth_8ts.html#a11b90aff58d1271277cc8e979cafe62b">requireAuth</a></div><div class="ttdeci">function export requireAuth(req:Request, res:Response, next:NextFunction)</div><div class="ttdef"><b>Definition</b> <a href="middleware_2auth_8ts_source.html#l00041">auth.ts:41</a></div></div>
+</div><!-- fragment --><p>Pour vérifier un rôle spécifique : </p><div class="fragment"><div class="line"><span class="keyword">import</span> { requireRole } from &#39;./middleware/auth.js&#39;;</div>
+<div class="line"> </div>
+<div class="line"><a class="code hl_variable" href="app_8ts.html#a979397bcd61476f20722e963203a16ed">app</a>.get(<span class="stringliteral">&#39;/api/admin&#39;</span>, <a class="code hl_function" href="middleware_2auth_8ts.html#a11b90aff58d1271277cc8e979cafe62b">requireAuth</a>, <a class="code hl_function" href="rbac_8ts.html#af339746d649c69549c0799c24da36f2f">requireRole</a>(<span class="stringliteral">&#39;admin&#39;</span>), (req, res) =&gt; {</div>
+<div class="line">  <span class="comment">// Seuls les administrateurs peuvent accéder à cette route</span></div>
+<div class="line">});</div>
+<div class="ttc" id="arbac_8ts_html_af339746d649c69549c0799c24da36f2f"><div class="ttname"><a href="rbac_8ts.html#af339746d649c69549c0799c24da36f2f">requireRole</a></div><div class="ttdeci">function export requireRole(roles:AuthRole[])</div><div class="ttdef"><b>Definition</b> <a href="rbac_8ts_source.html#l00033">rbac.ts:33</a></div></div>
+</div><!-- fragment --> 
+<p class="definition">Définition dans le fichier <a class="el" href="middleware__auth_8h_source.html">middleware_auth.h</a>.</p>
+</div></div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_49e56c817e5e54854c35e136979f97ca.html">docs</a></li><li class="navelem"><a href="middleware__auth_8h.html">middleware_auth.h</a></li>
+    <li class="footer">Généré le <span class="timestamp"></span> pour Gestion Horaires - Backend API par <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.1 </li>
+  </ul>
+</div>
+</body>
+</html>

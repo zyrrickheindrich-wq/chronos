@@ -1,0 +1,147 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.16.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Gestion Horaires - Backend API: Routes de professeurs</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Gestion Horaires - Backend API<span id="projectnumber">&#160;1.0.0</span>
+   </div>
+   <div id="projectbrief">API REST pour la gestion des horaires et planifications - La Cité</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.16.1 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Recherche',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('group__professor__routes.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Routes de professeurs </div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>@requires express @requires zod @requires ../db @requires ../middleware/auth @requires ../middleware/rbac  
+<a href="#details">Plus de détails...</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Fonctions</h2></td></tr>
+<tr class="memitem:gae73c0e8a9f8dc21e25ab1af25aedccbc" id="r_gae73c0e8a9f8dc21e25ab1af25aedccbc"><td class="memItemLeft">function&#160;</td><td class="memItemRight"><a class="el" href="group__professor__routes_gae73c0e8a9f8dc21e25ab1af25aedccbc.html#gae73c0e8a9f8dc21e25ab1af25aedccbc">toInt</a> (v:unknown)</td></tr>
+<tr class="memdesc:gae73c0e8a9f8dc21e25ab1af25aedccbc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convertit une valeur inconnue en entier.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
+Variables</h2></td></tr>
+<tr class="memitem:gaa6a147bcc859ddc8ecf159d5fb162edf" id="r_gaa6a147bcc859ddc8ecf159d5fb162edf"><td class="memItemLeft">const&#160;</td><td class="memItemRight"><a class="el" href="group__professor__routes_gaa6a147bcc859ddc8ecf159d5fb162edf.html#gaa6a147bcc859ddc8ecf159d5fb162edf">AvailabilityCreateSchema</a></td></tr>
+<tr class="memdesc:gaa6a147bcc859ddc8ecf159d5fb162edf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Schéma de validation Zod pour création de disponibilité @type {z.ZodObject}.  <br /></td></tr>
+<tr class="memitem:ga7f766643291739b55236caf159efe106" id="r_ga7f766643291739b55236caf159efe106"><td class="memItemLeft">const&#160;</td><td class="memItemRight"><a class="el" href="group__professor__routes_ga7f766643291739b55236caf159efe106.html#ga7f766643291739b55236caf159efe106">CreateProfessorSchema</a></td></tr>
+<tr class="memdesc:ga7f766643291739b55236caf159efe106"><td class="mdescLeft">&#160;</td><td class="mdescRight">Schéma de validation Zod pour création de professeur @type {z.ZodObject}.  <br /></td></tr>
+<tr class="memitem:gaada96523f733493e12ef53b6eeb6dbb3" id="r_gaada96523f733493e12ef53b6eeb6dbb3"><td class="memItemLeft">const&#160;</td><td class="memItemRight"><a class="el" href="group__professor__routes_gaada96523f733493e12ef53b6eeb6dbb3.html#gaada96523f733493e12ef53b6eeb6dbb3">OptionalEmailSchema</a></td></tr>
+<tr class="memdesc:gaada96523f733493e12ef53b6eeb6dbb3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Schéma de validation Zod pour email optionnel @type {z.ZodUnion}.  <br /></td></tr>
+<tr class="memitem:ga066417a2e0cfdf05ab702af474b94d0b" id="r_ga066417a2e0cfdf05ab702af474b94d0b"><td class="memItemLeft">export const&#160;</td><td class="memItemRight"><a class="el" href="group__professor__routes_ga066417a2e0cfdf05ab702af474b94d0b.html#ga066417a2e0cfdf05ab702af474b94d0b">professorsRouter</a></td></tr>
+<tr class="memdesc:ga066417a2e0cfdf05ab702af474b94d0b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Router Express pour les routes professeurs @type {express.Router}.  <br /></td></tr>
+<tr class="memitem:ga82129d8a7da98c390ea3ff1eb0019d75" id="r_ga82129d8a7da98c390ea3ff1eb0019d75"><td class="memItemLeft">const&#160;</td><td class="memItemRight"><a class="el" href="group__professor__routes_ga82129d8a7da98c390ea3ff1eb0019d75.html#ga82129d8a7da98c390ea3ff1eb0019d75">UpdateProfessorSchema</a></td></tr>
+<tr class="memdesc:ga82129d8a7da98c390ea3ff1eb0019d75"><td class="mdescLeft">&#160;</td><td class="mdescRight">Schéma de validation Zod pour modification de professeur @type {z.ZodObject}.  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Description détaillée</h2>
+<div class="textblock"><p>@requires express @requires zod @requires ../db @requires ../middleware/auth @requires ../middleware/rbac </p>
+<p>Gestion des professeurs et de leurs disponibilités.</p>
+<p>Gestion des professeurs et disponibilités.</p>
+<p>Gestion des professeurs avec leurs spécialités et disponibilités hebdomadaires.</p>
+<p>Routes :</p><ul>
+<li>GET /api/professors : Liste des professeurs</li>
+<li>POST /api/professors : Créer</li>
+<li>PUT /api/professors/:id : Modifier</li>
+<li>DELETE /api/professors/:id : Supprimer</li>
+<li>GET /api/professors/:id/availabilities : Disponibilités</li>
+</ul>
+<p>Ce module gère les professeurs, leurs spécialités, et leurs créneaux de disponibilité hebdomadaires. </p>
+</div></div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">Généré par <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.1 </li>
+  </ul>
+</div>
+</body>
+</html>

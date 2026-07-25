@@ -1,0 +1,138 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.1" xml:lang="fr">
+  <compounddef id="health_8ts" kind="file" language="Javascript">
+    <compoundname>health.ts</compoundname>
+    <sectiondef kind="var">
+      <memberdef kind="variable" id="health_8ts_1a59be084da8908b7d77ff34b25cd84488" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>import</definition>
+        <argsstring></argsstring>
+        <name>import</name>
+        <initializer>{ Router } from &apos;<ref refid="app_8ts_1af0deccff0ccdd703412620ba83155b82" kindref="member">express</ref>&apos;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/routes/health.ts" line="25" column="1" bodyfile="src/routes/health.ts" bodystart="25" bodyend="25"/>
+      </memberdef>
+      <memberdef kind="variable" id="health_8ts_1a64235117565fdba5a22378b02b3accad" prot="public" static="no" mutable="no">
+        <type>export <ref refid="db_8ts_1a92b303b76a3f942ea819498907d5e83c" kindref="member">const</ref></type>
+        <definition>export const healthRouter</definition>
+        <argsstring></argsstring>
+        <name>healthRouter</name>
+        <initializer>= Router()</initializer>
+        <briefdescription>
+<para>Router Express pour les routes de santé @type {express.Router}. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/routes/health.ts" line="32" column="14" bodyfile="src/routes/health.ts" bodystart="32" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>@description Route de vérification de l&apos;état de santé de l&apos;application </para>
+    </briefdescription>
+    <detaileddescription>
+<para>Cette route permet de vérifier que l&apos;application et la base de données sont opérationnelles. Elle est utilisée pour le monitoring et les health checks.</para>
+<para>Endpoint :<itemizedlist>
+<listitem><para>GET /api/health : Vérifie l&apos;état de l&apos;application et de la base de données</para>
+</listitem></itemizedlist>
+</para>
+<para>Réponses :<itemizedlist>
+<listitem><para>200 OK : { ok: true, db: true } - Application et DB fonctionnelles</para>
+</listitem><listitem><para>500 Error : { ok: false, message: &quot;...&quot; } - Erreur de connexion à la DB</para>
+</listitem></itemizedlist>
+</para>
+<para>Utilisation :<itemizedlist>
+<listitem><para>Monitoring de production (Kubernetes liveness/readiness probes)</para>
+</listitem><listitem><para>Tests d&apos;intégration</para>
+</listitem><listitem><para>Vérification manuelle du statut de l&apos;application </para>
+</listitem></itemizedlist>
+</para>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="comment">/**</highlight></codeline>
+<codeline lineno="2"><highlight class="comment"><sp/>*<sp/>@file<sp/>health.ts</highlight></codeline>
+<codeline lineno="3"><highlight class="comment"><sp/>*<sp/>@description<sp/>Route<sp/>de<sp/>vérification<sp/>de<sp/>l&apos;état<sp/>de<sp/>santé<sp/>de<sp/>l&apos;application</highlight></codeline>
+<codeline lineno="4"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="5"><highlight class="comment"><sp/>*<sp/>Cette<sp/>route<sp/>permet<sp/>de<sp/>vérifier<sp/>que<sp/>l&apos;application<sp/>et<sp/>la<sp/>base<sp/>de<sp/>données</highlight></codeline>
+<codeline lineno="6"><highlight class="comment"><sp/>*<sp/>sont<sp/>opérationnelles.<sp/>Elle<sp/>est<sp/>utilisée<sp/>pour<sp/>le<sp/>monitoring<sp/>et<sp/>les<sp/>health<sp/>checks.</highlight></codeline>
+<codeline lineno="7"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="8"><highlight class="comment"><sp/>*<sp/>Endpoint<sp/>:</highlight></codeline>
+<codeline lineno="9"><highlight class="comment"><sp/>*<sp/>-<sp/>GET<sp/>/api/health<sp/>:<sp/>Vérifie<sp/>l&apos;état<sp/>de<sp/>l&apos;application<sp/>et<sp/>de<sp/>la<sp/>base<sp/>de<sp/>données</highlight></codeline>
+<codeline lineno="10"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="11"><highlight class="comment"><sp/>*<sp/>Réponses<sp/>:</highlight></codeline>
+<codeline lineno="12"><highlight class="comment"><sp/>*<sp/>-<sp/>200<sp/>OK<sp/>:<sp/>{<sp/>ok:<sp/>true,<sp/>db:<sp/>true<sp/>}<sp/>-<sp/>Application<sp/>et<sp/>DB<sp/>fonctionnelles</highlight></codeline>
+<codeline lineno="13"><highlight class="comment"><sp/>*<sp/>-<sp/>500<sp/>Error<sp/>:<sp/>{<sp/>ok:<sp/>false,<sp/>message:<sp/>&quot;...&quot;<sp/>}<sp/>-<sp/>Erreur<sp/>de<sp/>connexion<sp/>à<sp/>la<sp/>DB</highlight></codeline>
+<codeline lineno="14"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="15"><highlight class="comment"><sp/>*<sp/>Utilisation<sp/>:</highlight></codeline>
+<codeline lineno="16"><highlight class="comment"><sp/>*<sp/>-<sp/>Monitoring<sp/>de<sp/>production<sp/>(Kubernetes<sp/>liveness/readiness<sp/>probes)</highlight></codeline>
+<codeline lineno="17"><highlight class="comment"><sp/>*<sp/>-<sp/>Tests<sp/>d&apos;intégration</highlight></codeline>
+<codeline lineno="18"><highlight class="comment"><sp/>*<sp/>-<sp/>Vérification<sp/>manuelle<sp/>du<sp/>statut<sp/>de<sp/>l&apos;application</highlight></codeline>
+<codeline lineno="19"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="20"><highlight class="comment"><sp/>*<sp/>@module<sp/>health</highlight></codeline>
+<codeline lineno="21"><highlight class="comment"><sp/>*<sp/>@requires<sp/>express</highlight></codeline>
+<codeline lineno="22"><highlight class="comment"><sp/>*<sp/>@requires<sp/>../db</highlight></codeline>
+<codeline lineno="23"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="24"><highlight class="normal"></highlight></codeline>
+<codeline lineno="25" refid="health_8ts_1a59be084da8908b7d77ff34b25cd84488" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>{<sp/>Router<sp/>}<sp/>from<sp/></highlight><highlight class="stringliteral">&apos;express&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="26"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>{<sp/><ref refid="db_8ts_1a1109a7578208c36266fc6647e8974a08" kindref="member">dbPing</ref><sp/>}<sp/>from<sp/></highlight><highlight class="stringliteral">&apos;../db.js&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="27"><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline lineno="28"><highlight class="comment">/**</highlight></codeline>
+<codeline lineno="29"><highlight class="comment"><sp/>*<sp/>Router<sp/>Express<sp/>pour<sp/>les<sp/>routes<sp/>de<sp/>santé</highlight></codeline>
+<codeline lineno="30"><highlight class="comment"><sp/>*<sp/>@type<sp/>{express.Router}</highlight></codeline>
+<codeline lineno="31"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="32" refid="health_8ts_1a64235117565fdba5a22378b02b3accad" refkind="member"><highlight class="normal">export<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="health_8ts_1a64235117565fdba5a22378b02b3accad" kindref="member">healthRouter</ref><sp/>=<sp/>Router();</highlight></codeline>
+<codeline lineno="33"><highlight class="normal"></highlight><highlight class="comment"></highlight></codeline>
+<codeline lineno="34"><highlight class="comment">/**</highlight></codeline>
+<codeline lineno="35"><highlight class="comment"><sp/>*<sp/>Route<sp/>GET<sp/>/api/health<sp/>-<sp/>Vérification<sp/>de<sp/>l&apos;état<sp/>de<sp/>santé<sp/>de<sp/>l&apos;application</highlight></codeline>
+<codeline lineno="36"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="37"><highlight class="comment"><sp/>*<sp/>Cette<sp/>route<sp/>vérifie<sp/>que<sp/>:</highlight></codeline>
+<codeline lineno="38"><highlight class="comment"><sp/>*<sp/>1.<sp/>L&apos;application<sp/>Express<sp/>est<sp/>opérationnelle<sp/>(si<sp/>la<sp/>route<sp/>répond)</highlight></codeline>
+<codeline lineno="39"><highlight class="comment"><sp/>*<sp/>2.<sp/>La<sp/>base<sp/>de<sp/>données<sp/>PostgreSQL<sp/>est<sp/>accessible<sp/>(via<sp/>dbPing)</highlight></codeline>
+<codeline lineno="40"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="41"><highlight class="comment"><sp/>*<sp/>Flux<sp/>:</highlight></codeline>
+<codeline lineno="42"><highlight class="comment"><sp/>*<sp/>1.<sp/>Appel<sp/>de<sp/>dbPing()<sp/>pour<sp/>tester<sp/>la<sp/>connexion<sp/>PostgreSQL</highlight></codeline>
+<codeline lineno="43"><highlight class="comment"><sp/>*<sp/>2.<sp/>Si<sp/>succès<sp/>:<sp/>retourne<sp/>{<sp/>ok:<sp/>true,<sp/>db:<sp/>true<sp/>}</highlight></codeline>
+<codeline lineno="44"><highlight class="comment"><sp/>*<sp/>3.<sp/>Si<sp/>échec<sp/>:<sp/>retourne<sp/>{<sp/>ok:<sp/>false,<sp/>message:<sp/>&quot;...&quot;<sp/>}<sp/>avec<sp/>status<sp/>500</highlight></codeline>
+<codeline lineno="45"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="46"><highlight class="comment"><sp/>*<sp/>Codes<sp/>de<sp/>retour<sp/>:</highlight></codeline>
+<codeline lineno="47"><highlight class="comment"><sp/>*<sp/>-<sp/>200<sp/>OK<sp/>:<sp/>Application<sp/>et<sp/>base<sp/>de<sp/>données<sp/>opérationnelles</highlight></codeline>
+<codeline lineno="48"><highlight class="comment"><sp/>*<sp/>-<sp/>500<sp/>Internal<sp/>Server<sp/>Error<sp/>:<sp/>Erreur<sp/>de<sp/>connexion<sp/>à<sp/>la<sp/>base<sp/>de<sp/>données</highlight></codeline>
+<codeline lineno="49"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="50"><highlight class="comment"><sp/>*<sp/>Réponse<sp/>succès<sp/>:</highlight></codeline>
+<codeline lineno="51"><highlight class="comment"><sp/>*<sp/>```json</highlight></codeline>
+<codeline lineno="52"><highlight class="comment"><sp/>*<sp/>{</highlight></codeline>
+<codeline lineno="53"><highlight class="comment"><sp/>*<sp/><sp/><sp/>&quot;ok&quot;:<sp/>true,</highlight></codeline>
+<codeline lineno="54"><highlight class="comment"><sp/>*<sp/><sp/><sp/>&quot;db&quot;:<sp/>true</highlight></codeline>
+<codeline lineno="55"><highlight class="comment"><sp/>*<sp/>}</highlight></codeline>
+<codeline lineno="56"><highlight class="comment"><sp/>*<sp/>```</highlight></codeline>
+<codeline lineno="57"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="58"><highlight class="comment"><sp/>*<sp/>Réponse<sp/>erreur<sp/>:</highlight></codeline>
+<codeline lineno="59"><highlight class="comment"><sp/>*<sp/>```json</highlight></codeline>
+<codeline lineno="60"><highlight class="comment"><sp/>*<sp/>{</highlight></codeline>
+<codeline lineno="61"><highlight class="comment"><sp/>*<sp/><sp/><sp/>&quot;ok&quot;:<sp/>false,</highlight></codeline>
+<codeline lineno="62"><highlight class="comment"><sp/>*<sp/><sp/><sp/>&quot;message&quot;:<sp/>&quot;Connection<sp/>refused&quot;</highlight></codeline>
+<codeline lineno="63"><highlight class="comment"><sp/>*<sp/>}</highlight></codeline>
+<codeline lineno="64"><highlight class="comment"><sp/>*<sp/>```</highlight></codeline>
+<codeline lineno="65"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="66"><highlight class="comment"><sp/>*<sp/>@route<sp/>GET<sp/>/api/health</highlight></codeline>
+<codeline lineno="67"><highlight class="comment"><sp/>*<sp/>@returns<sp/>{Object}<sp/>200<sp/>-<sp/>État<sp/>de<sp/>santé<sp/>de<sp/>l&apos;application</highlight></codeline>
+<codeline lineno="68"><highlight class="comment"><sp/>*<sp/>@returns<sp/>{Object}<sp/>500<sp/>-<sp/>Erreur<sp/>de<sp/>connexion<sp/>à<sp/>la<sp/>base<sp/>de<sp/>données</highlight></codeline>
+<codeline lineno="69"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="70"><highlight class="normal"><ref refid="health_8ts_1a64235117565fdba5a22378b02b3accad" kindref="member">healthRouter</ref>.get(</highlight><highlight class="stringliteral">&apos;/health&apos;</highlight><highlight class="normal">,<sp/>async<sp/>(_req,<sp/>res)<sp/>=&gt;<sp/>{</highlight></codeline>
+<codeline lineno="71"><highlight class="normal"><sp/><sp/></highlight><highlight class="keywordflow">try</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="72"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>ok<sp/>=<sp/>await<sp/><ref refid="db_8ts_1a1109a7578208c36266fc6647e8974a08" kindref="member">dbPing</ref>();</highlight></codeline>
+<codeline lineno="73"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.json({<sp/>ok:<sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">,<sp/>db:<sp/>ok<sp/>});</highlight></codeline>
+<codeline lineno="74"><highlight class="normal"><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">catch</highlight><highlight class="normal"><sp/>(e:<sp/>any)<sp/>{</highlight></codeline>
+<codeline lineno="75"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res.status(500).json({<sp/>ok:<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">,<sp/>message:<sp/>e?.message<sp/>||<sp/></highlight><highlight class="stringliteral">&apos;Erreur<sp/>serveur&apos;</highlight><highlight class="normal"><sp/>});</highlight></codeline>
+<codeline lineno="76"><highlight class="normal"><sp/><sp/>}</highlight></codeline>
+<codeline lineno="77"><highlight class="normal">});</highlight></codeline>
+    </programlisting>
+    <location file="src/routes/health.ts"/>
+  </compounddef>
+</doxygen>

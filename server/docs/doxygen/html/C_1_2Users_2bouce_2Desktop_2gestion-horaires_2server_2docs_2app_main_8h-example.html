@@ -1,0 +1,225 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.16.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Gestion Horaires - Backend API: C:/Users/bouce/Desktop/gestion-horaires/server/docs/app_main.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Gestion Horaires - Backend API<span id="projectnumber">&#160;1.0.0</span>
+   </div>
+   <div id="projectbrief">API REST pour la gestion des horaires et planifications - La Cité</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.16.1 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Recherche',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('C_1_2Users_2bouce_2Desktop_2gestion-horaires_2server_2docs_2app_main_8h-example.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">C:/Users/bouce/Desktop/gestion-horaires/server/docs/app_main.h</div></div>
+</div><!--header-->
+<div class="contents">
+<p>setupSwagger(app); // L'API est maintenant documentée sur /api-docs</p>
+<p>setupSwagger(app); // L'API est maintenant documentée sur /api-docs</p>
+<div class="fragment"><div class="line"><span class="comment">/**</span></div>
+<div class="line"><span class="comment"> * @file app_main.h</span></div>
+<div class="line"><span class="comment"> * @brief Documentation de l&#39;application principale Express</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Ce fichier configure l&#39;application Express avec tous les middlewares nécessaires</span></div>
+<div class="line"><span class="comment"> * et enregistre toutes les routes de l&#39;API. Il gère la configuration CORS pour</span></div>
+<div class="line"><span class="comment"> * permettre les requêtes cross-origin depuis le frontend React.</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * @section architecture Architecture de l&#39;API</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * L&#39;API REST est organisée en modules fonctionnels :</span></div>
+<div class="line"><span class="comment"> * - /api/health : Vérification de l&#39;état de santé de l&#39;application et de la base de données</span></div>
+<div class="line"><span class="comment"> * - /api/auth : Authentification (login, récupération profil utilisateur)</span></div>
+<div class="line"><span class="comment"> * - /api/users : Gestion des utilisateurs (CRUD, archivage)</span></div>
+<div class="line"><span class="comment"> * - /api/courses : Gestion des cours (CRUD, archivage)</span></div>
+<div class="line"><span class="comment"> * - /api/rooms : Gestion des salles (CRUD, archivage)</span></div>
+<div class="line"><span class="comment"> * - /api/professors : Gestion des professeurs et disponibilités (CRUD, archivage)</span></div>
+<div class="line"><span class="comment"> * - /api/assignments : Gestion des affectations professeur-planification</span></div>
+<div class="line"><span class="comment"> * - /api/plannings : Gestion des planifications (CRUD, annulation, réactivation)</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * @section middlewares Middlewares configurés</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * - CORS : Autorise les requêtes depuis localhost:3000, 5173, 3001, 3003</span></div>
+<div class="line"><span class="comment"> * - express.json : Parse les requêtes JSON (limite 1MB)</span></div>
+<div class="line"><span class="comment"> * - Routes : Enregistrement de tous les routers de l&#39;application</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * @section security Sécurité</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * - CORS configuré avec credentials et méthodes HTTP spécifiques</span></div>
+<div class="line"><span class="comment"> * - Limite de taille de payload à 1MB pour éviter les attaques DoS</span></div>
+<div class="line"><span class="comment"> * - Authentification JWT gérée par les middlewares requireAuth et requireRole</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * @section demo Démonstration vidéo</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * @par Vidéo complète de démonstration (12 minutes)</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * @htmlonly</span></div>
+<div class="line"><span class="comment">&lt;div style=&quot;background-color: #e8f4fd; border: 2px solid #2196F3; padding: 15px; margin: 10px 0; border-radius: 8px;&quot;&gt;</span></div>
+<div class="line"><span class="comment">  &lt;h3 style=&quot;color: #1976D2; margin-top: 0;&quot;&gt; Démonstration vidéo complète&lt;/h3&gt;</span></div>
+<div class="line"><span class="comment">  &lt;p&gt;&lt;strong&gt;Durée :&lt;/strong&gt; 12 minutes&lt;/p&gt;</span></div>
+<div class="line"><span class="comment">  &lt;p&gt;&lt;strong&gt;Contenu :&lt;/strong&gt; Authentification, détection de conflits, Swagger, tests CI/CD&lt;/p&gt;</span></div>
+<div class="line"><span class="comment">  &lt;p&gt;</span></div>
+<div class="line"><span class="comment">    &lt;a href=&quot;https://www.youtube.com/watch?v=QZh_xIUQR1M&quot; target=&quot;_blank&quot; style=&quot;background-color: #ff0000; color: white; padding: 8px 16px; text-decoration: none; border-radius: 4px; font-weight: bold;&quot;&gt;</span></div>
+<div class="line"><span class="comment">      Regarder la vidéo sur YouTube</span></div>
+<div class="line"><span class="comment">    &lt;/a&gt;</span></div>
+<div class="line"><span class="comment">  &lt;/p&gt;</span></div>
+<div class="line"><span class="comment">&lt;/div&gt;</span></div>
+<div class="line"><span class="comment">@endhtmlonly</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * @see https://www.youtube.com/watch?v=QZh_xIUQR1M &quot;Démonstration complète du projet&quot;</span></div>
+<div class="line"><span class="comment"> * @see https://github.com/gais06000/projet-exercice-git &quot;Dépôt GitHub&quot;</span></div>
+<div class="line"><span class="comment"> */</span></div>
+<div class="line"><span class="comment"></span> </div>
+<div class="line"><span class="comment">/**</span></div>
+<div class="line"><span class="comment"> * @defgroup app_functions Fonctions principales de l&#39;application</span></div>
+<div class="line"><span class="comment"> * @brief Fonctions de configuration et démarrage de l&#39;application</span></div>
+<div class="line"><span class="comment"> */</span></div>
+<div class="line"><span class="comment"></span> </div>
+<div class="line"><span class="comment">/**</span></div>
+<div class="line"><span class="comment"> * @fn setupSwagger(app: Express): void</span></div>
+<div class="line"><span class="comment"> * @memberof app_functions</span></div>
+<div class="line"><span class="comment"> * @brief Configure la documentation Swagger</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Met en place la documentation interactive de l&#39;API via Swagger UI.</span></div>
+<div class="line"><span class="comment"> * Définit les informations de base de l&#39;API et les schémas de sécurité.</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * @param app Instance Express à configurer</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * @example</span></div>
+<div class="line"><span class="comment"> * setupSwagger(app);</span></div>
+<div class="line"><span class="comment"> * // L&#39;API est maintenant documentée sur /api-docs</span></div>
+<div class="line"><span class="comment"> */</span></div>
+<div class="line"><span class="comment"></span> </div>
+<div class="line"><span class="comment">/**</span></div>
+<div class="line"><span class="comment"> * @fn createApp(): Express</span></div>
+<div class="line"><span class="comment"> * @memberof app_functions</span></div>
+<div class="line"><span class="comment"> * @brief Crée et configure l&#39;application Express</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Initialise une nouvelle application Express avec tous les middlewares</span></div>
+<div class="line"><span class="comment"> * nécessaires et enregistre toutes les routes de l&#39;API.</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * @returns Instance Express configurée prête à être démarrée</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * @example</span></div>
+<div class="line"><span class="comment"> * const app = createApp();</span></div>
+<div class="line"><span class="comment"> * app.listen(3000, () =&gt; console.log(&#39;Server running&#39;));</span></div>
+<div class="line"><span class="comment"> */</span></div>
+<div class="line"><span class="comment"></span> </div>
+<div class="line"><span class="comment">/**</span></div>
+<div class="line"><span class="comment"> * @section configuration Configuration</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Variables d&#39;environnement requises :</span></div>
+<div class="line"><span class="comment"> * - PORT : Port d&#39;écoute du serveur (défaut: 3000)</span></div>
+<div class="line"><span class="comment"> * - NODE_ENV : Environnement (development/production)</span></div>
+<div class="line"><span class="comment"> * - DB_HOST, DB_PORT, DB_NAME, DB_USER, DB_PASSWORD : Configuration base de données</span></div>
+<div class="line"><span class="comment"> * - JWT_SECRET : Clé secrète pour les tokens JWT</span></div>
+<div class="line"><span class="comment"> * - JWT_EXPIRES_IN : Durée d&#39;expiration des tokens (défaut: 24h)</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * @section cors CORS Configuration</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Origines autorisées :</span></div>
+<div class="line"><span class="comment"> * - http://localhost:3000 (React development)</span></div>
+<div class="line"><span class="comment"> * - http://localhost:5173 (Vite development)</span></div>
+<div class="line"><span class="comment"> * - http://localhost:3001 (Alternative development)</span></div>
+<div class="line"><span class="comment"> * - http://localhost:3003 (Testing)</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * Méthodes HTTP autorisées : GET, POST, PUT, DELETE, OPTIONS</span></div>
+<div class="line"><span class="comment"> * Headers autorisés : Content-Type, Authorization</span></div>
+<div class="line"><span class="comment"> * Credentials : supportés pour les cookies et authentification</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * @section error_handling Gestion des erreurs</span></div>
+<div class="line"><span class="comment"> * </span></div>
+<div class="line"><span class="comment"> * L&#39;application utilise un middleware de gestion d&#39;erreurs global qui :</span></div>
+<div class="line"><span class="comment"> * - Log les erreurs en développement</span></div>
+<div class="line"><span class="comment"> * - Retourne des réponses HTTP appropriées</span></div>
+<div class="line"><span class="comment"> * - Masque les détails sensibles en production</span></div>
+<div class="line"><span class="comment"> * - Gère les erreurs de validation et de base de données</span></div>
+<div class="line"><span class="comment"> */</span></div>
+</div><!-- fragment --> </div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">Généré le <span class="timestamp"></span> pour Gestion Horaires - Backend API par <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.1 </li>
+  </ul>
+</div>
+</body>
+</html>
